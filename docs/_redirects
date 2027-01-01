@@ -1,12 +1,12 @@
-# https://foxnangang.github.io/FoxPlay/<file>: release files live on GitHub Releases.
+# https://foxplay.foxnan.com/<file>: release files live on GitHub Releases.
 # Same table as releaseMirrors in internal/netproxy/mirror.go; first match wins.
-/FoxPlay/mobile-latest.json https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json 302
-/FoxPlay/sidestore-source.json https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/sidestore-source.json 302
-/FoxPlay/foxplay-tv-* https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-:splat 302
-/FoxPlay/foxplay-ios-* https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-ios-:splat 302
-/FoxPlay/companion-latest.json https://github.com/foxnangang/FoxPlay/releases/latest/download/companion-latest.json 302
-/FoxPlay/update-* https://github.com/foxnangang/FoxPlay/releases/latest/download/update-:splat 302
-/FoxPlay/foxplay-* https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-:splat 302
-/FoxPlay/foxplay_* https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay_:splat 302
-/FoxPlay/SHA256SUMS https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS 302
-/FoxPlay/tvbox-engine* https://github.com/foxnangang/xiugou-tv/releases/latest/download/tvbox-engine:splat 302
+/mobile-latest.json https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json 302
+/sidestore-source.json https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/sidestore-source.json 302
+/foxplay-tv-* https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-:splat 302
+/foxplay-ios-* https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-ios-:splat 302
+/companion-latest.json https://github.com/foxnangang/FoxPlay/releases/latest/download/companion-latest.json 302
+/update-* https://github.com/foxnangang/FoxPlay/releases/latest/download/update-:splat 302
+/foxplay-* https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-:splat 302
+/foxplay_* https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay_:splat 302
+/SHA256SUMS https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS 302
+/tvbox-engine* https://github.com/foxnangang/xiugou-tv/releases/latest/download/tvbox-engine:splat 302

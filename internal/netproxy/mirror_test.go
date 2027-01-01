@@ -34,16 +34,16 @@ func (f funcRT) RoundTrip(req *http.Request) (*http.Response, error) { return f(
 
 func TestReleaseMirrorFetchesFromGitHub(t *testing.T) {
 	for _, tc := range []struct{ url, want string }{
-		{"https://foxnangang.github.io/FoxPlay/update-windows-amd64.json", "https://github.com/foxnangang/FoxPlay/releases/latest/download/update-windows-amd64.json"},
-		{"https://foxnangang.github.io/FoxPlay/foxplay-0.2.76-to-0.2.77-windows-amd64.delta", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.2.76-to-0.2.77-windows-amd64.delta"},
-		{"https://foxnangang.github.io/FoxPlay/foxplay-0.3.19-windows-amd64.tar.gz", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.19-windows-amd64.tar.gz"},
-		{"https://foxnangang.github.io/FoxPlay/tvbox-engine.json", "https://github.com/foxnangang/xiugou-tv/releases/latest/download/tvbox-engine.json"},
-		{"https://foxnangang.github.io/FoxPlay/SHA256SUMS", "https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS"},
-		{"https://foxnangang.github.io/FoxPlay/mobile-latest.json", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json"},
-		{"https://foxnangang.github.io/FoxPlay/foxplay-tv-0.4.0-arm64-v8a.apk", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-arm64-v8a.apk"},
-		{"https://foxnangang.github.io/FoxPlay/foxplay-tv-api22-0.4.0-armeabi-v7a.apk", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-api22-0.4.0-armeabi-v7a.apk"},
-		{"https://foxnangang.github.io/FoxPlay/foxplay-ios-0.4.0-unsigned.ipa", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-ios-0.4.0-unsigned.ipa"},
-		{"https://foxnangang.github.io/FoxPlay/hg-playback.json", ""},
+		{"https://foxplay.foxnan.com/update-windows-amd64.json", "https://github.com/foxnangang/FoxPlay/releases/latest/download/update-windows-amd64.json"},
+		{"https://foxplay.foxnan.com/foxplay-0.2.76-to-0.2.77-windows-amd64.delta", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.2.76-to-0.2.77-windows-amd64.delta"},
+		{"https://foxplay.foxnan.com/foxplay-0.3.19-windows-amd64.tar.gz", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.19-windows-amd64.tar.gz"},
+		{"https://foxplay.foxnan.com/tvbox-engine.json", "https://github.com/foxnangang/xiugou-tv/releases/latest/download/tvbox-engine.json"},
+		{"https://foxplay.foxnan.com/SHA256SUMS", "https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS"},
+		{"https://foxplay.foxnan.com/mobile-latest.json", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json"},
+		{"https://foxplay.foxnan.com/foxplay-tv-0.4.0-arm64-v8a.apk", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-arm64-v8a.apk"},
+		{"https://foxplay.foxnan.com/foxplay-tv-api22-0.4.0-armeabi-v7a.apk", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-api22-0.4.0-armeabi-v7a.apk"},
+		{"https://foxplay.foxnan.com/foxplay-ios-0.4.0-unsigned.ipa", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-ios-0.4.0-unsigned.ipa"},
+		{"https://foxplay.foxnan.com/hg-playback.json", ""},
 	} {
 		f := &fakeRT{}
 		req, _ := http.NewRequest(http.MethodGet, tc.url, nil)
@@ -62,7 +62,7 @@ func TestReleaseMirrorFetchesFromGitHub(t *testing.T) {
 
 func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T) {
 	t.Setenv(envReleaseBase, "https://"+releaseHost+releasePath)
-	const target = "https://foxnangang.github.io/FoxPlay/SHA256SUMS"
+	const target = "https://foxplay.foxnan.com/SHA256SUMS"
 	const mirror = "https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS"
 
 	t.Run("blackholed primary does not starve GitHub mirror under caller deadline", func(t *testing.T) {
@@ -107,7 +107,7 @@ func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T)
 	})
 
 	t.Run("primary header timeout does not cancel streaming response body after 200 OK", func(t *testing.T) {
-		const apk = "https://foxnangang.github.io/FoxPlay/foxplay-tv-0.3.1-armeabi-v7a.apk"
+		const apk = "https://foxplay.foxnan.com/foxplay-tv-0.3.1-armeabi-v7a.apk"
 		rt := newReleaseMirror(funcRT(func(req *http.Request) (*http.Response, error) {
 			pr, pw := io.Pipe()
 			go func() {
@@ -147,8 +147,8 @@ func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T)
 			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("ok")), Request: req}, nil
 		}))
 		for _, u := range []string{
-			"https://foxnangang.github.io/FoxPlay/SHA256SUMS",
-			"https://foxnangang.github.io/FoxPlay/update-linux-amd64.json",
+			"https://foxplay.foxnan.com/SHA256SUMS",
+			"https://foxplay.foxnan.com/update-linux-amd64.json",
 		} {
 			req, _ := http.NewRequest(http.MethodGet, u, nil)
 			resp, err := rt.RoundTrip(req)
@@ -176,13 +176,13 @@ func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T)
 			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("ok")), Request: req}, nil
 		}))
 		for _, u := range []string{
-			"https://foxnangang.github.io/FoxPlay/update-windows-amd64.json",
-			"https://foxnangang.github.io/FoxPlay/mobile-latest.json",
-			"https://foxnangang.github.io/FoxPlay/SHA256SUMS",
-			"https://foxnangang.github.io/FoxPlay/mobile-latest.json",
-			"https://foxnangang.github.io/FoxPlay/foxplay-0.3.12-windows-amd64.tar.gz",
-			"https://foxnangang.github.io/FoxPlay/foxplay-tv-0.4.0-arm64-v8a.apk",
-			"https://foxnangang.github.io/FoxPlay/foxplay-ios-0.4.0-unsigned.ipa",
+			"https://foxplay.foxnan.com/update-windows-amd64.json",
+			"https://foxplay.foxnan.com/mobile-latest.json",
+			"https://foxplay.foxnan.com/SHA256SUMS",
+			"https://foxplay.foxnan.com/mobile-latest.json",
+			"https://foxplay.foxnan.com/foxplay-0.3.12-windows-amd64.tar.gz",
+			"https://foxplay.foxnan.com/foxplay-tv-0.4.0-arm64-v8a.apk",
+			"https://foxplay.foxnan.com/foxplay-ios-0.4.0-unsigned.ipa",
 		} {
 			req, _ := http.NewRequest(http.MethodGet, u, nil)
 			resp, err := rt.RoundTrip(req)
@@ -199,7 +199,7 @@ func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T)
 				t.Fatalf("manifest request %d missing no-cache headers: %+v", i, sawHeaders[i])
 			}
 		}
-		if sawHeaders[1].url != "https://foxnangang.github.io/FoxPlay/mobile-latest.json" {
+		if sawHeaders[1].url != "https://foxplay.foxnan.com/mobile-latest.json" {
 			t.Fatalf("mobile-latest.json primary url = %s", sawHeaders[1].url)
 		}
 		if sawHeaders[4].url != "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json" {
@@ -215,7 +215,7 @@ func TestReleaseMirrorFallsBackWhenPrimaryStallsOrReturnsHTTPError(t *testing.T)
 
 func TestReleaseMirrorMultiMirrorChainAndChinaFallback(t *testing.T) {
 	t.Setenv(envReleaseBase, "https://"+releaseHost+releasePath)
-	const target = "https://foxnangang.github.io/FoxPlay/mobile-latest.json"
+	const target = "https://foxplay.foxnan.com/mobile-latest.json"
 	const wantGH = "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json"
 	const wantProxy1 = "https://wget.la/" + wantGH
 	const wantProxy2 = "https://gh-proxy.org/" + wantGH
@@ -287,7 +287,7 @@ func TestReleaseMirrorMultiMirrorChainAndChinaFallback(t *testing.T) {
 		}
 
 		// Follow-up APK download should go straight to sticky gh-proxy.org.
-		const apk = "https://foxnangang.github.io/FoxPlay/foxplay-tv-0.4.11-arm64-v8a.apk"
+		const apk = "https://foxplay.foxnan.com/foxplay-tv-0.4.11-arm64-v8a.apk"
 		const wantAPKProxy = "https://gh-proxy.org/https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.11-arm64-v8a.apk"
 		req2, _ := http.NewRequest(http.MethodGet, apk, nil)
 		resp2, err := rt.RoundTrip(req2)
@@ -392,7 +392,7 @@ func TestReleaseMirrorEnvBaseAndCustomMirrors(t *testing.T) {
 	t.Setenv(envReleaseBase, "https://r2-alt.example.com/foxplay")
 	t.Setenv(envReleaseMirrors, "https://m1.example.com/files/, https://m2.example.com/rel , invalid-url")
 
-	const orig = "https://foxnangang.github.io/FoxPlay/update-darwin-arm64.json"
+	const orig = "https://foxplay.foxnan.com/update-darwin-arm64.json"
 	var saw []struct{ url, cc, pragma string }
 	rt := newReleaseMirror(funcRT(func(req *http.Request) (*http.Response, error) {
 		saw = append(saw, struct{ url, cc, pragma string }{
@@ -430,12 +430,12 @@ func TestReleaseMirrorEnvBaseAndCustomMirrors(t *testing.T) {
 		}
 	}
 
-	gotBaseURLs := ReleaseBaseURLs("https://foxnangang.github.io/FoxPlay/hg-playback.json")
+	gotBaseURLs := ReleaseBaseURLs("https://foxplay.foxnan.com/hg-playback.json")
 	wantBaseURLs := []string{
 		"https://r2-alt.example.com/foxplay/hg-playback.json",
 		"https://m1.example.com/files/hg-playback.json",
 		"https://m2.example.com/rel/hg-playback.json",
-		"https://foxnangang.github.io/FoxPlay/hg-playback.json",
+		"https://foxplay.foxnan.com/hg-playback.json",
 	}
 	if len(gotBaseURLs) < len(wantBaseURLs) || !slices.Equal(gotBaseURLs[:len(wantBaseURLs)], wantBaseURLs) {
 		t.Fatalf("ReleaseBaseURLs = %v, want %v first", gotBaseURLs, wantBaseURLs)
@@ -458,12 +458,12 @@ func TestReleaseMirrorRewritesLegacyImclawdHost(t *testing.T) {
 		t.Fatalf("legacy host requests = %v, want GitHub", got)
 	}
 	baseURLs := ReleaseBaseURLs("https://dl.imclawd.tech/foxplay/hg-playback.json")
-	if len(baseURLs) < 2 || baseURLs[0] != "https://foxnangang.github.io/FoxPlay/hg-playback.json" {
-		t.Fatalf("legacy ReleaseBaseURLs = %v, want rewrite to foxnangang.github.io/FoxPlay", baseURLs)
+	if len(baseURLs) < 2 || baseURLs[0] != "https://foxplay.foxnan.com/hg-playback.json" {
+		t.Fatalf("legacy ReleaseBaseURLs = %v, want rewrite to foxplay.foxnan.com", baseURLs)
 	}
 }
 
-// The website redirects https://foxnangang.github.io/FoxPlay/<file> for install
+// The website redirects https://foxplay.foxnan.com/<file> for install
 // scripts and badges; it must send each file where the client fetches it.
 func TestSiteRedirectsMatchReleaseMirrors(t *testing.T) {
 	raw, err := os.ReadFile("../../docs/_redirects")

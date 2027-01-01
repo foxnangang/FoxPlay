@@ -3,7 +3,7 @@
 ## 1.1.0
 
 - **全面自有化**：应用名、图标、包标识（`com.foxnangang.foxplay` / `com.foxnangang.foxplay.tv` / `com.foxnangang.foxplay.ios`）、环境变量 `FOXPLAY_*`、CLI `foxplay`、插件模块 `foxplay:kit` 与 Android/iOS 工程目录全部迁移；移除赞助入口与上游外链。
-- **更新与插件源**：自动更新签名公钥换为 FoxPlay 自有 Ed25519 密钥；插件市场与内置插件下载地址指向 `foxnangang/foxplay-plugins`；发布镜像与远端配置指向 `foxnangang.github.io/FoxPlay`。
+- **更新与插件源**：自动更新签名公钥换为 FoxPlay 自有 Ed25519 密钥；插件市场与内置插件下载地址指向 `foxnangang/foxplay-plugins`；发布镜像与远端配置指向 `foxplay.foxnan.com`。
 - **TVBox 引擎**：安卓源引擎改由自建镜像仓库 `foxnangang/xiugou-tv` 分发，引擎清单迁到 `https://foxplay.foxnan.com/tvbox-engine.json`。
 - **文档与官网**：README / 贡献指南 / 路线图重写并加入界面截图；官网 https://foxplay.foxnan.com 上线。
 

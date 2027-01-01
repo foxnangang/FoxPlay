@@ -1658,7 +1658,7 @@ private fun LazyListScope.platformAccountSettingsItems(
 }
 
 /** Where a phone or a computer gets the APK when the app cannot (netproxy.ReleasePage). */
-internal const val RELEASE_PAGE = "https://foxnangang.github.io/FoxPlay/#install"
+internal const val RELEASE_PAGE = "https://foxplay.foxnan.com/#install"
 
 internal fun releaseSourceLabel(host: String): String = when (host) {
     "" -> "自动"
@@ -1678,7 +1678,7 @@ private fun UpdateByHand() {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("手动下载", style = MaterialTheme.typography.titleMedium, color = TvColors.text)
             for (line in listOf(
-                "手机扫码，或在电脑打开 foxnangang.github.io/FoxPlay 下载安装包",
+                "手机扫码，或在电脑打开 foxplay.foxnan.com 下载安装包",
                 "拷到电视上覆盖安装，设置和登录都会保留",
                 "也可以先换一条更新线路，再检查一次",
             )) {

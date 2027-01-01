@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	DefaultPlaybackConfigURL       = "https://foxnangang.github.io/FoxPlay/hg-playback.json"
+	DefaultPlaybackConfigURL       = "https://foxplay.foxnan.com/hg-playback.json"
 	DefaultPlaybackConfigPublicKey = netproxy.ReleasePublicKey
 
 	playbackConfigFile          = "hg-playback-config.json"

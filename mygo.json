@@ -12,7 +12,7 @@
   ],
   "updates": {
     "publicKey": "5UVcDzW4S37bsIKuIBGCxry1CLG7+3XSSPvXFa3HBSw=",
-    "url": "https://foxnangang.github.io/FoxPlay/",
+    "url": "https://foxplay.foxnan.com/",
     "s3": {
       "bucket": "foxplay-releases",
       "prefix": "foxplay",

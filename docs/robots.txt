@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://foxnangang.github.io/FoxPlay/sitemap.xml
+Sitemap: https://foxplay.foxnan.com/sitemap.xml

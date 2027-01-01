@@ -836,7 +836,7 @@ for name, info in manifest["assets"].items():
 
 source = json.loads((mob_out / "sidestore-source.json").read_text(encoding="utf-8"))
 assert source["identifier"] == "com.foxnangang.foxplay.source", source
-assert source["sourceURL"] == "https://foxnangang.github.io/FoxPlay/sidestore-source.json", source
+assert source["sourceURL"] == "https://foxplay.foxnan.com/sidestore-source.json", source
 assert len(source["apps"]) == 1, source
 app = source["apps"][0]
 assert app["bundleIdentifier"] == "com.foxnangang.foxplay.ios", app
@@ -844,7 +844,7 @@ assert len(app["versions"]) == 1, app
 version = app["versions"][0]
 ipa = mob_out / "ios" / "foxplay-ios-0.4.0-unsigned.ipa"
 assert version["version"] == "0.4.0", version
-assert version["downloadURL"] == "https://foxnangang.github.io/FoxPlay/foxplay-ios-0.4.0-unsigned.ipa", version
+assert version["downloadURL"] == "https://foxplay.foxnan.com/foxplay-ios-0.4.0-unsigned.ipa", version
 assert version["size"] == ipa.stat().st_size, version
 # Read from the IPA: the stores refuse one that differs from its source.
 assert (version["buildVersion"], version["minOSVersion"]) == ("7", "16.0"), version

@@ -33,10 +33,10 @@ import (
 // redirect: github.com may be reachable where the host it sends downloads to
 // is not.
 const (
-	releaseHost        = "foxnangang.github.io"
+	releaseHost        = "foxplay.foxnan.com"
 	legacyReleaseHost  = "dl.imclawd.tech"
 	legacyReleasePath  = "/foxplay/"
-	releasePath        = "/FoxPlay/"
+	releasePath        = "/"
 	pluginsHost        = "raw.githubusercontent.com"
 	pluginsPath        = "/foxnangang/foxplay-plugins/main/"
 	envReleaseBase     = "FOXPLAY_RELEASE_BASE"
@@ -846,7 +846,7 @@ func ReleaseURL(raw string) string {
 }
 
 // ReleasePage is where a user downloads the app by hand.
-const ReleasePage = "https://" + releaseHost + "/#install"
+const ReleasePage = "https://" + releaseHost + "/#download"
 
 func parseReleaseBase(raw string) (*url.URL, bool) {
 	raw = strings.TrimSpace(raw)

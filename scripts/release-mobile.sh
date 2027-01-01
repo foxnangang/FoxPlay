@@ -28,7 +28,7 @@ repo=${FOXPLAY_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
-public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
+public_url=${R2_PUBLIC_URL:-https://foxplay.foxnan.com/}
 gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 r2_jobs=${R2_JOBS:-8}
 
@@ -296,7 +296,7 @@ for ipa_path in (pathlib.Path(f) for f in files if os.path.basename(f) == ipa_na
         "sourceURL": f"{public_url}/sidestore-source.json",
         "subtitle": "一款面向手机、平板与电视的多平台媒体客户端",
         "iconURL": icon_url,
-        "website": "https://foxnangang.github.io/FoxPlay/",
+        "website": "https://foxplay.foxnan.com/",
         "tintColor": "#FE2C55",
         "apps": [
             {
@@ -497,14 +497,14 @@ header = (
     "> [!TIP]\n"
     f"> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `foxplay-tv-{ver}-universal.apk`（Android 6.0+）；"
     f"确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `foxplay-ios-{ver}-unsigned.ipa`。\n"
-    f"> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版]({desktop_url})** · [官网全平台加速下载](https://foxnangang.github.io/FoxPlay/#install)\n\n"
+    f"> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版]({desktop_url})** · [官网全平台加速下载](https://foxplay.foxnan.com/#install)\n\n"
 )
 body = (m.get("notes") or "").strip() or f"FoxPlay Mobile v{ver}"
 footer = (
     "\n\n---\n"
     "iOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n"
     f"SideStore Source：`{url}/sidestore-source.json`\n"
-    f"国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/{gh_repo}/releases/download/mobile-latest/foxplay-tv-{ver}-universal.apk`（官网 [多线路下载](https://foxnangang.github.io/FoxPlay/#install) 支持一键切换）\n"
+    f"国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/{gh_repo}/releases/download/mobile-latest/foxplay-tv-{ver}-universal.apk`（官网 [多线路下载](https://foxplay.foxnan.com/#install) 支持一键切换）\n"
 )
 notes_file.write_text(header + body + footer, encoding="utf-8")
 rolling_file.write_text(

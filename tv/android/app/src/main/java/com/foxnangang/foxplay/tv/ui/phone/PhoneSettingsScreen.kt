@@ -570,7 +570,7 @@ private fun SettingsMainList(
                     PhoneHairlineDivider()
                     val browser = LocalUriHandler.current
                     SettingsValueRow(PhoneIcons.Download, "手动下载", "打开下载页", subtitle = "覆盖安装，设置和登录都会保留") {
-                        runCatching { browser.openUri(RELEASE_PAGE) }.onFailure { vm.showToast("没有能打开网页的应用，可在浏览器输入 foxnangang.github.io/FoxPlay") }
+                        runCatching { browser.openUri(RELEASE_PAGE) }.onFailure { vm.showToast("没有能打开网页的应用，可在浏览器输入 foxplay.foxnan.com") }
                     }
                 }
                 PhoneHairlineDivider()

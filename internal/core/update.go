@@ -29,7 +29,7 @@ import (
 // retried on GitHub (netproxy.WithReleaseMirror).
 
 // releaseBase is where the release files are; tests point it elsewhere.
-var releaseBase = "https://foxnangang.github.io/FoxPlay/"
+var releaseBase = "https://foxplay.foxnan.com/"
 
 var updateProxy netproxy.Resolver
 

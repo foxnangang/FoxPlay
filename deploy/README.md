@@ -92,13 +92,13 @@ docker run -d \
 如果设备未安装 Docker（如轻量 VPS、Armbian、OpenWrt、老旧 NAS）或 Docker 镜像源受限，可直接一键安装静态编译的 Linux 二进制并自动注册 `systemd` 服务，全程无需访问 Docker Hub 或 GitHub：
 
 ```bash
-curl -fsSL https://foxnangang.github.io/FoxPlay/install-companion.sh | sudo sh
+curl -fsSL https://foxplay.foxnan.com/install-companion.sh | sudo sh
 ```
 
 脚本会自动完成以下步骤（重复运行即可平滑升级到最新版）：
 
 1. 自动识别 `x86_64`（`amd64`）与 `aarch64`（`arm64`）架构。
-2. 从 `https://foxnangang.github.io/FoxPlay/` 下载对应版本压缩包并校验 SHA-256。
+2. 从 `https://foxplay.foxnan.com/` 下载对应版本压缩包并校验 SHA-256。
 3. 原子安装至 `/usr/local/bin/foxplay-companion`，数据目录默认位于 `/var/lib/foxplay-companion`。
 4. 检测到 `systemd` 时自动创建并启动 `foxplay-companion.service`，并在终端打印 WebUI 地址与口令查看命令。
 

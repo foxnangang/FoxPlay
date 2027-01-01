@@ -10,7 +10,7 @@ set -euo pipefail
 repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
-public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
+public_url=${R2_PUBLIC_URL:-https://foxplay.foxnan.com/}
 gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 
 version_override=""

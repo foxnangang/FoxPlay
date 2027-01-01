@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
-public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
+public_url=${R2_PUBLIC_URL:-https://foxplay.foxnan.com/}
 key_file=${MYGO_UPDATER_KEY_FILE:-$HOME/Library/Application Support/mygo/update-keys/FoxPlay/mygo-update.key}
 
 use_default=0

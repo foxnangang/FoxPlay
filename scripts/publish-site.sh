@@ -1,12 +1,12 @@
 #!/bin/bash
-# Deploys docs/ to Cloudflare Pages (https://foxnangang.github.io/FoxPlay), with the
+# Deploys docs/ to Cloudflare Pages (https://foxplay.foxnan.com), with the
 # page's version (download links, release tag, softwareVersion) stamped to
 # the release being published, so the site never lags a release.
 set -euo pipefail
 
 repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 project=${PAGES_PROJECT:-foxplay}
-site_url=${PAGES_URL:-https://foxnangang.github.io/FoxPlay}
+site_url=${PAGES_URL:-https://foxplay.foxnan.com}
 
 die() { printf 'publish-site: %s\n' "$*" >&2; exit 1; }
 

@@ -5,7 +5,7 @@ repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 build_root="$repo/build.noindex"
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
-public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
+public_url=${R2_PUBLIC_URL:-https://foxplay.foxnan.com/}
 gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 
 release_dir=""
@@ -298,14 +298,14 @@ body = m.group(1).strip() if m else f"FoxPlay v{ver}"
 print("> [!TIP]")
 print("> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**")
 print(f"> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。")
-print(f"> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA]({mobile_url})** · [官网全平台加速下载](https://foxnangang.github.io/FoxPlay/#install)")
+print(f"> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA]({mobile_url})** · [官网全平台加速下载](https://foxplay.foxnan.com/#install)")
 print(">")
 print(f"> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`]({mobile_url})**.")
 print()
 print(body)
 print("\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。")
 print("macOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).")
-print(f"\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/{gh_repo}/releases/latest/download/`（官网 [多线路下载](https://foxnangang.github.io/FoxPlay/#install) 亦支持一键切换线路）")
+print(f"\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/{gh_repo}/releases/latest/download/`（官网 [多线路下载](https://foxplay.foxnan.com/#install) 亦支持一键切换线路）")
 print("")
 PY
     printf 'Creating GitHub Release %s...\n' "$tag"

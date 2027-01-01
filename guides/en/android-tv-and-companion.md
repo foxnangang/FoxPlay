@@ -34,7 +34,7 @@ Android TV covers all ten built-in modes organized into six groups (Short Video,
 
 ### 1. Pick the right build
 
-Download from the [website mirror](https://foxnangang.github.io/FoxPlay/#install), or **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest)**:
+Download from the [website mirror](https://foxplay.foxnan.com/#install), or **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest)**:
 
 - **Standard (Android 6.0+)**: If unsure of CPU ABI, install `foxplay-tv-<version>-universal.apk`. If confirmed 64-bit OS, use the smaller `arm64-v8a`; for 32-bit OS, use `armeabi-v7a` (many TVs have 64-bit chips running 32-bit Android). On `x86_64` devices, such as a PC running LineageOS, use `universal`. 32-bit x86 is not supported.
 - **Android 5.1 (API 22) legacy TVs**: Install `foxplay-tv-api22-<version>-<abi>.apk` (separate package ID `com.foxnangang.foxplay.tv.legacy`, can coexist with standard builds). Because legacy system WebViews are outdated, web login and YouTube may be unavailable; use QR sign-in or companion sync instead.
