@@ -31,6 +31,7 @@ import (
 	"sync"
 	"time"
 
+	"douyin/internal/appdirs"
 	"douyin/internal/netproxy"
 )
 
@@ -837,7 +838,7 @@ func (c *Client) launch(ctx context.Context, dir, jar, javaPath string, readyTim
 // never deletes its own (#1857). A loaded library no longer needs its file on
 // Linux and macOS; Windows JVMs unpack elsewhere and JNA cleans up there.
 func removeStaleJNA() {
-	cache, err := os.UserCacheDir()
+	cache, err := appdirs.CacheDir()
 	if err != nil {
 		return
 	}

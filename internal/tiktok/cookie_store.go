@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"sync"
 
+	"douyin/internal/appdirs"
 	"douyin/internal/dy"
 	"douyin/internal/securestore"
 )
@@ -65,7 +66,7 @@ type cookiePaths struct {
 }
 
 func resolveCookiePaths() (cookiePaths, error) {
-	dir, err := os.UserConfigDir()
+	dir, err := appdirs.ConfigDir()
 	if err != nil {
 		return cookiePaths{}, err
 	}

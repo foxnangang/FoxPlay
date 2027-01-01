@@ -12,6 +12,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"douyin/internal/appdirs"
 )
 
 // The selected directory supplies weights only. Runtime files and download
@@ -111,7 +113,7 @@ func (m LocalModel) destination() string {
 }
 
 func localRoot() string {
-	dir, err := os.UserConfigDir()
+	dir, err := appdirs.ConfigDir()
 	if err != nil || !filepath.IsAbs(dir) {
 		return ""
 	}

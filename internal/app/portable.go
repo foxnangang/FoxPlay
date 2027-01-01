@@ -211,8 +211,12 @@ func applyRedirectedPaths(configRoot, cacheRoot, userData, logsDir string) {
 
 	switch runtime.GOOS {
 	case "windows":
-		_ = os.Setenv("AppData", configRoot)
-		_ = os.Setenv("LocalAppData", cacheRoot)
+		// Leave APPDATA and LOCALAPPDATA alone: programs the app starts (the
+		// default browser, shell tools) must see the real user profile.
+		// mygo keeps WebView2 (default and proxied sessions) and its caches
+		// inside cacheRoot through these overrides instead.
+		_ = os.Setenv("MYGO_WEBVIEW_BASE", cacheRoot)
+		_ = os.Setenv("MYGO_CACHE_DIR", cacheRoot)
 	case "linux":
 		_ = os.Setenv("XDG_CONFIG_HOME", configRoot)
 		_ = os.Setenv("XDG_CACHE_HOME", cacheRoot)

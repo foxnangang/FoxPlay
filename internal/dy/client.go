@@ -28,6 +28,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"douyin/internal/appdirs"
 	"douyin/internal/media"
 	"douyin/internal/securestore"
 	"douyin/internal/sign"
@@ -878,7 +879,7 @@ func newAt(configDir string, tr http.RoundTripper) *Client {
 }
 
 func defaultConfigDir() (string, error) {
-	dir, err := os.UserConfigDir()
+	dir, err := appdirs.ConfigDir()
 	if err != nil {
 		return "", err
 	}

@@ -39,8 +39,17 @@ type webCache struct {
 	size      int64
 }
 
-// webViewDirs are the EBWebView folders under local, %LOCALAPPDATA%: the app's
-// own, and those of its sessions behind a proxy.
+// webViewBaseDir is the folder WebView2 data lives under (<base>/<app>/WebView2):
+// the portable cache root when active, otherwise %LOCALAPPDATA%.
+func webViewBaseDir() string {
+	if dir := activeCacheRoot(); dir != "" {
+		return dir
+	}
+	return os.Getenv("LOCALAPPDATA")
+}
+
+// webViewDirs are the EBWebView folders under local, %LOCALAPPDATA% (or the
+// portable cache root): the app's own, and those of its sessions behind a proxy.
 func webViewDirs(local string) []string {
 	own := redirectedWebViewDir(local)
 	dirs := []string{filepath.Join(own, "EBWebView")}
@@ -117,7 +126,7 @@ func (a *app) startWebCache() {
 	if runtime.GOOS != "windows" {
 		return
 	}
-	trash := clearWebCache(os.Getenv("LOCALAPPDATA"), onOff[int64](a.webCache.clearNext, 0, webCacheLimit))
+	trash := clearWebCache(webViewBaseDir(), onOff[int64](a.webCache.clearNext, 0, webCacheLimit))
 	a.webCache.clearNext = false
 	go os.RemoveAll(trash)
 }
@@ -127,7 +136,7 @@ func (a *app) webCacheRow(c *ui.Context, row func(string, string, func())) {
 	if !w.measured {
 		w.measured = true
 		go func() {
-			_, size := webCacheDirs(os.Getenv("LOCALAPPDATA"))
+			_, size := webCacheDirs(webViewBaseDir())
 			a.post(func() { w.size = size })
 		}()
 	}
