@@ -35,7 +35,7 @@ To set up the Android source engine:
 
 1. Click **One-click install** under **Settings > Per-mode > FoxTV**, or click **Install Android source engine** on the source prompt banner.
 2. The download bundles Java (about `110 MB` on macOS, `210 MB` on Windows with Python, Node, and PHP runtimes; Windows ARM64 falls back to x64 JRE via Prism if native ARM64 Java is absent).
-3. The engine runs as a separate process based on the GPL-3.0 [xiugou-tv](https://github.com/qfw66/xiugou-tv), is not bundled inside FoxPlay, starts only when needed, and exits with the app (using `javaw.exe` on Windows with no console window). To build it yourself, run `./scripts/build-tvbox-engine.sh` and enter the local `.zip` path under **Manual setup**.
+3. The engine runs as a separate process based on the GPL-3.0 [xiugou-tv](https://github.com/foxnangang/xiugou-tv), is not bundled inside FoxPlay, starts only when needed, and exits with the app (using `javaw.exe` on Windows with no console window). To build it yourself, run `./scripts/build-tvbox-engine.sh` and enter the local `.zip` path under **Manual setup**.
 4. On Android TV, running `type: 3` spiders that need the engine requires pairing with either the desktop companion or the headless Docker companion (which pre-installs JRE 21; see [Android TV and Companion guide](android-tv-and-companion.md)).
 
 ---

@@ -37,7 +37,7 @@ func TestReleaseMirrorFetchesFromGitHub(t *testing.T) {
 		{"https://foxnangang.github.io/FoxPlay/update-windows-amd64.json", "https://github.com/foxnangang/FoxPlay/releases/latest/download/update-windows-amd64.json"},
 		{"https://foxnangang.github.io/FoxPlay/foxplay-0.2.76-to-0.2.77-windows-amd64.delta", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.2.76-to-0.2.77-windows-amd64.delta"},
 		{"https://foxnangang.github.io/FoxPlay/foxplay-0.3.19-windows-amd64.tar.gz", "https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.19-windows-amd64.tar.gz"},
-		{"https://foxnangang.github.io/FoxPlay/tvbox-engine.json", "https://github.com/margbug01/xiugou-tv/releases/latest/download/tvbox-engine.json"},
+		{"https://foxnangang.github.io/FoxPlay/tvbox-engine.json", "https://github.com/foxnangang/xiugou-tv/releases/latest/download/tvbox-engine.json"},
 		{"https://foxnangang.github.io/FoxPlay/SHA256SUMS", "https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS"},
 		{"https://foxnangang.github.io/FoxPlay/mobile-latest.json", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json"},
 		{"https://foxnangang.github.io/FoxPlay/foxplay-tv-0.4.0-arm64-v8a.apk", "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-arm64-v8a.apk"},

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build or install the standalone local TVBox T3 companion engine (GPL-3.0 upstream)
-# from margbug01/xiugou-tv into an external directory or portable .zip archive.
+# from foxnangang/xiugou-tv into an external directory or portable .zip archive.
 #
 # FoxPlay itself stays Apache-2.0 pure Go and never embeds upstream GPL sources;
 # this script builds the out-of-process HTTP companion JAR on demand.
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 # Our fork: upstream lacks the fixes some spiders need to load (#87).
-REPO="${TVBOX_ENGINE_REPO:-https://github.com/margbug01/xiugou-tv.git}"
+REPO="${TVBOX_ENGINE_REPO:-https://github.com/foxnangang/xiugou-tv.git}"
 REF="${TVBOX_ENGINE_REF:-main}"
 INSTALL=0
 BUNDLE_JRE=0

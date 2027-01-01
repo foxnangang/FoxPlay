@@ -62,7 +62,7 @@ var (
 
 // engineManifestURL lists the official engine package of each platform, so
 // installing needs no path or URL from the user.
-var engineManifestURL = "https://foxnangang.github.io/FoxPlay/tvbox-engine.json"
+var engineManifestURL = "https://foxplay.foxnan.com/tvbox-engine.json"
 
 // enginePackage is one platform's entry in the engine manifest, keyed by
 // GOOS-GOARCH under "packages".

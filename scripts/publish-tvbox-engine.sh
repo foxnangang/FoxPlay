@@ -18,7 +18,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
-upstream=${TVBOX_ENGINE_UPSTREAM:-margbug01/xiugou-tv}
+upstream=${TVBOX_ENGINE_UPSTREAM:-foxnangang/xiugou-tv}
 win_runtime_repo=${TVBOX_ENGINE_WIN_RUNTIME_REPO:-qfw66/xiugou-tv}
 # The fork's releases are upstream's plus our fixes: 1.6.1 is v1.6.0 with them,
 # so its Windows runtime is that of v1.6.0.

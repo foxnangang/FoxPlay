@@ -1914,7 +1914,7 @@ func (a *app) tvEngineSetting(c *ui.Context, t *tvApp) {
 }
 
 func (a *app) tvEngineDownload(c *ui.Context, t *tvApp) ui.Element {
-	const mirrorURL = "https://github.com/margbug01/xiugou-tv/releases"
+	const mirrorURL = "https://github.com/foxnangang/xiugou-tv/releases"
 	u := t.compDownloadURL
 	return ui.Column(c.Key("tv-engine-download")).Gap(6).Padding(10, 12).Radius(8).Background(pal.well).Children(func() {
 		ui.Text(c, tl("本机安装包 · "+runtime.GOOS+"-"+runtime.GOARCH)).FontSize(12.5).FontWeight(boldWeight(600)).TextColor(pal.text)

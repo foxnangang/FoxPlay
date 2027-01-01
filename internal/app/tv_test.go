@@ -3183,7 +3183,7 @@ func TestTVCompanionOneClickInstall(t *testing.T) {
 
 func TestTVCompanionDownloadLinks(t *testing.T) {
 	const primary = "https://engine.example/tvbox-engine.zip"
-	const mirror = "https://github.com/margbug01/xiugou-tv/releases"
+	const mirror = "https://github.com/foxnangang/xiugou-tv/releases"
 	svc := newFakeTVService()
 	svc.compDownloadURL = primary
 	a, tt, _ := newTVTestApp(t, svc)

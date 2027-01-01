@@ -1211,7 +1211,7 @@ func TestCompanionPackageVersionAndOutdatedHint(t *testing.T) {
 	engine := filepath.Join(profile, "engine")
 	writeFile(t, filepath.Join(engine, companionJar), "jar")
 	writeFile(t, filepath.Join(engine, "SOURCE.txt"),
-		"FoxTV Android source engine, built from margbug01/xiugou-tv v1.3.1 (GPL-3.0).\n")
+		"FoxTV Android source engine, built from foxnangang/xiugou-tv v1.3.1 (GPL-3.0).\n")
 	java := writeExec(t, filepath.Join(t.TempDir(), "java"), "#!/bin/sh\n")
 
 	c := newCompanionClient(t, Config{ProfileDir: profile})

@@ -113,7 +113,7 @@ var releaseMirrors = []struct {
 	{"foxplay-", "foxnangang/FoxPlay", "", false},
 	{"foxplay_", "foxnangang/FoxPlay", "", false},  // .deb
 	{"SHA256SUMS", "foxnangang/FoxPlay", "", false}, // the TV's legacy update check (#304)
-	{"tvbox-engine", "margbug01/xiugou-tv", "", false},
+	{"tvbox-engine", "foxnangang/xiugou-tv", "", false},
 }
 
 // MirrorAttempt records one failed mirror try during a release fetch.

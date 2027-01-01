@@ -35,7 +35,7 @@ FoxTV 位于「影视剧集」模式分组（`⌘4` / `Ctrl+4`，与人人视频
 
 1. 在「设置 → 各模式专属 → FoxTV」点击 **一键安装**，或点击片源提示条里的 **安装安卓源引擎**。
 2. 安装包自带 Java 运行时（macOS 约 110 MB；Windows 约 210 MB，附带 Python、Node 与 PHP 运行时；Windows ARM64 若缺少原生 ARM64 Java 支持经 Prism 转译运行 x64 JRE），无需手工装 Java。
-3. 引擎基于 GPL-3.0 的 [xiugou-tv](https://github.com/qfw66/xiugou-tv)，不打包进 FoxPlay，仅在需要时作为独立子进程启动并随应用退出（Windows 优先使用 `javaw.exe` 无控制台黑框）。你也可以运行 `./scripts/build-tvbox-engine.sh` 自行构建并在「手动配置」中指定本地 `.zip` 路径。
+3. 引擎基于 GPL-3.0 的 [xiugou-tv](https://github.com/foxnangang/xiugou-tv)，不打包进 FoxPlay，仅在需要时作为独立子进程启动并随应用退出（Windows 优先使用 `javaw.exe` 无控制台黑框）。你也可以运行 `./scripts/build-tvbox-engine.sh` 自行构建并在「手动配置」中指定本地 `.zip` 路径。
 4. 若在 Android TV 端使用需要引擎的 `type: 3` Spider 源，需配对桌面客厅伴侣或内置 JRE 21 的 Docker 无头伴侣（详见 [Android TV 与客厅伴侣指南](android-tv-and-companion.md)）。
 
 ---
