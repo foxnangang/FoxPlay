@@ -629,27 +629,27 @@ type app struct {
 	dmSprites      dmSpriteCache           // cached GPU canvases for flying bullet comments
 	dmSettingsOpen bool                    // the bar's danmaku style popover
 
-	quality         string  // the definition chosen, "" or "智能" for Douyin's pick
-	liveQuality     string  // the live room definition chosen, "" or "智能" for live default
-	ytQuality       int     // FoxYouTube's 固定画质: the height each video starts at, 0 for 自动 (#128)
-	ytTheaterPanel  bool    // a video FoxYouTube opens in 剧场 shows its comments too (#1843)
-	ytTheater       bool    // FoxYouTube opens videos in 剧场, as its 剧场 button last left it (#130)
-	volume                float64 // 0 to maxVolume()
-	muted                 bool
-	muteOnStartup         bool
-	startupVolPct         int
-	platformVolumeMemory  bool // remember manual volume separately per platform (#1670)
-	platformVolumes       map[string]float64
-	globalMute      bool // 全局静音 (#981): every player silent, its own volume and mute kept for after
-	clear           bool // 清屏: the video alone, without its text, rail or bullet comments
-	clearDanmaku    bool // 清屏时保留弹幕: Douyin's bullet comments keep flying in 清屏 (#902)
-	keepOverlay     bool // 沉浸播放 off: Douyin's bar, caption and rail stay while it plays (#143)
-	revealOnSwitch  bool // 切换视频时显示文案: in 沉浸播放 a switch shows the caption and bar until they idle out again (#765)
-	hideMusic       bool // 音乐标签 off: the caption names no music (#1804)
-	keepIdleCaption bool // 空闲时保留标题: in 沉浸播放 keep a single unshaded author + title line after controls hide (#795)
-	fsHideProgress  bool // 全屏隐藏进度条: no miniProgress in 全屏 (#1513)
-	turnToastsOff   bool // 点赞 / 收藏操作提示 off: a like or a save turns its icon without the toast saying so (#976)
-	worksStepOff    bool // 打开「TA的作品」时优先切换作者作品 off: the wheel and keys step the feed until 正在播放 locates the video (#1003)
+	quality              string  // the definition chosen, "" or "智能" for Douyin's pick
+	liveQuality          string  // the live room definition chosen, "" or "智能" for live default
+	ytQuality            int     // FoxYouTube's 固定画质: the height each video starts at, 0 for 自动 (#128)
+	ytTheaterPanel       bool    // a video FoxYouTube opens in 剧场 shows its comments too (#1843)
+	ytTheater            bool    // FoxYouTube opens videos in 剧场, as its 剧场 button last left it (#130)
+	volume               float64 // 0 to maxVolume()
+	muted                bool
+	muteOnStartup        bool
+	startupVolPct        int
+	platformVolumeMemory bool // remember manual volume separately per platform (#1670)
+	platformVolumes      map[string]float64
+	globalMute           bool // 全局静音 (#981): every player silent, its own volume and mute kept for after
+	clear                bool // 清屏: the video alone, without its text, rail or bullet comments
+	clearDanmaku         bool // 清屏时保留弹幕: Douyin's bullet comments keep flying in 清屏 (#902)
+	keepOverlay          bool // 沉浸播放 off: Douyin's bar, caption and rail stay while it plays (#143)
+	revealOnSwitch       bool // 切换视频时显示文案: in 沉浸播放 a switch shows the caption and bar until they idle out again (#765)
+	hideMusic            bool // 音乐标签 off: the caption names no music (#1804)
+	keepIdleCaption      bool // 空闲时保留标题: in 沉浸播放 keep a single unshaded author + title line after controls hide (#795)
+	fsHideProgress       bool // 全屏隐藏进度条: no miniProgress in 全屏 (#1513)
+	turnToastsOff        bool // 点赞 / 收藏操作提示 off: a like or a save turns its icon without the toast saying so (#976)
+	worksStepOff         bool // 打开「TA的作品」时优先切换作者作品 off: the wheel and keys step the feed until 正在播放 locates the video (#1003)
 
 	// 影视剧集自动换线路 off: a line that fails or shows no picture stays
 	// until the user picks another (#1064).
@@ -758,7 +758,7 @@ type app struct {
 	tray          trayHandle
 	trayVisTimer  *time.Timer
 	trayTipBase   string
-	trayIconID    string // taskMgrIconID of what it shows
+	trayIconID    string                     // taskMgrIconID of what it shows
 	newTray       func() (trayHandle, error) // nil uses mygo.NewTray when a.win != nil
 	setDockVisFn  func(visible bool)         // nil uses mygo.App.Dock.Show/Hide when a.win != nil
 	trayCheckWait time.Duration              // 0 uses 400ms for post-layout occlusion recheck (#1214)
@@ -827,17 +827,17 @@ type app struct {
 	// fullScreenMaximized has Windows full screen keep the window maximized,
 	// so that tools at the screen's top edge still show over it (#757).
 	fullScreenMaximized  bool
-	taskMgrName          string    // Windows Task Manager process display name (#1549)
-	taskMgrBranchName    string    // Windows Task Manager branch / OS window title (#1549)
-	taskMgrNameDraft     string    // draft text in Settings for taskMgrName
-	taskMgrBranchDraft   string    // draft text in Settings for taskMgrBranchName
-	taskMgrNameBox       ui.Handle // focus handle for taskMgrName input
-	taskMgrBranchBox     ui.Handle // focus handle for taskMgrBranchName input
-	taskMgrRunningName   string    // alias process name currently active in this process
+	taskMgrName          string       // Windows Task Manager process display name (#1549)
+	taskMgrBranchName    string       // Windows Task Manager branch / OS window title (#1549)
+	taskMgrNameDraft     string       // draft text in Settings for taskMgrName
+	taskMgrBranchDraft   string       // draft text in Settings for taskMgrBranchName
+	taskMgrNameBox       ui.Handle    // focus handle for taskMgrName input
+	taskMgrBranchBox     ui.Handle    // focus handle for taskMgrBranchName input
+	taskMgrRunningName   string       // alias process name currently active in this process
 	taskMgrIcon          *taskMgrIcon // the user's own icon, nil for the app's (#1598)
-	taskMgrRunningIcon   string    // taskMgrIconID of the icon in this process's alias
-	settingsTaskMgrOpen  bool      // whether Task Manager display name disclosure is open
-	taskMgrSettingsForce bool      // tests may force showing the Windows-only settings section
+	taskMgrRunningIcon   string       // taskMgrIconID of the icon in this process's alias
+	settingsTaskMgrOpen  bool         // whether Task Manager display name disclosure is open
+	taskMgrSettingsForce bool         // tests may force showing the Windows-only settings section
 	// rightClick and middleClick are what a click of the right and the middle
 	// button does on a playing video's picture, in place of its menu (#963).
 	// rightClickFullScreen is the right button's former switch, kept in step
@@ -960,16 +960,16 @@ type app struct {
 
 	isolatedSearch       map[hub.Source]bool
 	incognitoSources     map[hub.Source]bool // where 无痕模式 is set apart from incognito; replaced, never changed (#1603)
-	searchRetentionDays  int        // 搜索历史保留时长（天）；0=默认 365 天，-1=长期保存 (#1252)
-	hub                  *hub.Log   // the cross-mode watch timeline and recent searches (hub_ui.go)
-	hubUI                hubUIState // its 历史 / 全部来源搜索 panel
-	hubRev               int        // counts what was recorded, so the panel reloads after one
-	incognito            bool       // 无痕模式, which pauses the hub's log (#1151)
-	refreshOnEnter       bool       // 进入时刷新 (#1154): see refreshesOnEnter
-	refreshSavesProgress bool       // refresh snapshots can be restored by browser back (#1181)
-	escapeRefresh        bool       // Esc at an exhausted root refreshes it (#1182)
-	defaultVideoPanel    string     // default panel for newly opened videos (#1185)
-	hubLast              hub.Item   // the item recorded last, which a relaunch opens again (#131)
+	searchRetentionDays  int                 // 搜索历史保留时长（天）；0=默认 365 天，-1=长期保存 (#1252)
+	hub                  *hub.Log            // the cross-mode watch timeline and recent searches (hub_ui.go)
+	hubUI                hubUIState          // its 历史 / 全部来源搜索 panel
+	hubRev               int                 // counts what was recorded, so the panel reloads after one
+	incognito            bool                // 无痕模式, which pauses the hub's log (#1151)
+	refreshOnEnter       bool                // 进入时刷新 (#1154): see refreshesOnEnter
+	refreshSavesProgress bool                // refresh snapshots can be restored by browser back (#1181)
+	escapeRefresh        bool                // Esc at an exhausted root refreshes it (#1182)
+	defaultVideoPanel    string              // default panel for newly opened videos (#1185)
+	hubLast              hub.Item            // the item recorded last, which a relaunch opens again (#131)
 
 	mouseGestures                 bool         // 鼠标手势 (#1130)
 	mouseSideNavigation           bool         // 鼠标侧键作为浏览器前进 / 后退 (#1180)
@@ -987,17 +987,17 @@ type app struct {
 	quitConfirmOpen       bool
 	brandQuickOpen        bool
 	brandQuickCloseAt     time.Time
-	groupLast             map[string]appMode      // the mode last used of each group, by modeGroup.key
-	modes                 modeLayout              // their order, their groups and the ones hidden from the lists (#197, #1737)
-	groupNaming           string                  // what 频道顺序与显示 takes a group name for: a modeGroup.key
+	groupLast             map[string]appMode // the mode last used of each group, by modeGroup.key
+	modes                 modeLayout         // their order, their groups and the ones hidden from the lists (#197, #1737)
+	groupNaming           string             // what 频道顺序与显示 takes a group name for: a modeGroup.key
 	groupDraft            string
 	groupBox              ui.Handle
 	dyDock                dockLayout
 	biliSidebar           dockLayout
-	edge                  modeDock            // the mode switcher out of the window's left edge
-	edgeModesOpen         bool                // the other modes listed beside a dock at the edge over a video (#890)
-	dockOff               bool                // 边缘浮窗 off: the left edge brings no dock out
-	watchBarHex           string              // the watch bars' color as #rrggbb, "" for each mode's accent (#1724)
+	edge                  modeDock // the mode switcher out of the window's left edge
+	edgeModesOpen         bool     // the other modes listed beside a dock at the edge over a video (#890)
+	dockOff               bool     // 边缘浮窗 off: the left edge brings no dock out
+	watchBarHex           string   // the watch bars' color as #rrggbb, "" for each mode's accent (#1724)
 	watchBarDraft         string
 	watchBarBox           ui.Handle
 	localFavDockOff       bool                // 本地收藏 is left out of the sidebars modeDock draws
@@ -1155,8 +1155,8 @@ type app struct {
 	fqPageAnimation      string
 	fqPageMode           string // "", "scroll", "paged", "double"
 	fqSpineStyle         string
-	fqTraditional        bool // 正文转为繁体 (#1866)
-	fqBookPaper          bool // 书页质感
+	fqTraditional        bool   // 正文转为繁体 (#1866)
+	fqBookPaper          bool   // 书页质感
 	fqTapTurn            string // "", "off", "lr", "lcr"
 	fqCacheLimitMB       int    // default 100 (0..2048); paired with fqCacheLimitSet
 	fqCacheLimitSet      bool   // true once explicitly configured (keeps 0 distinct from default)
@@ -1179,15 +1179,15 @@ type app struct {
 
 	// The Douyin accounts kept and the one in use (dy_accounts.go).
 	accounts     dy.Accounts
-	acctBack     *string                // the account to go back to if the login shown to add or switch closes without one
-	acctBusy     bool                   // the client's login is being read or changed
-	acctGen      int                    // the account state's number: what one before asked for lands nowhere
-	acctSeq      int                    // the last acctGen given, the first window's
-	dyUse        *dyLogin               // the account of the Douyin tab shown last, nil the default (dy_tab_accounts.go)
-	dyDefault    *dy.Client             // the default account's client while dyUse is another
+	acctBack     *string    // the account to go back to if the login shown to add or switch closes without one
+	acctBusy     bool       // the client's login is being read or changed
+	acctGen      int        // the account state's number: what one before asked for lands nowhere
+	acctSeq      int        // the last acctGen given, the first window's
+	dyUse        *dyLogin   // the account of the Douyin tab shown last, nil the default (dy_tab_accounts.go)
+	dyDefault    *dy.Client // the default account's client while dyUse is another
 	dyAside      map[*dyLogin]*dyAccountState
-	dyLanding    []func()   // answers for the account now shown that came while it was not
-	dyLogins     []*dyLogin // the first window's: every account besides the default that tabs are on
+	dyLanding    []func()               // answers for the account now shown that came while it was not
+	dyLogins     []*dyLogin             // the first window's: every account besides the default that tabs are on
 	sessionVault sessionVaultUIState    // 加密会话导入导出 (session_vault.go)
 	webview2     webview2RuntimeUIState // the missing WebView2 Runtime dialog (webview2_runtime.go)
 	dyPaste      dyPasteSessionState    // 粘贴 Cookie 登录 (dy_paste_session_1091.go)
@@ -3434,7 +3434,7 @@ func (a *app) toggleVideoSheet(s *slot, tab sheetTab) {
 		return
 	}
 	a.threeColOpened = false // the user's now (#1039)
-	if a.pipComments.on { // back from 小窗 to the main window
+	if a.pipComments.on {    // back from 小窗 to the main window
 		a.setPipComments(false)
 		a.sheet = nil
 	}
@@ -5269,6 +5269,7 @@ func (a *app) empty(p *page) {
 
 // play plays p's video i, from its covers.
 func (a *app) play(p *page, i int) {
+	trackEvent("play_start", map[string]string{"mode": a.mode.String()})
 	// The stage takes over the same slot and playback position.
 	a.searchInline = nil
 	p.list[i].clock.letGo(a.clockNow())
@@ -6799,6 +6800,7 @@ func (a *app) flipPlayback() {
 // Douyin's 直播 tab or a search of it, the rooms on air found for q.
 func (a *app) search(q string) {
 	if q = strings.TrimSpace(q); q != "" {
+		trackEvent("search", map[string]string{"mode": a.mode.String()})
 		a.cancelSuggestions()
 		a.query = q
 		if !a.isTikTok() && a.openSearchedLink(q) {
@@ -7412,6 +7414,7 @@ func (a *app) shutdown(source string) {
 	if err := a.flushSettings(); err != nil {
 		log.Printf("settings: %v", err)
 	}
+	a.closeStats()
 	a.shutdownDone = true
 }
 
@@ -7563,6 +7566,7 @@ func Run() error {
 		a.pluginDevDirs = envPluginDevDirs()
 	}
 	a.loadSettings(settingsFile())
+	a.startStats()
 	a.startWebCache()
 	a.loadTaskMgrIcon()
 	log.Printf("settings: mode=%s path=%s", runtimeProfileMode(), a.settingsFile)

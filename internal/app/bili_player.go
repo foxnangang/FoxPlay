@@ -914,6 +914,7 @@ func (a *app) biliOpenVideoWithPlaylist(v bili.Video, resume time.Duration, pl *
 	if strings.TrimSpace(v.BVID) == "" {
 		return
 	}
+	trackEvent("play_start", map[string]string{"mode": "bilibili"})
 	if a.biliShouldOpenInWindow() {
 		a.biliOpenVideoInWindow(nil, v, resume, pl, initialPlaylist)
 		return

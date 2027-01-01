@@ -687,6 +687,7 @@ func (a *app) tvOpenVodAt(siteKey string, v tvbox.Vod, epIdx int, route string, 
 		}
 		return
 	}
+	trackEvent("play_start", map[string]string{"mode": "tvbox"})
 	if libID, ok := strings.CutPrefix(siteKey, tvRemotePrefix); ok {
 		lib, ok := t.libraryByID(libID)
 		if !ok {

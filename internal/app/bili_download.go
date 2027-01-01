@@ -485,6 +485,7 @@ func (a *app) biliDownloadCurrentPart(bp *biliPlayer) {
 	}
 	j := a.dls().addBili(it, dir, dst, biliDownloadWantQN(b, bp))
 	j.toasts = true
+	trackEvent("download_start", map[string]string{"mode": "bilibili"})
 	a.runDownload(j)
 }
 
@@ -515,6 +516,7 @@ func (a *app) biliQueueDownloadItems(bp *biliPlayer, displayTitle string, items 
 		a.toast = fmt.Sprintf("「%s」的 %d 个分 P 都已下载过", displayTitle, skipped)
 		return
 	}
+	trackEvent("download_start", map[string]string{"mode": "bilibili"})
 	a.toast = fmt.Sprintf("「%s」已加入 %d 个下载任务，跳过 %d 个已下载", displayTitle, added, skipped)
 	a.pumpBatch()
 }

@@ -322,6 +322,7 @@ func (a *app) save(s *slot) {
 	}
 	j := a.dls().add(platform, s.v, dst)
 	j.s = s
+	trackEvent("download_start", map[string]string{"mode": a.mode.String()})
 	a.runDownload(j)
 }
 

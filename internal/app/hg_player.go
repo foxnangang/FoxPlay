@@ -1066,6 +1066,7 @@ func (a *app) hgPlayEpisode(idx int) {
 	if idx < 0 || idx >= len(hp.episodes) {
 		return
 	}
+	trackEvent("play_start", map[string]string{"mode": "hongguo"})
 
 	hp.reservation = nil
 	var delayLoading time.Duration

@@ -762,6 +762,7 @@ func (a *app) confirmPluginInstall(itemID string) {
 		a.toast = "安装插件失败：" + err.Error()
 		return
 	}
+	trackEvent("plugin_install", map[string]string{"plugin": m.ID})
 	if itemID == "" {
 		a.pluginMarketDraft = ""
 		a.toast = fmt.Sprintf("已拉取并安装：%s", pluginDisplayLabel(m))

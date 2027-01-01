@@ -12,6 +12,7 @@ require (
 	github.com/ebitengine/purego v0.11.1
 	github.com/egoist/mygo v0.11.1
 	github.com/gen2brain/h265 v0.2.7
+	github.com/lib/pq v1.10.9
 	github.com/margbug01/opendy v0.0.0-00010101000000-000000000000
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	golang.org/x/crypto/x509roots/fallback v0.0.0-20261202032733-168022f7de66

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoxPlay 统计</title>
+<style>
+  :root{
+    --ink:#0B0D10; --panel:#12151B; --panel2:#171B22; --line:rgba(232,230,225,.09);
+    --text:#ECE9E2; --muted:#9AA0A8; --faint:#6C727B;
+    --gold:#EDBD63; --gold2:#C4953F; --green:#7FB69B; --red:#E0826F;
+    --sans:"Inter","HarmonyOS Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  header h1{font-size:19px;margin:0;letter-spacing:.04em;font-weight:600}
+  header h1 small{font-weight:400;color:var(--gold);font-size:12px;margin-left:8px;letter-spacing:.1em}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  button:hover,select:hover{border-color:var(--gold2)}
+  button.on{background:rgba(237,189,99,.15);border-color:var(--gold2);color:var(--gold)}
+  .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+  .card .k{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+  .card .v{font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--text)}
+  .card .v.gold{color:var(--gold)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;margin-bottom:14px;overflow:hidden}
+  .box h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:500;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .box h2 .legend{display:flex;gap:12px;font-size:11.5px;color:var(--faint);font-weight:400;letter-spacing:0}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .chartwrap{position:relative;width:100%;overflow-x:auto}
+  svg.chart{display:block;width:100%;height:220px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-weight:500;color:var(--faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+  td{padding:7px 8px;border-bottom:1px solid rgba(232,230,225,.05);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{display:inline-block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold2),var(--gold));vertical-align:middle;margin-right:6px;min-width:2px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;background:rgba(237,189,99,.12);color:var(--gold);border:1px solid rgba(237,189,99,.25)}
+  .muted{color:var(--faint)}
+  .err{background:rgba(224,130,111,.12);border:1px solid rgba(224,130,111,.35);color:#F2B3A4;border-radius:10px;padding:10px 12px;margin-bottom:12px;display:none}
+  .empty{color:var(--faint);font-size:12.5px;padding:14px 0;text-align:center}
+  footer{margin-top:22px;color:var(--faint);font-size:11.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  @media (max-width:820px){
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .grid2{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .card .v{font-size:21px}
+    .wrap{padding:14px 12px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FoxPlay 统计<small>ANONYMOUS USAGE</small></h1>
+    <div class="tools">
+      <span class="muted" id="updated">加载中…</span>
+      <button id="refresh">刷新</button>
+    </div>
+  </header>
+  <div class="err" id="err"></div>
+
+  <div class="cards" id="totals">
+    <div class="card"><div class="k">累计用户</div><div class="v" id="t-installs">—</div></div>
+    <div class="card"><div class="k">今日新增</div><div class="v gold" id="t-new">—</div></div>
+    <div class="card"><div class="k">今日活跃 DAU</div><div class="v" id="t-dau">—</div></div>
+    <div class="card"><div class="k">近 7 日活跃 WAU</div><div class="v" id="t-wau">—</div></div>
+    <div class="card"><div class="k">近 30 日活跃 MAU</div><div class="v" id="t-mau">—</div></div>
+    <div class="card"><div class="k">近 90 日活跃</div><div class="v" id="t-a90">—</div></div>
+  </div>
+
+  <div class="box">
+    <h2>使用趋势
+      <span class="tools">
+        <span class="legend"><span><i style="background:var(--gold2)"></i>新增</span><span><i style="background:var(--green)"></i>日活</span></span>
+        <span id="trend-ranges"></span>
+      </span>
+    </h2>
+    <div class="chartwrap"><svg class="chart" id="trend" viewBox="0 0 1000 220" preserveAspectRatio="none"></svg></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>功能使用频次 <select id="feat-days"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option></select></h2>
+      <div style="overflow-x:auto"><table id="events"><thead><tr><th>事件</th><th class="num">次数</th><th class="num">人数</th><th class="num">人均</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="box">
+      <h2>模式使用（打开）</h2>
+      <div style="overflow-x:auto"><table id="modes"><thead><tr><th>模式</th><th class="num">次数</th><th class="num">人数</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>播放开始（按模式）</h2>
+      <div style="overflow-x:auto"><table id="plays"><thead><tr><th>模式</th><th class="num">次数</th><th class="num">人数</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="box">
+      <h2>插件安装</h2>
+      <div style="overflow-x:auto"><table id="plugins"><thead><tr><th>插件</th><th class="num">次数</th><th class="num">人数</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>平台分布（累计 / 近 30 日活跃）</h2>
+      <div style="overflow-x:auto"><table id="platforms"><thead><tr><th>平台</th><th class="num">累计</th><th class="num">30 日活跃</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="box">
+      <h2>版本分布（近 30 日活跃）</h2>
+      <div style="overflow-x:auto"><table id="versions"><thead><tr><th>版本</th><th class="num">用户</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>新增留存（按首次出现日）</h2>
+    <div style="overflow-x:auto"><table id="retention"><thead><tr><th>队列日期</th><th class="num">新增</th><th class="num">次日留存</th><th class="num">7 日留存</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <footer>
+    <span>仅匿名统计：随机安装 ID · 不含账号/内容/IP 原文 · 原始事件保留 180 天</span>
+    <span>stats.foxplay.foxnan.com</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var trendDays = 30, featDays = 7;
+  var $ = function(id){ return document.getElementById(id); };
+  function fmt(n){ return (n == null ? '—' : Number(n).toLocaleString('zh-CN')); }
+  function pct(n){ return n == null ? '—' : (Math.round(n*10)/10) + '%'; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function showErr(msg){ var e = $('err'); if (msg){ e.textContent = msg; e.style.display = 'block'; } else { e.style.display = 'none'; } }
+  function getJSON(url){
+    return fetch(url, {cache:'no-store'}).then(function(r){
+      if (r.status === 401) throw new Error('需要登录（请刷新页面重新输入账号密码）');
+      if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function fillRows(id, rows, cols){
+    var tb = document.querySelector('#' + id + ' tbody');
+    if (!rows || !rows.length){ tb.innerHTML = '<tr><td colspan="' + cols + '" class="empty">暂无数据</td></tr>'; return; }
+    tb.innerHTML = rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('');
+  }
+
+  function drawTrend(data){
+    var svg = $('trend');
+    var W = 1000, H = 220, padL = 34, padR = 10, padT = 12, padB = 24;
+    if (!data || !data.length){ svg.innerHTML = '<text x="500" y="110" text-anchor="middle" fill="#6C727B" font-size="13">暂无数据</text>'; return; }
+    var max = 1;
+    data.forEach(function(d){ if (d.new > max) max = d.new; if (d.dau > max) max = d.dau; });
+    var n = data.length, cw = (W - padL - padR) / n;
+    var parts = [];
+    // grid + y labels
+    for (var g = 0; g <= 4; g++){
+      var y = padT + (H - padT - padB) * g / 4;
+      var val = Math.round(max * (4 - g) / 4);
+      parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(232,230,225,.07)" stroke-width="1"/>');
+      parts.push('<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="#6C727B" font-size="10">' + val + '</text>');
+    }
+    // new bars
+    var bw = Math.max(1.5, Math.min(cw * 0.5, 14));
+    data.forEach(function(d, i){
+      var x = padL + cw * i + (cw - bw) / 2;
+      var h = (H - padT - padB) * d.new / max;
+      var y = H - padB - h;
+      if (d.new > 0) parts.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="1.5" fill="#C4953F" opacity=".85"/>');
+    });
+    // dau line
+    var pts = data.map(function(d, i){
+      var x = padL + cw * i + cw / 2;
+      var y = H - padB - (H - padT - padB) * d.dau / max;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    parts.push('<polyline fill="none" stroke="#7FB69B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(' ') + '"/>');
+    data.forEach(function(d, i){
+      var x = padL + cw * i + cw / 2;
+      var y = H - padB - (H - padT - padB) * d.dau / max;
+      parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.2" fill="#7FB69B"/>');
+    });
+    // x labels (every step)
+    var step = Math.max(1, Math.ceil(n / 8));
+    data.forEach(function(d, i){
+      if (i % step === 0 || i === n - 1){
+        var x = padL + cw * i + cw / 2;
+        parts.push('<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#6C727B" font-size="10">' + d.date.slice(5) + '</text>');
+      }
+    });
+    svg.innerHTML = parts.join('');
+  }
+
+  function renderOverview(o){
+    $('t-installs').textContent = fmt(o.totals.installs);
+    $('t-new').textContent = fmt(o.totals.today_new);
+    $('t-dau').textContent = fmt(o.totals.today_dau);
+    $('t-wau').textContent = fmt(o.totals.active_7d);
+    $('t-mau').textContent = fmt(o.totals.active_30d);
+    $('t-a90').textContent = fmt(o.totals.active_90d);
+    fillRows('platforms', (o.platforms || []).map(function(p){ return [esc(p.platform || '未知'), fmt(p.installs), fmt(p.active_30d)]; }), 3);
+    fillRows('versions', (o.versions || []).map(function(v){ return [esc(v.version), fmt(v.users)]; }), 2);
+  }
+
+  function renderFeatures(f){
+    var max = 1;
+    (f.events || []).forEach(function(e){ if (e.count > max) max = e.count; });
+    fillRows('events', (f.events || []).map(function(e){
+      var w = Math.max(2, Math.round(60 * e.count / max));
+      return [esc(e.event) + ' <span class="bar" style="width:' + w + 'px"></span>', fmt(e.count), fmt(e.users), (Math.round(e.per_user * 10) / 10).toString()];
+    }), 4);
+    fillRows('modes', (f.modes || []).map(function(m){ return [esc(m.name || '未知'), fmt(m.count), fmt(m.users)]; }), 3);
+    fillRows('plays', (f.plays || []).map(function(m){ return [esc(m.name || '未知'), fmt(m.count), fmt(m.users)]; }), 3);
+    fillRows('plugins', (f.plugins || []).map(function(m){ return [esc(m.name || '未知'), fmt(m.count), fmt(m.users)]; }), 3);
+  }
+
+  function renderRetention(rows){
+    fillRows('retention', (rows || []).map(function(c){
+      return [esc(c.cohort), fmt(c.size), pct(c.d1_rate), pct(c.d7_rate)];
+    }), 4);
+  }
+
+  function load(){
+    showErr('');
+    $('updated').textContent = '加载中…';
+    Promise.all([
+      getJSON('/api/overview'),
+      getJSON('/api/trend?days=' + trendDays),
+      getJSON('/api/features?days=' + featDays),
+      getJSON('/api/retention?days=30')
+    ]).then(function(res){
+      renderOverview(res[0]);
+      drawTrend(res[1]);
+      renderFeatures(res[2]);
+      renderRetention(res[3]);
+      $('updated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', {hour12:false});
+    }).catch(function(err){
+      showErr('加载失败：' + err.message);
+      $('updated').textContent = '加载失败';
+    });
+  }
+
+  // range buttons for trend
+  (function(){
+    var wrap = $('trend-ranges');
+    [7, 14, 30, 90].forEach(function(d){
+      var b = document.createElement('button');
+      b.textContent = d + ' 天';
+      b.className = d === trendDays ? 'on' : '';
+      b.onclick = function(){
+        trendDays = d;
+        Array.prototype.forEach.call(wrap.children, function(x){ x.className = ''; });
+        b.className = 'on';
+        getJSON('/api/trend?days=' + d).then(drawTrend).catch(function(e){ showErr('趋势加载失败：' + e.message); });
+      };
+      wrap.appendChild(b);
+    });
+  })();
+  $('feat-days').onchange = function(){
+    featDays = Number(this.value) || 7;
+    getJSON('/api/features?days=' + featDays).then(renderFeatures).catch(function(e){ showErr('功能数据加载失败：' + e.message); });
+  };
+  $('refresh').onclick = load;
+  load();
+})();
+</script>
+</body>
+</html>

@@ -982,6 +982,7 @@ func (a *app) liveOpenVideoInSlot(slotIdx int, room liveChanDrag) {
 	if !livepkg.IsLivePlatform(room.Platform) || strings.TrimSpace(room.RoomID) == "" {
 		return
 	}
+	trackEvent("play_start", map[string]string{"mode": "live"})
 	if slotIdx < 0 || slotIdx >= len(l.cells) {
 		slotIdx = 0
 	}

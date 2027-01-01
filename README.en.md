@@ -30,7 +30,7 @@ A native desktop client built with Go and MyGo as a single executable — no Ele
 - **Ten content modes**: Douyin, Hongguo short drama, TikTok, Bilibili, YouTube, Renren Video, FoxTV (TVBox VOD), Fanqie Novel, aggregated live streaming, Ximalaya — extensible via plugins.
 - **Native performance**: system hardware decoding, danmaku, comments, subtitles, playback speed, mini player, split view, incognito, watch history, downloads and local favorites.
 - **Multi-platform**: Windows / Linux desktop; Docker Companion (sync + TVBox T3 engine for Android TV) and Docker Web; Android TV/phone and iOS clients are migrated in this repo and will ship in later releases.
-- **Zero telemetry**: no analytics, tracking or crash-reporting SDK. History and sessions stay on your device (or your own WebDAV).
+- **Anonymous usage statistics**: only a random install id, event names and non-identifying fields (version / platform / arch / locale, feature usage counts) are sent; no account, watch or search content, raw IP or device identifiers. Raw events are deleted after 180 days. History and sessions stay on your device (or your own WebDAV).
 
 ## Download & install
 
@@ -70,7 +70,7 @@ Built-in plugins ship with the app (`internal/plugin/builtin/`). The remote plug
 
 ## Privacy & network
 
-No telemetry, analytics or crash upload — logs stay in local `logs/`. Network access is limited to the content/login APIs of the platforms you use, user-configured WebDAV and AI services, system components (WebView2, HEVC extension), and update/remote-config endpoints (currently unsigned/placeholders you can self-host).
+Anonymous usage statistics are sent in batches to the self-hosted endpoint `https://stats.foxplay.foxnan.com/v1/events`: a random install id (resettable), a session id, app version / platform / arch / OS major / locale / channel, and event names with a small set of non-sensitive properties (mode name, plugin id, usage counts). It never collects accounts, cookies or login state, watched or searched content, raw IP addresses (no access logs on the collector or reverse proxy), MAC/IMEI/Android ID/IDFA, GPS, file paths or crash logs; no third-party analytics, ad or crash-reporting SDK is used. Raw events are kept for 180 days; aggregates are kept long-term. Logs and crash records stay in local `logs/`. Network access is otherwise limited to the content/login APIs of the platforms you use, user-configured WebDAV and AI services, system components (WebView2, HEVC extension), and update/remote-config endpoints (currently unsigned/placeholders you can self-host).
 
 ## License & attribution
 
