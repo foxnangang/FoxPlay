@@ -1,0 +1,118 @@
+name: FoxPlay Desktop Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build/publish (e.g. v1.2.0). Empty = build current ref only."
+        required: false
+        default: ""
+      publish:
+        description: "Upload the built assets to the GitHub Release of the tag"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desktop:
+    name: Build & publish Windows / Linux desktop packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install packaging tools (NSIS for Windows installer)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nsis
+
+      - name: Resolve version
+        id: ver
+        run: |
+          ver=$(python3 -c 'import json; print(json.load(open("mygo.json"))["version"])')
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "Building FoxPlay $ver (${GITHUB_REF_TYPE}:${GITHUB_REF_NAME})"
+
+      - name: Build desktop packages
+        env:
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: |
+          go tool mygo build -platform windows/amd64,linux/amd64,linux/arm64 -o dist/_rel
+
+      - name: Package release assets
+        env:
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, shutil, zipfile
+          ver = os.environ["VER"]
+          rel = pathlib.Path("dist/_rel")
+          pub = pathlib.Path("dist/_pub")
+          shutil.rmtree(pub, ignore_errors=True)
+          pub.mkdir(parents=True)
+          wa, la, lb = rel / "windows-amd64", rel / "linux-amd64", rel / "linux-arm64"
+
+          shutil.copyfile(wa / "FoxPlay.exe", pub / f"FoxPlay-{ver}-windows-amd64.exe")
+          shutil.copyfile(wa / f"foxplay-setup-{ver}-amd64.exe", pub / f"foxplay-setup-{ver}-amd64.exe")
+          with zipfile.ZipFile(pub / f"FoxPlay-{ver}-windows-amd64-portable.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              z.write(wa / "FoxPlay.exe", "FoxPlay/FoxPlay.exe")
+              z.writestr("FoxPlay/portable.flag", "")
+
+          for src, names in (
+              (la, [f"foxplay-{ver}-linux-amd64.tar.gz", f"foxplay_{ver}_amd64.deb", f"foxplay-{ver}-1.x86_64.rpm"]),
+              (lb, [f"foxplay-{ver}-linux-arm64.tar.gz", f"foxplay_{ver}_arm64.deb", f"foxplay-{ver}-1.aarch64.rpm"]),
+          ):
+              for n in names:
+                  shutil.copyfile(src / n, pub / n)
+
+          lines = []
+          for p in sorted(pub.iterdir()):
+              h = hashlib.sha256(p.read_bytes()).hexdigest()
+              lines.append(f"{h}  {p.name}")
+              print(f"{p.name:48s} {p.stat().st_size/1024/1024:7.1f} MB")
+          (pub / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("SHA256SUMS entries:", len(lines))
+          PY
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag || github.ref_name }}"
+          ver="${{ steps.ver.outputs.ver }}"
+          if [[ "$tag" != "v$ver" ]]; then
+            echo "tag $tag does not match mygo.json version v$ver" >&2
+            exit 1
+          fi
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "FoxPlay $tag" --generate-notes
+          fi
+          gh release upload "$tag" dist/_pub/* --clobber
+          gh release view "$tag" --json url,assets --jq '{url, assets: [.assets[].name]}'
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: foxplay-desktop-${{ steps.ver.outputs.ver }}
+          path: dist/_pub/*
+          if-no-files-found: error
