@@ -4875,6 +4875,20 @@ func (a *app) updateRows(c *ui.Context, row func(string, string, func())) {
 				}
 			})
 		})
+		row("赞助开发", "FoxPlay 由安卿辰基于 Apache License 2.0 开发，喜欢的朋友去 GitHub 上点个 Star 支持", func() {
+			sb := ui.ButtonBase(c.Key("about-sponsor-star")).Row().Height(30).PaddingX(11).Gap(5).Radius(15).
+				AlignItems(ui.Center).FocusRing(false).Label(tl("去点 Star")).Tooltip(tl("喜欢 FoxPlay 的话，去 GitHub 点个 Star 支持一下吧"))
+			sb.Background(starColor.Alpha(onOff(sb.Hovered() || sb.FocusVisible(), float32(0.24), 0.14)))
+			sb.Border(1, starColor.Alpha(0.42))
+			sb.Children(func() {
+				ui.Icon(c, iconGitHub).Size(14, 14).TextColor(pal.strong)
+				ui.Text(c, "Star").FontSize(12.5).FontWeight(boldWeight(600)).TextColor(pal.strong).SingleLine()
+				ui.Icon(c, iconStar).Size(13, 13).TextColor(starColor)
+			})
+			if sb.Clicked() {
+				a.openInBrowser(githubRepoURL)
+			}
+		})
 	}
 	u := &a.upd
 	if u.check == nil {

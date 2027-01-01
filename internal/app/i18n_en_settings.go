@@ -963,4 +963,8 @@ var enTextSettings = map[string]string{
 	"使用内置模式的图标，Dock 和菜单栏图标立即更换": "Use a built-in mode's icon. The Dock and menu bar icons change at once",
 	"%s图标（当前）": "%s icon (current)",
 	"%s图标": "%s icon",
+	// 赞助开发 (About page Star entry)
+	"赞助开发": "Support development",
+	"FoxPlay 由安卿辰基于 Apache License 2.0 开发，喜欢的朋友去 GitHub 上点个 Star 支持": "FoxPlay is developed by An Qingchen under the Apache License 2.0; if you like it, give it a Star on GitHub",
+
 }
