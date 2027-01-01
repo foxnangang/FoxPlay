@@ -15,6 +15,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"douyin/internal/netproxy"
 )
 
 type mygoConfig struct {
@@ -939,27 +941,27 @@ func TestWebViewsAreMadeInOnePlace(t *testing.T) {
 // plugin. The numbers only go down: what a plugin needs from the host it
 // declares in its manifest.json.
 var hostPluginIDRefs = map[string]int{
-	"internal/app/browser_tabs_open.go":                                   2,
-	"internal/app/hub_ui.go":                                              3,
-	"internal/app/link_open.go":                                           1,
-	"internal/app/mode.go":                                                2,
-	"internal/app/plugin_cookie_web_login.go":                             4,
-	"internal/app/plugin_qr.go":                                           3,
-	"internal/app/plugin_state.go":                                        7,
-	"internal/app/plugin_tracks.go":                                       3,
-	"internal/app/plugin_ui.go":                                           2,
-	"internal/app/settings.go":                                            3,
-	"internal/app/webdav_sync.go":                                         1,
-	"internal/companiond/accounts.go":                                     2,
-	"internal/core/mode_plugin.go":                                        4,
-	"internal/core/model.go":                                              6,
-	"internal/core/server.go":                                             2,
-	"internal/plugin/cctv_live_bridge.go":                                 1,
-	"internal/plugin/host_http.go":                                        2,
-	"ios/FoxPlay/Core/MockMediaRepository.swift":                         7,
-	"ios/FoxPlay/Core/ModeRegistry.swift":                                6,
-	"ios/FoxPlay/Features/Browse/BrowseViewController.swift":             2,
-	"ios/FoxPlay/Features/Settings/AuthLoginControllers.swift":           1,
+	"internal/app/browser_tabs_open.go":                                     2,
+	"internal/app/hub_ui.go":                                                3,
+	"internal/app/link_open.go":                                             1,
+	"internal/app/mode.go":                                                  2,
+	"internal/app/plugin_cookie_web_login.go":                               4,
+	"internal/app/plugin_qr.go":                                             3,
+	"internal/app/plugin_state.go":                                          7,
+	"internal/app/plugin_tracks.go":                                         3,
+	"internal/app/plugin_ui.go":                                             2,
+	"internal/app/settings.go":                                              3,
+	"internal/app/webdav_sync.go":                                           1,
+	"internal/companiond/accounts.go":                                       2,
+	"internal/core/mode_plugin.go":                                          4,
+	"internal/core/model.go":                                                6,
+	"internal/core/server.go":                                               2,
+	"internal/plugin/cctv_live_bridge.go":                                   1,
+	"internal/plugin/host_http.go":                                          2,
+	"ios/FoxPlay/Core/MockMediaRepository.swift":                            7,
+	"ios/FoxPlay/Core/ModeRegistry.swift":                                   6,
+	"ios/FoxPlay/Features/Browse/BrowseViewController.swift":                2,
+	"ios/FoxPlay/Features/Settings/AuthLoginControllers.swift":              1,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/core/Models.kt": 3,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/player/PlaybackController.kt":      1,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/player/PlayerScreens.kt":           8,
@@ -967,7 +969,7 @@ var hostPluginIDRefs = map[string]int{
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/ContextMenu.kt":                 1,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/ModeGroups.kt":                  1,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/SleepTimer.kt":                  1,
-	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/designsystem/FoxPlayTokens.kt": 2,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/designsystem/FoxPlayTokens.kt":  2,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneBrowseScreen.kt":     4,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneLongOverviewTab.kt":  2,
 	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneLongPlayerScreen.kt": 1,
@@ -1174,5 +1176,29 @@ func TestNoNewHardcodedPluginIDBranches(t *testing.T) {
 		if n, ok := hostPluginIDRefs[p]; ok {
 			t.Errorf("hostPluginIDRefs allows %s %d plugin IDs, but it must stay free of them", p, n)
 		}
+	}
+}
+
+// TestUpdateKeysMatch checks that the desktop update feed key in mygo.json and
+// the key the release index / playback config are verified with are ours and
+// the same: everything FoxPlay signs must use one key pair.
+func TestUpdateKeysMatch(t *testing.T) {
+	raw, err := os.ReadFile("mygo.json")
+	if err != nil {
+		t.Fatalf("read mygo.json: %v", err)
+	}
+	var cfg struct {
+		Updates struct {
+			PublicKey string `json:"publicKey"`
+		} `json:"updates"`
+	}
+	if err := json.Unmarshal(raw, &cfg); err != nil {
+		t.Fatalf("parse mygo.json: %v", err)
+	}
+	if cfg.Updates.PublicKey == "" {
+		t.Fatal("mygo.json updates.publicKey is empty")
+	}
+	if cfg.Updates.PublicKey != netproxy.ReleasePublicKey {
+		t.Errorf("updates.publicKey %q != netproxy.ReleasePublicKey %q", cfg.Updates.PublicKey, netproxy.ReleasePublicKey)
 	}
 }

@@ -26,7 +26,7 @@ const ReleaseIndexName = "release-index.json"
 // ReleasePublicKey checks everything FoxPlay signs: the desktop's updates
 // (updates.publicKey in mygo.json), the release index and Hongguo's playback
 // config.
-const ReleasePublicKey = "B7L0fiMl3NgA3GUVbRP8BQpLcQ2dQRgQYgwPjEd2164="
+const ReleasePublicKey = "5UVcDzW4S37bsIKuIBGCxry1CLG7+3XSSPvXFa3HBSw="
 
 const (
 	releaseIndexKind       = "foxplay-release-index" // the key signs other documents too
