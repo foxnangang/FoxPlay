@@ -277,7 +277,7 @@ func SeedMarketItems() []MarketItem {
 		},
 		{
 			ID:            "kanju",
-			Name:          "MyKanju",
+			Name:          "FoxKanju",
 			Label:         "看剧AI",
 			LabelEn:       "Kanju AI",
 			Version:       kj.Version,
@@ -475,7 +475,7 @@ func SeedMarketItems() []MarketItem {
 		},
 		{
 			ID:            "webdav",
-			Name:          "MyWebDAV",
+			Name:          "FoxWebDAV",
 			Label:         "网盘影视",
 			LabelEn:       "WebDAV",
 			Version:       davVer,
