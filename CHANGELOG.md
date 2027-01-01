@@ -1,5 +1,10 @@
 # 更新说明
 
+## 1.2.0
+
+- **匿名使用统计**：内置 `internal/stats` 客户端（随机安装 ID、批量压缩上报、失败静默重试），向自建统计服务 `https://stats.foxplay.foxnan.com` 上报匿名事件（启动、会话、模式切换、播放、搜索〔不记关键词〕、下载、插件安装）；不含账号、观看/搜索内容、IP 原文与设备标识，原始事件保留 180 天。
+- **关于页「赞助开发」**：新增指向 GitHub 仓库的 Star 按钮（FoxPlay 由安卿辰基于 Apache License 2.0 开发）。
+
 ## 1.1.0
 
 - **全面自有化**：应用名、图标、包标识（`com.foxnangang.foxplay` / `com.foxnangang.foxplay.tv` / `com.foxnangang.foxplay.ios`）、环境变量 `FOXPLAY_*`、CLI `foxplay`、插件模块 `foxplay:kit` 与 Android/iOS 工程目录全部迁移；移除赞助入口与上游外链。
