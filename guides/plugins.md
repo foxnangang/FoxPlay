@@ -2,7 +2,7 @@
 
 [返回 README 总览](../README.md) · [English](en/plugins.md)
 
-从 `v0.3.1` 起，MyDouyin 在桌面端、无头伴侣服务端与 Android TV 同步引入了纯 Go TypeScript 插件运行时（基于 [`moejs`](https://github.com/MoeForge/moejs)）与按需安装的 **插件市场**。未安装的第三方站点插件不会在本地运行，也不会产生任何网络请求。
+从 `v0.3.1` 起，FoxPlay 在桌面端、无头伴侣服务端与 Android TV 同步引入了纯 Go TypeScript 插件运行时（基于 [`moejs`](https://github.com/MoeForge/moejs)）与按需安装的 **插件市场**。未安装的第三方站点插件不会在本地运行，也不会产生任何网络请求。
 
 想自己写插件，从这里开始：
 
@@ -24,7 +24,7 @@
 
 插件是纯 TypeScript / JavaScript 脚本加一份 `manifest.json`，在每台设备自己的内核里运行，所以电脑上能用的包不用改就能装到安卓和 iOS。两种办法：
 
-- **客厅伴侣同步**：先在电脑上装好插件（`mydouyin plugin install <目录>`），手机或电视与电脑配对后点「立即同步」。设备上已有更高版本时保留原来的；在电脑上卸载后，下次同步也会从设备上移除，设备上自己装的不受影响。用 `--plugin-dev` 临时挂载的目录不算已安装，不会同步。
+- **客厅伴侣同步**：先在电脑上装好插件（`foxplay plugin install <目录>`），手机或电视与电脑配对后点「立即同步」。设备上已有更高版本时保留原来的；在电脑上卸载后，下次同步也会从设备上移除，设备上自己装的不受影响。用 `--plugin-dev` 临时挂载的目录不算已安装，不会同步。
 - **本地文件**：把 `manifest.json` 和脚本一起打成 `.zip`（或 `.mdp`，24 MB 以内），在「设置 → 插件市场」里选中：安卓点「从本地文件安装」，iPhone 和 iPad 点右上角「从文件安装」。卸载也在这一页（iOS 左滑插件）。
 
 两条路径都和插件市场走同一套校验：编译检查不过就不会装，并提示原因。包里的可执行文件和原生库不会运行；`layout` 这类桌面版布局在手机上按手机界面显示。
@@ -34,9 +34,9 @@
 ## 开发插件
 
 ```sh
-mydouyin plugin init mysite --template vod --dir ./mysite   # 生成骨架
-mydouyin --plugin-dev ./mysite                              # 挂载目录，改完自动重载
-mydouyin plugin verify ./mysite --probe                     # 体检，--probe 会联网检查首页
+foxplay plugin init mysite --template vod --dir ./mysite   # 生成骨架
+foxplay --plugin-dev ./mysite                              # 挂载目录，改完自动重载
+foxplay plugin verify ./mysite --probe                     # 体检，--probe 会联网检查首页
 ```
 
 - **模板**：`vod`、`short-drama`、`video`、`masonry`、`timeline`、`reader`、`comic`、`audio`，怎么选见[模板选型](dev/plugin-sdk.md#2-8-套模板选型)。
@@ -70,7 +70,7 @@ return { card, related: [{ id: "v2", title: "下一个", poster_url }] }
 
 用户可以在桌面「设置 → 快捷键」或插件市场的插件条目里，按插件改 `↑/↓` 键、滚轮和画面。手机上在播放页「更多」里选的画面缩放只记给这个插件。
 
-**接口版本**：`apiVersion` 是插件编写时依据的接口版本，不写按 1 处理。目前主程序支持到 2，`player` 和 `related` 从 2 开始提供。主程序升级后继续接受旧版本的插件。插件要求的版本比主程序新时，安装会被拒绝并提示先升级 MyDouyin，已装的旧版插件保留。`player` 里写了不认识的值，也会指出是哪个字段、能用哪些值。桌面 0.3.39、手机 0.4.18 及更早的版本不检查 `apiVersion`，会忽略这些字段，按普通方式播放。
+**接口版本**：`apiVersion` 是插件编写时依据的接口版本，不写按 1 处理。目前主程序支持到 2，`player` 和 `related` 从 2 开始提供。主程序升级后继续接受旧版本的插件。插件要求的版本比主程序新时，安装会被拒绝并提示先升级 FoxPlay，已装的旧版插件保留。`player` 里写了不认识的值，也会指出是哪个字段、能用哪些值。桌面 0.3.39、手机 0.4.18 及更早的版本不检查 `apiVersion`，会忽略这些字段，按普通方式播放。
 
 竖向视频流频道（`"kind": "short_feed"`）、卡片比例（`cardAspect`）、频道布局（`view`）和整站布局（`layout`）不需要 `apiVersion: 2`。自定义界面代码、手势和播放器控件不开放给插件。
 
@@ -162,7 +162,7 @@ return { sections: [
 
 ---
 
-## 小红书（MyXHS）插件
+## 小红书（FoxXHS）插件
 
 **小红书**（插件 ID `xhs`，CLI 别名 `xhs` / `xiaohongshu` / `red`）把小红书 Web 端（`edith.xiaohongshu.com` / `so.xiaohongshu.com`）的完整请求签名栈还原进了 `moejs` 插件，覆盖图文与视频笔记：
 
@@ -179,7 +179,7 @@ return { sections: [
 
 ---
 
-## 知乎（MyZhihu）插件
+## 知乎（FoxZhihu）插件
 
 **知乎**（插件 ID `zhihu`，CLI 别名 `zhihu` / `myzhihu` / `zh` / `zhuanlan`）把知乎问答、热榜、专栏长文、想法图集与知乎视频整合进纯 Go `moejs` 插件，按内容类型自动路由到阅读器、图集或视频播放器：
 
@@ -190,7 +190,7 @@ return { sections: [
 
 ---
 
-## Twitter / X（MyTwitter）插件
+## Twitter / X（FoxTwitter）插件
 
 **推特**（插件 ID `twitter`，CLI 别名 `twitter` / `x` / `mytwitter` / `myx` / `推特`）基于 `x-web` Relay GraphQL 与 REST 1.1 实现，桌面端采用与 `x.com` 对齐的三栏时间线布局（`layout: "timeline"`）：
 
@@ -202,7 +202,7 @@ return { sections: [
 
 ---
 
-## Instagram（MyIns）插件
+## Instagram（FoxIns）插件
 
 **Instagram**（插件 ID `ins`，CLI 别名 `ins` / `instagram` / `ig` / `myins`）对齐 Instagram 网页版的界面布局与交互体验：
 
@@ -213,7 +213,7 @@ return { sections: [
 
 ---
 
-## 漫画（MyComic）插件
+## 漫画（FoxComic）插件
 
 **漫画**（插件 ID `comic`，CLI 别名 `comic` / `mycomic` / `manga` / `漫画`）通过「插件市场」按需安装，提供兼容 **Venera** 漫源生态的多端漫画阅读体验（覆盖桌面端、Web/Docker 与伴侣服务端）：
 
@@ -230,25 +230,25 @@ return { sections: [
 
 ```sh
 # 查看插件市场可用插件列表与安装状态
-mydouyin plugin market
+foxplay plugin market
 
 # 列出当前已安装的插件
-mydouyin plugin list
+foxplay plugin list
 
 # 从插件市场、远程直链 / GitHub 或本地目录一键安装插件
-mydouyin plugin install xhs
-mydouyin plugin install <URL或本地目录>
+foxplay plugin install xhs
+foxplay plugin install <URL或本地目录>
 
 # 卸载已安装插件
-mydouyin plugin remove xhs
+foxplay plugin remove xhs
 
 # 生成插件骨架
-mydouyin plugin init mysite --template vod --dir ./mysite
+foxplay plugin init mysite --template vod --dir ./mysite
 
 # 体检插件：清单字段、能力与脚本、图标、各端差异（可选 --probe 联网检查首页卡片）
-mydouyin plugin verify xhs --probe
-mydouyin plugin verify ./mysite.mdp
+foxplay plugin verify xhs --probe
+foxplay plugin verify ./mysite.mdp
 
 # 通过 CLI 直接切到小红书并搜索
-mydouyin xhs 露营
+foxplay xhs 露营
 ```

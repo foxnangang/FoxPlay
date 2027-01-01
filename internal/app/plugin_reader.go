@@ -15,10 +15,10 @@ import (
 )
 
 // plugin_reader.go opens the books of reader plugins (manifest capability
-// "reader", such as MyWXRead) in MyFanqie's reader: the plugin is plugged in
+// "reader", such as FoxWXRead) in FoxFanqie's reader: the plugin is plugged in
 // as an fq external source ("plugin-<id>"), so paging, fonts, themes,
 // auto-reading, bookmarks, in-book search and local progress are the ones
-// MyFanqie readers already have. The reader draws full-canvas on the plugin's
+// FoxFanqie readers already have. The reader draws full-canvas on the plugin's
 // page, and progress also goes up to the plugin (the service's own record).
 
 // pluginReaderOf answers the plugin instance as a chapter reader when the
@@ -180,10 +180,10 @@ func (a *app) pluginBookSummary(sourceID, bookID string) (fq.BookSummary, bool) 
 	return p.bookSource.summary(bookID)
 }
 
-// pluginOpenReaderWork opens card as a book in MyFanqie's reader on the
+// pluginOpenReaderWork opens card as a book in FoxFanqie's reader on the
 // plugin's page, at the plugin's record of it (weread.qq.com's progress from
 // any device) or, where that names the chapter read here last, the finer
-// local position MyFanqie keeps. Chapters are picked inside the reader (目录).
+// local position FoxFanqie keeps. Chapters are picked inside the reader (目录).
 func (a *app) pluginOpenReaderWork(p *pluginApp, card plugin.CatalogCard) {
 	cr := pluginReaderOf(p)
 	bookID := strings.TrimSpace(card.ID)
@@ -306,7 +306,7 @@ func pluginRecordNewer(ch plugin.ChapterContent, saved fq.ShelfItem) bool {
 	return (ch.Index > 0 || ch.Paragraph > 0) && saved.LastItemID != ch.ItemID
 }
 
-// pluginHostsReader: MyFanqie's reader shows this plugin's book.
+// pluginHostsReader: FoxFanqie's reader shows this plugin's book.
 func (a *app) pluginHostsReader(p *pluginApp) bool {
 	f := a.fq
 	if p == nil || f == nil {
@@ -316,8 +316,8 @@ func (a *app) pluginHostsReader(p *pluginApp) bool {
 	return top != nil && top.kind == fqPageReader && f.reader.sourceID == pluginBookSourceID(p.id)
 }
 
-// fqHosted: the active mode is a reader plugin showing MyFanqie's reader,
-// which then owns the keyboard, edge and focus rules MyFanqie's mode has.
+// fqHosted: the active mode is a reader plugin showing FoxFanqie's reader,
+// which then owns the keyboard, edge and focus rules FoxFanqie's mode has.
 func (a *app) fqHosted() bool {
 	if !a.mode.isPlugin() {
 		return false
@@ -330,7 +330,7 @@ func (a *app) fqHosted() bool {
 	return top != nil && top.kind == pluginPageReader && !top.readerOpening && a.pluginHostsReader(p)
 }
 
-// pluginReaderView draws the plugin's reader page: MyFanqie's reader, the
+// pluginReaderView draws the plugin's reader page: FoxFanqie's reader, the
 // wait for the resume position, or its failure.
 func (a *app) pluginReaderView(c *ui.Context, p *pluginApp, pg *pluginPage) {
 	if pg.readerOpening {
@@ -376,7 +376,7 @@ func (a *app) pluginReaderView(c *ui.Context, p *pluginApp, pg *pluginPage) {
 	a.fqReaderView(c)
 }
 
-// pluginCloseReader leaves MyFanqie's reader when the plugin's reader page
+// pluginCloseReader leaves FoxFanqie's reader when the plugin's reader page
 // goes; fqPop saves the position.
 func (a *app) pluginCloseReader(p *pluginApp) {
 	if a.pluginHostsReader(p) {

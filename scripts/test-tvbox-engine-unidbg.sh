@@ -7,7 +7,7 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 fix="$script_dir/tvbox-engine-unidbg.sh"
 maven=${MAVEN_REPO:-https://repo1.maven.org/maven2}
 
-tmp=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-test-unidbg.XXXXXX")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-test-unidbg.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
 fetch() { # maven-path dest-dir

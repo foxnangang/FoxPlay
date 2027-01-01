@@ -38,7 +38,7 @@ func TestTVBoxDeadSiteStillListsTheSites1988(t *testing.T) {
 	}
 }
 
-// #1988: MyTV had no hot words, so initials typed on a TV's nine-key pad
+// #1988: FoxTV had no hot words, so initials typed on a TV's nine-key pad
 // matched only past searches. They are the titles 发现 lists, a few of each shelf.
 func TestTVBoxHotIsWhatDiscoverLists1988(t *testing.T) {
 	c := startCore(t, Config{})

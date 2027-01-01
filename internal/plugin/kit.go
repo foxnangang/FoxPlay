@@ -13,7 +13,7 @@ import (
 
 // kitPrefix starts the import of a module the host carries for every plugin,
 // so that a package need not bring its own copy.
-const kitPrefix = "mydouyin:kit/"
+const kitPrefix = "foxplay:kit/"
 
 //go:embed kit/*.ts
 var kitFS embed.FS

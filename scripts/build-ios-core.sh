@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build MyDouyinCore.xcframework, the iOS app's Go core (cmd/ioscore), from
-# one libmydouyin_core.a per slice (-buildmode=c-archive) with the header
-# mydouyin_core.h and its module map. Check that the iOS dependency graph has
+# Build FoxPlayCore.xcframework, the iOS app's Go core (cmd/ioscore), from
+# one libfoxplay_core.a per slice (-buildmode=c-archive) with the header
+# foxplay_core.h and its module map. Check that the iOS dependency graph has
 # no macOS desktop packages (mygo, purego) and that each archive exports the
-# six MyDouyinCore C functions.
+# six FoxPlayCore C functions.
 #
 # Usage:
 #   ./scripts/build-ios-core.sh [--out DIR] [--slice device|simulator|maccatalyst]... [--copy-to DIR]
@@ -11,7 +11,7 @@
 # device is iphoneos/arm64 (ios-arm64), simulator is iphonesimulator/arm64
 # (ios-arm64-simulator), maccatalyst is the macOS SDK's iOS-on-Mac arm64
 # (ios-arm64-maccatalyst); all three by default. The framework is written to
-# DIR/MyDouyinCore.xcframework (default build.noindex/ios-core); --copy-to
+# DIR/FoxPlayCore.xcframework (default build.noindex/ios-core); --copy-to
 # also copies it into that directory (e.g. ios/Frameworks).
 #
 # Environment: GO (default: go on PATH, else ~/.local/bin/go).
@@ -41,7 +41,7 @@ GO="${GO:-$(command -v go || true)}"
 [[ -x "$GO" ]] || { echo "go not found (set GO=...)" >&2; exit 1; }
 
 MIN_IOS=15.0
-SYMBOLS=(_MyDouyinCoreFreeString _MyDouyinCoreResume _MyDouyinCoreStart _MyDouyinCoreStop _MyDouyinCoreSuspend _MyDouyinCoreTrim)
+SYMBOLS=(_FoxPlayCoreFreeString _FoxPlayCoreResume _FoxPlayCoreStart _FoxPlayCoreStop _FoxPlayCoreSuspend _FoxPlayCoreTrim)
 
 echo "==> iOS dependency graph"
 deps="$(CGO_ENABLED=1 GOOS=ios GOARCH=arm64 "$GO" list -deps ./cmd/ioscore)"
@@ -56,20 +56,20 @@ echo "    $(wc -l <<<"$deps" | tr -d ' ') packages, 0 mygo, 0 purego"
 HEADERS="$OUT/headers"
 rm -rf "$HEADERS"
 mkdir -p "$HEADERS"
-cat >"$HEADERS/mydouyin_core.h" <<'EOF'
-#ifndef MYDOUYIN_CORE_H
-#define MYDOUYIN_CORE_H
+cat >"$HEADERS/foxplay_core.h" <<'EOF'
+#ifndef FOXPLAY_CORE_H
+#define FOXPLAY_CORE_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-char* MyDouyinCoreStart(const char* dataDir, const char* cacheDir, const char* configJSON);
-void MyDouyinCoreStop(void);
-void MyDouyinCoreTrim(int level);
-void MyDouyinCoreSuspend(void);
-char* MyDouyinCoreResume(void);
-void MyDouyinCoreFreeString(char* s);
+char* FoxPlayCoreStart(const char* dataDir, const char* cacheDir, const char* configJSON);
+void FoxPlayCoreStop(void);
+void FoxPlayCoreTrim(int level);
+void FoxPlayCoreSuspend(void);
+char* FoxPlayCoreResume(void);
+void FoxPlayCoreFreeString(char* s);
 
 #ifdef __cplusplus
 }
@@ -78,8 +78,8 @@ void MyDouyinCoreFreeString(char* s);
 #endif
 EOF
 cat >"$HEADERS/module.modulemap" <<'EOF'
-module MyDouyinCore {
-    header "mydouyin_core.h"
+module FoxPlayCore {
+    header "foxplay_core.h"
     export *
     link "resolv"
     link framework "CoreFoundation"
@@ -97,7 +97,7 @@ for slice in "${SLICES[@]}"; do
 	*) echo "unsupported slice $slice (device, simulator or maccatalyst)" >&2; exit 2 ;;
 	esac
 	dir="$OUT/$slice"
-	lib="$dir/libmydouyin_core.a"
+	lib="$dir/libfoxplay_core.a"
 	sysroot="$(xcrun --sdk "$sdk" --show-sdk-path)"
 	case "$slice" in
 	device) flags="-arch arm64 -isysroot $sysroot -miphoneos-version-min=$MIN_IOS" ;;
@@ -110,9 +110,9 @@ for slice in "${SLICES[@]}"; do
 		CC="$(xcrun --sdk "$sdk" --find clang)" CXX="$(xcrun --sdk "$sdk" --find clang++)" \
 		CGO_CFLAGS="$flags" CGO_CXXFLAGS="$flags" CGO_LDFLAGS="$flags" \
 		"$GO" build -trimpath -buildmode=c-archive -ldflags "-s -w" -o "$lib" ./cmd/ioscore
-	rm -f "$dir/libmydouyin_core.h" # Go's _cgo_export.h; the framework ships mydouyin_core.h
+	rm -f "$dir/libfoxplay_core.h" # Go's _cgo_export.h; the framework ships foxplay_core.h
 
-	syms="$(nm -gU "$lib" 2>/dev/null | awk '{print $NF}' | grep '^_MyDouyinCore' | sort -u)"
+	syms="$(nm -gU "$lib" 2>/dev/null | awk '{print $NF}' | grep '^_FoxPlayCore' | sort -u)"
 	want="$(printf '%s\n' "${SYMBOLS[@]}")"
 	if [[ "$syms" != "$want" ]]; then
 		echo "$lib exports:" >&2; echo "$syms" >&2
@@ -124,7 +124,7 @@ for slice in "${SLICES[@]}"; do
 	WANT_IDS+=("$id")
 done
 
-XCF="$OUT/MyDouyinCore.xcframework"
+XCF="$OUT/FoxPlayCore.xcframework"
 rm -rf "$XCF"
 xcodebuild -create-xcframework "${XCF_ARGS[@]}" -output "$XCF" >/dev/null
 ids="$(plutil -extract AvailableLibraries json -o - "$XCF/Info.plist" | grep -o '"LibraryIdentifier":"[^"]*"' | cut -d'"' -f4 | sort)"
@@ -134,7 +134,7 @@ echo "==> $(du -sh "$XCF" | cut -f1 | tr -d ' ')  ${XCF#$ROOT/}  ($(tr '\n' ' ' 
 
 if [[ -n "$COPY_TO" ]]; then
 	mkdir -p "$COPY_TO"
-	rm -rf "$COPY_TO/MyDouyinCore.xcframework"
+	rm -rf "$COPY_TO/FoxPlayCore.xcframework"
 	cp -R "$XCF" "$COPY_TO/"
-	echo "    -> $COPY_TO/MyDouyinCore.xcframework"
+	echo "    -> $COPY_TO/FoxPlayCore.xcframework"
 fi

@@ -1,22 +1,22 @@
-# MyDouyin 插件开发：给 AI 的单文件指南
+# FoxPlay 插件开发：给 AI 的单文件指南
 
-你要写一个 MyDouyin 插件：一份 `manifest.json` 加一个 `plugin.ts`。脚本只取数据，界面、播放器、登录窗口由主程序提供。只使用本文和类型文件里出现的 API，不要猜字段。
+你要写一个 FoxPlay 插件：一份 `manifest.json` 加一个 `plugin.ts`。脚本只取数据，界面、播放器、登录窗口由主程序提供。只使用本文和类型文件里出现的 API，不要猜字段。
 
 ## 1. 工作方式
 
 配套文件：
 
-- `sdk/mydouyin-plugin.d.ts`：完整类型和 `host` 声明。本文没写到的字段以它为准。
+- `sdk/foxplay-plugin.d.ts`：完整类型和 `host` 声明。本文没写到的字段以它为准。
 - `sdk/manifest.schema.json`：清单的 JSON Schema。
 - `sdk/compat-matrix.json`：各端能力矩阵。
 
 步骤：
 
 1. 问清站点、要做的功能、是否需要登录。拿到真实接口的响应样本再写解析，没有样本就说明，不要编造接口。
-2. 从第 2 节选一个模板，运行 `mydouyin plugin init <id> [--template <preset>] [--dir <outDir>]`。
+2. 从第 2 节选一个模板，运行 `foxplay plugin init <id> [--template <preset>] [--dir <outDir>]`。
 3. 实现 Hook，先通 `homeFeed` 或 `browseCatalog`，再做 `detail`、`episodes`、`resolvePlayable`。
-4. 调试：`mydouyin --plugin-dev <dir>`，保存后自动重载。
-5. **收尾必须运行 `mydouyin plugin verify <dir>`，能联网时再加 `--probe`。有 `FAIL` 不算完成，`WARN` 逐条处理或说明原因。**
+4. 调试：`foxplay --plugin-dev <dir>`，保存后自动重载。
+5. **收尾必须运行 `foxplay plugin verify <dir>`，能联网时再加 `--probe`。有 `FAIL` 不算完成，`WARN` 逐条处理或说明原因。**
 
 命名规则：`manifest.json` 用小驼峰（`cardAspect`、`allowedHosts`）。Hook 返回的数据用下划线（`poster_url`、`has_more`）。
 
@@ -225,7 +225,7 @@ export async function comicChapter(bookId: string, chapterId: string): Promise<C
 ## 4. 十五条红线
 
 1. **不用浏览器和 Node.js 接口。** 没有 `document`、`DOMParser`、`localStorage`、`crypto`、`console`、`Buffer`、`require`、`FormData`、`WebSocket`。
-2. **只导入相对路径或 `mydouyin:kit/*`。** `import { x } from "./x"` 和宿主内置模块 `mydouyin:kit/{danmu,tmdb,http,text}`（需声明 `"requires": ["kit.v1"]`）可用，npm 包不行。
+2. **只导入相对路径或 `foxplay:kit/*`。** `import { x } from "./x"` 和宿主内置模块 `foxplay:kit/{danmu,tmdb,http,text}`（需声明 `"requires": ["kit.v1"]`）可用，npm 包不行。
 3. **长 ID 一律当字符串。** 响应里有 16 位以上的整数时，不用 `res.json()`，先给数字加引号再解析：
    `JSON.parse(raw.replace(/"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (m) => /^-?\d{16,}$/.test(m) ? '"' + m + '"' : m))`
 4. **能力和 Hook 成对出现。** 导出了 `readChapter` 就声明 `reader`，漫画声明 `comic`，声音声明 `audio`，否则手机和电视会进错页面。
@@ -244,7 +244,7 @@ export async function comicChapter(bookId: string, chapterId: string): Promise<C
 交付前再运行一次：
 
 ```sh
-mydouyin plugin verify <dir> --probe
+foxplay plugin verify <dir> --probe
 ```
 
 `verify` 不检查详情、播放、登录和评论。没有实际测过的部分，要在回复里写明。更多背景见[开发者手册](../guides/dev/plugin-sdk.md)和[踩坑宝典](../guides/dev/plugin-pitfalls.md)。

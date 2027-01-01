@@ -65,7 +65,7 @@
       <g clip-path="url(#screenClip)">
         <rect x="178" y="260" width="668" height="504" fill="url(#violetBounce)" />
 
-        <!-- Subtle curved architectural cinema grid matching MyDouyin & MyRenren -->
+        <!-- Subtle curved architectural cinema grid matching FoxPlay & FoxRenren -->
         <g fill="none" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="2">
           <path d="M 366 258 Q 344 512 366 766" />
           <line x1="512" y1="258" x2="512" y2="766" />

@@ -14,7 +14,7 @@ import (
 	"douyin/internal/netproxy"
 )
 
-// #1110: the phone's MyLive follows go to and from the desktop's backup file.
+// #1110: the phone's FoxLive follows go to and from the desktop's backup file.
 func TestLiveFollowsBackupRoundTripsWithTheDesktop(t *testing.T) {
 	swap(t, &newLiveHTTPClient, func(*netproxy.Resolver) *http.Client {
 		return &http.Client{Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {

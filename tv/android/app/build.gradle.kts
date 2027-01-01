@@ -21,14 +21,14 @@ if (api22) {
 }
 
 android {
-    namespace = "dev.margbug.mydouyin.tv"
+    namespace = "com.foxnangang.foxplay.tv"
     // AndroidX dependencies require a newer compile SDK than targetSdk 35.
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "dev.margbug.mydouyin.tv"
+        applicationId = "com.foxnangang.foxplay.tv"
         minSdk = if (api22) 22 else 23
         if (api22) applicationIdSuffix = ".legacy"
         targetSdk = 35

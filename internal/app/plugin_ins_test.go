@@ -1709,7 +1709,7 @@ func TestPluginInsWaterfallEarlySeamlessPrefetch(t *testing.T) {
 	t.Parallel()
 	m := plugin.Manifest{
 		ID:     "ins",
-		Name:   "MyIns",
+		Name:   "FoxIns",
 		Label:  "Instagram",
 		Layout: plugin.LayoutWaterfall,
 		Capabilities: []string{
@@ -1800,7 +1800,7 @@ func TestPluginInsWaterfallEarlySeamlessPrefetch(t *testing.T) {
 func TestPluginWaterfallKeepsTwoPagesAhead(t *testing.T) {
 	t.Parallel()
 	m := plugin.Manifest{
-		ID: "ins", Name: "MyIns", Label: "Instagram", Layout: plugin.LayoutWaterfall,
+		ID: "ins", Name: "FoxIns", Label: "Instagram", Layout: plugin.LayoutWaterfall,
 		Capabilities: []string{plugin.CapHome, plugin.CapCatalog, plugin.CapDetail, plugin.CapCookieAuth},
 		Channels: []plugin.ChannelSpec{{ID: "home", Title: "首页", Kind: "grid", ViewOptions: &plugin.ChannelViewOptions{CardStyle: plugin.CardStyleSocialHome},
 			Filters: []plugin.FilterGroup{{Key: "feed", Label: "动态", Options: []plugin.FilterOption{{Value: "for_you", Label: "为你推荐"}}}}}},

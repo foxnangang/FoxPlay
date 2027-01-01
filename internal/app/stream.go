@@ -61,7 +61,7 @@ type streamPlayer struct {
 	movesAlways bool
 	frozen      frozenPicture
 	unseenAt    time.Time // when watchUnseen last ran
-	// MYDOUYIN_VIDEO_DIAG: whether the picture was ready, and when the
+	// FOXPLAY_VIDEO_DIAG: whether the picture was ready, and when the
 	// position last moved on.
 	diagReady bool
 	diagMoved time.Time
@@ -78,7 +78,7 @@ type streamPlayer struct {
 	stallDiagFn func(reason string) (string, string)
 }
 
-// diagStall is the shortest stall MYDOUYIN_VIDEO_DIAG logs: a few frames.
+// diagStall is the shortest stall FOXPLAY_VIDEO_DIAG logs: a few frames.
 const diagStall = 80 * time.Millisecond
 
 // noPictureFor is how long a playing stream may show no new picture.
@@ -355,7 +355,7 @@ func (p *streamPlayer) watchUnseen(now time.Time, pos time.Duration, ended bool)
 	}
 }
 
-// diag logs, for MYDOUYIN_VIDEO_DIAG, the picture becoming ready and each
+// diag logs, for FOXPLAY_VIDEO_DIAG, the picture becoming ready and each
 // stall of a video that must move on: no frame built for dt, which Media
 // Foundation asks for at each new picture, or the position standing still.
 // It runs before watchState, so lastUpdate and lastPos are the last frame's.

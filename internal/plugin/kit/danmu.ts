@@ -1,6 +1,6 @@
 // Danmaku from dandanplay, or a self-hosted danmu_api, by a title's name.
 
-import { baseUrlOr, fetchWithRetry } from "mydouyin:kit/http";
+import { baseUrlOr, fetchWithRetry } from "foxplay:kit/http";
 
 const DEFAULT_API = "https://api.dandanplay.net";
 

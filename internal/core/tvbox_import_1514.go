@@ -96,7 +96,7 @@ func (t *tvboxMode) ImportSources(ctx context.Context, in TVImportInput) (TVImpo
 }
 
 // importConfig adds text, a whole configuration, as the desktop does one
-// pasted: saved beside the rest of MyTV's data and added as a subscription.
+// pasted: saved beside the rest of FoxTV's data and added as a subscription.
 func (t *tvboxMode) importConfig(ctx context.Context, text, name string) (TVImportResult, error) {
 	out := TVImportResult{Added: []TVSourceAdded{}, Failed: []TVImportFailure{}}
 	cfg, err := t.svc.ParseTextConfig(ctx, text)

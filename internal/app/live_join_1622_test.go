@@ -104,10 +104,10 @@ func TestAwaitLiveJoined1622(t *testing.T) {
 	}
 }
 
-// MyLive holds the page of the focused room alone, and leaves with 无痕模式.
-func TestMyLiveEntersTheFocusedDouyinRoom1622(t *testing.T) {
+// FoxLive holds the page of the focused room alone, and leaves with 无痕模式.
+func TestFoxLiveEntersTheFocusedDouyinRoom1622(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	var cfg livehub.Config
 	a.newLiveService = func(c livehub.Config, _ *livehub.Hub) liveService { cfg = c; return env.backend }
@@ -122,7 +122,7 @@ func TestMyLiveEntersTheFocusedDouyinRoom1622(t *testing.T) {
 		a.ml.focusedSlot = slot
 		win := a.win
 		a.win = &mygo.Window{}
-		a.syncMyLiveDouyin(a.ml)
+		a.syncFoxLiveDouyin(a.ml)
 		a.win = win
 		if a.ml.dyChat == nil {
 			return ""
@@ -132,7 +132,7 @@ func TestMyLiveEntersTheFocusedDouyinRoom1622(t *testing.T) {
 		}
 		return a.ml.dyChat.webRID
 	}
-	t.Cleanup(func() { a.setMyLiveDouyinPage(a.ml, "") })
+	t.Cleanup(func() { a.setFoxLiveDouyinPage(a.ml, "") })
 	if got := []string{focus(0), focus(2), focus(1)}; got[0] != "123" || got[1] != "789" || got[2] != "" {
 		t.Fatalf("rooms entered as the focus moves = %q", got)
 	}

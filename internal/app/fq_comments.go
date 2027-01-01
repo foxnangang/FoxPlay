@@ -188,7 +188,7 @@ type fqReaderCommentsState struct {
 }
 
 // fqReaderPluginComments is the comment pane of a reader plugin's book, or
-// nil when the book is MyFanqie's or its plugin serves no comments.
+// nil when the book is FoxFanqie's or its plugin serves no comments.
 func (a *app) fqReaderPluginComments(rd *fqReaderState) (*pluginApp, *pluginComments) {
 	p := a.pluginOfSource(rd.sourceID)
 	if p == nil {

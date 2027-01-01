@@ -50,7 +50,7 @@ type liveChatDrawerSpec struct {
 	Items               []liveChatItem
 	EmptyOnlineText     string
 	EmptyConnectingText string
-	// SubHeader, when set, is a row under the header: MyLive's #1–#4, which
+	// SubHeader, when set, is a row under the header: FoxLive's #1–#4, which
 	// put the chat on another cell.
 	SubHeader func()
 

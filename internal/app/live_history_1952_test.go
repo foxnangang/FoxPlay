@@ -11,7 +11,7 @@ import (
 // #1952: with 历史记录 showing, a room just opened is in view at its top,
 // whether the list was at its top or scrolled down.
 func TestLiveHistoryShowsRoomJustOpened1952(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	env.settle()

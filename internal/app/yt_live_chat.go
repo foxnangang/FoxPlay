@@ -9,7 +9,7 @@ import (
 	"douyin/internal/live/youtube"
 )
 
-// ytStartChat follows the chat of the broadcast yp plays, the way MyLive
+// ytStartChat follows the chat of the broadcast yp plays, the way FoxLive
 // does, unless it is connected. The chat sends its latest lines afresh on
 // connecting, so the ones shown go.
 func (a *app) ytStartChat(yp *ytPlayer) {
@@ -29,7 +29,7 @@ func (a *app) ytStartChat(yp *ytPlayer) {
 	})
 }
 
-// ytDrawerChat is a broadcast's chat in the side panel, MyLive's own list.
+// ytDrawerChat is a broadcast's chat in the side panel, FoxLive's own list.
 func (a *app) ytDrawerChat(c *ui.Context, yp *ytPlayer) {
 	f := &yp.chat
 	a.liveChatBody(c, "yt-live-chat", liveChatDrawerSpec{

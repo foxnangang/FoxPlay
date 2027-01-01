@@ -48,7 +48,7 @@ type TVImportFailure struct {
 	Message string `json:"message"`
 }
 
-// tvboxAPI is what MyTV answers beyond the shared adapter: its sources,
+// tvboxAPI is what FoxTV answers beyond the shared adapter: its sources,
 // disks and live channels (contract §6, /api/v1/tvbox/*).
 type tvboxAPI interface {
 	// Sources is {subscriptions, disks, lives, depots, activeSubId, tmdbKey}.
@@ -71,7 +71,7 @@ func (c *Core) tvbox() (tvboxAPI, error) {
 	}
 	t, ok := a.(tvboxAPI)
 	if !ok {
-		return nil, ErrUnsupported("MyTV 片源管理尚未接入")
+		return nil, ErrUnsupported("FoxTV 片源管理尚未接入")
 	}
 	return t, nil
 }

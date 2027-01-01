@@ -1,8 +1,8 @@
-# MyDouyin 客厅伴侣服务 Docker 与 NAS 部署指南
+# FoxPlay 客厅伴侣服务 Docker 与 NAS 部署指南
 
-要在手机、平板或电脑浏览器上直接看片，请使用独立的 [mydouyin-web 部署指南](web.md)（默认端口 `8080`）。本页介绍为 Android TV 等设备提供同步和引擎服务的 `mydouyin-companion`，端口 `43221` 用于管理伴侣。两项服务可以独立部署，也能通过配对同步，须使用各自的数据卷。
+要在手机、平板或电脑浏览器上直接看片，请使用独立的 [foxplay-web 部署指南](web.md)（默认端口 `8080`）。本页介绍为 Android TV 等设备提供同步和引擎服务的 `foxplay-companion`，端口 `43221` 用于管理伴侣。两项服务可以独立部署，也能通过配对同步，须使用各自的数据卷。
 
-`mydouyin-companion` 是面向 Linux 服务器、家庭 NAS 与软路由的无头客厅伴侣服务端，同时支持 `linux/amd64`（x86_64 NAS / 软路由）与 `linux/arm64`（ARM64 NAS / 树莓派 / 电视盒子）。部署后无需保持 macOS 或 Windows 桌面客户端开机，Android TV 即可 24 小时同步配置、账号登录态、观看历史并调用 TVBox T3 源引擎。
+`foxplay-companion` 是面向 Linux 服务器、家庭 NAS 与软路由的无头客厅伴侣服务端，同时支持 `linux/amd64`（x86_64 NAS / 软路由）与 `linux/arm64`（ARM64 NAS / 树莓派 / 电视盒子）。部署后无需保持 macOS 或 Windows 桌面客户端开机，Android TV 即可 24 小时同步配置、账号登录态、观看历史并调用 TVBox T3 源引擎。
 
 ## 功能范围与边界
 
@@ -26,7 +26,7 @@
 
 每次发版（`v*` 标签）或伴侣相关代码合入 `main` 时，GitHub Actions 会自动构建并同步推送 `linux/amd64` + `linux/arm64` 多架构云端镜像到 GHCR，无需本地克隆源码或编译 Go。
 
-1. 将仓库根目录的 `docker-compose.yml` 保存到 NAS 目录（例如 `/volume1/docker/mydouyin/`）。默认镜像地址为：
+1. 将仓库根目录的 `docker-compose.yml` 保存到 NAS 目录（例如 `/volume1/docker/foxplay/`）。默认镜像地址为：
 
 ```yaml
 image: ghcr.io/foxnangang/foxplay-companion:latest
@@ -74,33 +74,33 @@ curl -fsS http://127.0.0.1:43221/healthz
 
 ```bash
 docker run -d \
-	--name mydouyin-companion \
+	--name foxplay-companion \
 	--restart unless-stopped \
 	-p 43220:43220/tcp \
 	-p 43219:43219/udp \
 	-p 43221:43221/tcp \
 	-e TZ=Asia/Shanghai \
-	-e MYDOUYIN_SERVER_NAME="MyDouyin NAS" \
-	-v mydouyin-data:/data \
+	-e FOXPLAY_SERVER_NAME="FoxPlay NAS" \
+	-v foxplay-data:/data \
 	ghcr.io/foxnangang/foxplay-companion:latest
 ```
 
-若挂载宿主机指定路径（例如 `/volume1/docker/mydouyin/data`），请先确认目录对 `10001:10001` 可写，或在 `docker run` 中追加 `--user $(id -u):$(id -g)`。
+若挂载宿主机指定路径（例如 `/volume1/docker/foxplay/data`），请先确认目录对 `10001:10001` 可写，或在 `docker run` 中追加 `--user $(id -u):$(id -g)`。
 
 ### 方式二：中国大陆直连一键二进制 / systemd 安装（免 Docker）
 
 如果设备未安装 Docker（如轻量 VPS、Armbian、OpenWrt、老旧 NAS）或 Docker 镜像源受限，可直接一键安装静态编译的 Linux 二进制并自动注册 `systemd` 服务，全程无需访问 Docker Hub 或 GitHub：
 
 ```bash
-curl -fsSL https://mydouyin.pages.dev/mydouyin/install-companion.sh | sudo sh
+curl -fsSL https://foxnangang.github.io/FoxPlay/install-companion.sh | sudo sh
 ```
 
 脚本会自动完成以下步骤（重复运行即可平滑升级到最新版）：
 
 1. 自动识别 `x86_64`（`amd64`）与 `aarch64`（`arm64`）架构。
-2. 从 `https://mydouyin.pages.dev/mydouyin/` 下载对应版本压缩包并校验 SHA-256。
-3. 原子安装至 `/usr/local/bin/mydouyin-companion`，数据目录默认位于 `/var/lib/mydouyin-companion`。
-4. 检测到 `systemd` 时自动创建并启动 `mydouyin-companion.service`，并在终端打印 WebUI 地址与口令查看命令。
+2. 从 `https://foxnangang.github.io/FoxPlay/` 下载对应版本压缩包并校验 SHA-256。
+3. 原子安装至 `/usr/local/bin/foxplay-companion`，数据目录默认位于 `/var/lib/foxplay-companion`。
+4. 检测到 `systemd` 时自动创建并启动 `foxplay-companion.service`，并在终端打印 WebUI 地址与口令查看命令。
 
 > 可选依赖（仅 TVBox T3 JAR 爬虫源需要）：直装二进制默认无需 Java 即可使用配置同步、全平台账号/扫码登录、观看历史同步和 T4 影视源；如需启用 TVBox T3 JAR 引擎，按发行版安装系统 JRE 21 即可：
 >
@@ -115,7 +115,7 @@ curl -fsSL https://mydouyin.pages.dev/mydouyin/install-companion.sh | sudo sh
 >
 > 安装完成后在管理台 TVBox 页点击一键安装引擎即可自动拉取 Linux/JVM 引擎包并启动。
 >
-> 引擎默认有 60 秒启动就绪时间。低功耗 NAS（如 Celeron J4025）仍报「T3 引擎 … 内未就绪」时，可设置环境变量 `MYDOUYIN_TVBOX_READY_TIMEOUT=120`（秒，也可写 `2m`）。
+> 引擎默认有 60 秒启动就绪时间。低功耗 NAS（如 Celeron J4025）仍报「T3 引擎 … 内未就绪」时，可设置环境变量 `FOXPLAY_TVBOX_READY_TIMEOUT=120`（秒，也可写 `2m`）。
 >
 > 带壳的影视源要先由引擎脱壳。引擎 1.3.3 自带的 Linux 脱壳组件无法加载（1.6.1 起的安装包已换好），伴侣会在安装或启动引擎时在后台自动换成可用版本（约 15 MB，先从阿里云 Maven 镜像下载，30 秒没有数据就换 Maven 中央仓库，并校验 SHA-256）。引擎不等它，没有壳的源照常可用；网络断断续续时会接着下，直到换好，原因写在容器日志里。停止引擎或伴侣时下载结束，下次启动引擎再继续，已下完的文件不重下。
 >
@@ -131,7 +131,7 @@ curl -fsSL https://mydouyin.pages.dev/mydouyin/install-companion.sh | sudo sh
 docker build \
 	--build-arg GOPROXY=https://goproxy.cn,direct \
 	--build-arg APT_MIRROR=mirrors.tuna.tsinghua.edu.cn \
-	-t mydouyin-companion:latest .
+	-t foxplay-companion:latest .
 ```
 
 也可以取消 `docker-compose.yml` 中注释的 `build:` 段（已预填 `GOPROXY` 与 `APT_MIRROR`）并执行 `docker compose up -d --build`。
@@ -144,23 +144,23 @@ Web 管理台（默认端口 `43221`）强制要求管理员口令鉴权，支�
 
 ```yaml
 environment:
-  MYDOUYIN_ADMIN_TOKEN: "替换为你自己的高强度随机口令"
+  FOXPLAY_ADMIN_TOKEN: "替换为你自己的高强度随机口令"
 ```
 
-2. 自动生成与读取：当 `MYDOUYIN_ADMIN_TOKEN` 为空时，服务首次启动会自动生成 32 位随机十六进制口令，以 `0600` 权限持久化保存在 `/data/admin-token`（二进制直装模式为 `/var/lib/mydouyin-companion/admin-token`），同时在启动日志中打印。可通过以下任一命令获取：
+2. 自动生成与读取：当 `FOXPLAY_ADMIN_TOKEN` 为空时，服务首次启动会自动生成 32 位随机十六进制口令，以 `0600` 权限持久化保存在 `/data/admin-token`（二进制直装模式为 `/var/lib/foxplay-companion/admin-token`），同时在启动日志中打印。可通过以下任一命令获取：
 
 ```bash
 # Docker：查看容器启动日志中的口令提示
-docker logs mydouyin-companion
+docker logs foxplay-companion
 
 # Docker：直接读取持久化目录中的口令文件
 cat ./data/admin-token
 # 使用命名卷时：
-docker exec mydouyin-companion cat /data/admin-token
+docker exec foxplay-companion cat /data/admin-token
 
 # 二进制 systemd 直装模式：
-sudo cat /var/lib/mydouyin-companion/admin-token
-journalctl -u mydouyin-companion -n 30 --no-pager
+sudo cat /var/lib/foxplay-companion/admin-token
+journalctl -u foxplay-companion -n 30 --no-pager
 ```
 
 获取口令后，在同一局域网用电脑或手机浏览器访问 `http://NAS_IP:43221`，输入口令即可登录管理台。
@@ -170,18 +170,18 @@ journalctl -u mydouyin-companion -n 30 --no-pager
 数据卷里的登录 Cookie、Token、WebDAV 密码和配对密钥默认是明文，只有 `0600` 权限。容器里没有系统钥匙串，要加密需自己提供一把密钥：
 
 ```bash
-openssl rand -hex 32 > mydouyin.key
-chown 10001:10001 mydouyin.key && chmod 400 mydouyin.key
+openssl rand -hex 32 > foxplay.key
+chown 10001:10001 foxplay.key && chmod 400 foxplay.key
 ```
 
 ```yaml
 environment:
-  MYDOUYIN_SECRET_KEY_FILE: /run/mydouyin.key
+  FOXPLAY_SECRET_KEY_FILE: /run/foxplay.key
 volumes:
-  - ./mydouyin.key:/run/mydouyin.key:ro
+  - ./foxplay.key:/run/foxplay.key:ro
 ```
 
-- 重启后，已有的明文文件在第一次读取时自动换成密文。也可以用 `MYDOUYIN_SECRET_KEY` 直接传入密钥。`mydouyin-web` 和 Linux 桌面版用同样的变量。
+- 重启后，已有的明文文件在第一次读取时自动换成密文。也可以用 `FOXPLAY_SECRET_KEY` 直接传入密钥。`foxplay-web` 和 Linux 桌面版用同样的变量。
 - 密钥不要放进数据目录，否则备份数据时会一起带走，等于没有加密。
 - 密钥丢了，登录信息就解不开，只能重新登录。密钥格式不对或文件读不到时，服务会直接报错退出。
 - 能登录这台 NAS 并读到密钥的人仍能解开数据。管理口令文件 `admin-token` 要供你查看，不加密。
@@ -192,9 +192,9 @@ volumes:
 
 | 端口与协议 | 环境变量 | 用途 | 暴露范围建议 |
 | :--- | :--- | :--- | :--- |
-| `43220/tcp` | `MYDOUYIN_COMPANION_PORT` | Android TV 伴侣配对、同步与引擎代理（X25519 密钥协商 + HMAC 签名 + AES-GCM 加密） | 局域网开放；异地电视连接时可单独在路由器做端口转发 |
+| `43220/tcp` | `FOXPLAY_COMPANION_PORT` | Android TV 伴侣配对、同步与引擎代理（X25519 密钥协商 + HMAC 签名 + AES-GCM 加密） | 局域网开放；异地电视连接时可单独在路由器做端口转发 |
 | `43219/udp` | 固定协议端口 | 局域网 UDP 广播与单播探测响应 | 仅限局域网，无需也不应转发至公网 |
-| `43221/tcp` | `MYDOUYIN_ADMIN_ADDR` | Web 管理界面、`/admin/api/*` 管理接口与 `/healthz` 健康检查 | 仅限受信任局域网或本机回环，严禁直接暴露到公网 WAN |
+| `43221/tcp` | `FOXPLAY_ADMIN_ADDR` | Web 管理界面、`/admin/api/*` 管理接口与 `/healthz` 健康检查 | 仅限受信任局域网或本机回环，严禁直接暴露到公网 WAN |
 
 安全加固准则：
 
@@ -207,7 +207,7 @@ volumes:
 1. 打开浏览器访问 `http://NAS_IP:43221` 并使用管理员口令登录。
 2. 在默认打开的 **伴侣配对** 标签页中，确认当前 6 位数字配对码（单次有效，有效期 5 分钟；若已过期点击 **生成新配对码**）。
 3. 根据你的网络模式，在 Android TV 端完成连接：
-   - 同网段自动发现（适用于 Linux `network_mode: host`、二进制直装或无网桥隔离环境）：打开 Android TV 端应用，进入 **设置 -> 客厅伴侣**，在自动发现列表中选择 `MyDouyin NAS`（或你设置的 `MYDOUYIN_SERVER_NAME`），输入 6 位配对码完成绑定。
+   - 同网段自动发现（适用于 Linux `network_mode: host`、二进制直装或无网桥隔离环境）：打开 Android TV 端应用，进入 **设置 -> 客厅伴侣**，在自动发现列表中选择 `FoxPlay NAS`（或你设置的 `FOXPLAY_SERVER_NAME`），输入 6 位配对码完成绑定。
    - 跨网段或 Docker 默认桥接模式（推荐通用方式）：打开 Android TV 端应用，进入 **设置 -> 客厅伴侣 -> 手动输入地址**，地址栏填写 `NAS_IP:43220`（将 `NAS_IP` 替换为 NAS 的实际局域网 IP 或异地域名/公网 IP，注意端口是 `43220` 而非 `43221`），再输入管理台上的 6 位配对码即可完成配对。
 4. 配对成功后，管理台 **伴侣配对** 页会显示已绑定电视设备名称与在线状态，后续在管理台导入的平台 Cookie、添加的 TVBox 订阅源与修改的代理/TTS 配置都会自动同步至电视端。
 
@@ -215,7 +215,7 @@ volumes:
 
 登录管理台，在「片源与扩展 → IPTV 直播订阅」选择列表，把完整链接粘贴到支持 M3U 的播放器。请用播放设备能访问的局域网地址打开管理台。订阅链接和频道链接各自带有访问签名，持有链接的人可以读取对应内容。每种列表使用独立签名。从旧的共用签名版本升级后，请重新复制所有订阅地址。签名密钥单独保存在数据目录的 `iptv-signing-key` 文件中。停止服务后删除此文件再启动可撤销所有旧链接。更换管理口令不会撤销链接。
 
-直连时频道链接沿用请求协议。若 HTTPS 由反向代理终止，请设置 `MYDOUYIN_IPTV_BASE_URL=https://tv.example.org`（仅 HTTPS 源，可含端口），并将 /iptv/ 转发到伴侣。不会信任客户端提供的转发头。
+直连时频道链接沿用请求协议。若 HTTPS 由反向代理终止，请设置 `FOXPLAY_IPTV_BASE_URL=https://tv.example.org`（仅 HTTPS 源，可含端口），并将 /iptv/ 转发到伴侣。不会信任客户端提供的转发头。
 
 - 全部直播包含自选频道、伴侣已同步的直播收藏、抖音、哔哩哔哩、虎牙和斗鱼的热门推荐。四个平台均可单独订阅。登录抖音或哔哩哔哩后还会加入对应账号正在直播的关注。虎牙和斗鱼暂不自动同步平台关注。
 - 自选与关注列表省去热门推荐。自选频道每行填写平台、房间号和可选名称，例如 `douyin 123456 主播名称`。支持 `douyin`、`bilibili`、`huya` 和 `douyu`。

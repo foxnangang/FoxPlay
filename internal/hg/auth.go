@@ -119,7 +119,7 @@ type deviceIdentity struct {
 	Device                              model.Device
 }
 
-// AccountService is the signed-in side of MyHongguo: the official QR login,
+// AccountService is the signed-in side of FoxHongguo: the official QR login,
 // the session store and the cloud account APIs. It shares nothing with the
 // anonymous catalog transport.
 type AccountService struct {

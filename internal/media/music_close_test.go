@@ -1,4 +1,4 @@
-//go:build (darwin && !ios) || (linux && !android && !mydouyin_web) || windows
+//go:build (darwin && !ios) || (linux && !android && !foxplay_web) || windows
 
 package media
 

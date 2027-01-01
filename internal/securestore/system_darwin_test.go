@@ -30,11 +30,11 @@ func TestKeychainKeyIsMadeOnce(t *testing.T) {
 		t.Skipf("no keychain here: OSStatus %d", s)
 	}
 	t.Cleanup(func() { remove(keychain) })
-	first, err := keychainKey(keychain, "mydouyin-test", "key")
+	first, err := keychainKey(keychain, "foxplay-test", "key")
 	if err != nil {
 		t.Fatal(err)
 	}
-	again, err := keychainKey(keychain, "mydouyin-test", "key")
+	again, err := keychainKey(keychain, "foxplay-test", "key")
 	if err != nil {
 		t.Fatal(err)
 	}

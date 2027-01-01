@@ -119,7 +119,7 @@ func TestXHSQRPollOnAnotherWorker(t *testing.T) {
 	}
 }
 
-// MyXHS mirrors the web's sidebar: 发现 (its channel row as a filter) and 视频,
+// FoxXHS mirrors the web's sidebar: 发现 (its channel row as a filter) and 视频,
 // then 我 once signed in, whose 笔记/收藏/点赞 page through the profile
 // APIs by cursor. Cards keep their cover's shape and the author's avatar.
 func TestXHSChannelsAndMyNotes(t *testing.T) {

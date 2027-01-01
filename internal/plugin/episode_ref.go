@@ -92,7 +92,7 @@ func hanNumber(n int) string {
 }
 
 var (
-	// Both what String writes and what MyEmby stored before it: E01 第 1 集, S01E01 · 事故.
+	// Both what String writes and what FoxEmby stored before it: E01 第 1 集, S01E01 · 事故.
 	reEpisodeTitle = regexp.MustCompile(`^(?:(?:S(\d{2,}))?E(\d{2,})|(?:(?:第(\d+)季|(特别篇)) )?第(\d+)集)(?:[ ·]+(.+))?$`)
 	// How far it was watched, which those titles ended with.
 	reEpisodeProgress = regexp.MustCompile(` · (?:已看|\d{1,3}%)$`)

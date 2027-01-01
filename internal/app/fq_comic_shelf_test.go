@@ -163,7 +163,7 @@ func TestFQComicShelfSubTabSyncHydrateAndOpen(t *testing.T) {
 		t.Fatalf("expected Hongguo watch progress on Fanqie comic card; texts=%q", tt.Texts())
 	}
 
-	// Clicking card title opens MyHongguo detail page.
+	// Clicking card title opens FoxHongguo detail page.
 	if err := tt.Click("回填漫剧"); err != nil {
 		t.Fatalf("click 回填漫剧: %v", err)
 	}
@@ -179,7 +179,7 @@ func TestFQComicShelfSubTabSyncHydrateAndOpen(t *testing.T) {
 		t.Fatalf("detail ContentType = %d, want %d", top.series.ContentType, hg.ContentTypeMotionComic)
 	}
 
-	// Switch back to MyFanqie and click 继续观看 -> opens MyHongguo player directly.
+	// Switch back to FoxFanqie and click 继续观看 -> opens FoxHongguo player directly.
 	a.switchMode(modeFanqie)
 	tt.Frame()
 	if err := tt.Click("继续观看"); err != nil {
@@ -194,7 +194,7 @@ func TestFQComicShelfSubTabSyncHydrateAndOpen(t *testing.T) {
 	}
 	a.hgStopPlayer()
 
-	// Switch back to MyFanqie and click 去红果看漫剧 -> jumps to Hongguo Discover 漫剧.
+	// Switch back to FoxFanqie and click 去红果看漫剧 -> jumps to Hongguo Discover 漫剧.
 	a.switchMode(modeFanqie)
 	tt.Frame()
 	if err := tt.Click("去红果看漫剧"); err != nil {

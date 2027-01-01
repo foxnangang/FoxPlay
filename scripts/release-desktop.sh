@@ -24,10 +24,10 @@
 #   -h, --help            Show this help
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 build_root="$repo/build.noindex"
-gh_repo=${GH_REPO:-margbug01/MyDouyin}
+gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 
 dry_run=0
 skip_build=0
@@ -142,10 +142,10 @@ merge_signed_windows() {
 
   if [[ ${SIGNPATH_ALLOW_UNSIGNED_TEST:-0} != 1 ]]; then
     python3 - \
-      "$win_dir/windows-amd64/MyDouyin.exe" \
-      "$win_dir/windows-arm64/MyDouyin.exe" \
-      "$win_dir/windows-amd64/mydouyin-setup-${version}-amd64.exe" \
-      "$win_dir/windows-arm64/mydouyin-setup-${version}-arm64.exe" <<'PY'
+      "$win_dir/windows-amd64/FoxPlay.exe" \
+      "$win_dir/windows-arm64/FoxPlay.exe" \
+      "$win_dir/windows-amd64/foxplay-setup-${version}-amd64.exe" \
+      "$win_dir/windows-arm64/foxplay-setup-${version}-arm64.exe" <<'PY'
 import struct, sys
 for path in sys.argv[1:]:
     with open(path, "rb") as f:
@@ -267,7 +267,7 @@ if [[ $use_signpath_windows -eq 1 ]]; then
       command -v gh >/dev/null 2>&1 || die "gh CLI is required to download signed Windows artifacts"
       printf '==> Waiting for windows-sign.yml run #%s (approve signing requests in SignPath if using release-signing)\n' "$windows_run_id"
       gh run watch "$windows_run_id" -R "$gh_repo" --exit-status
-      win_stage_tmp=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-win-signed.XXXXXX")
+      win_stage_tmp=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-win-signed.XXXXXX")
       gh run download "$windows_run_id" -R "$gh_repo" -n "windows-signed-v${version}" -D "$win_stage_tmp"
       win_dir=$win_stage_tmp
     fi

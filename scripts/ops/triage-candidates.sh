@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 Usage: scripts/ops/triage-candidates.sh [--precheck] [--repo <owner/repo>] [--limit <N>] [--input <json-file>] [--json]
 
-Deterministic 0-token preCheck and structured work queue builder for mydouyin-ops.
+Deterministic 0-token preCheck and structured work queue builder for foxplay-ops.
 
 Options:
   --precheck          Exit 2 with no stdout if 0 actionable candidates; exit 0 with summary if >=1

@@ -49,7 +49,7 @@ func TestIsRadioPluginExcludesComic(t *testing.T) {
 		id: "comic",
 		manifest: plugin.Manifest{
 			ID:           "comic",
-			Name:         "MyComic",
+			Name:         "FoxComic",
 			Label:        "漫画",
 			Group:        plugin.GroupReadListen,
 			Capabilities: []string{plugin.CapHome, plugin.CapCatalog, plugin.CapDetail, plugin.CapSearch, plugin.CapComic, plugin.CapComicSources},
@@ -66,7 +66,7 @@ func TestIsRadioPluginExcludesComic(t *testing.T) {
 		id: "radio",
 		manifest: plugin.Manifest{
 			ID:           "radio",
-			Name:         "MyRadio",
+			Name:         "FoxRadio",
 			Label:        "网络电台",
 			Group:        plugin.GroupReadListen,
 			Capabilities: []string{plugin.CapHome, plugin.CapCatalog, plugin.CapDetail, plugin.CapSearch},

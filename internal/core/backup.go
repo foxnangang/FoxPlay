@@ -13,7 +13,7 @@ import (
 )
 
 // Use the desktop v1 envelope, but never overwrite the desktop's more extensive WebDAV backup.
-const androidSettingsName = "mydouyin-android-settings.json"
+const androidSettingsName = "foxplay-android-settings.json"
 
 type settingsBackup struct {
 	Format     string         `json:"format"`
@@ -95,7 +95,7 @@ func (c *Core) settingsFile(r *http.Request) ([]byte, error) {
 		return nil, errBadRequest("未知主题")
 	}
 	return json.MarshalIndent(settingsBackup{
-		Format: "mydouyin-settings", Version: 1, ExportedAt: time.Now().UTC(),
+		Format: "foxplay-settings", Version: 1, ExportedAt: time.Now().UTC(),
 		Platform: runtime.GOOS + "/" + runtime.GOARCH, AppVersion: c.cfg.AppVersion,
 		Settings: portableSettings(s),
 	}, "", "  ")
@@ -104,7 +104,7 @@ func (c *Core) settingsFile(r *http.Request) ([]byte, error) {
 func (c *Core) restoreSettingsFile(data []byte) (Settings, error) {
 	var file settingsBackup
 	if len(data) > maxBody || !utf8.Valid(data) || json.Unmarshal(data, &file) != nil ||
-		file.Format != "mydouyin-settings" || file.Version != 1 || file.Settings == nil {
+		file.Format != "foxplay-settings" || file.Version != 1 || file.Settings == nil {
 		return Settings{}, errBadRequest("设置备份格式或版本不支持，未修改设置")
 	}
 	allowed := portableSettings(Settings{})

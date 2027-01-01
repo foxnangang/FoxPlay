@@ -42,7 +42,7 @@ func TestStartupVolumeMemory(t *testing.T) {
 	next.ml = next.newLiveGrid()
 	cells := next.ml.cells
 	if next.volume != 0.23 || cells[0].volume != 0.31 || cells[1].volume != 0 || cells[2].volume != 1 {
-		t.Fatalf("reloaded main %g, MyLive %g/%g/%g", next.volume, cells[0].volume, cells[1].volume, cells[2].volume)
+		t.Fatalf("reloaded main %g, FoxLive %g/%g/%g", next.volume, cells[0].volume, cells[1].volume, cells[2].volume)
 	}
 	if got := next.liveInitialVolume(-1); got != 0.16 {
 		t.Fatalf("reloaded detached window volume %g", got)

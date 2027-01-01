@@ -415,7 +415,7 @@
       "type": "object"
     }
   },
-  "$id": "https://raw.githubusercontent.com/margbug01/MyDouyin/main/sdk/manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/foxnangang/FoxPlay/main/sdk/manifest.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {

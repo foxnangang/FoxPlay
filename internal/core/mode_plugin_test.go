@@ -996,7 +996,7 @@ func TestPluginModeLiveRadioStreamSessionAndNonRangeRelay(t *testing.T) {
 	mraw := []byte(`{
 		"id": "radio",
 		"version": "99.0.0",
-		"name": "MyRadioTest",
+		"name": "FoxRadioTest",
 		"label": "测试电台",
 		"group": "read_listen",
 		"accentColor": "#0EA5E9",

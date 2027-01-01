@@ -7,7 +7,7 @@ import "slices"
 // While it is on, a.volume and a.muted are those of the tab shown. setVolume
 // writes them back to the tab, and showing another tab puts that one's in
 // their place, so every slider, wheel and key of the players sets the tab it
-// is in. MyLive's cells have had volumes of their own since #1276, so its
+// is in. FoxLive's cells have had volumes of their own since #1276, so its
 // tabs keep volumeScale, which multiplies those.
 
 // tabsOwnVolume reports whether each tab has its own volume now.

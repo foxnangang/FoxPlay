@@ -10,7 +10,7 @@ import (
 // #1192: the knob of a bar's switch (全部弹幕, 清屏, 连播…) sits on the
 // track's vertical middle, on and off, at whole and fractional scales, as
 // 界面大小 makes them (2.2 is 110% on a Retina display), wherever the bar
-// puts it: MyLive's top bar centers the 28-point chip in a 30-point row.
+// puts it: FoxLive's top bar centers the 28-point chip in a 30-point row.
 func TestToggleChipKnobCentered1192(t *testing.T) {
 	const bgR, bgG, bgB = 0x16, 0x18, 0x23
 	for _, top := range []float32{13, 13.25, 13.5} {

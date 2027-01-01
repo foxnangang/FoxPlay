@@ -114,7 +114,7 @@ func TestImportFilesTVBoxConcurrent(t *testing.T) {
 			t.Errorf("mixed import: state %+v, favorites %+v, history %+v", st, f, h)
 		}
 	}
-	// Pairing can start a sync while the user requests another and opens MyTV.
+	// Pairing can start a sync while the user requests another and opens FoxTV.
 	for range 10 {
 		start := make(chan struct{})
 		var wg sync.WaitGroup
@@ -232,7 +232,7 @@ func TestImportFilesTVBoxPendingProgress(t *testing.T) {
 	_, err = c.progress(req)
 	if c.profileMu.TryLock() {
 		c.profileMu.Unlock()
-		t.Error("an import could close MyTV with a progress report still pending")
+		t.Error("an import could close FoxTV with a progress report still pending")
 	}
 	tv.mu.Unlock()
 	if err != nil {

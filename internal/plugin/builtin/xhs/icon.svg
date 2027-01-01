@@ -4,7 +4,7 @@
       <rect x="64" y="64" width="896" height="896" rx="206" />
     </clipPath>
 
-    <!-- Cool porcelain silver-white backdrop matching MyYouTube, MyCCTV, MyBili & MyXimalaya -->
+    <!-- Cool porcelain silver-white backdrop matching FoxYouTube, FoxCCTV, FoxBili & FoxXimalaya -->
     <linearGradient id="bgGrad" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#D7E0EC" />
       <stop offset="44%" stop-color="#EEF2F8" />
@@ -16,7 +16,7 @@
       <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.55" />
     </linearGradient>
 
-    <!-- Elevated sculpted pure-white cushion matching MyCCTV & MyYouTube -->
+    <!-- Elevated sculpted pure-white cushion matching FoxCCTV & FoxYouTube -->
     <linearGradient id="cushionFill" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="76%" stop-color="#FCFDFE" />
@@ -43,7 +43,7 @@
   <g clip-path="url(#sqClip)">
     <rect x="64" y="64" width="896" height="896" fill="url(#bgGrad)" />
 
-    <!-- Elevated white rounded cushion matching MyCCTV & MyYouTube -->
+    <!-- Elevated white rounded cushion matching FoxCCTV & FoxYouTube -->
     <g filter="url(#cushionShadow)">
       <rect x="136" y="252" width="752" height="520" rx="148" fill="url(#cushionFill)" stroke="#FFFFFF" stroke-width="3" />
     </g>

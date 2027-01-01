@@ -17,18 +17,6 @@ func TestSettingsGitHubHome(t *testing.T) {
 	}
 }
 
-func TestSettingsSponsorOpensAfdian(t *testing.T) {
-	t.Parallel()
-	var opened string
-	a := withRoots(&app{pages: []*page{stub("推荐", 1)}, settingsOpen: true, settingsWasOpen: true, settingsPage: settingsAbout, openExternalURL: func(url string) error { opened = url; return nil }})
-	tt := newTester(a)
-	tt.Frame()
-	tvClickScrolled(t, a, tt, tl("爱发电"))
-	tt.Frame()
-	if opened != sponsorURL {
-		t.Fatalf("opened %q", opened)
-	}
-}
 
 func TestSettingsGitHubStarInHeaderOpensRepo(t *testing.T) {
 	t.Parallel()
@@ -45,14 +33,3 @@ func TestSettingsGitHubStarInHeaderOpensRepo(t *testing.T) {
 	}
 }
 
-func TestSettingsSearchFindsSponsor(t *testing.T) {
-	t.Parallel()
-	for _, q := range []string{"赞助", "sponsor"} {
-		a := withRoots(&app{pages: []*page{stub("推荐", 1)}, settingsOpen: true, settingsWasOpen: true, settingsQuery: q})
-		tt := newTester(a)
-		tt.Frame()
-		if !tt.HasText(tl("赞助开发")) {
-			t.Fatalf("search %q did not find the sponsor row: %q", q, tt.Texts())
-		}
-	}
-}

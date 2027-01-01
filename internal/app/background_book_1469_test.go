@@ -23,7 +23,7 @@ const (
 	bgBookCh2 = "7300000000000146902"
 )
 
-// readingAloud is MyFanqie reading bgBookCh1's first paragraph aloud, with
+// readingAloud is FoxFanqie reading bgBookCh1's first paragraph aloud, with
 // 喜马拉雅 there to switch to. end finishes the paragraph being read.
 func readingAloud(t *testing.T) (a *app, tt *ui.Tester, svc *fakeXMService, tracker *fakeXMAudioTracker, end func()) {
 	t.Helper()
@@ -82,15 +82,15 @@ func TestFanqieReadsOnBehindOtherModes(t *testing.T) {
 	a.switchMode(modeBili)
 	tt.Frame()
 	if !a.fq.tts.state.Playing || a.fq.tts.state.Paused {
-		t.Fatal("switching to MyBili stopped the audiobook")
+		t.Fatal("switching to FoxBili stopped the audiobook")
 	}
 	if !has(tt, "暂停听书") || !has(tt, "回到番茄：第一章") {
-		t.Fatalf("no sign of the audiobook in MyBili: %q", tt.Texts())
+		t.Fatalf("no sign of the audiobook in FoxBili: %q", tt.Texts())
 	}
 	saveShot(t, tt, "1469-bili")
 
 	end()
-	waitFQ(t, a, tt, func() bool { st := a.fq.tts.state; return st.Playing && st.ItemID == bgBookCh2 }, "chapter 2 read behind MyBili")
+	waitFQ(t, a, tt, func() bool { st := a.fq.tts.state; return st.Playing && st.ItemID == bgBookCh2 }, "chapter 2 read behind FoxBili")
 	end()
 	waitFQ(t, a, tt, func() bool { st := a.fq.tts.state; return st.Playing && st.ParaIdx == 1 }, "its second paragraph")
 	if saved, ok := a.fq.shelfLookup(fq.BuiltinSourceID, bgBookID); !ok || saved.LastItemID != bgBookCh2 || saved.ParagraphIndex != 1 {
@@ -105,7 +105,7 @@ func TestFanqieReadsOnBehindOtherModes(t *testing.T) {
 	}
 
 	playBili(a)
-	waitFQ(t, a, tt, func() bool { tt.Frame(); return a.fq.tts.state.Paused }, "pause as MyBili plays")
+	waitFQ(t, a, tt, func() bool { tt.Frame(); return a.fq.tts.state.Paused }, "pause as FoxBili plays")
 	if has(tt, "继续听书") {
 		t.Fatal("the audiobook offers to go on over a video that would pause it again")
 	}

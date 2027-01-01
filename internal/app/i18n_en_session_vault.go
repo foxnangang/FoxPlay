@@ -3,7 +3,7 @@ package app
 // enTextSessionVault: English strings for password-encrypted login session export/import (#1257).
 var enTextSessionVault = map[string]string{
 	"FoxPlay 加密登录会话":                    "FoxPlay Encrypted Login Sessions",
-	"FoxPlay-加密会话-%s.mydouyin-sessions": "FoxPlay-sessions-%s.mydouyin-sessions",
+	"FoxPlay-加密会话-%s.foxplay-sessions": "FoxPlay-sessions-%s.foxplay-sessions",
 	"人人影视":                                    "Renren TV",
 	"加密密码至少需要 %d 位字符":                         "Encryption password must be at least %d characters",
 	"请至少选择一个平台":                               "Please select at least one platform",

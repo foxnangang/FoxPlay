@@ -19,7 +19,7 @@ func TestCoreProxyRidesOutGatewayErrorsMidResponse(t *testing.T) {
 	for _, noHeadCache := range []bool{false, true} {
 		t.Run(fmt.Sprintf("noHeadCache=%v", noHeadCache), func(t *testing.T) {
 			if noHeadCache {
-				t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+				t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 			}
 			const from = 1 << 20
 			var bad atomic.Int32

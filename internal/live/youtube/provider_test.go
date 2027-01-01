@@ -279,12 +279,12 @@ func TestLiveManifestOrigins(t *testing.T) {
 // This test deliberately uses no profile or cookies. Neither transport errors
 // nor signed manifest/segment URLs may be printed in its failure output.
 func TestLiveSmoke(t *testing.T) {
-	if os.Getenv("MYDOUYIN_LIVE_SMOKE") != "1" {
-		t.Skip("set MYDOUYIN_LIVE_SMOKE=1 and MYDOUYIN_LIVE_PROXY to test anonymous YouTube playback")
+	if os.Getenv("FOXPLAY_LIVE_SMOKE") != "1" {
+		t.Skip("set FOXPLAY_LIVE_SMOKE=1 and FOXPLAY_LIVE_PROXY to test anonymous YouTube playback")
 	}
-	proxy := os.Getenv("MYDOUYIN_LIVE_PROXY")
+	proxy := os.Getenv("FOXPLAY_LIVE_PROXY")
 	if proxy == "" {
-		t.Fatal("MYDOUYIN_LIVE_PROXY is required")
+		t.Fatal("FOXPLAY_LIVE_PROXY is required")
 	}
 	for _, handle := range []string{"@LofiGirl", "@ChillhopMusic"} {
 		t.Run(handle, func(t *testing.T) {

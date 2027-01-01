@@ -223,7 +223,7 @@ func parseOpenWithPlugins(text string, reg *plugin.Registry) (openTarget, bool) 
 			}
 		}
 	}
-	// Any other link: a stream or page MyTV may play.
+	// Any other link: a stream or page FoxTV may play.
 	return openTarget{Source: ModeTVBox, URL: raw}, true
 }
 

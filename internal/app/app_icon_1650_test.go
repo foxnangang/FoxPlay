@@ -9,10 +9,10 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// shotTo keeps the tester's picture when MYDOUYIN_SHOTS names a folder.
+// shotTo keeps the tester's picture when FOXPLAY_SHOTS names a folder.
 func shotTo(t *testing.T, tt *ui.Tester, name string) {
 	t.Helper()
-	dir := os.Getenv("MYDOUYIN_SHOTS")
+	dir := os.Getenv("FOXPLAY_SHOTS")
 	if dir == "" {
 		return
 	}

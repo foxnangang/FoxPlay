@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Used as temporary windows.signCommand during GitHub Actions Stage 2 packaging:
-# replaces freshly compiled MyDouyin.exe with the SignPath-signed binary from
+# replaces freshly compiled FoxPlay.exe with the SignPath-signed binary from
 # Stage 1 before mygo builds the NSIS installer, .tar.gz update archive, and
 # .delta patches. Uninstall.exe and the outer setup installer are left untouched
 # here because the outer setup installer is signed in Stage 3 via SignPath.
@@ -10,7 +10,7 @@ target=${1:?usage: inject-signed-windows-exe.sh <file-path>}
 signed_dir=${SIGNPATH_SIGNED_EXE_DIR:?SIGNPATH_SIGNED_EXE_DIR must be set}
 
 base=$(basename "$target")
-if [[ $base != "MyDouyin.exe" ]]; then
+if [[ $base != "FoxPlay.exe" ]]; then
   exit 0
 fi
 
@@ -23,7 +23,7 @@ case "$target" in
     ;;
 esac
 
-signed_exe="$signed_dir/windows-$arch/MyDouyin.exe"
+signed_exe="$signed_dir/windows-$arch/FoxPlay.exe"
 if [[ ! -f $signed_exe ]]; then
   printf 'inject-signed-windows-exe: missing signed binary %s\n' "$signed_exe" >&2
   exit 1

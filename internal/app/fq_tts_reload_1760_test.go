@@ -12,7 +12,7 @@ import (
 	"douyin/internal/fq/tts"
 )
 
-// #1760: MyDouyin crashed as 番茄听书 went on to the next chapter. What the
+// #1760: FoxPlay crashed as 番茄听书 went on to the next chapter. What the
 // engine said of the chapter it had left, far down it, came while the next one
 // loaded and had no paragraphs yet.
 func TestFQTTSWhileChapterLoads1760(t *testing.T) {

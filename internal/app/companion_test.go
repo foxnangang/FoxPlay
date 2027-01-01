@@ -273,7 +273,7 @@ func TestCompanionServiceRebindsStablePortAcrossToggle(t *testing.T) {
 
 	dir := t.TempDir()
 	a := &app{settingsFile: filepath.Join(dir, "settings.json")}
-	t.Setenv("MYDOUYIN_COMPANION_PORT", strconv.Itoa(wantPort))
+	t.Setenv("FOXPLAY_COMPANION_PORT", strconv.Itoa(wantPort))
 	a.setCompanion(true, false)
 	if a.comp.srv == nil {
 		t.Fatalf("first start failed: %q", a.comp.err)
@@ -285,7 +285,7 @@ func TestCompanionServiceRebindsStablePortAcrossToggle(t *testing.T) {
 	a.setCompanion(false, false)
 
 	// Without env override, toggling back on must rebind the persisted port from companion.json.
-	t.Setenv("MYDOUYIN_COMPANION_PORT", "")
+	t.Setenv("FOXPLAY_COMPANION_PORT", "")
 	a.setCompanion(true, false)
 	defer a.setCompanion(false, false)
 	if a.comp.srv == nil {
@@ -473,7 +473,7 @@ func TestCompanionExportPluginAuthAndEmbyState(t *testing.T) {
 }
 
 // companionPort is a free port for one test's companion server. On the default
-// one, servers of tests run in turn or at once, and the MyDouyin running on
+// one, servers of tests run in turn or at once, and the FoxPlay running on
 // this machine, answer for each other. None is handed out below 32768.
 func companionPort(t *testing.T) int {
 	t.Helper()

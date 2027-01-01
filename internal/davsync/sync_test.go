@@ -43,7 +43,7 @@ func newCloud(t *testing.T) *cloud {
 		h.ServeHTTP(w, r)
 	}))
 	t.Cleanup(srv.Close)
-	c.client = davsync.Client{Config: davsync.Config{URL: srv.URL + "/dav/", Dir: "MyDouyin", User: "u", Password: "p"}}
+	c.client = davsync.Client{Config: davsync.Config{URL: srv.URL + "/dav/", Dir: "FoxPlay", User: "u", Password: "p"}}
 	return c
 }
 
@@ -231,7 +231,7 @@ func TestSyncKeepsTheLatestLogin(t *testing.T) {
 		t.Fatal("signing out did not last")
 	}
 
-	f, err := c.fs.OpenFile(t.Context(), "/MyDouyin/mydouyin-sync-accounts.json", os.O_RDONLY, 0)
+	f, err := c.fs.OpenFile(t.Context(), "/FoxPlay/foxplay-sync-accounts.json", os.O_RDONLY, 0)
 	if err != nil {
 		t.Fatal(err)
 	}

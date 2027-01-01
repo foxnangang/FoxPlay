@@ -48,10 +48,10 @@ type iptv struct {
 
 func newIPTV(dir string) (*iptv, error) {
 	v := &iptv{dir: filepath.Join(dir, "Douyin")}
-	if raw := os.Getenv("MYDOUYIN_IPTV_BASE_URL"); raw != "" {
+	if raw := os.Getenv("FOXPLAY_IPTV_BASE_URL"); raw != "" {
 		u, err := url.Parse(raw)
 		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || u.ForceQuery || (u.Path != "" && u.Path != "/") {
-			return nil, errors.New("invalid MYDOUYIN_IPTV_BASE_URL: expected HTTPS origin")
+			return nil, errors.New("invalid FOXPLAY_IPTV_BASE_URL: expected HTTPS origin")
 		}
 		v.base = "https://" + u.Host
 	}

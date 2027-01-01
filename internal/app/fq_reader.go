@@ -2948,7 +2948,7 @@ func (a *app) fqReaderFontBanner(c *ui.Context, f *fqApp, rd *fqReaderState, rp 
 }
 
 // fqLockedCopy is a locked chapter's heading and explanation; a reader
-// plugin's book (MyWXRead) gives its own reason.
+// plugin's book (FoxWXRead) gives its own reason.
 func (a *app) fqLockedCopy(rd *fqReaderState, ch *fq.ChapterContent) (title, body string, isPaid bool) {
 	isPaid = ch.LockReason == fq.LockReasonPaid || ch.PaidPublication || ch.PaidStory
 	title = "试读结束"

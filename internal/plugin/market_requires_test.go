@@ -42,7 +42,7 @@ func TestInstallChecksHostBeforeCompiling(t *testing.T) {
 	}
 	defer r.Close()
 	_, err = r.Install(Bundle{ID: "p", ManifestJSON: []byte(`{"id":"p","label":"示例","entry":"plugin.ts","requires":["kit.v99"]}`),
-		Files: map[string][]byte{"plugin.ts": []byte(`import { x } from "mydouyin:kit/nope"; export const homeFeed = x;`)}})
+		Files: map[string][]byte{"plugin.ts": []byte(`import { x } from "foxplay:kit/nope"; export const homeFeed = x;`)}})
 	if err == nil || !strings.Contains(err.Error(), "kit.v99") || strings.Contains(err.Error(), "resolve module") {
 		t.Fatalf("install: %v", err)
 	}

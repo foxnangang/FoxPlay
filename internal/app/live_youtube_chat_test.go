@@ -18,9 +18,9 @@ func (b *youtubeChatTestBackend) ConnectDanmaku(ctx context.Context, p livepkg.P
 	return b.connect(ctx, p, id, msg)
 }
 
-func TestMyLiveYouTubeChatReceivesReadOnlyAndCancels(t *testing.T) {
+func TestFoxLiveYouTubeChatReceivesReadOnlyAndCancels(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	l := a.ml
@@ -50,7 +50,7 @@ func TestMyLiveYouTubeChatReceivesReadOnlyAndCancels(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeChatTerminalAndStaleCallbacks(t *testing.T) {
+func TestFoxLiveYouTubeChatTerminalAndStaleCallbacks(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct {
 		name string
@@ -61,7 +61,7 @@ func TestMyLiveYouTubeChatTerminalAndStaleCallbacks(t *testing.T) {
 		{"transport", errors.New("https://signed.example/chat?secret=hidden"), "YouTube 聊天暂不可用"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			env := newMyLiveTestEnv(t)
+			env := newFoxLiveTestEnv(t)
 			a := env.a
 			a.switchMode(modeLive)
 			cell := a.ml.cells[0]
@@ -98,9 +98,9 @@ func TestMyLiveYouTubeChatTerminalAndStaleCallbacks(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeChatFollowsResolvedPlayback(t *testing.T) {
+func TestFoxLiveYouTubeChatFollowsResolvedPlayback(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	cell := a.ml.cells[0]

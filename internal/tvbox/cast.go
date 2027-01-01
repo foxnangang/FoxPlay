@@ -158,7 +158,7 @@ func mSearch(host, target string) []byte {
 		"MAN: \"ssdp:discover\"\r\n" +
 		"MX: 2\r\n" +
 		"ST: " + target + "\r\n" +
-		"USER-AGENT: MyTV/1.0 UPnP/1.1\r\n\r\n")
+		"USER-AGENT: FoxTV/1.0 UPnP/1.1\r\n\r\n")
 }
 
 // sweepMSearch sends each search target to every host in turn, a while apart:
@@ -327,7 +327,7 @@ func uniqueCastDevices(devices []CastDevice) []CastDevice {
 // SetAVTransportURI + Play.
 func CastPlay(ctx context.Context, dev CastDevice, mediaURL, title string) error {
 	if strings.TrimSpace(title) == "" {
-		title = "MyTV"
+		title = "FoxTV"
 	}
 	err := soapCall(ctx, dev, "SetAVTransportURI",
 		"<InstanceID>0</InstanceID>"+

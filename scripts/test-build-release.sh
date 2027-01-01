@@ -4,7 +4,7 @@ set -euo pipefail
 script_dir=$(cd "$(dirname "$0")" && pwd)
 build_script="$script_dir/build-release.sh"
 
-tmp=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-test-build-release.XXXXXX")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-test-build-release.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
 repo="$tmp/repo"
@@ -14,12 +14,12 @@ git -C "$repo" config user.name test
 git -C "$repo" config user.email test@example.com
 cat >"$repo/mygo.json" <<'EOF'
 {
-  "name": "MyDouyin",
-  "identifier": "dev.margbug.mydouyin",
+  "name": "FoxPlay",
+  "identifier": "com.foxnangang.foxplay",
   "version": "0.2.99",
   "out": "build.noindex",
   "updates": {
-    "github": "margbug01/MyDouyin"
+    "github": "foxnangang/FoxPlay"
   }
 }
 EOF
@@ -54,9 +54,9 @@ fi
 [[ ! -e resources/windows-amd64/ffmpeg.exe ]] || { echo "unexpected ffmpeg.exe in snapshot" >&2; exit 2; }
 [[ ! -e resources/windows-arm64/ffmpeg.exe ]] || { echo "unexpected arm64 ffmpeg.exe in snapshot" >&2; exit 2; }
 mkdir -p "$out/windows-amd64" "$out/windows-arm64" "$out/darwin-arm64"
-printf 'ok-amd64\n' >"$out/windows-amd64/MyDouyin.exe"
-printf 'ok-arm64\n' >"$out/windows-arm64/MyDouyin.exe"
-printf 'ok\n' >"$out/darwin-arm64/MyDouyin.app"
+printf 'ok-amd64\n' >"$out/windows-amd64/FoxPlay.exe"
+printf 'ok-arm64\n' >"$out/windows-arm64/FoxPlay.exe"
+printf 'ok\n' >"$out/darwin-arm64/FoxPlay.app"
 EOF
 chmod +x "$fake_bin/go"
 
@@ -70,14 +70,14 @@ touch -t 202611240200 "$repo/build.noindex/release-0.2.21"
 touch -t 202611240300 "$repo/build.noindex/release-0.2.22"
 
 # 1. --prune-only --keep 2 keeps 0.2.21 and 0.2.22, removes 0.2.20, strips leftover src/, leaves darwin-arm64.
-MYDOUYIN_REPO="$repo" "$build_script" --prune-only --keep 2
+FOXPLAY_REPO="$repo" "$build_script" --prune-only --keep 2
 [[ ! -d "$repo/build.noindex/release-0.2.20" ]] || { echo "0.2.20 should be pruned" >&2; exit 1; }
 [[ -d "$repo/build.noindex/release-0.2.21" && ! -d "$repo/build.noindex/release-0.2.21/src" ]] || { echo "0.2.21 kept without src" >&2; exit 1; }
 [[ -d "$repo/build.noindex/release-0.2.22" && ! -d "$repo/build.noindex/release-0.2.22/src" ]] || { echo "0.2.22 kept without src" >&2; exit 1; }
 [[ -d "$repo/build.noindex/darwin-arm64" ]] || { echo "darwin-arm64 must stay" >&2; exit 1; }
 
 # 2. Failed build cleans up its partial output dir and leaves existing releases intact.
-if PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_GO_FAIL=1 \
+if PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_GO_FAIL=1 \
     "$build_script" >/dev/null 2>&1; then
   echo "expected failed build to exit non-zero" >&2
   exit 1
@@ -87,7 +87,7 @@ count_after_fail=$(ls -d "$repo"/build.noindex/release-* | wc -l | tr -d ' ')
 
 # 3. Successful build creates new release, includes windows/arm64 by default, prunes down to default KEEP_RELEASES=1, leaves no src/.
 go_log="$tmp/go-platforms.log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_GO_LOG="$go_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_GO_LOG="$go_log" \
   "$build_script" >/dev/null
 grep -q "windows/arm64" "$go_log" || { echo "default platforms must include windows/arm64, got: $(cat "$go_log")" >&2; exit 1; }
 grep -q "windows/amd64" "$go_log" || { echo "default platforms must include windows/amd64, got: $(cat "$go_log")" >&2; exit 1; }
@@ -98,22 +98,22 @@ releases=("$repo"/build.noindex/release-*)
 [[ -d "$repo/build.noindex/darwin-arm64" ]] || { echo "darwin-arm64 must stay" >&2; exit 1; }
 
 # 4. --prune-only --keep 0 clears all release-* dirs.
-MYDOUYIN_REPO="$repo" "$build_script" --prune-only --keep 0
+FOXPLAY_REPO="$repo" "$build_script" --prune-only --keep 0
 shopt -s nullglob
 remaining=("$repo"/build.noindex/release-*)
 [[ ${#remaining[@]} == 0 ]] || { echo "expected 0 releases after --keep 0" >&2; exit 1; }
 
 # 5. --prune-only succeeds cleanly on an empty build.noindex (Bash 3.2 set -u safe).
-MYDOUYIN_REPO="$repo" "$build_script" --prune-only
+FOXPLAY_REPO="$repo" "$build_script" --prune-only
 
 publish_script="$script_dir/publish-release.sh"
 pub_rel="$tmp/release-0.2.99"
 mkdir -p "$pub_rel"
 for i in 1 2 3 4; do
-  printf 'archive-%d\n' "$i" >"$pub_rel/mydouyin-0.2.99-part${i}.tar.gz"
+  printf 'archive-%d\n' "$i" >"$pub_rel/foxplay-0.2.99-part${i}.tar.gz"
 done
 printf '{"version":"0.2.99"}\n' >"$pub_rel/update-darwin-arm64.json"
-printf 'deadbeef  mydouyin-0.2.99-part1.tar.gz\n' >"$pub_rel/SHA256SUMS"
+printf 'deadbeef  foxplay-0.2.99-part1.tar.gz\n' >"$pub_rel/SHA256SUMS"
 
 pub_log="$tmp/publish.log"
 cat >"$fake_bin/wrangler" <<'EOF'
@@ -136,7 +136,7 @@ EOF
 chmod +x "$fake_bin/wrangler" "$fake_bin/gh"
 
 : >"$pub_log"
-if PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$pub_log" MOCK_WRANGLER_FAIL=1 \
+if PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$pub_log" MOCK_WRANGLER_FAIL=1 \
     "$publish_script" --no-site --jobs 4 "$pub_rel" >/dev/null 2>&1; then
   echo "expected failed R2 upload to exit non-zero" >&2
   exit 1
@@ -147,7 +147,7 @@ if grep -q "no-cache" "$pub_log"; then
 fi
 
 : >"$pub_log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
   "$publish_script" --no-site --jobs 4 "$pub_rel" >/dev/null
 python3 - "$pub_log" <<'PY'
 import sys
@@ -159,23 +159,23 @@ assert len(imm) == 4 and len(mut) == 2 and len(gh) == 1, lines
 assert max(imm) <= min(mut), f"immutable {max(imm)} finished after mutable {min(mut)}"
 PY
 
-# 6. Dual Windows arches (windows-amd64 + windows-arm64) with distinct bare MyDouyin.exe
+# 6. Dual Windows arches (windows-amd64 + windows-arm64) with distinct bare FoxPlay.exe
 #    and identical install.ps1 publish cleanly without basename collision.
 win_rel="$tmp/release-win-dual-0.2.99"
 mkdir -p "$win_rel/windows-amd64" "$win_rel/windows-arm64"
-printf 'pe-amd64-bytes\n' >"$win_rel/windows-amd64/MyDouyin.exe"
-printf 'pe-arm64-bytes-different\n' >"$win_rel/windows-arm64/MyDouyin.exe"
+printf 'pe-amd64-bytes\n' >"$win_rel/windows-amd64/FoxPlay.exe"
+printf 'pe-arm64-bytes-different\n' >"$win_rel/windows-arm64/FoxPlay.exe"
 printf 'installer-ps1-v1\n' >"$win_rel/windows-amd64/install.ps1"
 printf 'installer-ps1-v1\n' >"$win_rel/windows-arm64/install.ps1"
-printf 'setup-amd64\n' >"$win_rel/windows-amd64/mydouyin-setup-0.2.99-amd64.exe"
-printf 'setup-arm64\n' >"$win_rel/windows-arm64/mydouyin-setup-0.2.99-arm64.exe"
-printf 'tar-amd64\n' >"$win_rel/windows-amd64/mydouyin-0.2.99-windows-amd64.tar.gz"
-printf 'tar-arm64\n' >"$win_rel/windows-arm64/mydouyin-0.2.99-windows-arm64.tar.gz"
+printf 'setup-amd64\n' >"$win_rel/windows-amd64/foxplay-setup-0.2.99-amd64.exe"
+printf 'setup-arm64\n' >"$win_rel/windows-arm64/foxplay-setup-0.2.99-arm64.exe"
+printf 'tar-amd64\n' >"$win_rel/windows-amd64/foxplay-0.2.99-windows-amd64.tar.gz"
+printf 'tar-arm64\n' >"$win_rel/windows-arm64/foxplay-0.2.99-windows-arm64.tar.gz"
 printf '{"version":"0.2.99"}\n' >"$win_rel/windows-amd64/update-windows-amd64.json"
 printf '{"version":"0.2.99"}\n' >"$win_rel/windows-arm64/update-windows-arm64.json"
 
 : >"$pub_log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
   "$publish_script" --no-site --jobs 4 "$win_rel" >/dev/null
 python3 - "$pub_log" <<'PY'
 import sys
@@ -187,26 +187,26 @@ gh = [l for l in lines if l.startswith("GH ")]
 imm_keys = {l.split()[4] for l in imm}
 mut_keys = {l.split()[4] for l in mut}
 assert imm_keys == {
-    "almago-releases/mydouyin/mydouyin-setup-0.2.99-amd64.exe",
-    "almago-releases/mydouyin/mydouyin-setup-0.2.99-arm64.exe",
-    "almago-releases/mydouyin/mydouyin-0.2.99-windows-amd64.tar.gz",
-    "almago-releases/mydouyin/mydouyin-0.2.99-windows-arm64.tar.gz",
+    "almago-releases/foxplay/foxplay-setup-0.2.99-amd64.exe",
+    "almago-releases/foxplay/foxplay-setup-0.2.99-arm64.exe",
+    "almago-releases/foxplay/foxplay-0.2.99-windows-amd64.tar.gz",
+    "almago-releases/foxplay/foxplay-0.2.99-windows-arm64.tar.gz",
 }, imm_keys
 assert len(mut) == 3, mut
 assert mut_keys == {
-    "almago-releases/mydouyin/install.ps1",
-    "almago-releases/mydouyin/update-windows-amd64.json",
-    "almago-releases/mydouyin/update-windows-arm64.json",
+    "almago-releases/foxplay/install.ps1",
+    "almago-releases/foxplay/update-windows-amd64.json",
+    "almago-releases/foxplay/update-windows-arm64.json",
 }, mut_keys
 assert len(gh) == 1, gh
 gh_line = gh[0]
-assert "windows-amd64/MyDouyin.exe" in gh_line, gh_line
-assert "windows-arm64/MyDouyin.exe" not in gh_line, gh_line
+assert "windows-amd64/FoxPlay.exe" in gh_line, gh_line
+assert "windows-arm64/FoxPlay.exe" not in gh_line, gh_line
 for want in (
-    "mydouyin-setup-0.2.99-amd64.exe",
-    "mydouyin-setup-0.2.99-arm64.exe",
-    "mydouyin-0.2.99-windows-amd64.tar.gz",
-    "mydouyin-0.2.99-windows-arm64.tar.gz",
+    "foxplay-setup-0.2.99-amd64.exe",
+    "foxplay-setup-0.2.99-arm64.exe",
+    "foxplay-0.2.99-windows-amd64.tar.gz",
+    "foxplay-0.2.99-windows-arm64.tar.gz",
     "update-windows-amd64.json",
     "update-windows-arm64.json",
     "install.ps1",
@@ -216,7 +216,7 @@ PY
 
 # 7. Differing shared install.ps1 across Windows arches must still fail loudly.
 printf 'installer-ps1-different\n' >"$win_rel/windows-arm64/install.ps1"
-if PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
+if PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
     "$publish_script" --no-site --jobs 4 "$win_rel" >/dev/null 2>&1; then
   echo "expected mismatched install.ps1 to fail" >&2
   exit 1
@@ -253,62 +253,62 @@ func main() {
 	var mu sync.Mutex
 	store := map[string][]byte{
 		"alma-go-0.12.190-darwin-arm64.tar.gz":                []byte("root-almago"),
-		"mydouyin/hg-playback.json":                           []byte("{}"),
-		"mydouyin/install.sh":                                 []byte("sh"),
-		"mydouyin/install.ps1":                                []byte("ps1"),
-		"mydouyin/install-companion.sh":                       []byte("comp-sh"),
-		"mydouyin/mydouyin-0.3.1-to-0.3.2-darwin-arm64.delta": []byte("old-delta"),
-		"mydouyin/mydouyin-0.3.2-darwin-arm64.tar.gz":         []byte("old-tar"),
-		"mydouyin/mydouyin-setup-0.3.2-amd64.exe":             []byte("old-setup"),
-		"mydouyin/mydouyin_0.3.2_amd64.deb":                   []byte("old-deb"),
-		"mydouyin/mydouyin-0.3.2-to-0.3.3-darwin-arm64.delta": []byte("cur-delta"),
-		"mydouyin/mydouyin-0.3.3-darwin-arm64.tar.gz":         []byte("cur-tar"),
-		"mydouyin/mydouyin-setup-0.3.3-amd64.exe":             []byte("cur-setup"),
-		"mydouyin/mydouyin_0.3.3_amd64.deb":                   []byte("cur-deb"),
-		"mydouyin/mydouyin-0.3.3-1.x86_64.rpm":                []byte("cur-rpm"),
-		"mydouyin/mydouyin-tv-0.3.2-universal.apk":            []byte("old-apk"),
-		"mydouyin/mydouyin-tv-api22-0.3.2-arm64-v8a.apk":      []byte("old-apk22"),
-		"mydouyin/mydouyin-ios-0.3.2-unsigned.ipa":            []byte("old-ipa"),
-		"mydouyin/mydouyin-tv-0.4.0-universal.apk":            []byte("cur-apk"),
-		"mydouyin/mydouyin-tv-api22-0.4.0-arm64-v8a.apk":      []byte("cur-apk22"),
-		"mydouyin/mydouyin-ios-0.4.0-unsigned.ipa":            []byte("cur-ipa"),
-		"mydouyin/update-darwin-arm64.json": []byte(`{
+		"foxplay/hg-playback.json":                           []byte("{}"),
+		"foxplay/install.sh":                                 []byte("sh"),
+		"foxplay/install.ps1":                                []byte("ps1"),
+		"foxplay/install-companion.sh":                       []byte("comp-sh"),
+		"foxplay/foxplay-0.3.1-to-0.3.2-darwin-arm64.delta": []byte("old-delta"),
+		"foxplay/foxplay-0.3.2-darwin-arm64.tar.gz":         []byte("old-tar"),
+		"foxplay/foxplay-setup-0.3.2-amd64.exe":             []byte("old-setup"),
+		"foxplay/foxplay_0.3.2_amd64.deb":                   []byte("old-deb"),
+		"foxplay/foxplay-0.3.2-to-0.3.3-darwin-arm64.delta": []byte("cur-delta"),
+		"foxplay/foxplay-0.3.3-darwin-arm64.tar.gz":         []byte("cur-tar"),
+		"foxplay/foxplay-setup-0.3.3-amd64.exe":             []byte("cur-setup"),
+		"foxplay/foxplay_0.3.3_amd64.deb":                   []byte("cur-deb"),
+		"foxplay/foxplay-0.3.3-1.x86_64.rpm":                []byte("cur-rpm"),
+		"foxplay/foxplay-tv-0.3.2-universal.apk":            []byte("old-apk"),
+		"foxplay/foxplay-tv-api22-0.3.2-arm64-v8a.apk":      []byte("old-apk22"),
+		"foxplay/foxplay-ios-0.3.2-unsigned.ipa":            []byte("old-ipa"),
+		"foxplay/foxplay-tv-0.4.0-universal.apk":            []byte("cur-apk"),
+		"foxplay/foxplay-tv-api22-0.4.0-arm64-v8a.apk":      []byte("cur-apk22"),
+		"foxplay/foxplay-ios-0.4.0-unsigned.ipa":            []byte("cur-ipa"),
+		"foxplay/update-darwin-arm64.json": []byte(`{
   "version": "0.3.3",
-  "url": "https://dl.example.invalid/mydouyin/mydouyin-0.3.3-darwin-arm64.tar.gz",
-  "deltas": [{"from": "0.3.2", "url": "https://dl.example.invalid/mydouyin/mydouyin-0.3.2-to-0.3.3-darwin-arm64.delta"}]
+  "url": "https://dl.example.invalid/foxplay/foxplay-0.3.3-darwin-arm64.tar.gz",
+  "deltas": [{"from": "0.3.2", "url": "https://dl.example.invalid/foxplay/foxplay-0.3.2-to-0.3.3-darwin-arm64.delta"}]
 }`),
-		"mydouyin/SHA256SUMS": []byte(strings.Join([]string{
+		"foxplay/SHA256SUMS": []byte(strings.Join([]string{
 			strings.Repeat("1", 64) + "  install.sh",
-			strings.Repeat("2", 64) + "  mydouyin-0.3.2-darwin-arm64.tar.gz",
-			strings.Repeat("3", 64) + "  mydouyin-0.3.3-darwin-arm64.tar.gz",
-			strings.Repeat("4", 64) + "  mydouyin-tv-0.3.2-universal.apk",
-			strings.Repeat("5", 64) + "  mydouyin-ios-0.3.2-unsigned.ipa",
-			strings.Repeat("6", 64) + "  mydouyin-tv-0.4.0-universal.apk",
-			strings.Repeat("7", 64) + "  mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-			strings.Repeat("8", 64) + "  mydouyin-ios-0.4.0-unsigned.ipa",
+			strings.Repeat("2", 64) + "  foxplay-0.3.2-darwin-arm64.tar.gz",
+			strings.Repeat("3", 64) + "  foxplay-0.3.3-darwin-arm64.tar.gz",
+			strings.Repeat("4", 64) + "  foxplay-tv-0.3.2-universal.apk",
+			strings.Repeat("5", 64) + "  foxplay-ios-0.3.2-unsigned.ipa",
+			strings.Repeat("6", 64) + "  foxplay-tv-0.4.0-universal.apk",
+			strings.Repeat("7", 64) + "  foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+			strings.Repeat("8", 64) + "  foxplay-ios-0.4.0-unsigned.ipa",
 		}, "\n") + "\n"),
-		"mydouyin/mydouyin-companion-0.3.2-linux-amd64.tar.gz": []byte("old-comp"),
-		"mydouyin/mydouyin-companion-0.3.3-linux-amd64.tar.gz": []byte("cur-comp"),
-		"mydouyin/companion-latest.json": []byte(`{
+		"foxplay/foxplay-companion-0.3.2-linux-amd64.tar.gz": []byte("old-comp"),
+		"foxplay/foxplay-companion-0.3.3-linux-amd64.tar.gz": []byte("cur-comp"),
+		"foxplay/companion-latest.json": []byte(`{
   "version": "0.3.3",
-  "packages": {"linux-amd64": {"url": "https://dl.example.invalid/mydouyin/mydouyin-companion-0.3.3-linux-amd64.tar.gz"}}
+  "packages": {"linux-amd64": {"url": "https://dl.example.invalid/foxplay/foxplay-companion-0.3.3-linux-amd64.tar.gz"}}
 }`),
-		"mydouyin/tvbox-engine-1.3.2-jvm.zip":       []byte("old-tvbox"),
-		"mydouyin/tvbox-engine-1.3.2-source.tar.gz": []byte("old-tvbox-src"),
-		"mydouyin/tvbox-engine-1.6.1-jvm.zip":       []byte("cur-tvbox"),
-		"mydouyin/tvbox-engine-1.6.1-source.tar.gz": []byte("cur-tvbox-src"),
-		"mydouyin/tvbox-engine.json": []byte(`{
+		"foxplay/tvbox-engine-1.3.2-jvm.zip":       []byte("old-tvbox"),
+		"foxplay/tvbox-engine-1.3.2-source.tar.gz": []byte("old-tvbox-src"),
+		"foxplay/tvbox-engine-1.6.1-jvm.zip":       []byte("cur-tvbox"),
+		"foxplay/tvbox-engine-1.6.1-source.tar.gz": []byte("cur-tvbox-src"),
+		"foxplay/tvbox-engine.json": []byte(`{
   "version": "1.6.1",
-  "packages": {"jvm": {"url": "https://dl.example.invalid/mydouyin/tvbox-engine-1.6.1-jvm.zip"}}
+  "packages": {"jvm": {"url": "https://dl.example.invalid/foxplay/tvbox-engine-1.6.1-jvm.zip"}}
 }`),
-		"mydouyin/plugins/dist/radio-0.1.0.mdp":    []byte("old-radio"),
-		"mydouyin/plugins/dist/radio-0.1.1.mdp":    []byte("cur-radio"),
-		"mydouyin/plugins/dist/dongpian-0.1.3.mdp": []byte("cur-dongpian"),
-		"mydouyin/plugins/plugins/radio/icon.png":  []byte("icon"),
-		"mydouyin/plugins/index.json": []byte(`{
+		"foxplay/plugins/dist/radio-0.1.0.mdp":    []byte("old-radio"),
+		"foxplay/plugins/dist/radio-0.1.1.mdp":    []byte("cur-radio"),
+		"foxplay/plugins/dist/dongpian-0.1.3.mdp": []byte("cur-dongpian"),
+		"foxplay/plugins/plugins/radio/icon.png":  []byte("icon"),
+		"foxplay/plugins/index.json": []byte(`{
   "plugins": [
-    {"id": "dongpian", "version": "0.1.3", "downloadUrl": "https://dl.example.invalid/mydouyin/plugins/dist/dongpian-0.1.3.mdp"},
-    {"id": "radio", "version": "0.1.1", "downloadUrl": "https://dl.example.invalid/mydouyin/plugins/dist/radio-0.1.1.mdp"}
+    {"id": "dongpian", "version": "0.1.3", "downloadUrl": "https://dl.example.invalid/foxplay/plugins/dist/dongpian-0.1.3.mdp"},
+    {"id": "radio", "version": "0.1.1", "downloadUrl": "https://dl.example.invalid/foxplay/plugins/dist/radio-0.1.1.mdp"}
   ]
 }`),
 	}
@@ -369,7 +369,7 @@ func main() {
 	defer srv.Close()
 
 	cfgPath := filepath.Join(workDir, "prune-mygo.json")
-	cfg := fmt.Sprintf(`{"name":"MyDouyin","version":"0.3.3","updates":{"url":"https://dl.example.invalid/mydouyin","deltas":1,"s3":{"bucket":"almago-releases","prefix":"mydouyin","endpoint":%q}}}`, srv.URL)
+	cfg := fmt.Sprintf(`{"name":"FoxPlay","version":"0.3.3","updates":{"url":"https://dl.example.invalid/foxplay","deltas":1,"s3":{"bucket":"almago-releases","prefix":"foxplay","endpoint":%q}}}`, srv.URL)
 	if err := os.WriteFile(cfgPath, []byte(cfg), 0o644); err != nil {
 		panic(err)
 	}
@@ -408,13 +408,13 @@ func main() {
 	}
 
 	// (a) -scope desktop deletes old desktop 0.3.2 while preserving mobile 0.4.0 APKs,
-	//     mydouyin-ios-0.4.0-unsigned.ipa, and ALL mobile lines in SHA256SUMS.
+	//     foxplay-ios-0.4.0-unsigned.ipa, and ALL mobile lines in SHA256SUMS.
 	run("-scope", "desktop", "-version", "0.3.3")
 	for _, gone := range []string{
-		"mydouyin/mydouyin-0.3.1-to-0.3.2-darwin-arm64.delta",
-		"mydouyin/mydouyin-0.3.2-darwin-arm64.tar.gz",
-		"mydouyin/mydouyin-setup-0.3.2-amd64.exe",
-		"mydouyin/mydouyin_0.3.2_amd64.deb",
+		"foxplay/foxplay-0.3.1-to-0.3.2-darwin-arm64.delta",
+		"foxplay/foxplay-0.3.2-darwin-arm64.tar.gz",
+		"foxplay/foxplay-setup-0.3.2-amd64.exe",
+		"foxplay/foxplay_0.3.2_amd64.deb",
 	} {
 		if _, ok := store[gone]; ok {
 			fmt.Fprintf(os.Stderr, "[desktop] expected %s to be deleted\n", gone)
@@ -422,36 +422,36 @@ func main() {
 		}
 	}
 	for _, kept := range []string{
-		"mydouyin/mydouyin-0.3.2-to-0.3.3-darwin-arm64.delta",
-		"mydouyin/mydouyin-0.3.3-darwin-arm64.tar.gz",
-		"mydouyin/mydouyin-setup-0.3.3-amd64.exe",
-		"mydouyin/mydouyin_0.3.3_amd64.deb",
-		"mydouyin/mydouyin-0.3.3-1.x86_64.rpm",
-		"mydouyin/mydouyin-tv-0.3.2-universal.apk",
-		"mydouyin/mydouyin-tv-api22-0.3.2-arm64-v8a.apk",
-		"mydouyin/mydouyin-ios-0.3.2-unsigned.ipa",
-		"mydouyin/mydouyin-tv-0.4.0-universal.apk",
-		"mydouyin/mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-		"mydouyin/mydouyin-ios-0.4.0-unsigned.ipa",
+		"foxplay/foxplay-0.3.2-to-0.3.3-darwin-arm64.delta",
+		"foxplay/foxplay-0.3.3-darwin-arm64.tar.gz",
+		"foxplay/foxplay-setup-0.3.3-amd64.exe",
+		"foxplay/foxplay_0.3.3_amd64.deb",
+		"foxplay/foxplay-0.3.3-1.x86_64.rpm",
+		"foxplay/foxplay-tv-0.3.2-universal.apk",
+		"foxplay/foxplay-tv-api22-0.3.2-arm64-v8a.apk",
+		"foxplay/foxplay-ios-0.3.2-unsigned.ipa",
+		"foxplay/foxplay-tv-0.4.0-universal.apk",
+		"foxplay/foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+		"foxplay/foxplay-ios-0.4.0-unsigned.ipa",
 	} {
 		if _, ok := store[kept]; !ok {
 			fmt.Fprintf(os.Stderr, "[desktop] protected key deleted: %s\n", kept)
 			os.Exit(1)
 		}
 	}
-	sumsAfterDesktop := string(store["mydouyin/SHA256SUMS"])
+	sumsAfterDesktop := string(store["foxplay/SHA256SUMS"])
 	if strings.Contains(sumsAfterDesktop, "0.3.2-darwin-arm64.tar.gz") {
 		fmt.Fprintf(os.Stderr, "[desktop] stale desktop line remained in SHA256SUMS:\n%s\n", sumsAfterDesktop)
 		os.Exit(1)
 	}
 	for _, wantLine := range []string{
 		"install.sh",
-		"mydouyin-0.3.3-darwin-arm64.tar.gz",
-		"mydouyin-tv-0.3.2-universal.apk",
-		"mydouyin-ios-0.3.2-unsigned.ipa",
-		"mydouyin-tv-0.4.0-universal.apk",
-		"mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-		"mydouyin-ios-0.4.0-unsigned.ipa",
+		"foxplay-0.3.3-darwin-arm64.tar.gz",
+		"foxplay-tv-0.3.2-universal.apk",
+		"foxplay-ios-0.3.2-unsigned.ipa",
+		"foxplay-tv-0.4.0-universal.apk",
+		"foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+		"foxplay-ios-0.4.0-unsigned.ipa",
 	} {
 		if !strings.Contains(sumsAfterDesktop, wantLine) {
 			fmt.Fprintf(os.Stderr, "[desktop] SHA256SUMS lost %s:\n%s\n", wantLine, sumsAfterDesktop)
@@ -461,7 +461,7 @@ func main() {
 
 	// Backward-compatible -scope release alias also preserves mobile.
 	run("-scope", "release", "-version", "0.3.3")
-	if _, ok := store["mydouyin/mydouyin-ios-0.4.0-unsigned.ipa"]; !ok {
+	if _, ok := store["foxplay/foxplay-ios-0.4.0-unsigned.ipa"]; !ok {
 		fmt.Fprintf(os.Stderr, "[release alias] deleted mobile IPA\n")
 		os.Exit(1)
 	}
@@ -470,24 +470,24 @@ func main() {
 	//     then run -scope mobile: deletes ONLY old mobile 0.3.2 APKs/IPA + their SHA256SUMS
 	//     lines, while preserving ALL desktop archives and desktop SHA256SUMS lines.
 	mu.Lock()
-	store["mydouyin/mobile-latest.json"] = []byte(`{
+	store["foxplay/mobile-latest.json"] = []byte(`{
   "version": "0.4.0",
   "notes": "Mobile 0.4.0",
   "assets": {
-    "mydouyin-tv-0.4.0-universal.apk": {"sha256": "` + strings.Repeat("6", 64) + `"},
-    "mydouyin-tv-api22-0.4.0-arm64-v8a.apk": {"sha256": "` + strings.Repeat("7", 64) + `"},
-    "mydouyin-ios-0.4.0-unsigned.ipa": {"sha256": "` + strings.Repeat("8", 64) + `"}
+    "foxplay-tv-0.4.0-universal.apk": {"sha256": "` + strings.Repeat("6", 64) + `"},
+    "foxplay-tv-api22-0.4.0-arm64-v8a.apk": {"sha256": "` + strings.Repeat("7", 64) + `"},
+    "foxplay-ios-0.4.0-unsigned.ipa": {"sha256": "` + strings.Repeat("8", 64) + `"}
   }
 }`)
-	store["mydouyin/mydouyin-0.3.1-darwin-arm64.tar.gz"] = []byte("decoy-old-desktop")
-	store["mydouyin/SHA256SUMS"] = append(store["mydouyin/SHA256SUMS"], []byte(strings.Repeat("9", 64)+"  mydouyin-0.3.1-darwin-arm64.tar.gz\n")...)
+	store["foxplay/foxplay-0.3.1-darwin-arm64.tar.gz"] = []byte("decoy-old-desktop")
+	store["foxplay/SHA256SUMS"] = append(store["foxplay/SHA256SUMS"], []byte(strings.Repeat("9", 64)+"  foxplay-0.3.1-darwin-arm64.tar.gz\n")...)
 	mu.Unlock()
 
 	run("-scope", "mobile", "-version", "0.4.0")
 	for _, gone := range []string{
-		"mydouyin/mydouyin-tv-0.3.2-universal.apk",
-		"mydouyin/mydouyin-tv-api22-0.3.2-arm64-v8a.apk",
-		"mydouyin/mydouyin-ios-0.3.2-unsigned.ipa",
+		"foxplay/foxplay-tv-0.3.2-universal.apk",
+		"foxplay/foxplay-tv-api22-0.3.2-arm64-v8a.apk",
+		"foxplay/foxplay-ios-0.3.2-unsigned.ipa",
 	} {
 		if _, ok := store[gone]; ok {
 			fmt.Fprintf(os.Stderr, "[mobile] expected %s to be deleted\n", gone)
@@ -495,22 +495,22 @@ func main() {
 		}
 	}
 	for _, kept := range []string{
-		"mydouyin/mydouyin-tv-0.4.0-universal.apk",
-		"mydouyin/mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-		"mydouyin/mydouyin-ios-0.4.0-unsigned.ipa",
-		"mydouyin/mydouyin-0.3.3-darwin-arm64.tar.gz",
-		"mydouyin/mydouyin-setup-0.3.3-amd64.exe",
-		"mydouyin/mydouyin-0.3.1-darwin-arm64.tar.gz",
+		"foxplay/foxplay-tv-0.4.0-universal.apk",
+		"foxplay/foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+		"foxplay/foxplay-ios-0.4.0-unsigned.ipa",
+		"foxplay/foxplay-0.3.3-darwin-arm64.tar.gz",
+		"foxplay/foxplay-setup-0.3.3-amd64.exe",
+		"foxplay/foxplay-0.3.1-darwin-arm64.tar.gz",
 	} {
 		if _, ok := store[kept]; !ok {
 			fmt.Fprintf(os.Stderr, "[mobile] protected key deleted: %s\n", kept)
 			os.Exit(1)
 		}
 	}
-	sumsAfterMobile := string(store["mydouyin/SHA256SUMS"])
+	sumsAfterMobile := string(store["foxplay/SHA256SUMS"])
 	for _, stale := range []string{
-		"mydouyin-tv-0.3.2-universal.apk",
-		"mydouyin-ios-0.3.2-unsigned.ipa",
+		"foxplay-tv-0.3.2-universal.apk",
+		"foxplay-ios-0.3.2-unsigned.ipa",
 	} {
 		if strings.Contains(sumsAfterMobile, stale) {
 			fmt.Fprintf(os.Stderr, "[mobile] stale mobile line %s remained in SHA256SUMS:\n%s\n", stale, sumsAfterMobile)
@@ -519,11 +519,11 @@ func main() {
 	}
 	for _, wantLine := range []string{
 		"install.sh",
-		"mydouyin-0.3.3-darwin-arm64.tar.gz",
-		"mydouyin-0.3.1-darwin-arm64.tar.gz",
-		"mydouyin-tv-0.4.0-universal.apk",
-		"mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-		"mydouyin-ios-0.4.0-unsigned.ipa",
+		"foxplay-0.3.3-darwin-arm64.tar.gz",
+		"foxplay-0.3.1-darwin-arm64.tar.gz",
+		"foxplay-tv-0.4.0-universal.apk",
+		"foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+		"foxplay-ios-0.4.0-unsigned.ipa",
 	} {
 		if !strings.Contains(sumsAfterMobile, wantLine) {
 			fmt.Fprintf(os.Stderr, "[mobile] SHA256SUMS lost %s:\n%s\n", wantLine, sumsAfterMobile)
@@ -534,11 +534,11 @@ func main() {
 	// Full -scope all prunes decoy old desktop, companion, tvbox, and plugins while keeping current desktop + mobile.
 	run("-scope", "all")
 	for _, gone := range []string{
-		"mydouyin/mydouyin-0.3.1-darwin-arm64.tar.gz",
-		"mydouyin/mydouyin-companion-0.3.2-linux-amd64.tar.gz",
-		"mydouyin/tvbox-engine-1.3.2-jvm.zip",
-		"mydouyin/tvbox-engine-1.3.2-source.tar.gz",
-		"mydouyin/plugins/dist/radio-0.1.0.mdp",
+		"foxplay/foxplay-0.3.1-darwin-arm64.tar.gz",
+		"foxplay/foxplay-companion-0.3.2-linux-amd64.tar.gz",
+		"foxplay/tvbox-engine-1.3.2-jvm.zip",
+		"foxplay/tvbox-engine-1.3.2-source.tar.gz",
+		"foxplay/plugins/dist/radio-0.1.0.mdp",
 	} {
 		if _, ok := store[gone]; ok {
 			fmt.Fprintf(os.Stderr, "[all] expected %s to be deleted\n", gone)
@@ -547,21 +547,21 @@ func main() {
 	}
 	for _, kept := range []string{
 		"alma-go-0.12.190-darwin-arm64.tar.gz",
-		"mydouyin/hg-playback.json",
-		"mydouyin/mydouyin-0.3.2-to-0.3.3-darwin-arm64.delta",
-		"mydouyin/mydouyin-0.3.3-darwin-arm64.tar.gz",
-		"mydouyin/mydouyin-setup-0.3.3-amd64.exe",
-		"mydouyin/mydouyin_0.3.3_amd64.deb",
-		"mydouyin/mydouyin-0.3.3-1.x86_64.rpm",
-		"mydouyin/mydouyin-tv-0.4.0-universal.apk",
-		"mydouyin/mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-		"mydouyin/mydouyin-ios-0.4.0-unsigned.ipa",
-		"mydouyin/mydouyin-companion-0.3.3-linux-amd64.tar.gz",
-		"mydouyin/tvbox-engine-1.6.1-jvm.zip",
-		"mydouyin/tvbox-engine-1.6.1-source.tar.gz",
-		"mydouyin/plugins/dist/radio-0.1.1.mdp",
-		"mydouyin/plugins/dist/dongpian-0.1.3.mdp",
-		"mydouyin/plugins/plugins/radio/icon.png",
+		"foxplay/hg-playback.json",
+		"foxplay/foxplay-0.3.2-to-0.3.3-darwin-arm64.delta",
+		"foxplay/foxplay-0.3.3-darwin-arm64.tar.gz",
+		"foxplay/foxplay-setup-0.3.3-amd64.exe",
+		"foxplay/foxplay_0.3.3_amd64.deb",
+		"foxplay/foxplay-0.3.3-1.x86_64.rpm",
+		"foxplay/foxplay-tv-0.4.0-universal.apk",
+		"foxplay/foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+		"foxplay/foxplay-ios-0.4.0-unsigned.ipa",
+		"foxplay/foxplay-companion-0.3.3-linux-amd64.tar.gz",
+		"foxplay/tvbox-engine-1.6.1-jvm.zip",
+		"foxplay/tvbox-engine-1.6.1-source.tar.gz",
+		"foxplay/plugins/dist/radio-0.1.1.mdp",
+		"foxplay/plugins/dist/dongpian-0.1.3.mdp",
+		"foxplay/plugins/plugins/radio/icon.png",
 	} {
 		if _, ok := store[kept]; !ok {
 			fmt.Fprintf(os.Stderr, "[all] protected key deleted: %s (have=%v)\n", kept, slices.Sorted(maps.Keys(store)))
@@ -579,23 +579,23 @@ merge_dir="$tmp/merge-test"
 mkdir -p "$merge_dir"
 cat >"$merge_dir/existing" <<'EOF'
 1111111111111111111111111111111111111111111111111111111111111111  install.sh
-2222222222222222222222222222222222222222222222222222222222222222  mydouyin-0.3.18-darwin-arm64.tar.gz
-3333333333333333333333333333333333333333333333333333333333333333  mydouyin-setup-0.3.18-amd64.exe
-4444444444444444444444444444444444444444444444444444444444444444  mydouyin_0.3.18_amd64.deb
-5555555555555555555555555555555555555555555555555555555555555555  mydouyin-tv-0.4.0-arm64-v8a.apk
-6666666666666666666666666666666666666666666666666666666666666666  mydouyin-tv-api22-0.4.0-universal.apk
-7777777777777777777777777777777777777777777777777777777777777777  mydouyin-ios-0.4.0-unsigned.ipa
-8888888888888888888888888888888888888888888888888888888888888888  mydouyin-companion-0.3.18-linux-amd64.tar.gz
+2222222222222222222222222222222222222222222222222222222222222222  foxplay-0.3.18-darwin-arm64.tar.gz
+3333333333333333333333333333333333333333333333333333333333333333  foxplay-setup-0.3.18-amd64.exe
+4444444444444444444444444444444444444444444444444444444444444444  foxplay_0.3.18_amd64.deb
+5555555555555555555555555555555555555555555555555555555555555555  foxplay-tv-0.4.0-arm64-v8a.apk
+6666666666666666666666666666666666666666666666666666666666666666  foxplay-tv-api22-0.4.0-universal.apk
+7777777777777777777777777777777777777777777777777777777777777777  foxplay-ios-0.4.0-unsigned.ipa
+8888888888888888888888888888888888888888888888888888888888888888  foxplay-companion-0.3.18-linux-amd64.tar.gz
 EOF
 cat >"$merge_dir/new-desktop" <<'EOF'
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  mydouyin-0.3.19-darwin-arm64.tar.gz
-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  mydouyin-setup-0.3.19-amd64.exe
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  foxplay-0.3.19-darwin-arm64.tar.gz
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  foxplay-setup-0.3.19-amd64.exe
 EOF
 python3 "$merge_script" --track desktop --existing "$merge_dir/existing" --new "$merge_dir/new-desktop" --out "$merge_dir/after-desktop"
 
 cat >"$merge_dir/new-mobile" <<'EOF'
-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc  mydouyin-tv-0.4.1-arm64-v8a.apk
-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd  mydouyin-ios-0.4.1-unsigned.ipa
+cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc  foxplay-tv-0.4.1-arm64-v8a.apk
+dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd  foxplay-ios-0.4.1-unsigned.ipa
 EOF
 python3 "$merge_script" --track mobile --existing "$merge_dir/after-desktop" --new "$merge_dir/new-mobile" --out "$merge_dir/after-mobile"
 
@@ -611,22 +611,22 @@ def parse(path):
 d = parse(sys.argv[1])
 assert set(d) == {
     "install.sh",
-    "mydouyin-0.3.19-darwin-arm64.tar.gz",
-    "mydouyin-setup-0.3.19-amd64.exe",
-    "mydouyin-tv-0.4.0-arm64-v8a.apk",
-    "mydouyin-tv-api22-0.4.0-universal.apk",
-    "mydouyin-ios-0.4.0-unsigned.ipa",
-    "mydouyin-companion-0.3.18-linux-amd64.tar.gz",
+    "foxplay-0.3.19-darwin-arm64.tar.gz",
+    "foxplay-setup-0.3.19-amd64.exe",
+    "foxplay-tv-0.4.0-arm64-v8a.apk",
+    "foxplay-tv-api22-0.4.0-universal.apk",
+    "foxplay-ios-0.4.0-unsigned.ipa",
+    "foxplay-companion-0.3.18-linux-amd64.tar.gz",
 }, d
 
 m = parse(sys.argv[2])
 assert set(m) == {
     "install.sh",
-    "mydouyin-0.3.19-darwin-arm64.tar.gz",
-    "mydouyin-setup-0.3.19-amd64.exe",
-    "mydouyin-tv-0.4.1-arm64-v8a.apk",
-    "mydouyin-ios-0.4.1-unsigned.ipa",
-    "mydouyin-companion-0.3.18-linux-amd64.tar.gz",
+    "foxplay-0.3.19-darwin-arm64.tar.gz",
+    "foxplay-setup-0.3.19-amd64.exe",
+    "foxplay-tv-0.4.1-arm64-v8a.apk",
+    "foxplay-ios-0.4.1-unsigned.ipa",
+    "foxplay-companion-0.3.18-linux-amd64.tar.gz",
 }, m
 PY
 
@@ -634,17 +634,17 @@ PY
 #     preserves those mobile lines in the uploaded R2 SHA256SUMS.
 desk_pub_rel="$tmp/release-desktop-merge-0.2.99"
 mkdir -p "$desk_pub_rel"
-printf 'desk-archive\n' >"$desk_pub_rel/mydouyin-0.2.99-darwin-arm64.tar.gz"
+printf 'desk-archive\n' >"$desk_pub_rel/foxplay-0.2.99-darwin-arm64.tar.gz"
 printf '{"version":"0.2.99"}\n' >"$desk_pub_rel/update-darwin-arm64.json"
-printf 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  mydouyin-0.2.99-darwin-arm64.tar.gz\n' >"$desk_pub_rel/SHA256SUMS"
+printf 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  foxplay-0.2.99-darwin-arm64.tar.gz\n' >"$desk_pub_rel/SHA256SUMS"
 
 existing_r2_sums="$tmp/existing-r2-sha256sums"
 cat >"$existing_r2_sums" <<'EOF'
 1111111111111111111111111111111111111111111111111111111111111111  install.sh
-2222222222222222222222222222222222222222222222222222222222222222  mydouyin-0.2.98-darwin-arm64.tar.gz
-5555555555555555555555555555555555555555555555555555555555555555  mydouyin-tv-0.4.0-arm64-v8a.apk
-6666666666666666666666666666666666666666666666666666666666666666  mydouyin-tv-api22-0.4.0-universal.apk
-7777777777777777777777777777777777777777777777777777777777777777  mydouyin-ios-0.4.0-unsigned.ipa
+2222222222222222222222222222222222222222222222222222222222222222  foxplay-0.2.98-darwin-arm64.tar.gz
+5555555555555555555555555555555555555555555555555555555555555555  foxplay-tv-0.4.0-arm64-v8a.apk
+6666666666666666666666666666666666666666666666666666666666666666  foxplay-tv-api22-0.4.0-universal.apk
+7777777777777777777777777777777777777777777777777777777777777777  foxplay-ios-0.4.0-unsigned.ipa
 EOF
 
 capture_dir="$tmp/r2-capture"
@@ -677,7 +677,7 @@ EOF
 chmod +x "$fake_bin/wrangler"
 
 : >"$pub_log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$pub_log" \
   MOCK_CAPTURE_DIR="$capture_dir" EXISTING_SHA256SUMS_FILE="$existing_r2_sums" \
   "$publish_script" --r2-only --no-site --no-prune --jobs 4 "$desk_pub_rel" >/dev/null
 
@@ -686,14 +686,14 @@ import sys
 
 uploaded = open(sys.argv[1], encoding="utf-8").read()
 local = open(sys.argv[2], encoding="utf-8").read()
-assert "mydouyin-0.2.99-darwin-arm64.tar.gz" in uploaded, uploaded
-assert "mydouyin-0.2.98-darwin-arm64.tar.gz" not in uploaded, uploaded
+assert "foxplay-0.2.99-darwin-arm64.tar.gz" in uploaded, uploaded
+assert "foxplay-0.2.98-darwin-arm64.tar.gz" not in uploaded, uploaded
 assert "install.sh" in uploaded, uploaded
-assert "mydouyin-tv-0.4.0-arm64-v8a.apk" in uploaded, uploaded
-assert "mydouyin-tv-api22-0.4.0-universal.apk" in uploaded, uploaded
-assert "mydouyin-ios-0.4.0-unsigned.ipa" in uploaded, uploaded
+assert "foxplay-tv-0.4.0-arm64-v8a.apk" in uploaded, uploaded
+assert "foxplay-tv-api22-0.4.0-universal.apk" in uploaded, uploaded
+assert "foxplay-ios-0.4.0-unsigned.ipa" in uploaded, uploaded
 # Local release dir SHA256SUMS must remain untouched for GitHub release.
-assert "mydouyin-tv-0.4.0-arm64-v8a.apk" not in local, local
+assert "foxplay-tv-0.4.0-arm64-v8a.apk" not in local, local
 PY
 
 # 11. release-mobile.sh with mocked build-android-tv.sh, build-ios-ipa.sh, wrangler, gh
@@ -703,7 +703,7 @@ mob_repo="$tmp/mobile-repo"
 mkdir -p "$mob_repo/scripts"
 cat >"$mob_repo/mygo.json" <<'EOF'
 {
-  "name": "MyDouyin",
+  "name": "FoxPlay",
   "version": "0.3.19",
   "updates": {}
 }
@@ -737,8 +737,8 @@ while [[ $# -gt 0 ]]; do
   esac
   shift
 done
-pfx="mydouyin-tv"
-[[ $api22 -eq 1 ]] && pfx="mydouyin-tv-api22"
+pfx="foxplay-tv"
+[[ $api22 -eq 1 ]] && pfx="foxplay-tv-api22"
 mkdir -p "$rel_dir/android-tv"
 for abi in arm64-v8a armeabi-v7a universal; do
   printf 'mock-%s-%s-%s\n' "$pfx" "$ver" "$abi" >"$rel_dir/android-tv/${pfx}-${ver}-${abi}.apk"
@@ -759,11 +759,11 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 mkdir -p "$rel_dir/ios"
-python3 - "$ver" "$rel_dir/ios/mydouyin-ios-${ver}-unsigned.ipa" <<'PY'
+python3 - "$ver" "$rel_dir/ios/foxplay-ios-${ver}-unsigned.ipa" <<'PY'
 import plistlib, sys, zipfile
 with zipfile.ZipFile(sys.argv[2], "w") as z:
-    z.writestr("Payload/MyDouyin.app/Info.plist", plistlib.dumps({
-        "CFBundleIdentifier": "dev.margbug.mydouyin.ios", "CFBundleShortVersionString": sys.argv[1],
+    z.writestr("Payload/FoxPlay.app/Info.plist", plistlib.dumps({
+        "CFBundleIdentifier": "com.foxnangang.foxplay.ios", "CFBundleShortVersionString": sys.argv[1],
         "CFBundleVersion": "7", "MinimumOSVersion": "16.0", "NSCameraUsageDescription": "scan",
     }, fmt=plistlib.FMT_BINARY))
 PY
@@ -789,8 +789,8 @@ chmod +x "$mob_gh_bin/gh"
 mob_existing_sums="$tmp/mob-existing-sums"
 cat >"$mob_existing_sums" <<'EOF'
 1111111111111111111111111111111111111111111111111111111111111111  install.sh
-2222222222222222222222222222222222222222222222222222222222222222  mydouyin-0.3.19-darwin-arm64.tar.gz
-3333333333333333333333333333333333333333333333333333333333333333  mydouyin-tv-0.3.19-universal.apk
+2222222222222222222222222222222222222222222222222222222222222222  foxplay-0.3.19-darwin-arm64.tar.gz
+3333333333333333333333333333333333333333333333333333333333333333  foxplay-tv-0.3.19-universal.apk
 EOF
 
 mob_capture="$tmp/mob-r2-capture"
@@ -799,7 +799,7 @@ mob_log="$tmp/mob-pub.log"
 mkdir -p "$mob_capture"
 : >"$mob_log"
 
-PATH="$mob_gh_bin:$fake_bin:$PATH" MYDOUYIN_REPO="$mob_repo" \
+PATH="$mob_gh_bin:$fake_bin:$PATH" FOXPLAY_REPO="$mob_repo" \
   MOCK_PUB_LOG="$mob_log" MOCK_CAPTURE_DIR="$mob_capture" \
   EXISTING_SHA256SUMS_FILE="$mob_existing_sums" \
   "$script_dir/release-mobile.sh" --out "$mob_out" --no-prune --jobs 4 >/dev/null
@@ -820,13 +820,13 @@ assert manifest["version"] == "0.4.0", manifest
 assert manifest["notes"] == "- Decoupled mobile release track\n- Added unsigned iOS IPA build", manifest["notes"]
 
 want_assets = {
-    "mydouyin-tv-0.4.0-arm64-v8a.apk",
-    "mydouyin-tv-0.4.0-armeabi-v7a.apk",
-    "mydouyin-tv-0.4.0-universal.apk",
-    "mydouyin-tv-api22-0.4.0-arm64-v8a.apk",
-    "mydouyin-tv-api22-0.4.0-armeabi-v7a.apk",
-    "mydouyin-tv-api22-0.4.0-universal.apk",
-    "mydouyin-ios-0.4.0-unsigned.ipa",
+    "foxplay-tv-0.4.0-arm64-v8a.apk",
+    "foxplay-tv-0.4.0-armeabi-v7a.apk",
+    "foxplay-tv-0.4.0-universal.apk",
+    "foxplay-tv-api22-0.4.0-arm64-v8a.apk",
+    "foxplay-tv-api22-0.4.0-armeabi-v7a.apk",
+    "foxplay-tv-api22-0.4.0-universal.apk",
+    "foxplay-ios-0.4.0-unsigned.ipa",
 }
 assert set(manifest["assets"].keys()) == want_assets, manifest["assets"]
 for name, info in manifest["assets"].items():
@@ -835,16 +835,16 @@ for name, info in manifest["assets"].items():
     assert info["sha256"] == digest, (name, info, digest)
 
 source = json.loads((mob_out / "sidestore-source.json").read_text(encoding="utf-8"))
-assert source["identifier"] == "dev.margbug.mydouyin.source", source
-assert source["sourceURL"] == "https://mydouyin.pages.dev/mydouyin/sidestore-source.json", source
+assert source["identifier"] == "com.foxnangang.foxplay.source", source
+assert source["sourceURL"] == "https://foxnangang.github.io/FoxPlay/sidestore-source.json", source
 assert len(source["apps"]) == 1, source
 app = source["apps"][0]
-assert app["bundleIdentifier"] == "dev.margbug.mydouyin.ios", app
+assert app["bundleIdentifier"] == "com.foxnangang.foxplay.ios", app
 assert len(app["versions"]) == 1, app
 version = app["versions"][0]
-ipa = mob_out / "ios" / "mydouyin-ios-0.4.0-unsigned.ipa"
+ipa = mob_out / "ios" / "foxplay-ios-0.4.0-unsigned.ipa"
 assert version["version"] == "0.4.0", version
-assert version["downloadURL"] == "https://mydouyin.pages.dev/mydouyin/mydouyin-ios-0.4.0-unsigned.ipa", version
+assert version["downloadURL"] == "https://foxnangang.github.io/FoxPlay/foxplay-ios-0.4.0-unsigned.ipa", version
 assert version["size"] == ipa.stat().st_size, version
 # Read from the IPA: the stores refuse one that differs from its source.
 assert (version["buildVersion"], version["minOSVersion"]) == ("7", "16.0"), version
@@ -860,16 +860,16 @@ assert max(imm_ts) <= min(mut_ts), f"immutable {max(imm_ts)} finished after muta
 
 mut_keys = {l.split()[4] for l in mut}
 assert mut_keys == {
-    "almago-releases/mydouyin/mobile-latest.json",
-    "almago-releases/mydouyin/SHA256SUMS",
-    "almago-releases/mydouyin/sidestore-source.json",
+    "almago-releases/foxplay/mobile-latest.json",
+    "almago-releases/foxplay/SHA256SUMS",
+    "almago-releases/foxplay/sidestore-source.json",
 }, mut_keys
 
 # Uploaded R2 SHA256SUMS must preserve desktop 0.3.19 + install.sh and drop old mobile 0.3.19.
 r2_sums = (capture / "SHA256SUMS").read_text(encoding="utf-8")
-assert "mydouyin-0.3.19-darwin-arm64.tar.gz" in r2_sums, r2_sums
+assert "foxplay-0.3.19-darwin-arm64.tar.gz" in r2_sums, r2_sums
 assert "install.sh" in r2_sums, r2_sums
-assert "mydouyin-tv-0.3.19-universal.apk" not in r2_sums, r2_sums
+assert "foxplay-tv-0.3.19-universal.apk" not in r2_sums, r2_sums
 for name in want_assets:
     assert name in r2_sums, (name, r2_sums)
 
@@ -896,7 +896,7 @@ PY
 ios_only_out="$tmp/mobile-ios-only"
 ios_only_log="$tmp/mobile-ios-only.log"
 : >"$ios_only_log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$mob_repo" MOCK_PUB_LOG="$ios_only_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$mob_repo" MOCK_PUB_LOG="$ios_only_log" \
   EXISTING_MOBILE_MANIFEST_FILE="$mob_out/mobile-latest.json" \
   EXISTING_SHA256SUMS_FILE="$mob_existing_sums" \
   BUILD_ANDROID_TV_SCRIPT="$mob_repo/scripts/build-android-tv.sh" \
@@ -908,11 +908,11 @@ import json, pathlib, sys
 m = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 sums = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
 assert m["version"] == "0.4.1", m
-assert "mydouyin-ios-0.4.1-unsigned.ipa" in m["assets"], m["assets"]
-assert "mydouyin-tv-0.4.0-arm64-v8a.apk" in m["assets"], m["assets"]
-assert "mydouyin-tv-api22-0.4.0-universal.apk" in m["assets"], m["assets"]
-assert "mydouyin-ios-0.4.0-unsigned.ipa" not in m["assets"], m["assets"]
-assert "mydouyin-tv-0.4.0-arm64-v8a.apk" in sums and "mydouyin-ios-0.4.1-unsigned.ipa" in sums, sums
+assert "foxplay-ios-0.4.1-unsigned.ipa" in m["assets"], m["assets"]
+assert "foxplay-tv-0.4.0-arm64-v8a.apk" in m["assets"], m["assets"]
+assert "foxplay-tv-api22-0.4.0-universal.apk" in m["assets"], m["assets"]
+assert "foxplay-ios-0.4.0-unsigned.ipa" not in m["assets"], m["assets"]
+assert "foxplay-tv-0.4.0-arm64-v8a.apk" in sums and "foxplay-ios-0.4.1-unsigned.ipa" in sums, sums
 source = json.loads((pathlib.Path(sys.argv[1]).parent / "sidestore-source.json").read_text(encoding="utf-8"))
 assert source["apps"][0]["versions"][0]["version"] == "0.4.1", source
 PY
@@ -921,7 +921,7 @@ PY
 android_only_out="$tmp/mobile-android-only"
 mkdir -p "$android_only_out"
 printf '{"stale":true}\n' >"$android_only_out/sidestore-source.json"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$mob_repo" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$mob_repo" \
   EXISTING_MOBILE_MANIFEST_FILE="$mob_out/mobile-latest.json" \
   EXISTING_SHA256SUMS_FILE="$mob_existing_sums" \
   BUILD_ANDROID_TV_SCRIPT="$mob_repo/scripts/build-android-tv.sh" \
@@ -932,69 +932,69 @@ PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$mob_repo" \
 python3 - "$android_only_out/mobile-latest.json" <<'PY'
 import json, pathlib, sys
 m = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-assert "mydouyin-ios-0.4.0-unsigned.ipa" in m["assets"], m["assets"]
-assert "mydouyin-tv-0.4.2-universal.apk" in m["assets"], m["assets"]
+assert "foxplay-ios-0.4.0-unsigned.ipa" in m["assets"], m["assets"]
+assert "foxplay-tv-0.4.2-universal.apk" in m["assets"], m["assets"]
 PY
 
-# 13. inject-signed-windows-exe.sh replaces MyDouyin.exe by arch and skips non-app files.
+# 13. inject-signed-windows-exe.sh replaces FoxPlay.exe by arch and skips non-app files.
 sig_test="$tmp/signpath-inject"
 mkdir -p "$sig_test/signed/windows-amd64" "$sig_test/signed/windows-arm64" \
          "$sig_test/stage/.staging-windows-amd64-1" "$sig_test/stage/.staging-windows-arm64-2"
-printf 'signed-amd64' >"$sig_test/signed/windows-amd64/MyDouyin.exe"
-printf 'signed-arm64' >"$sig_test/signed/windows-arm64/MyDouyin.exe"
-printf 'unsigned-amd64' >"$sig_test/stage/.staging-windows-amd64-1/MyDouyin.exe"
-printf 'unsigned-arm64' >"$sig_test/stage/.staging-windows-arm64-2/MyDouyin.exe"
-printf 'setup-bin' >"$sig_test/stage/.staging-windows-amd64-1/mydouyin-setup-0.2.99-amd64.exe"
+printf 'signed-amd64' >"$sig_test/signed/windows-amd64/FoxPlay.exe"
+printf 'signed-arm64' >"$sig_test/signed/windows-arm64/FoxPlay.exe"
+printf 'unsigned-amd64' >"$sig_test/stage/.staging-windows-amd64-1/FoxPlay.exe"
+printf 'unsigned-arm64' >"$sig_test/stage/.staging-windows-arm64-2/FoxPlay.exe"
+printf 'setup-bin' >"$sig_test/stage/.staging-windows-amd64-1/foxplay-setup-0.2.99-amd64.exe"
 SIGNPATH_SIGNED_EXE_DIR="$sig_test/signed" SIGNPATH_ALLOW_UNSIGNED_TEST=1 \
-  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-amd64-1/MyDouyin.exe" >/dev/null
+  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-amd64-1/FoxPlay.exe" >/dev/null
 SIGNPATH_SIGNED_EXE_DIR="$sig_test/signed" SIGNPATH_ALLOW_UNSIGNED_TEST=1 \
-  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-arm64-2/MyDouyin.exe" >/dev/null
+  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-arm64-2/FoxPlay.exe" >/dev/null
 SIGNPATH_SIGNED_EXE_DIR="$sig_test/signed" SIGNPATH_ALLOW_UNSIGNED_TEST=1 \
-  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-amd64-1/mydouyin-setup-0.2.99-amd64.exe" >/dev/null
-[[ $(cat "$sig_test/stage/.staging-windows-amd64-1/MyDouyin.exe") == "signed-amd64" ]] || { echo "amd64 exe not replaced" >&2; exit 1; }
-[[ $(cat "$sig_test/stage/.staging-windows-arm64-2/MyDouyin.exe") == "signed-arm64" ]] || { echo "arm64 exe not replaced" >&2; exit 1; }
-[[ $(cat "$sig_test/stage/.staging-windows-amd64-1/mydouyin-setup-0.2.99-amd64.exe") == "setup-bin" ]] || { echo "setup exe should not be modified" >&2; exit 1; }
+  "$script_dir/inject-signed-windows-exe.sh" "$sig_test/stage/.staging-windows-amd64-1/foxplay-setup-0.2.99-amd64.exe" >/dev/null
+[[ $(cat "$sig_test/stage/.staging-windows-amd64-1/FoxPlay.exe") == "signed-amd64" ]] || { echo "amd64 exe not replaced" >&2; exit 1; }
+[[ $(cat "$sig_test/stage/.staging-windows-arm64-2/FoxPlay.exe") == "signed-arm64" ]] || { echo "arm64 exe not replaced" >&2; exit 1; }
+[[ $(cat "$sig_test/stage/.staging-windows-amd64-1/foxplay-setup-0.2.99-amd64.exe") == "setup-bin" ]] || { echo "setup exe should not be modified" >&2; exit 1; }
 
 # 14. release-desktop.sh --windows-run-id merges signed Windows artifacts and SHA256SUMS.
 desk_sp_rel="$tmp/release-signpath-0.2.99"
 desk_sp_win="$tmp/win-signed-0.2.99"
 mkdir -p "$desk_sp_rel/darwin-arm64" "$desk_sp_win/windows-amd64" "$desk_sp_win/windows-arm64"
-printf 'darwin-archive\n' >"$desk_sp_rel/darwin-arm64/mydouyin-0.2.99-darwin-arm64.tar.gz"
+printf 'darwin-archive\n' >"$desk_sp_rel/darwin-arm64/foxplay-0.2.99-darwin-arm64.tar.gz"
 printf '{"version":"0.2.99"}\n' >"$desk_sp_rel/darwin-arm64/update-darwin-arm64.json"
 printf 'deadbeef\n' >"$desk_sp_rel/SOURCE_COMMIT"
-printf 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  mydouyin-0.2.99-darwin-arm64.tar.gz\n' >"$desk_sp_rel/SHA256SUMS"
-printf '9999999999999999999999999999999999999999999999999999999999999999  mydouyin-setup-0.2.99-amd64.exe\n' >>"$desk_sp_rel/SHA256SUMS"
+printf 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  foxplay-0.2.99-darwin-arm64.tar.gz\n' >"$desk_sp_rel/SHA256SUMS"
+printf '9999999999999999999999999999999999999999999999999999999999999999  foxplay-setup-0.2.99-amd64.exe\n' >>"$desk_sp_rel/SHA256SUMS"
 
 printf 'deadbeef\n' >"$desk_sp_win/SOURCE_COMMIT"
-printf 'win-amd64-signed\n' >"$desk_sp_win/windows-amd64/MyDouyin.exe"
-printf 'win-arm64-signed\n' >"$desk_sp_win/windows-arm64/MyDouyin.exe"
-printf 'setup-amd64-signed\n' >"$desk_sp_win/windows-amd64/mydouyin-setup-0.2.99-amd64.exe"
-printf 'setup-arm64-signed\n' >"$desk_sp_win/windows-arm64/mydouyin-setup-0.2.99-arm64.exe"
+printf 'win-amd64-signed\n' >"$desk_sp_win/windows-amd64/FoxPlay.exe"
+printf 'win-arm64-signed\n' >"$desk_sp_win/windows-arm64/FoxPlay.exe"
+printf 'setup-amd64-signed\n' >"$desk_sp_win/windows-amd64/foxplay-setup-0.2.99-amd64.exe"
+printf 'setup-arm64-signed\n' >"$desk_sp_win/windows-arm64/foxplay-setup-0.2.99-arm64.exe"
 printf 'install-ps1\n' >"$desk_sp_win/windows-amd64/install.ps1"
 printf 'install-ps1\n' >"$desk_sp_win/windows-arm64/install.ps1"
 printf '{"version":"0.2.99"}\n' >"$desk_sp_win/windows-amd64/update-windows-amd64.json"
 printf '{"version":"0.2.99"}\n' >"$desk_sp_win/windows-arm64/update-windows-arm64.json"
 cat >"$desk_sp_win/SHA256SUMS" <<'EOF'
 1111111111111111111111111111111111111111111111111111111111111111  install.ps1
-2222222222222222222222222222222222222222222222222222222222222222  mydouyin-setup-0.2.99-amd64.exe
-3333333333333333333333333333333333333333333333333333333333333333  mydouyin-setup-0.2.99-arm64.exe
+2222222222222222222222222222222222222222222222222222222222222222  foxplay-setup-0.2.99-amd64.exe
+3333333333333333333333333333333333333333333333333333333333333333  foxplay-setup-0.2.99-arm64.exe
 EOF
 
 desk_sp_log="$tmp/desk-sp.log"
 : >"$desk_sp_log"
-PATH="$fake_bin:$PATH" MYDOUYIN_REPO="$repo" MOCK_PUB_LOG="$desk_sp_log" \
+PATH="$fake_bin:$PATH" FOXPLAY_REPO="$repo" MOCK_PUB_LOG="$desk_sp_log" \
   EXISTING_SHA256SUMS_FILE="" \
   SIGNPATH_WINDOWS_ARTIFACT_DIR="$desk_sp_win" \
   SIGNPATH_ALLOW_UNSIGNED_TEST=1 \
   "$script_dir/release-desktop.sh" --release-dir "$desk_sp_rel" --windows-run-id 12345 --r2-only --no-site --no-prune >/dev/null
 
-python3 - "$desk_sp_rel/SHA256SUMS" "$desk_sp_rel/windows-amd64/MyDouyin.exe" "$desk_sp_rel/windows-arm64/MyDouyin.exe" <<'PY'
+python3 - "$desk_sp_rel/SHA256SUMS" "$desk_sp_rel/windows-amd64/FoxPlay.exe" "$desk_sp_rel/windows-arm64/FoxPlay.exe" <<'PY'
 import pathlib, sys
 sums = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 assert "9999999999999999999999999999999999999999999999999999999999999999" not in sums, sums
-assert "2222222222222222222222222222222222222222222222222222222222222222  mydouyin-setup-0.2.99-amd64.exe" in sums, sums
-assert "3333333333333333333333333333333333333333333333333333333333333333  mydouyin-setup-0.2.99-arm64.exe" in sums, sums
-assert "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  mydouyin-0.2.99-darwin-arm64.tar.gz" in sums, sums
+assert "2222222222222222222222222222222222222222222222222222222222222222  foxplay-setup-0.2.99-amd64.exe" in sums, sums
+assert "3333333333333333333333333333333333333333333333333333333333333333  foxplay-setup-0.2.99-arm64.exe" in sums, sums
+assert "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  foxplay-0.2.99-darwin-arm64.tar.gz" in sums, sums
 assert pathlib.Path(sys.argv[2]).read_text(encoding="utf-8").strip() == "win-amd64-signed"
 assert pathlib.Path(sys.argv[3]).read_text(encoding="utf-8").strip() == "win-arm64-signed"
 PY

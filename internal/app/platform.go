@@ -21,8 +21,8 @@ type platformSnapshot struct {
 	mineTab  string
 }
 
-// isTikTok tells whether TikTok's state is the live one: only in MyTikTok.
-// Elsewhere Douyin's is, which MyHongguo leaves untouched under it.
+// isTikTok tells whether TikTok's state is the live one: only in FoxTikTok.
+// Elsewhere Douyin's is, which FoxHongguo leaves untouched under it.
 func (a *app) isTikTok() bool {
 	return a.mode == modeTikTok
 }
@@ -98,7 +98,7 @@ func regionDefaultLang(region string) string {
 }
 
 // applyProxySetting sets the shared overseas proxy for TikTok, YouTube and
-// MyLive's overseas platforms; "" auto-detects the system proxy
+// FoxLive's overseas platforms; "" auto-detects the system proxy
 // (internal/netproxy).
 func (a *app) applyProxySetting(raw string) error {
 	trimmed := strings.TrimSpace(raw)
@@ -629,8 +629,8 @@ func (a *app) bindTikTok() {
 
 // swapVideoState trades the short-video surface's state (pages, account, and
 // where writes go) between Douyin's and TikTok's, as switchMode enters or
-// leaves MyTikTok, whose media it has released already. Leaving MyTikTok for
-// MyHongguo brings Douyin's back too, so that Douyin's answers arriving there
+// leaves FoxTikTok, whose media it has released already. Leaving FoxTikTok for
+// FoxHongguo brings Douyin's back too, so that Douyin's answers arriving there
 // land in the live state, as isTikTok tells them.
 func (a *app) swapVideoState(toTikTok bool) {
 	snap := &platformSnapshot{

@@ -1,12 +1,12 @@
-# YouTube (MyYouTube) and Renren Video (MyRenren) guide
+# YouTube (FoxYouTube) and Renren Video (FoxRenren) guide
 
 [Back to README](../../README.en.md) · [简体中文](../youtube-renren.md)
 
-MyYouTube belongs to the Video Community group (`Cmd+3` / `Ctrl+3`, paired with MyBili). MyRenren belongs to the Series & Movies group (`Cmd+4` / `Ctrl+4`, paired with MyTV).
+FoxYouTube belongs to the Video Community group (`Cmd+3` / `Ctrl+3`, paired with FoxBili). FoxRenren belongs to the Series & Movies group (`Cmd+4` / `Ctrl+4`, paired with FoxTV).
 
 ---
 
-## MyYouTube mode
+## FoxYouTube mode
 
 The floating left rail provides five entries: **Home, Explore, Subscriptions, Live, and Mine**.
 
@@ -19,11 +19,11 @@ The floating left rail provides five entries: **Home, Explore, Subscriptions, Li
 | **Bilingual subtitles and watch drawer** | Fetches multilingual captions with translation support, letting you toggle **Bilingual (Original + Chinese) / Translation Only / Off** in the player menu. Videos without native captions can use the global AI subtitles pipeline. The right drawer combines nested comments, clickable video chapters, and related videos. |
 | **Home, Explore, channels, and direct URLs** | Browse personalized Home, Explore topics (Music, News, Courses, Sports, Live), Subscriptions, Live, and Mine (History, Watch Later, Liked). Search supports suggestions as well as pasting a YouTube URL or video ID directly; open any channel page to browse uploads and subscribe. |
 | **One-click OAuth2 sign-in** | Uses YouTube TV OAuth2 device authorization: click **One-click browser sign-in** (copies the code and opens the pre-filled activation page) or scan the QR code on your phone. Sessions save locally to `youtube-session.json` and sync Home, Subscriptions, History, Watch Later, Liked videos, Likes, Channel Subscriptions, and Save to Watch Later. |
-| **Overseas proxy and live platform notes** | Shares the overseas proxy setting with MyTikTok (auto-detects OS system proxy when blank, or manual `http://` / `socks5://`) without affecting domestic modes. YouTube Live plays natively on macOS; on Windows, SABR live streams are not yet supported and prompt to open in a browser. |
+| **Overseas proxy and live platform notes** | Shares the overseas proxy setting with FoxTikTok (auto-detects OS system proxy when blank, or manual `http://` / `socks5://`) without affecting domestic modes. YouTube Live plays natively on macOS; on Windows, SABR live streams are not yet supported and prompt to open in a browser. |
 
 ---
 
-## MyRenren mode
+## FoxRenren mode
 
 The floating left rail provides cross-mode **History** plus **Home, Categories, Rankings, and Mine** for US, Korean, and Japanese series, movies, and anime via a pure-Go client and native OS hardware decoding.
 

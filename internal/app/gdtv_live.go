@@ -24,7 +24,7 @@ const gdtvLiveIdle = 60 * time.Second
 const gdtvLiveHomeURL = "https://www.gdtv.cn/tvChannelDetail/43"
 
 var gdtvLivePageRules = sync.OnceValues(func() (*mygo.ContentRules, error) {
-	return mygo.CompileContentRules("mydouyin-gdtv-live", `[
+	return mygo.CompileContentRules("foxplay-gdtv-live", `[
 		{"trigger":{"url-filter":".*","resource-type":["media"]},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"\\.ts$"},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"\\.ts[?#]"},"action":{"type":"block"}}
@@ -35,7 +35,7 @@ const gdtvLiveInstall = `(() => {
   if (window.__gdtvLiveApi && typeof window.__gdtvLiveApi.list === 'function') return 'ok';
   if (!window.__gdtvReq) {
     if (!Array.isArray(window.webpackJsonp)) throw new Error('gdtv webpack not ready');
-    window.webpackJsonp.push([[2], { __mydouyinGdtvProbe: function (m, e, r) { window.__gdtvReq = r; } }, [['__mydouyinGdtvProbe', 2]]]);
+    window.webpackJsonp.push([[2], { __foxplayGdtvProbe: function (m, e, r) { window.__gdtvReq = r; } }, [['__foxplayGdtvProbe', 2]]]);
   }
   const req = window.__gdtvReq;
   if (!req || !req.m || !req.m[48]) throw new Error('gdtv module 48 missing');

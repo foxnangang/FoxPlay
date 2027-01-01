@@ -19,14 +19,14 @@ import (
 )
 
 const (
-	webdavSettingsName     = "mydouyin-settings.json"
-	webdavTVBoxStateName   = "mydouyin-tvbox-state.json"
-	webdavFQShelfName      = "mydouyin-fanqie-shelf.json"
-	webdavFQSourcesName    = "mydouyin-fanqie-sources.json"
-	webdavLiveFollowsName  = "mydouyin-live-follows.json"
-	webdavXMSubsName       = "mydouyin-ximalaya-subs.json"
-	webdavPluginsIndexName = "mydouyin-plugins-index.json"
-	webdavProbeName        = "mydouyin-test.json"
+	webdavSettingsName     = "foxplay-settings.json"
+	webdavTVBoxStateName   = "foxplay-tvbox-state.json"
+	webdavFQShelfName      = "foxplay-fanqie-shelf.json"
+	webdavFQSourcesName    = "foxplay-fanqie-sources.json"
+	webdavLiveFollowsName  = "foxplay-live-follows.json"
+	webdavXMSubsName       = "foxplay-ximalaya-subs.json"
+	webdavPluginsIndexName = "foxplay-plugins-index.json"
+	webdavProbeName        = "foxplay-test.json"
 	webdavTimeout          = 30 * time.Second
 	webdavMaxFileBytes     = 8 << 20
 	webdavPropfindBody     = `<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/></d:prop></d:propfind>`
@@ -261,11 +261,11 @@ func (s *Server) handleWebDAVPush(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	for _, id := range pluginIndex {
-		if err := putFile("mydouyin-"+id+"-history.json", pluginHists[id]); err != nil {
+		if err := putFile("foxplay-"+id+"-history.json", pluginHists[id]); err != nil {
 			writeAdminErr(w, err)
 			return
 		}
-		if err := putFile("mydouyin-"+id+"-session.json", pluginSess[id]); err != nil {
+		if err := putFile("foxplay-"+id+"-session.json", pluginSess[id]); err != nil {
 			writeAdminErr(w, err)
 			return
 		}
@@ -372,7 +372,7 @@ func (s *Server) handleWebDAVPull(w http.ResponseWriter, r *http.Request) {
 	}
 	slices.Sort(pluginIDs)
 	for _, id := range pluginIDs {
-		if hRaw, ok, err := client.getOptional(ctx, dir.JoinPath("mydouyin-"+id+"-history.json"), webdavMaxFileBytes); err != nil {
+		if hRaw, ok, err := client.getOptional(ctx, dir.JoinPath("foxplay-"+id+"-history.json"), webdavMaxFileBytes); err != nil {
 			writeAdminErr(w, err)
 			return
 		} else if ok {
@@ -381,7 +381,7 @@ func (s *Server) handleWebDAVPull(w http.ResponseWriter, r *http.Request) {
 			}
 			ar.PluginHistories[id] = json.RawMessage(hRaw)
 		}
-		if sRaw, ok, err := client.getOptional(ctx, dir.JoinPath("mydouyin-"+id+"-session.json"), 2<<20); err != nil {
+		if sRaw, ok, err := client.getOptional(ctx, dir.JoinPath("foxplay-"+id+"-session.json"), 2<<20); err != nil {
 			writeAdminErr(w, err)
 			return
 		} else if ok {

@@ -225,7 +225,7 @@ func TestAutoScrollDouyinGrid(t *testing.T) {
 	}
 }
 
-// A page whose grid is a Scroll of its own, as MyTV's 我的, autoscrolls too.
+// A page whose grid is a Scroll of its own, as FoxTV's 我的, autoscrolls too.
 func TestAutoScrollTVMineScroll(t *testing.T) {
 	t.Parallel()
 	a, tt, _ := newTVTestApp(t, &fakeTVService{})
@@ -246,6 +246,6 @@ func TestAutoScrollTVMineScroll(t *testing.T) {
 	tt.ReleaseButton(2, 600, 400)
 	autoScrollRun(tt, 600, 560, 400*time.Millisecond)
 	if !a.autoScroll.on() || tv.mineScroll.Y <= 0 {
-		t.Fatalf("MyTV 我的: autoscroll on %v, scrolled to %v", a.autoScroll.on(), tv.mineScroll.Y)
+		t.Fatalf("FoxTV 我的: autoscroll on %v, scrolled to %v", a.autoScroll.on(), tv.mineScroll.Y)
 	}
 }

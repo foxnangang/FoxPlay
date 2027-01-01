@@ -1,8 +1,8 @@
 package app
 
-// Register desktop MyComic UI strings after the domain maps are merged.
+// Register desktop FoxComic UI strings after the domain maps are merged.
 func init() {
-	enText["MyComic"] = "MyComic"
+	enText["FoxComic"] = "FoxComic"
 	enText["搜索漫画名或作者（需先添加漫画源）…"] = "Search comics or authors (add a comic source first)…"
 	enText["追更书架"] = "Bookshelf"
 	enText["漫画库"] = "Comics"

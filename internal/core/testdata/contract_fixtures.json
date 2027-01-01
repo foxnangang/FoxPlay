@@ -677,7 +677,7 @@
     "version": "0.3.12",
     "platform": "Android TV",
     "osDetail": "Dangbei B3，Android 9",
-    "mode": "红果短剧（MyHongguo）",
+    "mode": "红果短剧（FoxHongguo）",
     "updatedAt": 1797177600000
   },
   "diskListing": {
@@ -831,7 +831,7 @@
         "progress": 1,
         "bytesDone": 52428800,
         "bytesTotal": 52428800,
-        "filePath": "/data/user/0/dev.margbug.mydouyin.tv/files/core/downloads/dl-1.mp4",
+        "filePath": "/data/user/0/com.foxnangang.foxplay.tv/files/core/downloads/dl-1.mp4",
         "fileUrl": "http://127.0.0.1:43210/api/v1/downloads/dl-1/file?token=abc",
         "danmakuEndpoint": "/api/v1/downloads/dl-1/danmaku",
         "totalEpisodes": 12,
@@ -1225,7 +1225,7 @@
   },
   "modeInfo": {
     "id": "tvbox",
-    "name": "MyTV",
+    "name": "FoxTV",
     "label": "影视",
     "accentColor": "#0EA5E9",
     "isVertical": false,
@@ -1238,7 +1238,7 @@
     "modes": [
       {
         "id": "tvbox",
-        "name": "MyTV",
+        "name": "FoxTV",
         "label": "影视",
         "accentColor": "#0EA5E9",
         "isVertical": false,
@@ -1249,7 +1249,7 @@
       },
       {
         "id": "live",
-        "name": "MyLive",
+        "name": "FoxLive",
         "label": "聚合直播",
         "accentColor": "#10B981",
         "isVertical": false,
@@ -1948,10 +1948,10 @@
   },
   "tvDownload": {
     "state": "ready",
-    "asset": "mydouyin-tv-0.2.91-arm64-v8a.apk",
+    "asset": "foxplay-tv-0.2.91-arm64-v8a.apk",
     "done": 18145861,
     "total": 18145861,
-    "path": "/data/user/0/dev.margbug.mydouyin.tv/cache/core/update/1/mydouyin-tv-0.2.91-arm64-v8a.apk",
+    "path": "/data/user/0/com.foxnangang.foxplay.tv/cache/core/update/1/foxplay-tv-0.2.91-arm64-v8a.apk",
     "error": ""
   },
   "tvUpdate": {
@@ -1959,7 +1959,7 @@
     "latest": "0.2.91",
     "newer": true,
     "notes": "- 修复九宫格输入",
-    "asset": "mydouyin-tv-0.2.91-arm64-v8a.apk"
+    "asset": "foxplay-tv-0.2.91-arm64-v8a.apk"
   },
   "tvboxSearch": {
     "source": "tvbox",

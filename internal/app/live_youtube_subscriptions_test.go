@@ -19,9 +19,9 @@ func (b *accountSyncLiveBackend) AccountFollows(ctx context.Context) []livepkg.A
 	return b.hub.AccountFollows(ctx)
 }
 
-func TestMyLiveYouTubeAccountSubscriptionUsesSharedService(t *testing.T) {
+func TestFoxLiveYouTubeAccountSubscriptionUsesSharedService(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	const channelID = "UC1234567890123456789012"
 	svc := &stubYTService{hasSession: true, subsFn: func(context.Context, string) (yt.FeedPage, error) {
 		return yt.FeedPage{Items: []yt.Video{{ID: "live0000001", ChannelID: channelID, Author: "Shared subscription", Title: "Live from account", IsLive: true}}}, nil
@@ -35,7 +35,7 @@ func TestMyLiveYouTubeAccountSubscriptionUsesSharedService(t *testing.T) {
 	env.a.ml.platformFilter = livepkg.PlatformYouTube
 	waitYTPost(t, env.a, env.tt, func() bool { return len(env.a.ml.account.channels) == 1 })
 	if !env.tt.HasText("Shared subscription") || len(env.a.ml.follows.List()) != 0 {
-		t.Fatal("shared account subscriptions did not reach MyLive through its registered provider")
+		t.Fatal("shared account subscriptions did not reach FoxLive through its registered provider")
 	}
 	svc.mu.Lock()
 	svc.hasSession = false
@@ -47,7 +47,7 @@ func TestMyLiveYouTubeAccountSubscriptionUsesSharedService(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubePartialSubscriptions(t *testing.T) {
+func TestFoxLiveYouTubePartialSubscriptions(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{hasSession: true})
 	env.backend.follows = []livepkg.AccountFollows{{Platform: livepkg.PlatformYouTube, Sync: livepkg.FollowSynced, Partial: true, Rooms: []livepkg.RoomStatus{{
@@ -60,7 +60,7 @@ func TestMyLiveYouTubePartialSubscriptions(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeAccountSubscriptionRows(t *testing.T) {
+func TestFoxLiveYouTubeAccountSubscriptionRows(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{hasSession: true})
 	l := env.a.ml
@@ -105,7 +105,7 @@ func TestMyLiveYouTubeAccountSubscriptionRows(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeAccountSubscriptionEmptyStates(t *testing.T) {
+func TestFoxLiveYouTubeAccountSubscriptionEmptyStates(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{hasSession: true})
 	l := env.a.ml
@@ -138,7 +138,7 @@ func TestMyLiveYouTubeAccountSubscriptionEmptyStates(t *testing.T) {
 	l.checking = false
 }
 
-func TestMyLiveYouTubeAccountSubscriptionChangeCancelsAndDropsOldRows(t *testing.T) {
+func TestFoxLiveYouTubeAccountSubscriptionChangeCancelsAndDropsOldRows(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{hasSession: true})
 	l := env.a.ml

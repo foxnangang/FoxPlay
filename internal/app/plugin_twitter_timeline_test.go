@@ -42,7 +42,7 @@ type fakeTimelinePlugin struct {
 func newFakeTimelineManifest() plugin.Manifest {
 	return plugin.Manifest{
 		ID:          "twitter",
-		Name:        "MyTwitter",
+		Name:        "FoxTwitter",
 		Label:       "推特",
 		Version:     "0.1.0",
 		AccentColor: "#1D9BF0",
@@ -1703,7 +1703,7 @@ func TestTimelineMeDockChannelAndProfileTabs(t *testing.T) {
 				Avatar:   viewerAvatar,
 				Verified: "blue",
 				Location: "Tokyo",
-				Desc:     "Building MyDouyin desktop.",
+				Desc:     "Building FoxPlay desktop.",
 				Follows:  42,
 				Fans:     1280,
 				Posts:    88,
@@ -1733,7 +1733,7 @@ func TestTimelineMeDockChannelAndProfileTabs(t *testing.T) {
 		t.Fatal(err)
 	}
 	env.wait(t, "me profile hero and posts loaded", func() bool {
-		return env.tt.HasText("Building MyDouyin desktop.") && env.tt.HasText("Viewer own posts tab content.")
+		return env.tt.HasText("Building FoxPlay desktop.") && env.tt.HasText("Viewer own posts tab content.")
 	})
 	for _, want := range []string{"@marg_dev", "Tokyo", "帖子", "回复", "媒体", "喜欢", "蓝V认证"} {
 		if _, ok := env.tt.Find(want); !ok {

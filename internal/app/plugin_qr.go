@@ -20,7 +20,7 @@ import (
 )
 
 // plugin_qr.go is the desktop's 扫码登录 for plugins that declare qr_login
-// (MyWXRead, MyXHS, MyZhihu): a native QR code in the sign-in dialog, polled
+// (FoxWXRead, FoxXHS, FoxZhihu): a native QR code in the sign-in dialog, polled
 // in the background through the plugin's qrStart/qrPoll. One that also
 // declares cookie_auth offers 导入 Cookie beside it, and one with a LoginURL
 // additionally offers 网页扫码 (an embedded WebView loading the official
@@ -660,8 +660,8 @@ func (a *app) pluginStartQR(p *pluginApp) {
 		if start.ExpiresInSec > 0 {
 			deadline = time.Now().Add(time.Duration(start.ExpiresInSec) * time.Second)
 		}
-		// A long-polling plugin (MyWXRead) holds each call itself; a quick one
-		// (MyXHS) is paced here.
+		// A long-polling plugin (FoxWXRead) holds each call itself; a quick one
+		// (FoxXHS) is paced here.
 		interval := time.Duration(max(1, start.PollIntervalSec)) * time.Second
 		if start.PollIntervalSec <= 0 {
 			interval = 2 * time.Second

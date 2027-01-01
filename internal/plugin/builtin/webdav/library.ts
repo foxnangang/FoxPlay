@@ -1,7 +1,7 @@
 // The library of a server: a scan of its folders, and the films and series
 // their file names tell of.
 
-import { parseJSON } from "mydouyin:kit/text";
+import { parseJSON } from "foxplay:kit/text";
 import { DavError, Entry, listDir, Server } from "./api.ts";
 
 declare const host: {

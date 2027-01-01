@@ -21,7 +21,7 @@ func TestFetchMarketNeverDowngradesOfficialSeed(t *testing.T) {
 		_ = json.NewEncoder(w).Encode(MarketIndex{
 			Plugins: []MarketItem{{
 				ID:          "xhs",
-				Name:        "MyXHS",
+				Name:        "FoxXHS",
 				Label:       "小红书",
 				Version:     "0.1.0",
 				DownloadURL: "https://example.invalid/xhs-0.1.0.mdp",
@@ -51,7 +51,7 @@ func TestFetchMarketNeverDowngradesOfficialSeed(t *testing.T) {
 		_ = json.NewEncoder(w).Encode(MarketIndex{
 			Plugins: []MarketItem{{
 				ID:          "xhs",
-				Name:        "MyXHS",
+				Name:        "FoxXHS",
 				Label:       "小红书",
 				Version:     "9.9.0",
 				DownloadURL: "https://example.invalid/xhs-9.9.0.mdp",
@@ -125,7 +125,7 @@ func TestRegistryReloadUpgradesInstalledOldSeedAndAllowsUninstall(t *testing.T) 
 	if err := os.WriteFile(filepath.Join(oldDir, "manifest.json"), []byte(`{
 		"id": "xhs",
 		"version": "0.1.1",
-		"name": "MyXHS",
+		"name": "FoxXHS",
 		"label": "小红书",
 		"entry": "plugin.ts"
 	}`), 0o600); err != nil {

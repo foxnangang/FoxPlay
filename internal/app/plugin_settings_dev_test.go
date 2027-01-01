@@ -220,7 +220,7 @@ func TestPluginDevHotReloadOverridesBuiltinAndUpdatesLiveUI(t *testing.T) {
 	writeAppDevPlugin(t, devDir, `{
 		"id": "xhs",
 		"version": "0.0.1-dev",
-		"name": "MyXHSDev",
+		"name": "FoxXHSDev",
 		"label": "开发版小红书V1",
 		"entry": "plugin.ts",
 		"capabilities": ["home"]
@@ -279,7 +279,7 @@ export function homeFeed(_cursor: string) {
 	writeAppDevPlugin(t, devDir, `{
 		"id": "xhs",
 		"version": "0.0.1-dev",
-		"name": "MyXHSDev",
+		"name": "FoxXHSDev",
 		"label": "开发版小红书V2",
 		"entry": "plugin.ts",
 		"capabilities": ["home"]
@@ -328,7 +328,7 @@ export function homeFeed() {
 	env.a.pluginDevInterval = 500 * time.Millisecond
 	env.a.applyLaunchCLI(nil)
 
-	env.wait(t, "MYDOUYIN_PLUGIN_DEV auto-mounted plugin", func() bool {
+	env.wait(t, "FOXPLAY_PLUGIN_DEV auto-mounted plugin", func() bool {
 		p := env.a.activePlugin()
 		return p != nil && p.id == "envdev" && strings.Contains(strings.Join(env.tt.Texts(), "\n"), "环境变量卡片")
 	})

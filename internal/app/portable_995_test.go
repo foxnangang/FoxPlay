@@ -15,7 +15,7 @@ import (
 func TestPortableToggleMigratesOffUIThread995(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	exeDir := t.TempDir()
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -32,7 +32,7 @@ func TestPortableToggleMigratesOffUIThread995(t *testing.T) {
 	portableSetFlag = func(enable bool) (string, error) {
 		calls <- enable
 		<-release // a data folder that takes long to copy
-		return "已开启便携数据模式并迁移现有数据，重启 MyDouyin 后生效", nil
+		return "已开启便携数据模式并迁移现有数据，重启 FoxPlay 后生效", nil
 	}
 
 	a := withRoots(&app{pages: []*page{stub("推荐", 1)}, posted: make(chan func(), 8)})
@@ -71,7 +71,7 @@ func TestPortableToggleMigratesOffUIThread995(t *testing.T) {
 	close(release)
 	drainPostedUntil(t, a, 2*time.Second, func() bool { return !a.portableSwitch.busy })
 	tt.Frame()
-	if a.toast != "已开启便携数据模式并迁移现有数据，重启 MyDouyin 后生效" || sub == "正在迁移数据…" {
+	if a.toast != "已开启便携数据模式并迁移现有数据，重启 FoxPlay 后生效" || sub == "正在迁移数据…" {
 		t.Fatalf("after the copy: toast %q, row %q", a.toast, sub)
 	}
 }

@@ -20,7 +20,7 @@ import (
 	"douyin/internal/securestore"
 )
 
-const xtUser = "mydouyin"
+const xtUser = "foxplay"
 
 type xtAccount struct {
 	Enabled  bool   `json:"enabled"`

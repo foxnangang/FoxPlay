@@ -74,7 +74,7 @@ func TestPlayerWindows1531OneTopRow(t *testing.T) {
 	})
 
 	t.Run("live", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		env.a.switchMode(modeLive)
 		lw := env.a.liveOpenRoomInWindow(livepkg.PlatformHuya, "669", "", "", "", "")
 		env.settle()

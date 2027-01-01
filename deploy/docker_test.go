@@ -18,7 +18,7 @@ import (
 )
 
 func TestCompanionVersionStamp(t *testing.T) {
-	cmd := exec.CommandContext(t.Context(), "go", "run", "-ldflags=-X douyin/internal/companiond.Version=1.2.3-test", "../cmd/mydouyin-companion", "-version")
+	cmd := exec.CommandContext(t.Context(), "go", "run", "-ldflags=-X douyin/internal/companiond.Version=1.2.3-test", "../cmd/foxplay-companion", "-version")
 	out, err := cmd.Output()
 	if err != nil || strings.TrimSpace(string(out)) != "1.2.3-test" {
 		t.Fatalf("stamped companion -version = %q, err = %v", out, err)
@@ -135,14 +135,14 @@ func TestDockerfileInvariants(t *testing.T) {
 			if !strings.Contains(inst, "TARGETOS") || !strings.Contains(inst, "TARGETARCH") {
 				t.Errorf("builder go build must forward TARGETOS and TARGETARCH for linux/amd64 and linux/arm64: %s", inst)
 			}
-			if !strings.Contains(inst, "./cmd/mydouyin-companion") {
-				t.Errorf("builder go build must target ./cmd/mydouyin-companion: %s", inst)
+			if !strings.Contains(inst, "./cmd/foxplay-companion") {
+				t.Errorf("builder go build must target ./cmd/foxplay-companion: %s", inst)
 			}
 			builtCompanion = true
 		}
 	}
 	if !builtCompanion {
-		t.Errorf("builder stage missing `go build` for ./cmd/mydouyin-companion")
+		t.Errorf("builder stage missing `go build` for ./cmd/foxplay-companion")
 	}
 	if !hasGoProxyArg || !hasGoProxyEnv {
 		t.Errorf("builder stage must expose ARG GOPROXY and ENV GOPROXY for Mainland China mirror builds")
@@ -187,7 +187,7 @@ func TestDockerfileInvariants(t *testing.T) {
 				hasHealthcheck = true
 			}
 		case "ENTRYPOINT":
-			if strings.Contains(inst, "/usr/local/bin/mydouyin-companion") {
+			if strings.Contains(inst, "/usr/local/bin/foxplay-companion") {
 				hasEntrypoint = true
 			}
 		}
@@ -213,11 +213,11 @@ func TestDockerfileInvariants(t *testing.T) {
 	}
 	envJoined := strings.Join(envLines, " ")
 	for _, wantEnv := range []string{
-		"MYDOUYIN_DATA_DIR=/data",
+		"FOXPLAY_DATA_DIR=/data",
 		// #954: a compose `user:` UID with no passwd entry gets HOME=/ otherwise.
 		"HOME=/data",
-		"MYDOUYIN_COMPANION_PORT=43220",
-		"MYDOUYIN_ADMIN_ADDR=0.0.0.0:43221",
+		"FOXPLAY_COMPANION_PORT=43220",
+		"FOXPLAY_ADMIN_ADDR=0.0.0.0:43221",
 	} {
 		if !strings.Contains(envJoined, wantEnv) {
 			t.Errorf("runtime stage ENV missing %q (got %q)", wantEnv, envJoined)
@@ -227,7 +227,7 @@ func TestDockerfileInvariants(t *testing.T) {
 		t.Errorf("runtime stage missing HEALTHCHECK probing http://127.0.0.1:43221/healthz")
 	}
 	if !hasEntrypoint {
-		t.Errorf("runtime stage missing ENTRYPOINT [\"/usr/local/bin/mydouyin-companion\"]")
+		t.Errorf("runtime stage missing ENTRYPOINT [\"/usr/local/bin/foxplay-companion\"]")
 	}
 }
 
@@ -300,8 +300,8 @@ func TestDockerComposeAndGuideInvariants(t *testing.T) {
 		"43219:43219/udp",
 		"43221:43221/tcp",
 		"./data:/data",
-		"MYDOUYIN_ADMIN_TOKEN",
-		"MYDOUYIN_SERVER_NAME",
+		"FOXPLAY_ADMIN_TOKEN",
+		"FOXPLAY_SERVER_NAME",
 		"restart: unless-stopped",
 	} {
 		if !strings.Contains(active, needle) {
@@ -327,11 +327,11 @@ func TestDockerComposeAndGuideInvariants(t *testing.T) {
 		"docker run",
 		"ghcr.io/foxnangang/foxplay-companion:latest",
 		"ghcr.nju.edu.cn/foxnangang/foxplay-companion:latest",
-		"https://mydouyin.pages.dev/mydouyin/install-companion.sh",
+		"https://foxnangang.github.io/FoxPlay/install-companion.sh",
 		"openjdk-21-jre-headless",
 		"GOPROXY=https://goproxy.cn,direct",
 		"APT_MIRROR=mirrors.tuna.tsinghua.edu.cn",
-		"MYDOUYIN_ADMIN_TOKEN",
+		"FOXPLAY_ADMIN_TOKEN",
 		"/data/admin-token",
 		"43220",
 		"43219",
@@ -351,7 +351,7 @@ func TestCompanionDockerWorkflowInvariants(t *testing.T) {
 		"packages: write",
 		`tags:`,
 		`"v*"`,
-		"cmd/mydouyin-companion/**",
+		"cmd/foxplay-companion/**",
 		"linux/amd64,linux/arm64",
 		"ghcr.io/foxnangang/foxplay-companion",
 		"org.opencontainers.image.source=https://github.com/foxnangang/FoxPlay",
@@ -431,7 +431,7 @@ func TestPublishCompanionLinuxDryRunAndInstaller(t *testing.T) {
 		if !ok {
 			t.Fatalf("manifest missing %s", key)
 		}
-		tarPath := filepath.Join(outDir, "mydouyin-companion-0.9.9-test-"+key+".tar.gz")
+		tarPath := filepath.Join(outDir, "foxplay-companion-0.9.9-test-"+key+".tar.gz")
 		rawTar, err := os.ReadFile(tarPath)
 		if err != nil {
 			t.Fatalf("read %s: %v", tarPath, err)
@@ -453,7 +453,7 @@ func TestPublishCompanionLinuxDryRunAndInstaller(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/companion-latest.json":
-			rewritten := strings.ReplaceAll(string(rawManifest), "https://mydouyin.pages.dev/mydouyin", "http://"+r.Host)
+			rewritten := strings.ReplaceAll(string(rawManifest), "https://foxnangang.github.io/FoxPlay", "http://"+r.Host)
 			w.Header().Set("Content-Type", "application/json")
 			_, _ = w.Write([]byte(rewritten))
 		default:
@@ -464,17 +464,17 @@ func TestPublishCompanionLinuxDryRunAndInstaller(t *testing.T) {
 	defer srv.Close()
 
 	installRoot := t.TempDir()
-	binTarget := filepath.Join(installRoot, "bin", "mydouyin-companion")
+	binTarget := filepath.Join(installRoot, "bin", "foxplay-companion")
 	dataTarget := filepath.Join(installRoot, "data")
 	instCmd := exec.Command("sh", installerPath)
 	instCmd.Env = append(os.Environ(),
-		"MYDOUYIN_OS=Linux",
-		"MYDOUYIN_ARCH=aarch64",
-		"MYDOUYIN_BASE_URL="+srv.URL,
-		"MYDOUYIN_FALLBACK_URL=",
-		"MYDOUYIN_INSTALL_BIN="+binTarget,
-		"MYDOUYIN_DATA_DIR="+dataTarget,
-		"MYDOUYIN_NO_SYSTEMD=1",
+		"FOXPLAY_OS=Linux",
+		"FOXPLAY_ARCH=aarch64",
+		"FOXPLAY_BASE_URL="+srv.URL,
+		"FOXPLAY_FALLBACK_URL=",
+		"FOXPLAY_INSTALL_BIN="+binTarget,
+		"FOXPLAY_DATA_DIR="+dataTarget,
+		"FOXPLAY_NO_SYSTEMD=1",
 	)
 	instOut, err := instCmd.CombinedOutput()
 	if err != nil {

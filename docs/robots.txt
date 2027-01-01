@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mydouyin.pages.dev/sitemap.xml
+Sitemap: https://foxnangang.github.io/FoxPlay/sitemap.xml

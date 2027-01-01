@@ -16,13 +16,13 @@ import (
 )
 
 // ProbeName is the file 测试连接 puts and takes away.
-const ProbeName = "mydouyin-test.json"
+const ProbeName = "foxplay-test.json"
 
 // ErrNoBackup is a folder holding no backup yet.
 var ErrNoBackup = errors.New("云端还没有备份，先在一台电脑上「上传备份」")
 
 // Config is a WebDAV folder and its account. Dir is a folder under URL, as
-// home or mydouyin/office, so each device can keep its own backup (#292).
+// home or foxplay/office, so each device can keep its own backup (#292).
 type Config struct {
 	URL      string
 	Dir      string

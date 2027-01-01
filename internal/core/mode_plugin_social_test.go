@@ -15,7 +15,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// fakeSocialInstance is a note-community plugin (as MyXHS) answering the
+// fakeSocialInstance is a note-community plugin (as FoxXHS) answering the
 // optional social hooks, recording what each received.
 type fakeSocialInstance struct {
 	fakeDongpianInstance
@@ -222,7 +222,7 @@ type fakeInteraction struct {
 }
 
 // socialNotes answers a photo note n1 and a video note v1, an author's list,
-// their profile and interactions, as MyXHS does.
+// their profile and interactions, as FoxXHS does.
 type socialNotes struct {
 	fakeSocialInstance
 	social        plugin.NoteSocial

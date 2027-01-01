@@ -1,5 +1,5 @@
-// plugin.ts — 知乎（MyZhihu）插件入口。
-// 实现 MyDouyin 插件契约：homeFeed / browseCatalog / suggest / detail /
+// plugin.ts — 知乎（FoxZhihu）插件入口。
+// 实现 FoxPlay 插件契约：homeFeed / browseCatalog / suggest / detail /
 // episodes / allEpisodes / readChapter / saveChapterProgress / resolveEpisode /
 // resolvePlayable / comments / postComment / interact / userProfile /
 // authStatus / importCookie / logout / qrStart / qrPoll。

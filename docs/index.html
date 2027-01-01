@@ -6,35 +6,35 @@
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      var savedScheme = localStorage.getItem("mydouyin_theme");
+      var savedScheme = localStorage.getItem("foxplay_theme");
       if (savedScheme === "light" || savedScheme === "dark") {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
       }
     } catch (_) {}
   </script>
-  <title>MyDouyin — 抖音、红果短剧、TikTok、B站、YouTube、人人视频 &amp; TVBox 七合一原生桌面客户端（macOS / Windows）</title>
-  <meta name="description" content="MyDouyin 是开源原生七合一视频桌面客户端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。在一个轻量窗口内集成抖音（MyDouyin）、红果短剧（MyHongguo）、TikTok（MyTikTok）、哔哩哔哩（MyBili）、YouTube（MyYouTube）、人人视频（MyRenren）与 TVBox 影视（MyTV），无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp，国内平台直连、海外平台走代理。">
-  <meta name="keywords" content="MyDouyin,MyHongguo,MyTikTok,MyBili,MyYouTube,MyRenren,MyTV,抖音电脑版,红果短剧电脑版,不用安卓模拟器看红果短剧,TikTok桌面客户端,B站电脑客户端,YouTube桌面客户端,人人视频电脑版,人人视频桌面客户端,TVBox电脑版,TVBox桌面客户端,alist-tvbox,双语字幕,Mac抖音客户端,原生视频桌面端">
+  <title>FoxPlay — 抖音、红果短剧、TikTok、B站、YouTube、人人视频 &amp; TVBox 七合一原生桌面客户端（macOS / Windows）</title>
+  <meta name="description" content="FoxPlay 是开源原生七合一视频桌面客户端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。在一个轻量窗口内集成抖音（FoxPlay）、红果短剧（FoxHongguo）、TikTok（FoxTikTok）、哔哩哔哩（FoxBili）、YouTube（FoxYouTube）、人人视频（FoxRenren）与 TVBox 影视（FoxTV），无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp，国内平台直连、海外平台走代理。">
+  <meta name="keywords" content="FoxPlay,FoxHongguo,FoxTikTok,FoxBili,FoxYouTube,FoxRenren,FoxTV,抖音电脑版,红果短剧电脑版,不用安卓模拟器看红果短剧,TikTok桌面客户端,B站电脑客户端,YouTube桌面客户端,人人视频电脑版,人人视频桌面客户端,TVBox电脑版,TVBox桌面客户端,alist-tvbox,双语字幕,Mac抖音客户端,原生视频桌面端">
   <meta name="theme-color" content="#f6f7fb">
   <!-- Search Console ownership: keep, or verification is lost -->
   <meta name="google-site-verification" content="FLIXrP7ZOVenn9okr1viN3ZgCv8j3ftLU4KwCw0RUp8">
-  <link rel="canonical" href="https://mydouyin.pages.dev/">
+  <link rel="canonical" href="https://foxnangang.github.io/FoxPlay/">
   <link rel="icon" type="image/png" href="douyin-icon.png">
   <link rel="apple-touch-icon" href="douyin-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MyDouyin">
-  <meta property="og:title" content="MyDouyin — 抖音、红果短剧、TikTok、B站、YouTube、人人视频 &amp; TVBox 七合一原生桌面客户端">
-  <meta property="og:description" content="一个轻量原生桌面窗口搞定六大视频平台和 TVBox 订阅：抖音、红果短剧、TikTok、B站、YouTube、人人视频与 MyTV。无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp，支持 macOS 13 Ventura 及以上（Apple Silicon 与 Intel）与 Windows 10/11。">
-  <meta property="og:url" content="https://mydouyin.pages.dev/">
-  <meta property="og:image" content="https://mydouyin.pages.dev/screenshots/hero.webp">
+  <meta property="og:site_name" content="FoxPlay">
+  <meta property="og:title" content="FoxPlay — 抖音、红果短剧、TikTok、B站、YouTube、人人视频 &amp; TVBox 七合一原生桌面客户端">
+  <meta property="og:description" content="一个轻量原生桌面窗口搞定六大视频平台和 TVBox 订阅：抖音、红果短剧、TikTok、B站、YouTube、人人视频与 FoxTV。无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp，支持 macOS 13 Ventura 及以上（Apple Silicon 与 Intel）与 Windows 10/11。">
+  <meta property="og:url" content="https://foxnangang.github.io/FoxPlay/">
+  <meta property="og:image" content="https://foxnangang.github.io/FoxPlay/screenshots/hero.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyDouyin — 7-in-1 Native Video Desktop Client for macOS &amp; Windows">
+  <meta name="twitter:title" content="FoxPlay — 7-in-1 Native Video Desktop Client for macOS &amp; Windows">
   <meta name="twitter:description" content="Free open-source native desktop app combining Douyin, Hongguo Short Dramas, TikTok, bilibili, YouTube, Renren Video, and TVBox subscriptions without Electron, Android emulators, FFmpeg, or yt-dlp.">
-  <meta name="twitter:image" content="https://mydouyin.pages.dev/screenshots/hero.webp">
+  <meta name="twitter:image" content="https://foxnangang.github.io/FoxPlay/screenshots/hero.webp">
 
   <!-- Structured Data: SoftwareApplication + HowTo + FAQPage -->
   <script type="application/ld+json">
@@ -43,8 +43,8 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "MyDouyin",
-        "alternateName": ["MyDouyin", "MyHongguo", "MyTikTok", "MyBili", "MyYouTube", "MyRenren", "MyTV", "TVBox 电脑版", "红果短剧电脑版", "抖音桌面客户端", "B站桌面客户端", "YouTube 桌面客户端", "人人视频电脑版"],
+        "name": "FoxPlay",
+        "alternateName": ["FoxPlay", "FoxHongguo", "FoxTikTok", "FoxBili", "FoxYouTube", "FoxRenren", "FoxTV", "TVBox 电脑版", "红果短剧电脑版", "抖音桌面客户端", "B站桌面客户端", "YouTube 桌面客户端", "人人视频电脑版"],
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS 13+ (Apple Silicon, Intel), Windows 10, Windows 11 (x64, ARM64), Android 5.1+, Android TV, iOS 17+",
         "softwareVersion": "0.3.20",
@@ -54,31 +54,31 @@
           "price": "0",
           "priceCurrency": "CNY"
         },
-        "url": "https://mydouyin.pages.dev/",
-        "downloadUrl": "https://github.com/margbug01/MyDouyin/releases/latest",
-        "codeRepository": "https://github.com/margbug01/MyDouyin",
+        "url": "https://foxnangang.github.io/FoxPlay/",
+        "downloadUrl": "https://github.com/foxnangang/FoxPlay/releases/latest",
+        "codeRepository": "https://github.com/foxnangang/FoxPlay",
         "featureList": [
-          "单窗口七模式集成：MyDouyin（抖音）、MyHongguo（红果短剧）、MyTikTok（TikTok）、MyBili（哔哩哔哩）、MyYouTube（YouTube）、MyRenren（人人视频）、MyTV（TVBox 影视），⌘1–⌘7 一键秒切",
+          "单窗口七模式集成：FoxPlay（抖音）、FoxHongguo（红果短剧）、FoxTikTok（TikTok）、FoxBili（哔哩哔哩）、FoxYouTube（YouTube）、FoxRenren（人人视频）、FoxTV（TVBox 影视），⌘1–⌘7 一键秒切",
           "红果短剧电脑版免登录看免费真人短剧、漫剧与 AI 剧，无需安卓模拟器，Windows 缺 HEVC 解码器时一键安装微软免费扩展",
           "TikTok WebVTT 多语言字幕自动译中、YouTube 纯 Go SABR 硬件播放与中英双语字幕（无需 Node/Deno/yt-dlp/FFmpeg）",
           "B站 DASH 转 HLS 原生硬解、6 分钟分段长视频弹幕、番剧、直播与评论区链内直达",
           "人人视频纯 Go 直连追美剧韩剧日剧电影与动漫，阿里云 CDN 优先自动容灾、多季选集、全部/精选弹幕与零复制登录",
-          "TVBox 影视（MyTV）导入 T4 / CMS 订阅与 alist-tvbox，直连 OpenList / WebDAV 网盘，支持 M3U 直播、DLNA 投屏与外部播放器",
-          "国内四端（抖音/红果/B站/人人视频）直连，TikTok、YouTube 与 MyTV 共用海外代理，MyTV 视频流先直连",
+          "TVBox 影视（FoxTV）导入 T4 / CMS 订阅与 alist-tvbox，直连 OpenList / WebDAV 网盘，支持 M3U 直播、DLNA 投屏与外部播放器",
+          "国内四端（抖音/红果/B站/人人视频）直连，TikTok、YouTube 与 FoxTV 共用海外代理，FoxTV 视频流先直连",
           "本地零遥测隐私保护、跨平台全局历史与全来源搜索、各模式账号会话独立持久化与签名增量热更新"
         ],
         "screenshot": [
-          "https://mydouyin.pages.dev/screenshots/hero.webp",
-          "https://mydouyin.pages.dev/screenshots/hongguo-orbit.webp",
-          "https://mydouyin.pages.dev/screenshots/player.webp",
-          "https://mydouyin.pages.dev/screenshots/hongguo-detail.webp",
-          "https://mydouyin.pages.dev/screenshots/hongguo-player.webp"
+          "https://foxnangang.github.io/FoxPlay/screenshots/hero.webp",
+          "https://foxnangang.github.io/FoxPlay/screenshots/hongguo-orbit.webp",
+          "https://foxnangang.github.io/FoxPlay/screenshots/player.webp",
+          "https://foxnangang.github.io/FoxPlay/screenshots/hongguo-detail.webp",
+          "https://foxnangang.github.io/FoxPlay/screenshots/hongguo-player.webp"
         ],
-        "description": "MyDouyin 是支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11（x64 / ARM64）的开源原生七合一视频桌面客户端，单窗口集成抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视，原生硬件解码，无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp。"
+        "description": "FoxPlay 是支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11（x64 / ARM64）的开源原生七合一视频桌面客户端，单窗口集成抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视，原生硬件解码，无需 Electron、安卓模拟器、FFmpeg 或 yt-dlp。"
       },
       {
         "@type": "HowTo",
-        "name": "如何在 macOS 和 Windows 上安装并使用 MyDouyin 七模式客户端",
+        "name": "如何在 macOS 和 Windows 上安装并使用 FoxPlay 七模式客户端",
         "description": "无需安卓模拟器或外部插件，3 步安装并畅看抖音、红果短剧、TikTok、B站、YouTube、人人视频与自己添加的 TVBox 片源。",
         "step": [
           {
@@ -94,7 +94,7 @@
           {
             "@type": "HowToStep",
             "name": "快捷键一键切换七种模式",
-            "text": "点击左上角品牌胶囊，或按 Cmd+1 至 Cmd+7（Windows 为 Ctrl+1 至 Ctrl+7）在 MyDouyin、MyHongguo、MyTikTok、MyBili、MyYouTube、MyRenren 与 MyTV 之间切换。"
+            "text": "点击左上角品牌胶囊，或按 Cmd+1 至 Cmd+7（Windows 为 Ctrl+1 至 Ctrl+7）在 FoxPlay、FoxHongguo、FoxTikTok、FoxBili、FoxYouTube、FoxRenren 与 FoxTV 之间切换。"
           }
         ]
       },
@@ -106,7 +106,7 @@
             "name": "红果短剧有电脑版吗？如何在 Mac 和 Windows 上不用安卓模拟器看红果短剧？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "有。MyDouyin 内置完整的 MyHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 Cmd+2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。"
+              "text": "有。FoxPlay 内置完整的 FoxHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 Cmd+2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。"
             }
           },
           {
@@ -114,7 +114,7 @@
             "name": "一个客户端怎么同时用抖音、红果短剧、TikTok、B站、YouTube、人人视频和 TVBox？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "点击窗口左上角品牌切换胶囊，或直接按 Cmd+1 至 Cmd+7（Windows 为 Ctrl+1 至 Ctrl+7）即可在 MyDouyin、MyHongguo、MyTikTok、MyBili、MyYouTube、MyRenren 与 MyTV 之间切换。未进入的模式按懒加载机制零后台请求，切出时自动释放播放器并保存进度。"
+              "text": "点击窗口左上角品牌切换胶囊，或直接按 Cmd+1 至 Cmd+7（Windows 为 Ctrl+1 至 Ctrl+7）即可在 FoxPlay、FoxHongguo、FoxTikTok、FoxBili、FoxYouTube、FoxRenren 与 FoxTV 之间切换。未进入的模式按懒加载机制零后台请求，切出时自动释放播放器并保存进度。"
             }
           },
           {
@@ -122,15 +122,15 @@
             "name": "不登录账号可以直接使用哪些模式？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MyHongguo 红果短剧默认免登录匿名使用，追剧收藏与进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；MyTV 没有账号体系，只需添加片源；MyDouyin、MyBili、MyYouTube 与 MyRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并播放公开剧集或视频。仅在同步个人推荐、订阅动态、评论互动、点赞收藏、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。"
+              "text": "FoxHongguo 红果短剧默认免登录匿名使用，追剧收藏与进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；FoxTV 没有账号体系，只需添加片源；FoxPlay、FoxBili、FoxYouTube 与 FoxRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并播放公开剧集或视频。仅在同步个人推荐、订阅动态、评论互动、点赞收藏、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。"
             }
           },
           {
             "@type": "Question",
-            "name": "MyTikTok 和 MyYouTube 如何配置海外代理？会影响抖音、红果、B站或人人视频吗？",
+            "name": "FoxTikTok 和 FoxYouTube 如何配置海外代理？会影响抖音、红果、B站或人人视频吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会影响。MyTikTok（Cmd+3）和 MyYouTube（Cmd+5）共用海外网络代理设置，留空时自动识别系统代理（5 秒内跟进系统代理开关），也可手动填写 http:// 或 socks5:// 代理。该代理只给 TikTok、YouTube 与 MyTV 使用（MyTV 的视频流先直连、失败才走代理），抖音、红果短剧、B站与人人视频继续直连访问。"
+              "text": "不会影响。FoxTikTok（Cmd+3）和 FoxYouTube（Cmd+5）共用海外网络代理设置，留空时自动识别系统代理（5 秒内跟进系统代理开关），也可手动填写 http:// 或 socks5:// 代理。该代理只给 TikTok、YouTube 与 FoxTV 使用（FoxTV 的视频流先直连、失败才走代理），抖音、红果短剧、B站与人人视频继续直连访问。"
             }
           },
           {
@@ -146,7 +146,7 @@
             "name": "红果短剧遇到地区限制、代理异常或加载不出来怎么办？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "打开右上角「设置 › 红果短剧 (MyHongguo)」，确认「绕过系统代理直连」已开启（默认开启）。若遇到匿名限流，点击「重置匿名设备」即可恢复访问。"
+              "text": "打开右上角「设置 › 红果短剧 (FoxHongguo)」，确认「绕过系统代理直连」已开启（默认开启）。若遇到匿名限流，点击「重置匿名设备」即可恢复访问。"
             }
           },
           {
@@ -154,23 +154,23 @@
             "name": "macOS 首次打开时提示无法验证开发者怎么办？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MyDouyin 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。"
+              "text": "FoxPlay 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。"
             }
           },
           {
             "@type": "Question",
-            "name": "使用 MyDouyin 安全吗？七种模式的登录凭证和追剧记录存在哪里？",
+            "name": "使用 FoxPlay 安全吗？七种模式的登录凭证和追剧记录存在哪里？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "项目代码完全开源，零遥测、不收集任何使用统计。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中，MyTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装和应用内升级都会完整保留数据。"
+              "text": "项目代码完全开源，零遥测、不收集任何使用统计。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中，FoxTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装和应用内升级都会完整保留数据。"
             }
           },
           {
             "@type": "Question",
-            "name": "MyTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？",
+            "name": "FoxTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MyTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。"
+              "text": "FoxTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。"
             }
           }
         ]
@@ -1567,33 +1567,33 @@
   <div class="topbar-wrap">
     <header class="topbar" role="banner">
       <div class="brand-switcher" role="group" aria-label="切换模式配色与功能展示">
-        <button type="button" class="brand-btn" data-switch="douyin" aria-pressed="true" aria-label="MyDouyin 抖音模式" title="MyDouyin (⌘1)">
+        <button type="button" class="brand-btn" data-switch="douyin" aria-pressed="true" aria-label="FoxPlay 抖音模式" title="FoxPlay (⌘1)">
           <img src="douyin-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyDouyin</span>
+          <span class="brand-label">FoxPlay</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="hongguo" aria-pressed="false" aria-label="MyHongguo 红果短剧模式" title="MyHongguo (⌘2)">
+        <button type="button" class="brand-btn" data-switch="hongguo" aria-pressed="false" aria-label="FoxHongguo 红果短剧模式" title="FoxHongguo (⌘2)">
           <img src="hongguo-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyHongguo</span>
+          <span class="brand-label">FoxHongguo</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="tiktok" aria-pressed="false" aria-label="MyTikTok 模式" title="MyTikTok (⌘3)">
+        <button type="button" class="brand-btn" data-switch="tiktok" aria-pressed="false" aria-label="FoxTikTok 模式" title="FoxTikTok (⌘3)">
           <img src="tiktok-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyTikTok</span>
+          <span class="brand-label">FoxTikTok</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="bili" aria-pressed="false" aria-label="MyBili 哔哩哔哩模式" title="MyBili (⌘4)">
+        <button type="button" class="brand-btn" data-switch="bili" aria-pressed="false" aria-label="FoxBili 哔哩哔哩模式" title="FoxBili (⌘4)">
           <img src="bilibili-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyBili</span>
+          <span class="brand-label">FoxBili</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="youtube" aria-pressed="false" aria-label="MyYouTube 模式" title="MyYouTube (⌘5)">
+        <button type="button" class="brand-btn" data-switch="youtube" aria-pressed="false" aria-label="FoxYouTube 模式" title="FoxYouTube (⌘5)">
           <img src="youtube-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyYouTube</span>
+          <span class="brand-label">FoxYouTube</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="renren" aria-pressed="false" aria-label="MyRenren 人人视频模式" title="MyRenren (⌘6)">
+        <button type="button" class="brand-btn" data-switch="renren" aria-pressed="false" aria-label="FoxRenren 人人视频模式" title="FoxRenren (⌘6)">
           <img src="renren-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyRenren</span>
+          <span class="brand-label">FoxRenren</span>
         </button>
-        <button type="button" class="brand-btn" data-switch="tv" aria-pressed="false" aria-label="MyTV 影视模式" title="MyTV (⌘7)">
+        <button type="button" class="brand-btn" data-switch="tv" aria-pressed="false" aria-label="FoxTV 影视模式" title="FoxTV (⌘7)">
           <img src="tvbox-icon.png" width="22" height="22" alt="">
-          <span class="brand-label">MyTV</span>
+          <span class="brand-label">FoxTV</span>
         </button>
       </div>
 
@@ -1610,7 +1610,7 @@
         <button type="button" class="icon-pill icon-only" id="themeBtn" title="切换极净瓷白 / 纯黑黑洞主题" aria-label="切换主题">
           <span id="themeIcon" aria-hidden="true">☾</span>
         </button>
-        <a class="icon-pill gh-link" aria-label="GitHub" href="https://github.com/margbug01/MyDouyin" target="_blank" rel="noopener">
+        <a class="icon-pill gh-link" aria-label="GitHub" href="https://github.com/foxnangang/FoxPlay" target="_blank" rel="noopener">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           <span>GitHub</span>
         </a>
@@ -1624,13 +1624,13 @@
       <div class="hero-diagonal" aria-hidden="true"></div>
       <div class="container">
         <div class="release-pills">
-          <a class="release-pill" id="releasePill" href="https://github.com/margbug01/MyDouyin/releases/latest" target="_blank" rel="noopener">
+          <a class="release-pill" id="releasePill" href="https://github.com/foxnangang/FoxPlay/releases/latest" target="_blank" rel="noopener">
             <span class="pulse-dot"></span>
             <span class="release-tag" id="releaseTag">v0.3.20</span>
             <span data-i18n="releaseDesc">桌面端 · macOS / Windows / Linux</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="release-pill release-pill-mobile" id="mobileReleasePill" href="https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest" target="_blank" rel="noopener">
+          <a class="release-pill release-pill-mobile" id="mobileReleasePill" href="https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest" target="_blank" rel="noopener">
             <span class="pulse-dot"></span>
             <span class="release-tag" id="mobileReleaseTag">mobile-v0.4.0</span>
             <span data-i18n="mobileReleaseDesc">移动端 · Android APK / TV &amp; iOS IPA</span>
@@ -1642,32 +1642,32 @@
         <div>
           <div class="family-strip" role="group" aria-label="七种内置模式图标">
             <button type="button" class="family-icon-btn" data-family="douyin" aria-pressed="true">
-              <img src="douyin-icon.png" width="44" height="44" alt="MyDouyin">
-              <span>MyDouyin</span>
+              <img src="douyin-icon.png" width="44" height="44" alt="FoxPlay">
+              <span>FoxPlay</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="hongguo" aria-pressed="false">
-              <img src="hongguo-icon.png" width="44" height="44" alt="MyHongguo">
-              <span>MyHongguo</span>
+              <img src="hongguo-icon.png" width="44" height="44" alt="FoxHongguo">
+              <span>FoxHongguo</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="tiktok" aria-pressed="false">
-              <img src="tiktok-icon.png" width="44" height="44" alt="MyTikTok">
-              <span>MyTikTok</span>
+              <img src="tiktok-icon.png" width="44" height="44" alt="FoxTikTok">
+              <span>FoxTikTok</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="bili" aria-pressed="false">
-              <img src="bilibili-icon.png" width="44" height="44" alt="MyBili">
-              <span>MyBili</span>
+              <img src="bilibili-icon.png" width="44" height="44" alt="FoxBili">
+              <span>FoxBili</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="youtube" aria-pressed="false">
-              <img src="youtube-icon.png" width="44" height="44" alt="MyYouTube">
-              <span>MyYouTube</span>
+              <img src="youtube-icon.png" width="44" height="44" alt="FoxYouTube">
+              <span>FoxYouTube</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="renren" aria-pressed="false">
-              <img src="renren-icon.png" width="44" height="44" alt="MyRenren">
-              <span>MyRenren</span>
+              <img src="renren-icon.png" width="44" height="44" alt="FoxRenren">
+              <span>FoxRenren</span>
             </button>
             <button type="button" class="family-icon-btn" data-family="tv" aria-pressed="false">
-              <img src="tvbox-icon.png" width="44" height="44" alt="MyTV">
-              <span>MyTV</span>
+              <img src="tvbox-icon.png" width="44" height="44" alt="FoxTV">
+              <span>FoxTV</span>
             </button>
           </div>
         </div>
@@ -1677,17 +1677,17 @@
         </h1>
 
         <p class="hero-sub" data-i18n="heroSub">
-          MyDouyin 是基于 Go 与 MyGo 构建的开源原生七合一视频桌面端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。无需 Electron、安卓模拟器、FFmpeg、Node 或 yt-dlp，单窗硬解畅看六大平台，以及你自己添加的 TVBox 订阅、网盘与直播源；国内平台直连，海外平台走代理。
+          FoxPlay 是基于 Go 与 MyGo 构建的开源原生七合一视频桌面端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。无需 Electron、安卓模拟器、FFmpeg、Node 或 yt-dlp，单窗硬解畅看六大平台，以及你自己添加的 TVBox 订阅、网盘与直播源；国内平台直连，海外平台走代理。
         </p>
 
         <div class="hero-ctas">
-          <a class="btn btn-primary" id="primaryDl" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-arm64.dmg">
+          <a class="btn btn-primary" id="primaryDl" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-arm64.dmg">
             <span id="primaryDlText" data-i18n="dlMac">免费下载 macOS 版（Apple Silicon）</span>
           </a>
-          <a class="btn btn-secondary" id="secondaryDl" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-setup-0.3.20-amd64.exe">
+          <a class="btn btn-secondary" id="secondaryDl" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-setup-0.3.20-amd64.exe">
             <span id="secondaryDlText" data-i18n="dlWin">免费下载 Windows 版（x64）</span>
           </a>
-          <a class="btn btn-secondary" id="mobileDl" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.0-universal.apk">
+          <a class="btn btn-secondary" id="mobileDl" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-universal.apk">
             <span id="mobileDlText" data-i18n="dlAndroid">下载 Android / TV 版（APK）</span>
           </a>
           <a class="btn btn-ghost" href="#install" data-i18n="allInstall">iOS 与全平台 ↓</a>
@@ -1696,7 +1696,7 @@
         <div class="hero-badges">
           <span><i class="dot"></i><em style="font-style:normal" data-i18n="badge1">⌘1–⌘7 七模式秒切 · 未进入零后台请求</em></span>
           <span><i class="dot"></i><em style="font-style:normal" data-i18n="badge2">无需安卓模拟器、FFmpeg、yt-dlp 或商店扩展</em></span>
-          <span><i class="dot"></i><em style="font-style:normal" data-i18n="badge3">国内四端直连 · TikTok / YouTube / MyTV 共用海外代理</em></span>
+          <span><i class="dot"></i><em style="font-style:normal" data-i18n="badge3">国内四端直连 · TikTok / YouTube / FoxTV 共用海外代理</em></span>
         </div>
 
         <!-- Interactive Real-Capture Stage -->
@@ -1720,10 +1720,10 @@
             <div class="stage-panel active" data-panel="split">
               <div class="split-wrap" id="splitWrap" style="--split: 50%;">
                 <div class="split-base">
-                  <img src="screenshots/hongguo-orbit.webp" alt="MyHongguo 红果短剧电脑版双星引力场首页，左侧真人短剧、右侧漫剧与居中搜索栏">
+                  <img src="screenshots/hongguo-orbit.webp" alt="FoxHongguo 红果短剧电脑版双星引力场首页，左侧真人短剧、右侧漫剧与居中搜索栏">
                 </div>
                 <div class="split-overlay">
-                  <img src="screenshots/hero.webp" alt="MyDouyin 抖音电脑版引力场首页，浅色与深色双主题及左侧悬浮导航栏">
+                  <img src="screenshots/hero.webp" alt="FoxPlay 抖音电脑版引力场首页，浅色与深色双主题及左侧悬浮导航栏">
                 </div>
                 <div class="split-divider" aria-hidden="true"></div>
                 <div class="split-handle" aria-hidden="true">
@@ -1731,16 +1731,16 @@
                 </div>
                 <div class="split-hint" data-i18n="splitHint">↔ 左右拖动切幕，体验同一窗口里的原生双主题与模式切换</div>
                 <div class="split-tag left">
-                  <img src="douyin-icon.png" alt=""><span>MyDouyin<span class="split-tag-detail"> · <em style="font-style:normal" data-i18n="orbitLabel">抖音引力场</em></span></span>
+                  <img src="douyin-icon.png" alt=""><span>FoxPlay<span class="split-tag-detail"> · <em style="font-style:normal" data-i18n="orbitLabel">抖音引力场</em></span></span>
                 </div>
                 <div class="split-tag right">
-                  <img src="hongguo-icon.png" alt=""><span>MyHongguo<span class="split-tag-detail"> · <em style="font-style:normal" data-i18n="dualOrbitLabel">红果双星引力场</em></span></span>
+                  <img src="hongguo-icon.png" alt=""><span>FoxHongguo<span class="split-tag-detail"> · <em style="font-style:normal" data-i18n="dualOrbitLabel">红果双星引力场</em></span></span>
                 </div>
               </div>
             </div>
 
             <div class="stage-panel" data-panel="player">
-              <img src="screenshots/player.webp" alt="MyDouyin 抖音电脑版视频播放界面，支持高清画质、实时弹幕、点赞评论与收藏">
+              <img src="screenshots/player.webp" alt="FoxPlay 抖音电脑版视频播放界面，支持高清画质、实时弹幕、点赞评论与收藏">
               <div class="danmaku-layer on" id="danmakuLayer" aria-hidden="true">
                 <span class="dm-item" data-i18n="dm1" style="top: 6%; --dur: 9.5s; --delay: -1s;">一个窗口搞定抖音、红果、TikTok、B站、YouTube、人人视频和 TVBox！</span>
                 <span class="dm-item" data-i18n="dm2" style="top: 34%; --dur: 11.2s; --delay: -4.5s;">不用装安卓模拟器，直接按 ⌘2 就能追红果短剧全集</span>
@@ -1758,7 +1758,7 @@
             </div>
 
             <div class="stage-panel" data-panel="hg-detail">
-              <img src="screenshots/hongguo-detail.webp" alt="MyHongguo 红果短剧电脑版详情页，展示全集分组选集、热度评分、主演与剧评">
+              <img src="screenshots/hongguo-detail.webp" alt="FoxHongguo 红果短剧电脑版详情页，展示全集分组选集、热度评分、主演与剧评">
               <div class="stage-hud">
                 <div class="hud-chips">
                   <span class="hud-chip" data-i18n="hudHgD1">全集分组选集 &amp; 多季切换</span>
@@ -1769,7 +1769,7 @@
             </div>
 
             <div class="stage-panel" data-panel="hg-player">
-              <img src="screenshots/hongguo-player.webp" alt="MyHongguo 红果短剧电脑版播放页，支持实时弹幕、选集评论抽屉与自动连播">
+              <img src="screenshots/hongguo-player.webp" alt="FoxHongguo 红果短剧电脑版播放页，支持实时弹幕、选集评论抽屉与自动连播">
               <div class="stage-hud">
                 <div class="hud-chips">
                   <span class="hud-chip" data-i18n="hudHgP1">全程免登录免费看全集</span>
@@ -1789,7 +1789,7 @@
             <button type="button" class="key-item" data-key="4"><span class="keycap">4</span><span data-i18n="kbd4">B站</span></button>
             <button type="button" class="key-item" data-key="5"><span class="keycap">5</span><span>YouTube</span></button>
             <button type="button" class="key-item" data-key="6"><span class="keycap">6</span><span data-i18n="kbd6">人人视频</span></button>
-            <button type="button" class="key-item" data-key="7"><span class="keycap">7</span><span>MyTV</span></button>
+            <button type="button" class="key-item" data-key="7"><span class="keycap">7</span><span>FoxTV</span></button>
             <button type="button" class="key-item" data-key="ArrowLeft"><span class="keycap">←</span><span data-i18n="kbdPrev">上一实拍</span></button>
             <button type="button" class="key-item" data-key="ArrowRight"><span class="keycap">→</span><span data-i18n="kbdNext">下一实拍</span></button>
             <button type="button" class="key-item" data-key="t"><span class="keycap">T</span><span data-i18n="kbdTheme">浅 / 深主题</span></button>
@@ -1803,14 +1803,14 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">ENTITY OVERVIEW</span>
-          <h2 data-i18n="whatTitle">MyDouyin 七模式桌面客户端是什么？</h2>
-          <p data-i18n="whatDesc">MyDouyin 是一款面向 macOS 13 Ventura 及以上（Apple Silicon / Intel）和 Windows 10/11 的开源原生桌面视频软件，把抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视放进同一个轻量化窗口。界面与播放直接调用系统原生能力，不常驻 Chromium / Electron，也不需要安卓模拟器或外部命令行工具。</p>
+          <h2 data-i18n="whatTitle">FoxPlay 七模式桌面客户端是什么？</h2>
+          <p data-i18n="whatDesc">FoxPlay 是一款面向 macOS 13 Ventura 及以上（Apple Silicon / Intel）和 Windows 10/11 的开源原生桌面视频软件，把抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视放进同一个轻量化窗口。界面与播放直接调用系统原生能力，不常驻 Chromium / Electron，也不需要安卓模拟器或外部命令行工具。</p>
         </div>
 
         <dl class="spec-grid reveal">
           <div class="spec-item">
             <dt data-i18n="s1k">七模式一体</dt>
-            <dd data-i18n="s1v">MyDouyin（⌘1）、MyHongguo（⌘2）、MyTikTok（⌘3）、MyBili（⌘4）、MyYouTube（⌘5）、MyRenren（⌘6）、MyTV（⌘7），单窗秒切</dd>
+            <dd data-i18n="s1v">FoxPlay（⌘1）、FoxHongguo（⌘2）、FoxTikTok（⌘3）、FoxBili（⌘4）、FoxYouTube（⌘5）、FoxRenren（⌘6）、FoxTV（⌘7），单窗秒切</dd>
           </div>
           <div class="spec-item">
             <dt data-i18n="s2k">支持平台</dt>
@@ -1818,15 +1818,15 @@
           </div>
           <div class="spec-item">
             <dt data-i18n="s3k">原生解码与流媒体</dt>
-            <dd data-i18n="s3v">AVFoundation 零写盘 / Media Foundation 硬解，内置红果 CENC、B站 DASH→HLS、YouTube 纯 Go SABR、人人视频 CDN 自动容灾与 MyTV 的 MKV / TS 纯 Go 转封装</dd>
+            <dd data-i18n="s3v">AVFoundation 零写盘 / Media Foundation 硬解，内置红果 CENC、B站 DASH→HLS、YouTube 纯 Go SABR、人人视频 CDN 自动容灾与 FoxTV 的 MKV / TS 纯 Go 转封装</dd>
           </div>
           <div class="spec-item">
             <dt data-i18n="s4k">国内外代理隔离</dt>
-            <dd data-i18n="s4v">TikTok、YouTube 与 MyTV 共用海外代理（自动跟随系统代理或手动填写），MyTV 视频流先直连；抖音、红果、B站与人人视频保持直连</dd>
+            <dd data-i18n="s4v">TikTok、YouTube 与 FoxTV 共用海外代理（自动跟随系统代理或手动填写），FoxTV 视频流先直连；抖音、红果、B站与人人视频保持直连</dd>
           </div>
           <div class="spec-item">
             <dt data-i18n="s5k">登录与免登录</dt>
-            <dd data-i18n="s5v">红果与 MyTV 无需账号；抖音、B站、YouTube 与人人视频免登录可看公开内容；各模式登录会话各自独立存本机</dd>
+            <dd data-i18n="s5v">红果与 FoxTV 无需账号；抖音、B站、YouTube 与人人视频免登录可看公开内容；各模式登录会话各自独立存本机</dd>
           </div>
           <div class="spec-item">
             <dt data-i18n="s6k">开源免费与隐私</dt>
@@ -1849,51 +1849,51 @@
           <div class="mode-tablist" id="modeTablist" role="tablist" aria-label="七大内置模式详情">
             <button type="button" class="mode-tab" id="tab-douyin" data-mode-tab="douyin" role="tab" aria-selected="true">
               <img src="douyin-icon.png" width="24" height="24" alt="">
-              <span>MyDouyin</span>
+              <span>FoxPlay</span>
               <span class="tab-kbd">⌘1</span>
             </button>
             <button type="button" class="mode-tab" id="tab-hongguo" data-mode-tab="hongguo" role="tab" aria-selected="false">
               <img src="hongguo-icon.png" width="24" height="24" alt="">
-              <span>MyHongguo</span>
+              <span>FoxHongguo</span>
               <span class="tab-kbd">⌘2</span>
             </button>
             <button type="button" class="mode-tab" id="tab-tiktok" data-mode-tab="tiktok" role="tab" aria-selected="false">
               <img src="tiktok-icon.png" width="24" height="24" alt="">
-              <span>MyTikTok</span>
+              <span>FoxTikTok</span>
               <span class="tab-kbd">⌘3</span>
             </button>
             <button type="button" class="mode-tab" id="tab-bili" data-mode-tab="bili" role="tab" aria-selected="false">
               <img src="bilibili-icon.png" width="24" height="24" alt="">
-              <span>MyBili</span>
+              <span>FoxBili</span>
               <span class="tab-kbd">⌘4</span>
             </button>
             <button type="button" class="mode-tab" id="tab-youtube" data-mode-tab="youtube" role="tab" aria-selected="false">
               <img src="youtube-icon.png" width="24" height="24" alt="">
-              <span>MyYouTube</span>
+              <span>FoxYouTube</span>
               <span class="tab-kbd">⌘5</span>
             </button>
             <button type="button" class="mode-tab" id="tab-renren" data-mode-tab="renren" role="tab" aria-selected="false">
               <img src="renren-icon.png" width="24" height="24" alt="">
-              <span>MyRenren</span>
+              <span>FoxRenren</span>
               <span class="tab-kbd">⌘6</span>
             </button>
             <button type="button" class="mode-tab" id="tab-tv" data-mode-tab="tv" role="tab" aria-selected="false">
               <img src="tvbox-icon.png" width="24" height="24" alt="">
-              <span>MyTV</span>
+              <span>FoxTV</span>
               <span class="tab-kbd">⌘7</span>
             </button>
           </div>
         </div>
 
         <div class="mode-panels">
-          <!-- Panel 1: MyDouyin -->
+          <!-- Panel 1: FoxPlay -->
           <div class="mode-panel" id="panel-douyin" data-mode-panel="douyin" role="tabpanel" aria-labelledby="tab-douyin" tabindex="0">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="douyin-icon.png" width="52" height="52" alt="MyDouyin">
+                  <img src="douyin-icon.png" width="52" height="52" alt="FoxPlay">
                   <div>
-                    <h3 data-i18n="dyBannerT">抖音模式（MyDouyin）：引力场首页、原生硬解、直播与带图评论</h3>
+                    <h3 data-i18n="dyBannerT">抖音模式（FoxPlay）：引力场首页、原生硬解、直播与带图评论</h3>
                     <p data-i18n="dyBannerD">拒绝打开就吵闹自动播放的网页端体验，用「引力场」先选片再观看，同时完整支持抖音频道、直播间、跳过直播、弹幕与链内直达。</p>
                   </div>
                 </div>
@@ -1938,14 +1938,14 @@
             </div>
           </div>
 
-          <!-- Panel 2: MyHongguo -->
+          <!-- Panel 2: FoxHongguo -->
           <div class="mode-panel" id="panel-hongguo" data-mode-panel="hongguo" role="tabpanel" aria-labelledby="tab-hongguo" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="hongguo-icon.png" width="52" height="52" alt="MyHongguo">
+                  <img src="hongguo-icon.png" width="52" height="52" alt="FoxHongguo">
                   <div>
-                    <h3 data-i18n="hgBannerT">红果短剧模式（MyHongguo）：不用安卓模拟器，电脑端免登录免费看全集</h3>
+                    <h3 data-i18n="hgBannerT">红果短剧模式（FoxHongguo）：不用安卓模拟器，电脑端免登录免费看全集</h3>
                     <p data-i18n="hgBannerD">按 ⌘2 / Ctrl+2 进入，支持真人剧、漫剧、AI剧与影视剧全集观看，内置纯 Go 流式解密与 HEIC 封面解码，Mac 和 Windows 开箱即看。</p>
                   </div>
                 </div>
@@ -2004,14 +2004,14 @@
             </div>
           </div>
 
-          <!-- Panel 3: MyTikTok -->
+          <!-- Panel 3: FoxTikTok -->
           <div class="mode-panel" id="panel-tiktok" data-mode-panel="tiktok" role="tabpanel" aria-labelledby="tab-tiktok" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="tiktok-icon.png" width="52" height="52" alt="MyTikTok">
+                  <img src="tiktok-icon.png" width="52" height="52" alt="FoxTikTok">
                   <div>
-                    <h3 data-i18n="ttBannerT">TikTok 模式（MyTikTok）：For You、多语言字幕自动译中与海外代理隔离</h3>
+                    <h3 data-i18n="ttBannerT">TikTok 模式（FoxTikTok）：For You、多语言字幕自动译中与海外代理隔离</h3>
                     <p data-i18n="ttBannerD">按 ⌘3 / Ctrl+3 进入，复用原生短视频播控与引力场体验，原生叠加 WebVTT 多语言字幕并自动译成中文，账号与页面栈同抖音完全隔离。</p>
                   </div>
                 </div>
@@ -2056,14 +2056,14 @@
             </div>
           </div>
 
-          <!-- Panel 4: MyBili -->
+          <!-- Panel 4: FoxBili -->
           <div class="mode-panel" id="panel-bili" data-mode-panel="bili" role="tabpanel" aria-labelledby="tab-bili" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="bilibili-icon.png" width="52" height="52" alt="MyBili">
+                  <img src="bilibili-icon.png" width="52" height="52" alt="FoxBili">
                   <div>
-                    <h3 data-i18n="blBannerT">哔哩哔哩模式（MyBili）：DASH 原生硬解、长视频分段弹幕、番剧与直播</h3>
+                    <h3 data-i18n="blBannerT">哔哩哔哩模式（FoxBili）：DASH 原生硬解、长视频分段弹幕、番剧与直播</h3>
                     <p data-i18n="blBannerD">按 ⌘4 / Ctrl+4 进入，左侧悬浮导航覆盖首页、动态、热门、排行榜、番剧、直播、我的七大入口，原生高帧播放并完整支持评论与链内直达。</p>
                   </div>
                 </div>
@@ -2108,14 +2108,14 @@
             </div>
           </div>
 
-          <!-- Panel 5: MyYouTube -->
+          <!-- Panel 5: FoxYouTube -->
           <div class="mode-panel" id="panel-youtube" data-mode-panel="youtube" role="tabpanel" aria-labelledby="tab-youtube" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="youtube-icon.png" width="52" height="52" alt="MyYouTube">
+                  <img src="youtube-icon.png" width="52" height="52" alt="FoxYouTube">
                   <div>
-                    <h3 data-i18n="ytBannerT">YouTube 模式（MyYouTube）：纯 Go SABR 硬解、中英双语字幕与一键 OAuth</h3>
+                    <h3 data-i18n="ytBannerT">YouTube 模式（FoxYouTube）：纯 Go SABR 硬解、中英双语字幕与一键 OAuth</h3>
                     <p data-i18n="ytBannerD">按 ⌘5 / Ctrl+5 进入，原生 16:9 观看体验与纯 Go InnerTube + SABR 流解析，插播广告直接跳过，无需 Node、Deno、yt-dlp 或 FFmpeg。</p>
                   </div>
                 </div>
@@ -2160,14 +2160,14 @@
             </div>
           </div>
 
-          <!-- Panel 6: MyRenren -->
+          <!-- Panel 6: FoxRenren -->
           <div class="mode-panel" id="panel-renren" data-mode-panel="renren" role="tabpanel" aria-labelledby="tab-renren" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="renren-icon.png" width="52" height="52" alt="MyRenren">
+                  <img src="renren-icon.png" width="52" height="52" alt="FoxRenren">
                   <div>
-                    <h3 data-i18n="rrBannerT">人人视频模式（MyRenren）：美剧韩剧电影、多季选集、弹幕与原生续播</h3>
+                    <h3 data-i18n="rrBannerT">人人视频模式（FoxRenren）：美剧韩剧电影、多季选集、弹幕与原生续播</h3>
                     <p data-i18n="rrBannerD">按 ⌘6 / Ctrl+6 进入，纯 Go 客户端直连人人视频并调用系统原生硬解，左侧悬浮导航集成跨平台历史及首页、分类、榜单与我的。</p>
                   </div>
                 </div>
@@ -2212,14 +2212,14 @@
             </div>
           </div>
 
-          <!-- Panel 7: MyTV -->
+          <!-- Panel 7: FoxTV -->
           <div class="mode-panel" id="panel-tv" data-mode-panel="tv" role="tabpanel" aria-labelledby="tab-tv" hidden="until-found">
             <div class="mode-panel-inner">
               <div class="mode-banner">
                 <div class="mode-banner-main">
-                  <img src="tvbox-icon.png" width="52" height="52" alt="MyTV">
+                  <img src="tvbox-icon.png" width="52" height="52" alt="FoxTV">
                   <div>
-                    <h3 data-i18n="tvBannerT">影视模式（MyTV）：TVBox 订阅、网盘、直播与投屏</h3>
+                    <h3 data-i18n="tvBannerT">影视模式（FoxTV）：TVBox 订阅、网盘、直播与投屏</h3>
                     <p data-i18n="tvBannerD">按 ⌘7 / Ctrl+7 进入，纯 Go 实现的 TVBox 客户端。自身不带片源，在「片源管理」里添加订阅、网盘或直播源后即可看片；左侧悬浮导航集成跨平台历史及发现、片库、网盘、直播与我的。</p>
                   </div>
                 </div>
@@ -2272,7 +2272,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">COMPARISON</span>
-          <h2 data-i18n="cmpTitle">MyDouyin 对比浏览器网页版、套壳客户端与安卓模拟器</h2>
+          <h2 data-i18n="cmpTitle">FoxPlay 对比浏览器网页版、套壳客户端与安卓模拟器</h2>
           <p data-i18n="cmpSub">如果你每天都要在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 TVBox 订阅之间来回切换，下面是一目了然的差异对比。</p>
         </div>
 
@@ -2281,7 +2281,7 @@
             <thead>
               <tr>
                 <th data-i18n="thDim">使用需求</th>
-                <th class="hl" data-i18n="thApp">MyDouyin（七合一原生端）</th>
+                <th class="hl" data-i18n="thApp">FoxPlay（七合一原生端）</th>
                 <th data-i18n="thWeb">浏览器网页版</th>
                 <th data-i18n="thElec">套壳客户端 / 安卓模拟器</th>
               </tr>
@@ -2295,13 +2295,13 @@
               </tr>
               <tr>
                 <td data-i18n="r2k">国内外代理隔离</td>
-                <td class="hl" data-i18n="r2a">TikTok、YouTube 与 MyTV 共用海外代理（自动识别系统代理），MyTV 视频流先直连，国内四端默认直连</td>
+                <td class="hl" data-i18n="r2a">TikTok、YouTube 与 FoxTV 共用海外代理（自动识别系统代理），FoxTV 视频流先直连，国内四端默认直连</td>
                 <td data-i18n="r2b">依赖浏览器全局代理或第三方分流插件配置</td>
                 <td data-i18n="r2c">多走全局代理，国内与海外平台容易互相冲突</td>
               </tr>
               <tr>
                 <td data-i18n="r3k">免登录与隐私</td>
-                <td class="hl" data-i18n="r3a">红果与 MyTV 无需账号；抖音/B站/YouTube/人人视频公开免登录，各模式会话独立存本机零遥测</td>
+                <td class="hl" data-i18n="r3a">红果与 FoxTV 无需账号；抖音/B站/YouTube/人人视频公开免登录，各模式会话独立存本机零遥测</td>
                 <td data-i18n="r3b">频繁弹出登录拦截，扩展与追踪脚本常驻</td>
                 <td data-i18n="r3c">通常需先在虚拟机内登录手机账号环境</td>
               </tr>
@@ -2333,8 +2333,8 @@
         </div>
 
         <div class="indie-notice" role="note">
-          <p data-i18n="noticeText">独立开源项目，非官方客户端。MyDouyin 是第三方跨平台聚合客户端，与字节跳动、抖音、TikTok、哔哩哔哩、YouTube 等任何内容平台均无官方隶属或合作关系。项目方不收集账号密码；安装包发布在 GitHub Releases，并附 SHA256SUMS 校验和。</p>
-          <a href="https://github.com/margbug01/MyDouyin" target="_blank" rel="noopener" data-i18n="noticeSrc">查看源码（Apache-2.0）</a>
+          <p data-i18n="noticeText">独立开源项目，非官方客户端。FoxPlay 是第三方跨平台聚合客户端，与字节跳动、抖音、TikTok、哔哩哔哩、YouTube 等任何内容平台均无官方隶属或合作关系。项目方不收集账号密码；安装包发布在 GitHub Releases，并附 SHA256SUMS 校验和。</p>
+          <a href="https://github.com/foxnangang/FoxPlay" target="_blank" rel="noopener" data-i18n="noticeSrc">查看源码（Apache-2.0）</a>
         </div>
 
         <div class="install-box reveal">
@@ -2357,28 +2357,28 @@
           <div class="os-pane" data-os-pane="mac" role="tabpanel" aria-labelledby="ostab-mac" tabindex="0">
             <div class="os-pane-inner">
               <div class="dl-list">
-                <a class="dl-card" id="dlMacDmg" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-arm64.dmg">
+                <a class="dl-card" id="dlMacDmg" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-arm64.dmg">
                   <div>
                     <strong data-i18n="macDmgName">macOS 安装镜像（Apple Silicon，推荐）</strong>
-                    <span id="macDmgFile">mydouyin-0.3.20-arm64.dmg</span>
+                    <span id="macDmgFile">foxplay-0.3.20-arm64.dmg</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlMacIntel" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-amd64.dmg">
+                <a class="dl-card" id="dlMacIntel" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-amd64.dmg">
                   <div>
                     <strong data-i18n="macIntelName">macOS 安装镜像（Intel）</strong>
-                    <span id="macIntelFile">mydouyin-0.3.20-amd64.dmg</span>
+                    <span id="macIntelFile">foxplay-0.3.20-amd64.dmg</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlMacTar" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-darwin-arm64.tar.gz">
+                <a class="dl-card" id="dlMacTar" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-darwin-arm64.tar.gz">
                   <div>
                     <strong data-i18n="macTarName">macOS 便携压缩包</strong>
-                    <span id="macTarFile">mydouyin-0.3.20-darwin-arm64.tar.gz</span>
+                    <span id="macTarFile">foxplay-0.3.20-darwin-arm64.tar.gz</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlSha1" href="https://github.com/margbug01/MyDouyin/releases/latest/download/SHA256SUMS">
+                <a class="dl-card" id="dlSha1" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS">
                   <div>
                     <strong data-i18n="shaName">文件完整性校验 SHA256SUMS</strong>
                     <span>SHA256SUMS</span>
@@ -2391,13 +2391,13 @@
                   <span data-i18n="macGateLabel">macOS 安装说明</span>
                 </div>
                 <ol class="install-steps">
-                  <li data-i18n="macS1">双击打开 .dmg，将 MyDouyin.app 拖进「应用程序」文件夹（需 macOS 13 Ventura 及以上）。</li>
+                  <li data-i18n="macS1">双击打开 .dmg，将 FoxPlay.app 拖进「应用程序」文件夹（需 macOS 13 Ventura 及以上）。</li>
                   <li data-i18n="macS2">开源构建尚未经过 Apple 公证，系统可能在首次打开时提示确认，可在「系统设置 › 隐私与安全性」查看；详细步骤见 GitHub README。</li>
-                  <li data-i18n="macS3">启动后按 ⌘1–⌘7 在抖音、红果短剧、TikTok、B站、YouTube、人人视频与 MyTV 间切换，按 ⌘⇧T 置顶窗口。</li>
+                  <li data-i18n="macS3">启动后按 ⌘1–⌘7 在抖音、红果短剧、TikTok、B站、YouTube、人人视频与 FoxTV 间切换，按 ⌘⇧T 置顶窗口。</li>
                 </ol>
                 <p class="install-links">
-                  <a href="https://github.com/margbug01/MyDouyin/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
-                  <a href="https://github.com/margbug01/MyDouyin#readme" target="_blank" rel="noopener" data-i18n="instReadme">安装与源码说明（README）</a>
+                  <a href="https://github.com/foxnangang/FoxPlay/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                  <a href="https://github.com/foxnangang/FoxPlay#readme" target="_blank" rel="noopener" data-i18n="instReadme">安装与源码说明（README）</a>
                 </p>
               </div>
             </div>
@@ -2406,35 +2406,35 @@
           <div class="os-pane" data-os-pane="win" role="tabpanel" aria-labelledby="ostab-win" hidden="until-found">
             <div class="os-pane-inner">
               <div class="dl-list">
-                <a class="dl-card" id="dlWinExe" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-setup-0.3.20-amd64.exe">
+                <a class="dl-card" id="dlWinExe" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-setup-0.3.20-amd64.exe">
                   <div>
                     <strong data-i18n="winExeName">Windows 安装程序（x64，推荐）</strong>
-                    <span id="winExeFile">mydouyin-setup-0.3.20-amd64.exe</span>
+                    <span id="winExeFile">foxplay-setup-0.3.20-amd64.exe</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlWinArmExe" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-setup-0.3.20-arm64.exe">
+                <a class="dl-card" id="dlWinArmExe" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-setup-0.3.20-arm64.exe">
                   <div>
                     <strong data-i18n="winArmExeName">Windows 安装程序（ARM64 / 骁龙）</strong>
-                    <span id="winArmExeFile">mydouyin-setup-0.3.20-arm64.exe</span>
+                    <span id="winArmExeFile">foxplay-setup-0.3.20-arm64.exe</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlWinTar" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-windows-amd64.tar.gz">
+                <a class="dl-card" id="dlWinTar" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-windows-amd64.tar.gz">
                   <div>
                     <strong data-i18n="winTarName">Windows 免安装绿色版（x64）</strong>
-                    <span id="winTarFile">mydouyin-0.3.20-windows-amd64.tar.gz</span>
+                    <span id="winTarFile">foxplay-0.3.20-windows-amd64.tar.gz</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlWinArmTar" href="https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin-0.3.20-windows-arm64.tar.gz">
+                <a class="dl-card" id="dlWinArmTar" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay-0.3.20-windows-arm64.tar.gz">
                   <div>
                     <strong data-i18n="winArmTarName">Windows 免安装绿色版（ARM64）</strong>
-                    <span id="winArmTarFile">mydouyin-0.3.20-windows-arm64.tar.gz</span>
+                    <span id="winArmTarFile">foxplay-0.3.20-windows-arm64.tar.gz</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlSha2" href="https://github.com/margbug01/MyDouyin/releases/latest/download/SHA256SUMS">
+                <a class="dl-card" id="dlSha2" href="https://github.com/foxnangang/FoxPlay/releases/latest/download/SHA256SUMS">
                   <div>
                     <strong data-i18n="shaName">文件完整性校验 SHA256SUMS</strong>
                     <span>SHA256SUMS</span>
@@ -2452,8 +2452,8 @@
                   <li data-i18n="winS3">启动后按 Ctrl+1–Ctrl+7 切换七种模式，按 Ctrl+Shift+T 切换窗口置顶。</li>
                 </ol>
                 <p class="install-links">
-                  <a href="https://github.com/margbug01/MyDouyin/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
-                  <a href="https://github.com/margbug01/MyDouyin#readme" target="_blank" rel="noopener" data-i18n="instReadme">安装与源码说明（README）</a>
+                  <a href="https://github.com/foxnangang/FoxPlay/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                  <a href="https://github.com/foxnangang/FoxPlay#readme" target="_blank" rel="noopener" data-i18n="instReadme">安装与源码说明（README）</a>
                 </p>
               </div>
             </div>
@@ -2462,38 +2462,38 @@
           <div class="os-pane" data-os-pane="android" role="tabpanel" aria-labelledby="ostab-android" hidden="until-found">
             <div class="os-pane-inner">
               <div class="dl-list">
-                <a class="dl-card" id="dlAndroidUniversal" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.0-universal.apk">
+                <a class="dl-card" id="dlAndroidUniversal" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-universal.apk">
                   <div>
                     <strong data-i18n="andUniName">Android 通用标准版（推荐 · 手机 / 平板 / TV）</strong>
-                    <span id="andUniFile">mydouyin-tv-0.4.0-universal.apk</span>
+                    <span id="andUniFile">foxplay-tv-0.4.0-universal.apk</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlAndroidArm64" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.0-arm64-v8a.apk">
+                <a class="dl-card" id="dlAndroidArm64" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-arm64-v8a.apk">
                   <div>
                     <strong data-i18n="andArm64Name">Android 64 位精简版（arm64-v8a）</strong>
-                    <span id="andArm64File">mydouyin-tv-0.4.0-arm64-v8a.apk</span>
+                    <span id="andArm64File">foxplay-tv-0.4.0-arm64-v8a.apk</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlAndroidArmv7" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.0-armeabi-v7a.apk">
+                <a class="dl-card" id="dlAndroidArmv7" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-0.4.0-armeabi-v7a.apk">
                   <div>
                     <strong data-i18n="andArmv7Name">Android 32 位精简版（armeabi-v7a）</strong>
-                    <span id="andArmv7File">mydouyin-tv-0.4.0-armeabi-v7a.apk</span>
+                    <span id="andArmv7File">foxplay-tv-0.4.0-armeabi-v7a.apk</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlAndroidApi22" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-api22-0.4.0-universal.apk">
+                <a class="dl-card" id="dlAndroidApi22" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-tv-api22-0.4.0-universal.apk">
                   <div>
                     <strong data-i18n="andApi22Name">Android 5.1 老电视专用版（API 22）</strong>
-                    <span id="andApi22File">mydouyin-tv-api22-0.4.0-universal.apk</span>
+                    <span id="andApi22File">foxplay-tv-api22-0.4.0-universal.apk</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlMobileGh1" href="https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest" target="_blank" rel="noopener">
+                <a class="dl-card" id="dlMobileGh1" href="https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest" target="_blank" rel="noopener">
                   <div>
                     <strong data-i18n="mobileGhName">GitHub 移动端镜像（mobile-latest）</strong>
-                    <span>github.com/margbug01/MyDouyin/releases/tag/mobile-latest</span>
+                    <span>github.com/foxnangang/FoxPlay/releases/tag/mobile-latest</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↗</span>
                 </a>
@@ -2501,9 +2501,9 @@
               <div class="cmd-box">
                 <div class="cmd-head">
                   <span data-i18n="andAdbLabel">ADB 安装命令（电脑传手机或电视）</span>
-                  <button type="button" class="copy-btn" id="copyAdbBtn" data-copy="adb install mydouyin-tv-0.4.0-universal.apk" data-i18n="copyBtn">复制命令</button>
+                  <button type="button" class="copy-btn" id="copyAdbBtn" data-copy="adb install foxplay-tv-0.4.0-universal.apk" data-i18n="copyBtn">复制命令</button>
                 </div>
-                <pre class="code" id="adbCode">adb install mydouyin-tv-0.4.0-universal.apk</pre>
+                <pre class="code" id="adbCode">adb install foxplay-tv-0.4.0-universal.apk</pre>
                 <ol class="install-steps">
                   <li data-i18n="andS1">Android 6.0+ 手机、平板与电视直接下载 universal.apk 即可通用安装（确认 64/32 位可选更小的 arm64-v8a / armeabi-v7a）；仅 Android 5.1 老电视需要装 API 22 独立版。</li>
                   <li data-i18n="andS2">单个 APK 同时包含手机/平板触屏界面与 Android TV 遥控器界面，安装后按设备形态自动适配，并支持应用内一键升级。</li>
@@ -2516,21 +2516,21 @@
           <div class="os-pane" data-os-pane="ios" role="tabpanel" aria-labelledby="ostab-ios" hidden="until-found">
             <div class="os-pane-inner">
               <div class="dl-list">
-                <a class="dl-card" id="dlIosIpa" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.0-unsigned.ipa">
+                <a class="dl-card" id="dlIosIpa" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/foxplay-ios-0.4.0-unsigned.ipa">
                   <div>
                     <strong data-i18n="iosIpaName">iOS 未签名安装包（侧载 · iOS 17+）</strong>
-                    <span id="iosIpaFile">mydouyin-ios-0.4.0-unsigned.ipa</span>
+                    <span id="iosIpaFile">foxplay-ios-0.4.0-unsigned.ipa</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↓</span>
                 </a>
-                <a class="dl-card" id="dlMobileGh2" href="https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest" target="_blank" rel="noopener">
+                <a class="dl-card" id="dlMobileGh2" href="https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest" target="_blank" rel="noopener">
                   <div>
                     <strong data-i18n="mobileGhName">GitHub 移动端镜像（mobile-latest）</strong>
-                    <span>github.com/margbug01/MyDouyin/releases/tag/mobile-latest</span>
+                    <span>github.com/foxnangang/FoxPlay/releases/tag/mobile-latest</span>
                   </div>
                   <span class="dl-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a class="dl-card" id="dlSha3" href="https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/SHA256SUMS">
+                <a class="dl-card" id="dlSha3" href="https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/SHA256SUMS">
                   <div>
                     <strong data-i18n="shaName">文件完整性校验 SHA256SUMS</strong>
                     <span>SHA256SUMS</span>
@@ -2566,19 +2566,19 @@
         <div class="faq-grid reveal">
           <details class="faq-item" open>
             <summary data-i18n="q1">红果短剧有电脑版吗？如何在 Mac 和 Windows 上不用安卓模拟器看红果短剧？</summary>
-            <p data-i18n="a1">有。MyDouyin 内置完整的 MyHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 ⌘2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。</p>
+            <p data-i18n="a1">有。FoxPlay 内置完整的 FoxHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 ⌘2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q2">怎么在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 MyTV 七种模式间切换？</summary>
+            <summary data-i18n="q2">怎么在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 FoxTV 七种模式间切换？</summary>
             <p data-i18n="a2">点击窗口左上角品牌切换胶囊，或直接按 ⌘1–⌘7（Windows 为 Ctrl+1–Ctrl+7）即可秒切。未切入的模式采用懒加载零后台请求；切出时自动保存观看进度并释放播放器，不会残留后台声音。按 ? 可随时查看全部播放快捷键（含 W/A/S/D 与 ⌘⇧T 窗口置顶）。</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q3">不登录账号可以直接使用哪些模式？</summary>
-            <p data-i18n="a3">MyHongguo 红果短剧默认免登录匿名运行，追剧收藏和断点进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；MyTV 没有账号体系，只需添加片源，个别网盘片源需要扫码登录对应网盘；MyDouyin、MyBili、MyYouTube 与 MyRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并直接播放公开视频或剧集；仅在同步个人推荐、订阅、点赞收藏、发评论/弹幕、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。</p>
+            <p data-i18n="a3">FoxHongguo 红果短剧默认免登录匿名运行，追剧收藏和断点进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；FoxTV 没有账号体系，只需添加片源，个别网盘片源需要扫码登录对应网盘；FoxPlay、FoxBili、FoxYouTube 与 FoxRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并直接播放公开视频或剧集；仅在同步个人推荐、订阅、点赞收藏、发评论/弹幕、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q4">MyTikTok 和 MyYouTube 如何配置代理？会影响抖音、红果、B站或人人视频吗？</summary>
-            <p data-i18n="a4">不会影响。进入 MyTikTok（⌘3）或 MyYouTube（⌘5）后，海外请求、媒体拉流与字幕翻译默认自动识别系统代理（代理开关 5 秒内自动跟进），也可以在「设置 › 海外网络代理（TikTok / YouTube 共用）」手动填入 http:// 或 socks5:// 代理。该设置只作用于 TikTok、YouTube 与 MyTV（MyTV 的视频流先直连、失败才走代理，局域网与 Tailscale 地址始终直连），抖音、红果短剧、B站与人人视频继续直连。</p>
+            <summary data-i18n="q4">FoxTikTok 和 FoxYouTube 如何配置代理？会影响抖音、红果、B站或人人视频吗？</summary>
+            <p data-i18n="a4">不会影响。进入 FoxTikTok（⌘3）或 FoxYouTube（⌘5）后，海外请求、媒体拉流与字幕翻译默认自动识别系统代理（代理开关 5 秒内自动跟进），也可以在「设置 › 海外网络代理（TikTok / YouTube 共用）」手动填入 http:// 或 socks5:// 代理。该设置只作用于 TikTok、YouTube 与 FoxTV（FoxTV 的视频流先直连、失败才走代理，局域网与 Tailscale 地址始终直连），抖音、红果短剧、B站与人人视频继续直连。</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q5">Windows 上使用需要装 FFmpeg、yt-dlp 或微软商店 HEVC 扩展吗？</summary>
@@ -2586,19 +2586,19 @@
           </details>
           <details class="faq-item">
             <summary data-i18n="q6">红果短剧遇到地区限制、代理异常或加载不出来怎么办？</summary>
-            <p data-i18n="a6">点击右上角齿轮打开「设置 › 红果短剧 (MyHongguo)」，确认「绕过系统代理直连」处于开启状态（默认已开启）。如果匿名设备遇到限流，点击「重置匿名设备」即可重新生成匿名身份并恢复加载。</p>
+            <p data-i18n="a6">点击右上角齿轮打开「设置 › 红果短剧 (FoxHongguo)」，确认「绕过系统代理直连」处于开启状态（默认已开启）。如果匿名设备遇到限流，点击「重置匿名设备」即可重新生成匿名身份并恢复加载。</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="q7">macOS 首次打开时提示无法验证开发者怎么办？</summary>
-            <p data-i18n="a7">MyDouyin 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。</p>
+            <p data-i18n="a7">FoxPlay 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q8">使用 MyDouyin 安全吗？七种模式的登录凭证和追剧记录存在哪里？</summary>
-            <p data-i18n="a8">代码完全开源、零遥测、不上传任何统计信息。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中（macOS 位于 ~/Library/Application Support，Windows 位于 %APPDATA%），MyTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装或应用内更新均完整保留。</p>
+            <summary data-i18n="q8">使用 FoxPlay 安全吗？七种模式的登录凭证和追剧记录存在哪里？</summary>
+            <p data-i18n="a8">代码完全开源、零遥测、不上传任何统计信息。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中（macOS 位于 ~/Library/Application Support，Windows 位于 %APPDATA%），FoxTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装或应用内更新均完整保留。</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q9">MyTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？</summary>
-            <p data-i18n="a9">MyTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。</p>
+            <summary data-i18n="q9">FoxTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？</summary>
+            <p data-i18n="a9">FoxTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。</p>
           </details>
         </div>
       </div>
@@ -2621,9 +2621,9 @@
               <li><a href="https://github.com/beilunyang/openhongguo" target="_blank" rel="noopener">openhongguo</a>（<a href="https://github.com/J3n5en/openhongguo" target="_blank" rel="noopener">J3n5en/openhongguo</a>）：<span data-i18n="thHg">开源红果短剧协议分析与 Go SDK 及上游及时修复。</span></li>
               <li><a href="https://github.com/ebitengine/purego" target="_blank" rel="noopener">purego</a>：<span data-i18n="thPurego">支持免 CGo 直接调用系统原生动态库。</span></li>
               <li><a href="https://github.com/gen2brain/h265" target="_blank" rel="noopener">gen2brain/h265</a>：<span data-i18n="thH265">纯 Go HEVC / HEIC 图像解码，让 Windows 开箱显示红果封面。</span></li>
-              <li><a href="https://github.com/FongMi/TV" target="_blank" rel="noopener">FongMi/TV</a>：<span data-i18n="thFongmi">TVBox 生态的开源安卓客户端，MyTV 的订阅解密与 T4 接口调用与它保持兼容。</span></li>
-              <li><a href="https://github.com/power721/alist-tvbox" target="_blank" rel="noopener">alist-tvbox</a>：<span data-i18n="thAlistTvbox">把网盘与插件源统一成 T4 接口的开源服务，是 MyTV 对接阿里、夸克与 115 网盘的推荐方式。</span></li>
-              <li><a href="https://github.com/qfw66/xiugou-tv" target="_blank" rel="noopener">xiugou-tv</a>：<span data-i18n="thXiugou">可选安卓源引擎的上游（GPL-3.0），以独立进程运行 type 3 站点，不打包进 MyDouyin。</span></li>
+              <li><a href="https://github.com/FongMi/TV" target="_blank" rel="noopener">FongMi/TV</a>：<span data-i18n="thFongmi">TVBox 生态的开源安卓客户端，FoxTV 的订阅解密与 T4 接口调用与它保持兼容。</span></li>
+              <li><a href="https://github.com/power721/alist-tvbox" target="_blank" rel="noopener">alist-tvbox</a>：<span data-i18n="thAlistTvbox">把网盘与插件源统一成 T4 接口的开源服务，是 FoxTV 对接阿里、夸克与 115 网盘的推荐方式。</span></li>
+              <li><a href="https://github.com/qfw66/xiugou-tv" target="_blank" rel="noopener">xiugou-tv</a>：<span data-i18n="thXiugou">可选安卓源引擎的上游（GPL-3.0），以独立进程运行 type 3 站点，不打包进 FoxPlay。</span></li>
             </ul>
           </div>
 
@@ -2647,26 +2647,26 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="douyin-icon.png" alt="MyDouyin">
-          <img src="hongguo-icon.png" alt="MyHongguo">
-          <img src="tiktok-icon.png" alt="MyTikTok">
-          <img src="bilibili-icon.png" alt="MyBili">
-          <img src="youtube-icon.png" alt="MyYouTube">
-          <img src="renren-icon.png" alt="MyRenren">
-          <img src="tvbox-icon.png" alt="MyTV">
-          <span>MyDouyin · MyHongguo · MyTikTok · MyBili · MyYouTube · MyRenren · MyTV</span>
+          <img src="douyin-icon.png" alt="FoxPlay">
+          <img src="hongguo-icon.png" alt="FoxHongguo">
+          <img src="tiktok-icon.png" alt="FoxTikTok">
+          <img src="bilibili-icon.png" alt="FoxBili">
+          <img src="youtube-icon.png" alt="FoxYouTube">
+          <img src="renren-icon.png" alt="FoxRenren">
+          <img src="tvbox-icon.png" alt="FoxTV">
+          <span>FoxPlay · FoxHongguo · FoxTikTok · FoxBili · FoxYouTube · FoxRenren · FoxTV</span>
         </div>
         <div class="footer-links">
-          <a href="https://github.com/margbug01/MyDouyin" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/margbug01/MyDouyin/releases/latest" target="_blank" rel="noopener">Desktop Releases</a>
-          <a href="https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest" target="_blank" rel="noopener">Android / iOS Releases</a>
+          <a href="https://github.com/foxnangang/FoxPlay" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/foxnangang/FoxPlay/releases/latest" target="_blank" rel="noopener">Desktop Releases</a>
+          <a href="https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest" target="_blank" rel="noopener">Android / iOS Releases</a>
           <a href="https://linux.do" target="_blank" rel="noopener">LINUX DO</a>
-          <a href="https://github.com/margbug01/MyDouyin/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
-          <a href="https://github.com/margbug01/MyDouyin/blob/main/README.en.md" target="_blank" rel="noopener">English README</a>
+          <a href="https://github.com/foxnangang/FoxPlay/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>
+          <a href="https://github.com/foxnangang/FoxPlay/blob/main/README.en.md" target="_blank" rel="noopener">English README</a>
         </div>
       </div>
       <p class="disclaimer" data-i18n="disclaimer">
-        免责声明：MyDouyin 是独立的开源第三方跨平台聚合客户端，与字节跳动、抖音（Douyin）、红果短剧（Hongguo）、TikTok、哔哩哔哩（bilibili）、YouTube / Google、人人视频等任何内容平台均无官方隶属、授权或合作关系，相关名称与商标归各自权利人所有。本站没有登录表单，项目方不收集账号密码、遥测或统计信息，登录信息只保存在你自己的设备上。源码以 Apache-2.0 许可证公开，安装包发布在 GitHub Releases 并附 SHA256SUMS 校验和。请仅使用个人账号合理浏览并遵守对应平台服务条款。MyTV 不内置、不提供也不推荐任何片源，内容全部来自你自己添加的订阅和服务器。
+        免责声明：FoxPlay 是独立的开源第三方跨平台聚合客户端，与字节跳动、抖音（Douyin）、红果短剧（Hongguo）、TikTok、哔哩哔哩（bilibili）、YouTube / Google、人人视频等任何内容平台均无官方隶属、授权或合作关系，相关名称与商标归各自权利人所有。本站没有登录表单，项目方不收集账号密码、遥测或统计信息，登录信息只保存在你自己的设备上。源码以 Apache-2.0 许可证公开，安装包发布在 GitHub Releases 并附 SHA256SUMS 校验和。请仅使用个人账号合理浏览并遵守对应平台服务条款。FoxTV 不内置、不提供也不推荐任何片源，内容全部来自你自己添加的订阅和服务器。
       </p>
     </div>
   </footer>
@@ -2689,9 +2689,9 @@
           releaseDesc: "桌面端 · macOS / Windows / Linux",
           mobileReleaseDesc: "移动端 · Android APK / TV & iOS IPA",
           heroTitle: '<span class="accent-word">抖音 · 红果 · TikTok · B站 · YouTube · 人人视频 · TVBox</span><br>一个原生桌面客户端搞定。',
-          heroSub: "MyDouyin 是基于 Go 与 MyGo 构建的开源原生七合一视频桌面端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。无需 Electron、安卓模拟器、FFmpeg、Node 或 yt-dlp，单窗硬解畅看六大平台，以及你自己添加的 TVBox 订阅、网盘与直播源；国内平台直连，海外平台走代理。",
+          heroSub: "FoxPlay 是基于 Go 与 MyGo 构建的开源原生七合一视频桌面端，支持 macOS 13 Ventura 及以上（Apple Silicon / Intel）与 Windows 10/11。无需 Electron、安卓模拟器、FFmpeg、Node 或 yt-dlp，单窗硬解畅看六大平台，以及你自己添加的 TVBox 订阅、网盘与直播源；国内平台直连，海外平台走代理。",
           dlMac: "免费下载 macOS 版（Apple Silicon）", dlWin: "免费下载 Windows 版（x64）", dlWinArm: "免费下载 Windows 版（ARM64）", dlAndroid: "下载 Android / TV 版（APK）", dlAndroidArm64: "下载 Android 64 位（arm64-v8a）", dlIos: "下载 iOS 侧载版（IPA）", allInstall: "iOS 与全平台 ↓", allInstallMobile: "全部版本与电脑版 ↓",
-          badge1: "⌘1–⌘7 七模式秒切 · 未进入零后台请求", badge2: "无需安卓模拟器、FFmpeg、yt-dlp 或商店扩展", badge3: "国内四端直连 · TikTok / YouTube / MyTV 共用海外代理",
+          badge1: "⌘1–⌘7 七模式秒切 · 未进入零后台请求", badge2: "无需安卓模拟器、FFmpeg、yt-dlp 或商店扩展", badge3: "国内四端直连 · TikTok / YouTube / FoxTV 共用海外代理",
           tabSplit: "抖音 / 红果切幕对比", tabPlayer: "抖音原生播放与弹幕", tabHgDetail: "红果短剧选集与剧评", tabHgPlayer: "红果短剧连播与弹幕",
           splitHint: "↔ 左右拖动切幕，体验同一窗口里的原生双主题与模式切换", orbitLabel: "抖音引力场", dualOrbitLabel: "红果双星引力场",
           hudDy1: "W/A/S/D 与按住 D 2倍速", hudDy2: "跳过直播 & 评论链内直达", hudDy3: "窗口置顶 / 网页全屏贴合视频",
@@ -2700,17 +2700,17 @@
           hudHgD1: "全集分组选集 & 多季切换", hudHgD2: "主演主页直达", hudHgD3: "完整剧评与楼中楼回复",
           hudHgP1: "全程免登录免费看全集", hudHgP2: "点击弹幕直达剧情时间点", hudHgP3: "播完自动连播 · 本地断点续播",
           kbdLabel: "敲键盘或点击体验七模式切换：", kbd1: "抖音", kbd2: "红果", kbd4: "B站", kbd6: "人人视频", kbdPrev: "上一实拍", kbdNext: "下一实拍", kbdTheme: "浅 / 深主题",
-          whatTitle: "MyDouyin 七模式桌面客户端是什么？",
-          whatDesc: "MyDouyin 是一款面向 macOS 13 Ventura 及以上（Apple Silicon / Intel）和 Windows 10/11 的开源原生桌面视频软件，把抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视放进同一个轻量化窗口。界面与播放直接调用系统原生能力，不常驻 Chromium / Electron，也不需要安卓模拟器或外部命令行工具。",
-          s1k: "七模式一体", s1v: "MyDouyin（⌘1）、MyHongguo（⌘2）、MyTikTok（⌘3）、MyBili（⌘4）、MyYouTube（⌘5）、MyRenren（⌘6）、MyTV（⌘7），单窗秒切",
+          whatTitle: "FoxPlay 七模式桌面客户端是什么？",
+          whatDesc: "FoxPlay 是一款面向 macOS 13 Ventura 及以上（Apple Silicon / Intel）和 Windows 10/11 的开源原生桌面视频软件，把抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频与 TVBox 影视放进同一个轻量化窗口。界面与播放直接调用系统原生能力，不常驻 Chromium / Electron，也不需要安卓模拟器或外部命令行工具。",
+          s1k: "七模式一体", s1v: "FoxPlay（⌘1）、FoxHongguo（⌘2）、FoxTikTok（⌘3）、FoxBili（⌘4）、FoxYouTube（⌘5）、FoxRenren（⌘6）、FoxTV（⌘7），单窗秒切",
           s2k: "支持平台", s2v: "macOS（Apple Silicon 与 Intel，macOS 13 及以上）与 Windows 10 / 11（x64 / ARM64）",
-          s3k: "原生解码与流媒体", s3v: "AVFoundation 零写盘 / Media Foundation 硬解，内置红果 CENC、B站 DASH→HLS、YouTube 纯 Go SABR、人人视频 CDN 自动容灾与 MyTV 的 MKV / TS 纯 Go 转封装",
-          s4k: "国内外代理隔离", s4v: "TikTok、YouTube 与 MyTV 共用海外代理（自动跟随系统代理或手动填写），MyTV 视频流先直连；抖音、红果、B站与人人视频保持直连",
-          s5k: "登录与免登录", s5v: "红果与 MyTV 无需账号；抖音、B站、YouTube 与人人视频免登录可看公开内容；各模式登录会话各自独立存本机",
+          s3k: "原生解码与流媒体", s3v: "AVFoundation 零写盘 / Media Foundation 硬解，内置红果 CENC、B站 DASH→HLS、YouTube 纯 Go SABR、人人视频 CDN 自动容灾与 FoxTV 的 MKV / TS 纯 Go 转封装",
+          s4k: "国内外代理隔离", s4v: "TikTok、YouTube 与 FoxTV 共用海外代理（自动跟随系统代理或手动填写），FoxTV 视频流先直连；抖音、红果、B站与人人视频保持直连",
+          s5k: "登录与免登录", s5v: "红果与 FoxTV 无需账号；抖音、B站、YouTube 与人人视频免登录可看公开内容；各模式登录会话各自独立存本机",
           s6k: "开源免费与隐私", s6v: "Apache-2.0 开源、零遥测不上传统计，支持跨平台全局历史与签名增量热更新",
           modesTitle: "七大原生模式：共用一套轻快底座，各自深度适配",
           modesSub: "七种模式共享极净瓷白 / 纯黑黑洞主题、全局历史与全来源搜索、窗口置顶（⌘⇧T）、窄窗浮层侧栏与系统硬件解码，未切入的模式零后台请求。点击下方标签查看每个模式的完整能力。",
-          dyBannerT: "抖音模式（MyDouyin）：引力场首页、原生硬解、直播与带图评论",
+          dyBannerT: "抖音模式（FoxPlay）：引力场首页、原生硬解、直播与带图评论",
           dyBannerD: "拒绝打开就吵闹自动播放的网页端体验，用「引力场」先选片再观看，同时完整支持抖音频道、直播间、跳过直播、弹幕与链内直达。",
           dyPill1: "macOS ~65 MB 硬解", dyPill2: "跳过直播 · WASD 2倍速", dyPill3: "国内直连",
           dy1t: "引力场首页：拒绝打开就强制连播", dy1d: "启动先呈居中搜索框与 8 张错落视频卡片，支持「精选 / 关注 / 稍后 / 历史」切换、滚轮无重复换批、纯静搜索与实时抖音热搜，本地快照秒开。",
@@ -2719,7 +2719,7 @@
           dy4t: "带图评论与链接应用内直达", dy4d: "支持楼中楼回复、官方表情面板，选图/粘贴截图/拖拽发带图评论与高清原图查看器；评论与简介里的抖音视频、笔记、用户主页及 v.douyin.com 短链在应用内直接打开。",
           dy5t: "全频道覆盖与自适应侧栏", dy5d: "涵盖精选、推荐、关注、朋友、直播、短剧、合集、作者主页、喜欢/收藏/稍后再看/历史、私信（只读）与通知；侧栏按窗口宽度自适应（340/380/420），窄窗自动浮层。",
           dy6t: "按需轻量签名与零写盘解码", dy6d: "macOS 禁用持久媒体磁盘缓存避免刷满硬盘；仅在点赞、评论等写操作时按需拉起约 80 MB 签名页，闲置 10 秒自动释放，单实例防互踢登录。",
-          hgBannerT: "红果短剧模式（MyHongguo）：不用安卓模拟器，电脑端免登录免费看全集",
+          hgBannerT: "红果短剧模式（FoxHongguo）：不用安卓模拟器，电脑端免登录免费看全集",
           hgBannerD: "按 ⌘2 / Ctrl+2 进入，支持真人剧、漫剧、AI剧与影视剧全集观看，内置纯 Go 流式解密与 HEIC 封面解码，Mac 和 Windows 开箱即看。",
           hgPill1: "全程免登录", hgPill2: "HEVC 一键安装", hgPill3: "默认绕过代理直连",
           hg1t: "双星引力场：真人剧与漫剧同屏", hg1d: "首页以 3:4 竖版海报呈现左翼真人剧与右翼漫剧，支持「双星 / 真人剧 / 漫剧 / 追剧」四种视图、滚轮无限换批、搜索联想与短剧热搜榜。",
@@ -2729,7 +2729,7 @@
           hg5t: "实时弹幕跳转与本地断点续播", hg5d: "右侧抽屉整合选集、本集评论、剧评与弹幕列表，点击弹幕精准跳转对应剧情时间点；每 2 秒后台保存播放进度与本地追剧收藏。",
           hg6t: "跨平台 HEIC 封面与直连防风控", hg6d: "Windows 内置纯 Go h265/heic 解码器，不用买微软商店 HEVC 扩展即可显示全部封面；默认开启「绕过系统代理直连」并提供一键重置匿名设备。",
           hgCap1: "红果短剧详情页 · 分组选集、主演跳转与完整剧评", hgCap2: "红果短剧原生播放 · 自动连播、评论与弹幕时间点跳转",
-          ttBannerT: "TikTok 模式（MyTikTok）：For You、多语言字幕自动译中与海外代理隔离",
+          ttBannerT: "TikTok 模式（FoxTikTok）：For You、多语言字幕自动译中与海外代理隔离",
           ttBannerD: "按 ⌘3 / Ctrl+3 进入，复用原生短视频播控与引力场体验，原生叠加 WebVTT 多语言字幕并自动译成中文，账号与页面栈同抖音完全隔离。",
           ttPill1: "WebVTT 字幕自动译中", ttPill2: "海外代理独立隔离", ttPill3: "Cookie / 扫码多方式登录",
           tt1t: "For You、关注与创作者主页", tt1d: "完整覆盖 For You 推荐流、关注、搜索、创作者主页与 TikTok 直播，支持跳过直播与 W/A/S/D 快捷播控，与抖音页面栈互不干扰。",
@@ -2738,7 +2738,7 @@
           tt4t: "评论区与 X-Bogus 社交互动", tt4d: "支持浏览评论与展开楼中楼回复、点赞、收藏、关注作者与发表评论，内置 X-Bogus 签名支持。",
           tt5t: "自动跟随系统代理的海外链路", tt5d: "代理留空时自动读取 macOS / Windows 系统代理（代理开关 5 秒内自动跟进），也可手动填 http:// / socks5:// 与地区，仅给 TikTok / YouTube 使用。",
           tt6t: "多方式登录与会话独立保存", tt6d: "支持应用内网页、扫码、邮箱登录，也支持外部浏览器通行密钥登录后从剪贴板导入 cURL 或 Cookie-Editor JSON，会话与抖音彻底隔离。",
-          blBannerT: "哔哩哔哩模式（MyBili）：DASH 原生硬解、长视频分段弹幕、番剧与直播",
+          blBannerT: "哔哩哔哩模式（FoxBili）：DASH 原生硬解、长视频分段弹幕、番剧与直播",
           blBannerD: "按 ⌘4 / Ctrl+4 进入，左侧悬浮导航覆盖首页、动态、热门、排行榜、番剧、直播、我的七大入口，原生高帧播放并完整支持评论与链内直达。",
           blPill1: "DASH→HLS 原生硬解", blPill2: "6 分钟分段长视频弹幕", blPill3: "链接与 BV 号应用内直达",
           bl1t: "七大频道、宽卡排行与 BV 直达", bl1d: "涵盖首页推荐与分区、动态、热门、排行榜、番剧影视、直播与我的；排行榜、观看历史与稍后再看采用双栏宽卡片，搜索支持联想、热搜与直接粘贴 BV 号。",
@@ -2747,7 +2747,7 @@
           bl4t: "三连互动、完整评论与看图器", bl4d: "支持点赞、投币、一键三连、收藏夹与关注 UP 主；评论区还原表情、@、等级、大会员、置顶与带图原图查看器，发表评论与回复顺滑无跳出。",
           bl5t: "评论与简介链接全应用内直达", bl5d: "B站视频链接、UP 主空间、番剧、直播间、b23.tv 短链、纯 BV 号与蓝色搜索词均可直接在应用内打开，返回页面栈自动续播原视频。",
           bl6t: "直播间、UP 主空间与扫码登录", bl6d: "支持直播推荐/搜索、WebSocket 实时弹幕与醒目留言、画质切换与发言；应用内扫码登录并将独立会话保存至本机 bilibili-session.json。",
-          ytBannerT: "YouTube 模式（MyYouTube）：纯 Go SABR 硬解、中英双语字幕与一键 OAuth",
+          ytBannerT: "YouTube 模式（FoxYouTube）：纯 Go SABR 硬解、中英双语字幕与一键 OAuth",
           ytBannerD: "按 ⌘5 / Ctrl+5 进入，原生 16:9 观看体验与纯 Go InnerTube + SABR 流解析，插播广告直接跳过，无需 Node、Deno、yt-dlp 或 FFmpeg。",
           ytPill1: "纯 Go SABR · 零外部工具", ytPill2: "中英双语字幕 · 章节跳转", ytPill3: "一键浏览器 OAuth / 扫码",
           yt1t: "五大入口、频道页与链接直达", yt1d: "左侧悬浮栏涵盖首页、探索（音乐、新闻、课程、体育、直播）、订阅、直播与我的（历史、稍后观看、赞过）；搜索支持联想词，也可直接粘贴视频链接或 ID 播放。",
@@ -2756,7 +2756,7 @@
           yt4t: "评论、视频章节与相关推荐抽屉", yt4d: "右侧抽屉整合评论区（支持楼中楼回复展开）、视频章节目录（一键点击跳转对应时间点）与相关推荐列表，观看与查阅不打断。",
           yt5t: "零门槛 OAuth2 一键登录与同步", yt5d: "点击「一键前往浏览器登录」自动复制授权码并打开预填授权页，或手机扫码确认；登录后同步个性化首页、订阅、历史与稍后观看，支持点赞、订阅与加入稍后观看。",
           yt6t: "按需隐藏签名页与海外代理共用", yt6d: "仅在铸造 BotGuard PoToken 与计算签名时拉起轻量隐藏 WebView（闲置 3 分钟自动销毁）；网络与 TikTok 共用海外代理设置，macOS 支持原生直播观看。",
-          rrBannerT: "人人视频模式（MyRenren）：美剧韩剧电影、多季选集、弹幕与原生续播",
+          rrBannerT: "人人视频模式（FoxRenren）：美剧韩剧电影、多季选集、弹幕与原生续播",
           rrBannerD: "按 ⌘6 / Ctrl+6 进入，纯 Go 客户端直连人人视频并调用系统原生硬解，左侧悬浮导航集成跨平台历史及首页、分类、榜单与我的。",
           rrPill1: "阿里云 CDN 优先自动容灾", rrPill2: "短信 / 扫码 / 网页零复制登录", rrPill3: "国内直连免代理",
           rr1t: "多频道首页与 2:3 影视海报书架", rr1d: "覆盖精选、美剧、韩剧、日剧、电影与动漫等多频道导航，搭配横幅轮播与 2:3 竖版影视海报书架，直观呈现评分、角标与更新状态标签。",
@@ -2765,7 +2765,7 @@
           rr4t: "原生硬解、CDN 容灾与 VIP 跳广告", rr4d: "AVFoundation / Media Foundation 硬解，优先阿里云 CDN 直连并自动切备线；支持多季与分组选集、SD/HD/4K 清晰度、VIP 片头自动跳过、受限剧预告片回退、0.5x–2x 倍速与键盘播控。",
           rr5t: "选集、评论、弹幕与相关推荐抽屉", rr5d: "右侧抽屉整合选集、评论（热门/最新排序与楼中楼展开回复）、弹幕（全部/精选切换并支持点击时间点跳转）与相关推荐，搭配实时画面弹幕叠加。",
           rr6t: "公开剧集免登录与三种零复制登录", rr6d: "公开剧集免登录即看；可选手机号短信验证码（内置数美滑块）、安卓 App 扫码或应用内网页自动登录，会话以 0600 权限存于 renren-session.json，登录后在「我的」同步云端历史与收藏。",
-          tvBannerT: "影视模式（MyTV）：TVBox 订阅、网盘、直播与投屏",
+          tvBannerT: "影视模式（FoxTV）：TVBox 订阅、网盘、直播与投屏",
           tvBannerD: "按 ⌘7 / Ctrl+7 进入，纯 Go 实现的 TVBox 客户端。自身不带片源，在「片源管理」里添加订阅、网盘或直播源后即可看片；左侧悬浮导航集成跨平台历史及发现、片库、网盘、直播与我的。",
           tvPill1: "T4 / CMS 订阅 · alist-tvbox", tvPill2: "OpenList / WebDAV 网盘", tvPill3: "DLNA 投屏 · 外部播放器",
           tv1t: "TVBox 订阅与 alist-tvbox", tv1d: "粘贴订阅链接或整段配置，兼容 FongMi 格式的加密配置与多仓库订阅，支持 T4 与 CMS（type 0 / 1）站点。alist-tvbox 填后台「T4 接口」里的 /t4/{token} 地址，阿里、夸克、115 网盘和插件源都能播；PG 订阅装好安卓源引擎后也能用。",
@@ -2774,11 +2774,11 @@
           tv4t: "原生硬解、去广告与 4K 海外源", tv4d: "AVFoundation / Media Foundation 硬解，线路不可用时自动换线，支持倍速、跳过片头片尾、m3u8 插播广告过滤、外挂与在线字幕；部分影片可一键匹配英语原声的 4K 海外源，匹配不到自动切回站内源。",
           tv5t: "M3U 直播、DLNA 投屏与外部播放器", tv5d: "添加 M3U / TXT 直播源后按频道分组切台；自动发现局域网里的 DLNA 电视并投屏；也可以交给 IINA、mpv、Infuse、VLC、PotPlayer、MPC-HC 等本机播放器。",
           tv6t: "代理分流与可选安卓源引擎", tv6d: "站点接口走海外代理，视频流先直连、失败才走代理，局域网与 Tailscale 地址始终直连。订阅里的安卓 JAR / 脚本站点（type 3）需另装基于 xiugou-tv 的可选引擎：在设置里一键安装，自带 Java，以独立进程运行，不打包进应用。",
-          cmpTitle: "MyDouyin 对比浏览器网页版、套壳客户端与安卓模拟器", cmpSub: "如果你每天都要在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 TVBox 订阅之间来回切换，下面是一目了然的差异对比。",
-          thDim: "使用需求", thApp: "MyDouyin（七合一原生端）", thWeb: "浏览器网页版", thElec: "套壳客户端 / 安卓模拟器",
+          cmpTitle: "FoxPlay 对比浏览器网页版、套壳客户端与安卓模拟器", cmpSub: "如果你每天都要在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 TVBox 订阅之间来回切换，下面是一目了然的差异对比。",
+          thDim: "使用需求", thApp: "FoxPlay（七合一原生端）", thWeb: "浏览器网页版", thElec: "套壳客户端 / 安卓模拟器",
           r1k: "多平台单窗集成", r1a: "抖音 + 红果 + TikTok + B站 + YouTube + 人人视频 + TVBox 单窗集合，⌘1–⌘7 一键秒切", r1b: "需要常开多组标签页；红果短剧缺少完整电脑网页端，TVBox 订阅没有网页版", r1c: "通常只覆盖单一平台；看红果或 TVBox 必须另装安卓模拟器",
-          r2k: "国内外代理隔离", r2a: "TikTok、YouTube 与 MyTV 共用海外代理（自动识别系统代理），MyTV 视频流先直连，国内四端默认直连", r2b: "依赖浏览器全局代理或第三方分流插件配置", r2c: "多走全局代理，国内与海外平台容易互相冲突",
-          r3k: "免登录与隐私", r3a: "红果与 MyTV 无需账号；抖音/B站/YouTube/人人视频公开免登录，各模式会话独立存本机零遥测", r3b: "频繁弹出登录拦截，扩展与追踪脚本常驻", r3c: "通常需先在虚拟机内登录手机账号环境",
+          r2k: "国内外代理隔离", r2a: "TikTok、YouTube 与 FoxTV 共用海外代理（自动识别系统代理），FoxTV 视频流先直连，国内四端默认直连", r2b: "依赖浏览器全局代理或第三方分流插件配置", r2c: "多走全局代理，国内与海外平台容易互相冲突",
+          r3k: "免登录与隐私", r3a: "红果与 FoxTV 无需账号；抖音/B站/YouTube/人人视频公开免登录，各模式会话独立存本机零遥测", r3b: "频繁弹出登录拦截，扩展与追踪脚本常驻", r3c: "通常需先在虚拟机内登录手机账号环境",
           r4k: "解码、内存与依赖", r4a: "macOS ~65 MB 原生硬解零写盘，Windows 原生硬解；免 FFmpeg / yt-dlp / Node", r4b: "多开视频标签后内存持续暴涨、硬盘持续写缓存", r4c: "常驻 500 MB–2 GB+ 内存，风扇噪音与发烫明显",
           r5k: "字幕、弹幕与伴随", r5a: "TikTok / YouTube 双语字幕、B站分段弹幕、人人精选弹幕、全局历史与置顶 ⌘⇧T", r5b: "各平台交互割裂，需要安装多个油猴脚本拼凑", r5c: "体积庞大，每次升级需重新下载完整安装包",
           instTitle: "下载与安装：macOS / Windows / Android / iOS", instSub: "桌面端与移动端各自独立发版，安装包均由 GitHub Releases 分发，并提供国内加速线路，附带 SHA256SUMS 校验和，支持应用内一键自更新。", instOld: "应用里一直提示更新失败？换一条线路下载安装包，直接覆盖安装一次即可，设置和登录都会保留；0.3.33（移动端 0.4.12）起应用会自动换线路。",
@@ -2794,51 +2794,51 @@
           iosS1: "下载上方未签名 .ipa 文件（要求 iOS 17.0 及以上，原生 UIKit + AVFoundation 硬件解码与共享 Go 内核）。",
           iosS2: "使用 TrollStore 直接永久安装，或通过 SideStore / AltStore / Sideloadly / 自签证书签名安装到 iPhone 与 iPad。",
           iosS3: "所有账号会话与观看记录仅保存在本机沙盒内，零遥测，可与桌面端或 NAS 客厅伴侣局域网配对同步。",
-          noticeText: "独立开源项目，非官方客户端。MyDouyin 是第三方跨平台聚合客户端，与字节跳动、抖音、TikTok、哔哩哔哩、YouTube 等任何内容平台均无官方隶属或合作关系。项目方不收集账号密码；安装包发布在 GitHub Releases，并附 SHA256SUMS 校验和。",
+          noticeText: "独立开源项目，非官方客户端。FoxPlay 是第三方跨平台聚合客户端，与字节跳动、抖音、TikTok、哔哩哔哩、YouTube 等任何内容平台均无官方隶属或合作关系。项目方不收集账号密码；安装包发布在 GitHub Releases，并附 SHA256SUMS 校验和。",
           noticeSrc: "查看源码（Apache-2.0）",
           instReadme: "安装与源码说明（README）",
           macGateLabel: "macOS 安装说明",
-          macS1: "双击打开 .dmg，将 MyDouyin.app 拖进「应用程序」文件夹（需 macOS 13 Ventura 及以上）。",
+          macS1: "双击打开 .dmg，将 FoxPlay.app 拖进「应用程序」文件夹（需 macOS 13 Ventura 及以上）。",
           macS2: "开源构建尚未经过 Apple 公证，系统可能在首次打开时提示确认，可在「系统设置 › 隐私与安全性」查看；详细步骤见 GitHub README。",
-          macS3: "启动后按 ⌘1–⌘7 在抖音、红果短剧、TikTok、B站、YouTube、人人视频与 MyTV 间切换，按 ⌘⇧T 置顶窗口。",
+          macS3: "启动后按 ⌘1–⌘7 在抖音、红果短剧、TikTok、B站、YouTube、人人视频与 FoxTV 间切换，按 ⌘⇧T 置顶窗口。",
           winPsLabel: "Windows 安装说明",
           winS1: "从本页下载安装程序运行，或解压绿色包直接启动，无需安装 FFmpeg 或 yt-dlp；看红果缺 HEVC 解码器时，在播放器里一键安装微软免费扩展。",
           winS2: "开源构建未购买商业代码签名证书，可前往 GitHub 查看源码、SHA256SUMS 校验和与安装文档；Windows N / KN 精简版需安装系统可选功能 Media Feature Pack。",
           winS3: "启动后按 Ctrl+1–Ctrl+7 切换七种模式，按 Ctrl+Shift+T 切换窗口置顶。",
           faqTitle: "常见问题：七模式桌面端使用解答",
           q1: "红果短剧有电脑版吗？如何在 Mac 和 Windows 上不用安卓模拟器看红果短剧？",
-          a1: "有。MyDouyin 内置完整的 MyHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 ⌘2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。",
-          q2: "怎么在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 MyTV 七种模式间切换？",
+          a1: "有。FoxPlay 内置完整的 FoxHongguo 红果短剧模式，原生运行在 macOS 13 及以上（Apple Silicon / Intel）和 Windows 10/11 电脑上，不需要安卓模拟器或手机投屏。打开软件后点击左上角品牌胶囊或按 ⌘2 / Ctrl+2，即可免费观看真人短剧、漫剧与 AI 剧，支持榜单、分类、搜索、全集选集、剧评、实时弹幕与本地断点续播。",
+          q2: "怎么在抖音、红果短剧、TikTok、B站、YouTube、人人视频和 FoxTV 七种模式间切换？",
           a2: "点击窗口左上角品牌切换胶囊，或直接按 ⌘1–⌘7（Windows 为 Ctrl+1–Ctrl+7）即可秒切。未切入的模式采用懒加载零后台请求；切出时自动保存观看进度并释放播放器，不会残留后台声音。按 ? 可随时查看全部播放快捷键（含 W/A/S/D 与 ⌘⇧T 窗口置顶）。",
           q3: "不登录账号可以直接使用哪些模式？",
-          a3: "MyHongguo 红果短剧默认免登录匿名运行，追剧收藏和断点进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；MyTV 没有账号体系，只需添加片源，个别网盘片源需要扫码登录对应网盘；MyDouyin、MyBili、MyYouTube 与 MyRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并直接播放公开视频或剧集；仅在同步个人推荐、订阅、点赞收藏、发评论/弹幕、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。",
-          q4: "MyTikTok 和 MyYouTube 如何配置代理？会影响抖音、红果、B站或人人视频吗？",
-          a4: "不会影响。进入 MyTikTok（⌘3）或 MyYouTube（⌘5）后，海外请求、媒体拉流与字幕翻译默认自动识别系统代理（代理开关 5 秒内自动跟进），也可以在「设置 › 海外网络代理（TikTok / YouTube 共用）」手动填入 http:// 或 socks5:// 代理。该设置只作用于 TikTok、YouTube 与 MyTV（MyTV 的视频流先直连、失败才走代理，局域网与 Tailscale 地址始终直连），抖音、红果短剧、B站与人人视频继续直连。",
+          a3: "FoxHongguo 红果短剧默认免登录匿名运行，追剧收藏和断点进度保存在本机，也可以扫码登录红果账号，跨设备同步追剧与续播进度；FoxTV 没有账号体系，只需添加片源，个别网盘片源需要扫码登录对应网盘；FoxPlay、FoxBili、FoxYouTube 与 FoxRenren 也支持免登录浏览公开推荐、分区、搜索、作者/频道主页并直接播放公开视频或剧集；仅在同步个人推荐、订阅、点赞收藏、发评论/弹幕、B站 AI 字幕或人人视频高清画质与云端历史收藏时需要分别登录。",
+          q4: "FoxTikTok 和 FoxYouTube 如何配置代理？会影响抖音、红果、B站或人人视频吗？",
+          a4: "不会影响。进入 FoxTikTok（⌘3）或 FoxYouTube（⌘5）后，海外请求、媒体拉流与字幕翻译默认自动识别系统代理（代理开关 5 秒内自动跟进），也可以在「设置 › 海外网络代理（TikTok / YouTube 共用）」手动填入 http:// 或 socks5:// 代理。该设置只作用于 TikTok、YouTube 与 FoxTV（FoxTV 的视频流先直连、失败才走代理，局域网与 Tailscale 地址始终直连），抖音、红果短剧、B站与人人视频继续直连。",
           q5: "Windows 上使用需要装 FFmpeg、yt-dlp 或微软商店 HEVC 扩展吗？",
           a5: "不需要。Windows 版直接由系统自带 Media Foundation 硬件解码，内置纯 Go YouTube SABR 解析与纯 Go h265/heic 红果封面解码器，无需 FFmpeg、Node/Deno、yt-dlp 或 HEIF 扩展。红果短剧的视频全部是 HEVC，缺解码器时在播放器里点「一键安装」，即可装上微软官方免费的 HEVC 视频扩展。仅 Windows N / KN 精简版需安装系统可选功能 Media Feature Pack。",
           q6: "红果短剧遇到地区限制、代理异常或加载不出来怎么办？",
-          a6: "点击右上角齿轮打开「设置 › 红果短剧 (MyHongguo)」，确认「绕过系统代理直连」处于开启状态（默认已开启）。如果匿名设备遇到限流，点击「重置匿名设备」即可重新生成匿名身份并恢复加载。",
+          a6: "点击右上角齿轮打开「设置 › 红果短剧 (FoxHongguo)」，确认「绕过系统代理直连」处于开启状态（默认已开启）。如果匿名设备遇到限流，点击「重置匿名设备」即可重新生成匿名身份并恢复加载。",
           q7: "macOS 首次打开时提示无法验证开发者怎么办？",
-          a7: "MyDouyin 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。",
-          q8: "使用 MyDouyin 安全吗？七种模式的登录凭证和追剧记录存在哪里？",
-          a8: "代码完全开源、零遥测、不上传任何统计信息。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中（macOS 位于 ~/Library/Application Support，Windows 位于 %APPDATA%），MyTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装或应用内更新均完整保留。",
-          q9: "MyTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？",
-          a9: "MyTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。",
+          a7: "FoxPlay 是个人开源项目，尚未申请 Apple 公证，因此 macOS 会在首次打开时提示。请先用 SHA256SUMS 核对从 GitHub Releases 下载的文件，再到「系统设置 › 隐私与安全性」查看提示并自行决定是否打开；完整安装说明见 GitHub README，也可以从源码自行构建。",
+          q8: "使用 FoxPlay 安全吗？七种模式的登录凭证和追剧记录存在哪里？",
+          a8: "代码完全开源、零遥测、不上传任何统计信息。各模式登录凭证（含 bilibili-session.json、youtube-session.json 与 0600 权限的 renren-session.json）、跨平台全局历史（hub.json）、追剧列表与播放进度只保存在本机系统配置目录中（macOS 位于 ~/Library/Application Support，Windows 位于 %APPDATA%），FoxTV 的片源、收藏与观看记录存于 Douyin/tvbox 目录。覆盖安装或应用内更新均完整保留。",
+          q9: "FoxTV 自带片源吗？alist-tvbox 的 PG 订阅能用吗？",
+          a9: "FoxTV 不自带任何片源，进入后在「片源管理」里添加 TVBox 订阅、OpenList / WebDAV 网盘或 M3U / TXT 直播源即可使用。推荐填 alist-tvbox 后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎，阿里、夸克、115 网盘和插件源都能播放；PG 订阅（/sub/pg）在设置里一键安装安卓源引擎后也能用。",
           creditsTitle: "致谢与友情链接", thanksHead: "开源致谢", thanksIntro: "本项目的实现借鉴并受益于以下优秀开源项目与社区贡献者：",
           thMygo: "提供 Go 跨平台原生桌面界面、系统原生播放与增量更新底座。", thHg: "开源红果短剧协议分析与 Go SDK 及上游及时修复。",
           thPurego: "支持免 CGo 直接调用系统原生动态库。", thH265: "纯 Go HEVC / HEIC 图像解码，让 Windows 开箱显示红果封面。",
-          thFongmi: "TVBox 生态的开源安卓客户端，MyTV 的订阅解密与 T4 接口调用与它保持兼容。", thAlistTvbox: "把网盘与插件源统一成 T4 接口的开源服务，是 MyTV 对接阿里、夸克与 115 网盘的推荐方式。", thXiugou: "可选安卓源引擎的上游（GPL-3.0），以独立进程运行 type 3 站点，不打包进 MyDouyin。",
+          thFongmi: "TVBox 生态的开源安卓客户端，FoxTV 的订阅解密与 T4 接口调用与它保持兼容。", thAlistTvbox: "把网盘与插件源统一成 T4 接口的开源服务，是 FoxTV 对接阿里、夸克与 115 网盘的推荐方式。", thXiugou: "可选安卓源引擎的上游（GPL-3.0），以独立进程运行 type 3 站点，不打包进 FoxPlay。",
           friendsHead: "友情链接", friendsIntro: "感谢交流分享与一起打磨工具的开源技术社区：", ldDesc: "真诚、友善、团结、专业的开源与技术交流社区",
-          disclaimer: "免责声明：MyDouyin 是独立的开源第三方跨平台聚合客户端，与字节跳动、抖音（Douyin）、红果短剧（Hongguo）、TikTok、哔哩哔哩（bilibili）、YouTube / Google、人人视频等任何内容平台均无官方隶属、授权或合作关系，相关名称与商标归各自权利人所有。本站没有登录表单，项目方不收集账号密码、遥测或统计信息，登录信息只保存在你自己的设备上。源码以 Apache-2.0 许可证公开，安装包发布在 GitHub Releases 并附 SHA256SUMS 校验和。请仅使用个人账号合理浏览并遵守对应平台服务条款。MyTV 不内置、不提供也不推荐任何片源，内容全部来自你自己添加的订阅和服务器。"
+          disclaimer: "免责声明：FoxPlay 是独立的开源第三方跨平台聚合客户端，与字节跳动、抖音（Douyin）、红果短剧（Hongguo）、TikTok、哔哩哔哩（bilibili）、YouTube / Google、人人视频等任何内容平台均无官方隶属、授权或合作关系，相关名称与商标归各自权利人所有。本站没有登录表单，项目方不收集账号密码、遥测或统计信息，登录信息只保存在你自己的设备上。源码以 Apache-2.0 许可证公开，安装包发布在 GitHub Releases 并附 SHA256SUMS 校验和。请仅使用个人账号合理浏览并遵守对应平台服务条款。FoxTV 不内置、不提供也不推荐任何片源，内容全部来自你自己添加的订阅和服务器。"
         },
         en: {
           navWhat: "Overview", navModes: "Seven Modes", navCompare: "Comparison", navInstall: "Download",
           releaseDesc: "Desktop · macOS / Windows / Linux",
           mobileReleaseDesc: "Mobile · Android APK / TV & iOS IPA",
           heroTitle: '<span class="accent-word">Douyin · Hongguo · TikTok · bilibili · YouTube · Renren · TVBox</span><br>in One Native Desktop App.',
-          heroSub: "MyDouyin is an open-source 7-in-1 native video client built with Go and MyGo for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11. No Electron, Android emulators, FFmpeg, Node, or yt-dlp. Play all six platforms, plus the TVBox subscriptions, drives, and live sources you add yourself, with OS hardware decode. Domestic platforms connect directly and overseas platforms go through a proxy.",
+          heroSub: "FoxPlay is an open-source 7-in-1 native video client built with Go and MyGo for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11. No Electron, Android emulators, FFmpeg, Node, or yt-dlp. Play all six platforms, plus the TVBox subscriptions, drives, and live sources you add yourself, with OS hardware decode. Domestic platforms connect directly and overseas platforms go through a proxy.",
           dlMac: "Free Download for macOS (Apple Silicon)", dlWin: "Free Download for Windows (x64)", dlWinArm: "Free Download for Windows (ARM64)", dlAndroid: "Download Android / TV (APK)", dlAndroidArm64: "Download Android 64-bit (arm64-v8a)", dlIos: "Download iOS Sideload (IPA)", allInstall: "iOS & All Platforms ↓", allInstallMobile: "All Builds & Desktop ↓",
-          badge1: "Cmd+1–Cmd+7 instant mode switch · Lazy zero-traffic startup", badge2: "No Android emulators, FFmpeg, yt-dlp, or Store codecs", badge3: "Four domestic modes direct · Shared overseas proxy for TikTok, YouTube & MyTV",
+          badge1: "Cmd+1–Cmd+7 instant mode switch · Lazy zero-traffic startup", badge2: "No Android emulators, FFmpeg, yt-dlp, or Store codecs", badge3: "Four domestic modes direct · Shared overseas proxy for TikTok, YouTube & FoxTV",
           tabSplit: "Douyin / Hongguo Curtain", tabPlayer: "Douyin Player & Danmaku", tabHgDetail: "Hongguo Episodes & Reviews", tabHgPlayer: "Hongguo Series Player",
           splitHint: "↔ Drag the curtain to preview themes and modes inside one native window", orbitLabel: "Douyin Orbit", dualOrbitLabel: "Hongguo Dual-Wing Orbit",
           hudDy1: "W/A/S/D & Hold D for 2x", hudDy2: "Skip Live & In-App Links", hudDy3: "Always on Top / Fit to Video",
@@ -2847,17 +2847,17 @@
           hudHgD1: "Grouped Episodes & Multi-Season", hudHgD2: "Clickable Cast Profiles", hudHgD3: "Series Reviews & Replies",
           hudHgP1: "Login-Free Full Episodes", hudHgP2: "Click Danmaku to Jump Timestamps", hudHgP3: "Auto-Next · Local Resume",
           kbdLabel: "Press keys or click keycaps to try:", kbd1: "Douyin", kbd2: "Hongguo", kbd4: "bilibili", kbd6: "Renren", kbdPrev: "Prev Shot", kbdNext: "Next Shot", kbdTheme: "Light / Dark",
-          whatTitle: "What is MyDouyin?",
-          whatDesc: "MyDouyin is an open-source native desktop client for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11 combining Douyin, Hongguo Short Dramas, TikTok, bilibili, YouTube, Renren Video, and TVBox sources in one window. UI and playback run natively without Electron, Android emulators, or external binaries.",
-          s1k: "Seven modes in one", s1v: "MyDouyin (Cmd+1), MyHongguo (Cmd+2), MyTikTok (Cmd+3), MyBili (Cmd+4), MyYouTube (Cmd+5), MyRenren (Cmd+6), MyTV (Cmd+7)",
+          whatTitle: "What is FoxPlay?",
+          whatDesc: "FoxPlay is an open-source native desktop client for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11 combining Douyin, Hongguo Short Dramas, TikTok, bilibili, YouTube, Renren Video, and TVBox sources in one window. UI and playback run natively without Electron, Android emulators, or external binaries.",
+          s1k: "Seven modes in one", s1v: "FoxPlay (Cmd+1), FoxHongguo (Cmd+2), FoxTikTok (Cmd+3), FoxBili (Cmd+4), FoxYouTube (Cmd+5), FoxRenren (Cmd+6), FoxTV (Cmd+7)",
           s2k: "Supported OS", s2v: "macOS (Apple Silicon & Intel, macOS 13+) & Windows 10 / 11 (x64 / ARM64)",
-          s3k: "Native streaming", s3v: "AVFoundation zero-disk-cache / Media Foundation, built-in Hongguo CENC, bilibili DASH→HLS, pure-Go YouTube SABR, Renren CDN failover & MyTV pure-Go MKV / TS remuxing",
-          s4k: "Proxy isolation", s4v: "TikTok, YouTube & MyTV share the overseas proxy (auto-follows OS proxy or manual), MyTV streams try direct first; Douyin, Hongguo, bilibili & Renren stay direct",
-          s5k: "Account model", s5v: "Hongguo and MyTV need no account; Douyin, bilibili, YouTube & Renren browse public feeds without login; isolated local sessions per mode",
+          s3k: "Native streaming", s3v: "AVFoundation zero-disk-cache / Media Foundation, built-in Hongguo CENC, bilibili DASH→HLS, pure-Go YouTube SABR, Renren CDN failover & FoxTV pure-Go MKV / TS remuxing",
+          s4k: "Proxy isolation", s4v: "TikTok, YouTube & FoxTV share the overseas proxy (auto-follows OS proxy or manual), FoxTV streams try direct first; Douyin, Hongguo, bilibili & Renren stay direct",
+          s5k: "Account model", s5v: "Hongguo and FoxTV need no account; Douyin, bilibili, YouTube & Renren browse public feeds without login; isolated local sessions per mode",
           s6k: "Open source & privacy", s6v: "Apache-2.0 open source, zero telemetry, unified cross-mode history & signed delta updates",
           modesTitle: "Seven Native Modes, One Fast Core",
           modesSub: "Every mode shares Porcelain Light / Pure Black themes, cross-mode history and search, global Always on Top (Cmd+Shift+T), narrow-window floating drawers, and OS hardware decode, while untouched modes stay lazily idle. Pick a tab to inspect each mode.",
-          dyBannerT: "MyDouyin: Orbit Home, Native Playback, Live Rooms & Image Comments",
+          dyBannerT: "FoxPlay: Orbit Home, Native Playback, Live Rooms & Image Comments",
           dyBannerD: "Replaces noisy auto-playing web tabs with a calm Orbit search canvas while keeping every Douyin channel, live room, Skip Live filter, danmaku feed, and in-app link jump.",
           dyPill1: "~65 MB macOS Decode", dyPill2: "Skip Live · WASD 2x", dyPill3: "Direct Connection",
           dy1t: "Orbit Home: Browse Before Autoplaying", dy1d: "Opens to a centered search bar and 8 staggered video cards with Picks, Following, Watch Later, History, wheel refresh, and instant local snapshots.",
@@ -2866,7 +2866,7 @@
           dy4t: "Image Replies & In-App Link Navigation", dy4d: "Nested comments, emojis, file/paste/drag image uploads, full-res lightbox, plus in-app routing for Douyin video/note/profile URLs and v.douyin.com short links.",
           dy5t: "All Channels & Adaptive Sidebars", dy5d: "Picks, Recommend, Following, Friends, Live, Short Dramas, Mixes, Creator Profiles, History, DMs (read-only), and Notifications with 340/380/420 adaptive sidebars.",
           dy6t: "Zero Disk Cache & On-Demand Signing", dy6d: "Disables persistent AVFoundation disk cache on macOS; write actions open an ~80 MB signing page only when needed and destroy it after 10 seconds idle.",
-          hgBannerT: "MyHongguo: Watch Hongguo Short & Animated Dramas Without Android Emulators",
+          hgBannerT: "FoxHongguo: Watch Hongguo Short & Animated Dramas Without Android Emulators",
           hgBannerD: "Press Cmd+2 / Ctrl+2 for login-free live-action, animated, and AI dramas on desktop with built-in pure-Go CENC decryption and HEIC cover decoding.",
           hgPill1: "Zero Login Needed", hgPill2: "One-Click HEVC Setup", hgPill3: "Direct Bypass by Default",
           hg1t: "Dual-Wing Orbit: Live-Action & Animated", hg1d: "Balanced 3:4 portrait poster wings for live-action and animated dramas with Dual, Live-action, Animated, and Tracking views plus trending search.",
@@ -2876,16 +2876,16 @@
           hg5t: "Timestamp Danmaku & Local Resume", hg5d: "Integrated drawer for episodes, comments, series reviews, and clickable danmaku timestamps; saves favorites and exact per-episode progress locally every 2 seconds.",
           hg6t: "Cross-Platform HEIC Covers & Direct Mode", hg6d: "Built-in pure-Go h265/heic decoder displays signed covers on Windows with zero Store extensions; proxy bypass on by default with one-click anonymous device reset.",
           hgCap1: "Hongguo Series Detail · Grouped episodes, cast pages, and reviews", hgCap2: "Hongguo Native Player · Auto-next, comments, and clickable danmaku",
-          ttBannerT: "MyTikTok: For You, Multilingual WebVTT Translation & Isolated Overseas Proxy",
+          ttBannerT: "FoxTikTok: For You, Multilingual WebVTT Translation & Isolated Overseas Proxy",
           ttBannerD: "Press Cmd+3 / Ctrl+3 to browse TikTok on the same native short-video engine with automatic Chinese subtitle translation, caption translation, and completely separate sessions.",
           ttPill1: "Auto-Translated WebVTT", ttPill2: "Isolated Overseas Proxy", ttPill3: "Web / QR / Cookie Sign-In",
           tt1t: "For You, Following & Live Rooms", tt1d: "Browse For You, Following, Search, Creator Profiles, and TikTok Live with Skip Live and W/A/S/D playback shortcuts, fully separated from Douyin page stacks.",
           tt2t: "Multilingual WebVTT Subtitle Translation", tt2d: "Automatically renders native WebVTT captions and translates non-Chinese subtitles to Chinese by default, configurable under Settings → Playback → Subtitles.",
           tt3t: "One-Tap Caption Translation", tt3d: "Toggle Show Translation / Original right underneath foreign video captions without leaving the player.",
           tt4t: "Comments & X-Bogus Interactions", tt4d: "Read nested replies, like, bookmark, follow creators, and post comments with built-in X-Bogus signing.",
-          tt5t: "System-Proxy Aware Overseas Pipeline", tt5d: "Auto-detects macOS and Windows system proxies when blank (reacting within 5s) or uses a manual http:// / socks5:// proxy shared only with MyYouTube.",
+          tt5t: "System-Proxy Aware Overseas Pipeline", tt5d: "Auto-detects macOS and Windows system proxies when blank (reacting within 5s) or uses a manual http:// / socks5:// proxy shared only with FoxYouTube.",
           tt6t: "Flexible Sign-In & Session Isolation", tt6d: "Supports in-app web, QR, and email login plus clipboard cURL or Cookie-Editor JSON import for passkey sessions, persisted separately from Douyin.",
-          blBannerT: "MyBili: DASH Native Hardware Playback, Segmented Danmaku, Anime & Live",
+          blBannerT: "FoxBili: DASH Native Hardware Playback, Segmented Danmaku, Anime & Live",
           blBannerD: "Press Cmd+4 / Ctrl+4 for bilibili across seven floating rail entries (Home, Dynamics, Popular, Rankings, Anime, Live, Mine) with rich comments and in-app link handling.",
           blPill1: "DASH→HLS Native Decode", blPill2: "6-Min Segmented Danmaku", blPill3: "In-App BV & Short Links",
           bl1t: "Seven Entries, Wide Cards & BV Lookup", bl1d: "Covers Home, Dynamics, Popular, Rankings, Anime, Live, and Mine with two-column wide cards for Rankings, History, and Watch Later plus direct BV id paste.",
@@ -2894,7 +2894,7 @@
           bl4t: "Triple Action, Rich Comments & Lightbox", bl4d: "Like, coin, one-tap triple, favorite folders, and follow uploaders; comments render bilibili emojis, @mentions, level/VIP badges, pins, and in-app image previews.",
           bl5t: "In-App Links Across Comments & Bios", bl5d: "bilibili videos, uploader spaces, anime, live rooms, b23.tv short links, bare BV ids, and blue search terms open directly inside the app and resume on return.",
           bl6t: "Live Rooms, Uploader Spaces & QR Login", bl6d: "Live discovery, WebSocket danmaku, Super Chats, and room chat; in-app QR sign-in persists locally in bilibili-session.json.",
-          ytBannerT: "MyYouTube: Pure-Go SABR Playback, Bilingual Subtitles & One-Click OAuth",
+          ytBannerT: "FoxYouTube: Pure-Go SABR Playback, Bilingual Subtitles & One-Click OAuth",
           ytBannerD: "Press Cmd+5 / Ctrl+5 for a native 16:9 YouTube experience powered by pure-Go InnerTube + SABR streaming, ad-free playback, and zero Node/Deno/yt-dlp/FFmpeg dependencies.",
           ytPill1: "Pure-Go SABR · Zero Tools", ytPill2: "Bilingual Subs & Chapters", ytPill3: "One-Click Browser OAuth",
           yt1t: "Five Entries, Channels & Direct URLs", yt1d: "Home, Explore (Music, News, Courses, Sports, Live), Subscriptions, Live, and Mine (History, Watch Later, Liked), plus search suggestions, channel pages, and direct URL/ID paste.",
@@ -2903,7 +2903,7 @@
           yt4t: "Comments, Chapters & Related Drawer", yt4d: "Side drawer combines nested comment threads, clickable video chapters for instant seeking, and related recommendations.",
           yt5t: "Zero-Friction OAuth2 & Account Sync", yt5d: "Click One-click browser sign-in (auto-copies code & opens pre-filled activation URL) or scan the phone QR code; syncs Home, Subscriptions, History, Likes, and Watch Later.",
           yt6t: "On-Demand Helper & Shared Overseas Proxy", yt6d: "A hidden WebView handles BotGuard PoToken minting and signatures only when needed (destroying after 3 min idle); shares overseas proxy with TikTok and plays Live natively on macOS.",
-          rrBannerT: "MyRenren: Global TV Series, Movies, Multi-Season Episodes, Danmaku & Native Resume",
+          rrBannerT: "FoxRenren: Global TV Series, Movies, Multi-Season Episodes, Danmaku & Native Resume",
           rrBannerD: "Press Cmd+6 / Ctrl+6 for a pure-Go Renren Video client decoded by OS hardware, with cross-mode History plus Home, Categories, Rankings, and Mine on the floating rail.",
           rrPill1: "Alibaba CDN Failover", rrPill2: "SMS / QR / Web Zero-Copy Sign-In", rrPill3: "Direct Domestic Connection",
           rr1t: "Multi-Channel Home & 2:3 Poster Shelves", rr1d: "Browse Featured, US, Korean, Japanese dramas, movies, and anime with a hero banner strip and curated 2:3 movie/drama poster shelves displaying scores, corner badges, and status tags.",
@@ -2912,23 +2912,23 @@
           rr4t: "Native Decode, CDN Failover & VIP Skip", rr4d: "AVFoundation and Media Foundation hardware decode preferring direct Alibaba Cloud CDN with automatic failover. Includes multi-season and grouped episodes, SD/HD/4K tiers, VIP pre-roll auto-skip, restricted-drama trailer fallback, 0.5x–2x speed, and keyboard playback controls.",
           rr5t: "Episodes, Comments, Danmaku & Related Drawer", rr5d: "Side drawer integrates Episodes, Comments (hot and latest sort with nested replies), Danmaku (All and Curated toggle with clickable timestamp seeking alongside live overlay), and Related titles.",
           rr6t: "Public Browsing & Three Zero-Copy Sign-In Options", rr6d: "Watch public episodes without signing in. Optional in-app SMS code (built-in Shumei slider captcha), Android App QR scan, or automatic in-app WebView login saves locally to renren-session.json (0600 permissions) and syncs cloud history and favorites under Mine.",
-          tvBannerT: "MyTV: TVBox Subscriptions, Network Drives, Live TV & Casting",
+          tvBannerT: "FoxTV: TVBox Subscriptions, Network Drives, Live TV & Casting",
           tvBannerD: "Press Cmd+7 / Ctrl+7 for a pure-Go TVBox client. It ships with no content: add a subscription, a drive, or a live source under Sources to start watching. The floating rail has cross-mode History plus Discover, Library, Drives, Live, and Mine.",
           tvPill1: "T4 / CMS Subscriptions · alist-tvbox", tvPill2: "OpenList / WebDAV Drives", tvPill3: "DLNA Casting · External Players",
           tv1t: "TVBox Subscriptions & alist-tvbox", tv1d: "Paste a subscription URL or a whole config. Encrypted FongMi-format configs and multi-repo subscriptions work, with T4 and CMS (type 0 / 1) sites. For alist-tvbox, add the /t4/{token} address from its T4 API page to play Aliyun, Quark, and 115 drives and plugin sources. PG subscriptions work once the Android engine is installed.",
           tv2t: "Direct OpenList / WebDAV Drives", tv2d: "Connect OpenList (AList) or WebDAV (Synology, Jianguoyun, and others) to browse folders, search by file name, and play files directly with same-name SRT / ASS subtitles. MKV files are remuxed to fMP4 in pure Go for the system decoder.",
-          tv3t: "Discover & Search Every Source", tv3d: "Discover uses Douban trending lists by default, or TMDB lists and HD posters once you add a TMDB key. One search queries every source in parallel with progress, and MyTV joins the global cross-source search and history.",
+          tv3t: "Discover & Search Every Source", tv3d: "Discover uses Douban trending lists by default, or TMDB lists and HD posters once you add a TMDB key. One search queries every source in parallel with progress, and FoxTV joins the global cross-source search and history.",
           tv4t: "Native Decode, Ad Filtering & 4K Overseas Source", tv4d: "AVFoundation / Media Foundation hardware decode with automatic line switching, playback speed, intro and outro skipping, m3u8 mid-roll ad filtering, and external and online subtitles. Some titles can switch to an English-audio 4K overseas source, falling back to the site's own source when there is no match.",
           tv5t: "M3U Live TV, DLNA Casting & External Players", tv5d: "Add an M3U / TXT live source and switch channels by group. Cast to DLNA TVs found on your LAN, or hand the video to IINA, mpv, Infuse, VLC, PotPlayer, MPC-HC, and other installed players.",
           tv6t: "Proxy Routing & Optional Android Engine", tv6d: "Site requests use the overseas proxy, video streams try a direct connection first, and LAN and Tailscale addresses always stay direct. Android JAR and script sites (type 3) need the optional engine based on xiugou-tv. It installs in one click with its own Java, runs as a separate process, and is not bundled.",
-          cmpTitle: "MyDouyin vs Browser Tabs, Wrapper Apps, and Android Emulators", cmpSub: "Side-by-side differences if you watch Douyin, Hongguo, TikTok, bilibili, YouTube, Renren Video, and TVBox subscriptions on desktop.",
-          thDim: "User Need", thApp: "MyDouyin (7-in-1 Native)", thWeb: "Web Browser", thElec: "Wrapper App / Android Emulator",
+          cmpTitle: "FoxPlay vs Browser Tabs, Wrapper Apps, and Android Emulators", cmpSub: "Side-by-side differences if you watch Douyin, Hongguo, TikTok, bilibili, YouTube, Renren Video, and TVBox subscriptions on desktop.",
+          thDim: "User Need", thApp: "FoxPlay (7-in-1 Native)", thWeb: "Web Browser", thElec: "Wrapper App / Android Emulator",
           r1k: "Seven modes together", r1a: "Douyin, Hongguo, TikTok, bilibili, YouTube, Renren & TVBox in one window via Cmd+1–Cmd+7", r1b: "Scattered browser tabs; Hongguo lacks a full desktop web app; TVBox has no web version", r1c: "Single-platform apps; Hongguo and TVBox require a full Android VM",
-          r2k: "Proxy isolation", r2a: "TikTok, YouTube & MyTV share overseas proxy (auto OS detect), MyTV streams try direct first; four domestic modes stay direct", r2b: "Relies on global browser proxy or PAC extensions", r2c: "Usually shares one global proxy across all platforms",
-          r3k: "No-login & privacy", r3a: "Hongguo and MyTV need no account; public browsing on Douyin/bilibili/YouTube/Renren; isolated local sessions, zero telemetry", r3b: "Frequent login popups and tracking scripts", r3c: "Typically requires mobile sign-in inside a VM",
+          r2k: "Proxy isolation", r2a: "TikTok, YouTube & FoxTV share overseas proxy (auto OS detect), FoxTV streams try direct first; four domestic modes stay direct", r2b: "Relies on global browser proxy or PAC extensions", r2c: "Usually shares one global proxy across all platforms",
+          r3k: "No-login & privacy", r3a: "Hongguo and FoxTV need no account; public browsing on Douyin/bilibili/YouTube/Renren; isolated local sessions, zero telemetry", r3b: "Frequent login popups and tracking scripts", r3c: "Typically requires mobile sign-in inside a VM",
           r4k: "Decode & dependencies", r4a: "~65 MB macOS zero-disk-cache decode, native Windows decode; no FFmpeg / yt-dlp / Node", r4b: "Memory climbs and disk caches grow across video tabs", r4c: "500 MB–2 GB+ resident memory and loud fans",
           r5k: "Subtitles, danmaku & PiP", r5a: "Bilingual subs, bilibili segmented danmaku, Renren curated danmaku, unified history & Always on Top", r5b: "Fragmented UX patched together with userscripts", r5c: "Huge installers and full manual re-downloads",
-          instTitle: "Download & Install MyDouyin on Desktop, Android & iOS", instSub: "Desktop and mobile ship on independent release tracks. All installers are served from GitHub Releases, with mirrors for mainland China and SHA256SUMS verification and in-app updates.", instOld: "Does the app keep failing to update? Pick another mirror, download the installer and install it over the old version; settings and logins stay. From 0.3.33 (mobile 0.4.12) the app switches mirrors by itself.",
+          instTitle: "Download & Install FoxPlay on Desktop, Android & iOS", instSub: "Desktop and mobile ship on independent release tracks. All installers are served from GitHub Releases, with mirrors for mainland China and SHA256SUMS verification and in-app updates.", instOld: "Does the app keep failing to update? Pick another mirror, download the installer and install it over the old version; settings and logins stay. From 0.3.33 (mobile 0.4.12) the app switches mirrors by itself.",
           osTabAndroid: "Android Phone / Tablet / TV (APK)", osTabIos: "iOS Sideload (IPA)",
           macDmgName: "macOS Disk Image (Apple Silicon, Recommended)", macIntelName: "macOS Disk Image (Intel)", macTarName: "macOS Portable Archive", winExeName: "Windows Installer (x64, Recommended)", winArmExeName: "Windows Installer (ARM64 / Snapdragon)", winTarName: "Windows Portable Archive (x64)", winArmTarName: "Windows Portable Archive (ARM64)",
           andUniName: "Android Universal APK (Recommended · Phone / Tablet / TV)", andArm64Name: "Android 64-bit APK (arm64-v8a)", andArmv7Name: "Android 32-bit APK (armeabi-v7a)", andApi22Name: "Android 5.1 Legacy TV APK (API 22)", iosIpaName: "iOS Unsigned IPA (Sideload · iOS 17+)", mobileGhName: "GitHub Mobile Mirror (mobile-latest)",
@@ -2941,11 +2941,11 @@
           iosS1: "Download the unsigned .ipa above (requires iOS 17.0+, native UIKit + AVFoundation hardware decode with the shared Go core).",
           iosS2: "Install permanently with TrollStore, or sign and sideload to iPhone/iPad via SideStore, AltStore, Sideloadly, or your own certificate.",
           iosS3: "All sessions and history stay strictly inside the local app sandbox with zero telemetry, and can pair with desktop or NAS companion servers on LAN.",
-          noticeText: "Independent open-source project, not an official client. MyDouyin is a third-party cross-platform client with no affiliation or partnership with ByteDance, Douyin, TikTok, bilibili, YouTube, or any other content platform. The project does not collect account passwords. Installers are published on GitHub Releases with SHA256SUMS checksums.",
+          noticeText: "Independent open-source project, not an official client. FoxPlay is a third-party cross-platform client with no affiliation or partnership with ByteDance, Douyin, TikTok, bilibili, YouTube, or any other content platform. The project does not collect account passwords. Installers are published on GitHub Releases with SHA256SUMS checksums.",
           noticeSrc: "View source (Apache-2.0)",
           instReadme: "Installation and source guide (README)",
           macGateLabel: "macOS installation",
-          macS1: "Open the .dmg and drag MyDouyin.app into Applications (requires macOS 13 Ventura or later).",
+          macS1: "Open the .dmg and drag FoxPlay.app into Applications (requires macOS 13 Ventura or later).",
           macS2: "This open-source build is not notarized by Apple, so macOS may ask you to confirm the first launch. See System Settings › Privacy & Security, and the GitHub README for detailed steps.",
           macS3: "Press Cmd+1–Cmd+7 to switch across all seven modes, and Cmd+Shift+T to pin Always on Top.",
           winPsLabel: "Windows installation",
@@ -2954,29 +2954,29 @@
           winS3: "Press Ctrl+1–Ctrl+7 to switch across all seven modes, and Ctrl+Shift+T to toggle Always on Top.",
           faqTitle: "FAQ: 7-in-1 Native Desktop Client Questions",
           q1: "Is there a desktop app for Hongguo Short Dramas without using an Android emulator?",
-          a1: "Yes. MyDouyin includes a built-in MyHongguo mode natively for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11 without Android emulators or screen mirroring. Click the top-left switcher or press Cmd+2 / Ctrl+2 for live-action, animated, and AI dramas with rankings, filters, episodes, reviews, danmaku, and local resume.",
-          q2: "How do I switch between Douyin, Hongguo, TikTok, bilibili, YouTube, Renren Video, and MyTV?",
+          a1: "Yes. FoxPlay includes a built-in FoxHongguo mode natively for macOS 13 Ventura+ (Apple Silicon / Intel) and Windows 10/11 without Android emulators or screen mirroring. Click the top-left switcher or press Cmd+2 / Ctrl+2 for live-action, animated, and AI dramas with rankings, filters, episodes, reviews, danmaku, and local resume.",
+          q2: "How do I switch between Douyin, Hongguo, TikTok, bilibili, YouTube, Renren Video, and FoxTV?",
           a2: "Click the top-left brand switcher pill or press Cmd+1 through Cmd+7 (Ctrl+1–Ctrl+7 on Windows). Untouched modes remain lazily uninitialized with zero background traffic, and switching cleanly checkpoints progress and releases the previous player. Press ? anytime for the full shortcut list.",
           q3: "Which modes work without logging in?",
-          a3: "MyHongguo works login-free by default with local favorites and resume progress, and you can scan a QR code to sign in and sync favorites and progress across devices. MyTV has no account: you only add sources, and some drive sources ask for a QR login to that drive. MyDouyin, MyBili, MyYouTube, and MyRenren also let you browse public feeds, categories, search, and creator or channel pages and play public videos or episodes without signing in. Login is only needed for personalized feeds, subscriptions, likes, comments, danmaku posting, bilibili AI subtitles, or Renren HD quality and cloud sync.",
-          q4: "How do I configure a proxy for MyTikTok and MyYouTube without affecting domestic modes?",
-          a4: "MyTikTok (Cmd+3) and MyYouTube (Cmd+5) share the Overseas Proxy setting, which automatically detects your OS system proxy when left blank (picking up changes within 5s) or accepts a manual http:// / socks5:// proxy. MyTV also uses it for site requests, but its video streams try a direct connection first and LAN and Tailscale addresses always stay direct. Douyin, Hongguo, bilibili, and Renren Video stay direct and unaffected.",
+          a3: "FoxHongguo works login-free by default with local favorites and resume progress, and you can scan a QR code to sign in and sync favorites and progress across devices. FoxTV has no account: you only add sources, and some drive sources ask for a QR login to that drive. FoxPlay, FoxBili, FoxYouTube, and FoxRenren also let you browse public feeds, categories, search, and creator or channel pages and play public videos or episodes without signing in. Login is only needed for personalized feeds, subscriptions, likes, comments, danmaku posting, bilibili AI subtitles, or Renren HD quality and cloud sync.",
+          q4: "How do I configure a proxy for FoxTikTok and FoxYouTube without affecting domestic modes?",
+          a4: "FoxTikTok (Cmd+3) and FoxYouTube (Cmd+5) share the Overseas Proxy setting, which automatically detects your OS system proxy when left blank (picking up changes within 5s) or accepts a manual http:// / socks5:// proxy. FoxTV also uses it for site requests, but its video streams try a direct connection first and LAN and Tailscale addresses always stay direct. Douyin, Hongguo, bilibili, and Renren Video stay direct and unaffected.",
           q5: "Do I need FFmpeg, yt-dlp, or Microsoft Store HEVC extensions on Windows?",
           a5: "No. Windows builds decode video natively through Media Foundation, stream YouTube via pure-Go SABR (no Node/Deno/yt-dlp), and decode Hongguo HEIC covers in pure Go. Hongguo videos are all HEVC: if the decoder is missing, click One-click install in the player to add Microsoft's free HEVC Video Extension. Only Windows N/KN editions need the OS Media Feature Pack.",
           q6: "What if Hongguo fails to load behind a proxy or hits anonymous limits?",
-          a6: "Open Settings › MyHongguo in the top-right corner and make sure direct connection (bypassing system proxy) is enabled (default on). Click Reset anonymous device to generate a fresh session if rate-limited.",
+          a6: "Open Settings › FoxHongguo in the top-right corner and make sure direct connection (bypassing system proxy) is enabled (default on). Click Reset anonymous device to generate a fresh session if rate-limited.",
           q7: "What if macOS says the developer cannot be verified on first launch?",
-          a7: "MyDouyin is a personal open-source project that is not notarized by Apple yet, so macOS shows a notice on first launch. Check the file you downloaded from GitHub Releases against SHA256SUMS, then review the notice in System Settings › Privacy & Security and decide whether to open it. The GitHub README has the full installation guide, and you can also build from source.",
-          q8: "Is MyDouyin safe, and where are each mode's sessions and watch lists stored?",
-          a8: "The source code is fully open with zero telemetry or analytics. All sessions (including bilibili-session.json, youtube-session.json, and 0600-permission renren-session.json), cross-mode history (hub.json), favorites, and resume timestamps stay strictly in local OS config folders (~/Library/Application Support on macOS, %APPDATA% on Windows) and persist across updates. MyTV keeps its sources, favorites, and history in the Douyin/tvbox folder.",
-          q9: "Does MyTV come with content? Do alist-tvbox PG subscriptions work?",
-          a9: "MyTV has no built-in sources. Open Sources in MyTV and add a TVBox subscription, an OpenList / WebDAV drive, or an M3U / TXT live source. The recommended way is the /t4/{token} address from System Config → T4 API in the alist-tvbox admin page, which needs no engine and plays Aliyun, Quark, and 115 drives and plugin sources. PG subscriptions (/sub/pg) also work after you install the Android engine in Settings.",
+          a7: "FoxPlay is a personal open-source project that is not notarized by Apple yet, so macOS shows a notice on first launch. Check the file you downloaded from GitHub Releases against SHA256SUMS, then review the notice in System Settings › Privacy & Security and decide whether to open it. The GitHub README has the full installation guide, and you can also build from source.",
+          q8: "Is FoxPlay safe, and where are each mode's sessions and watch lists stored?",
+          a8: "The source code is fully open with zero telemetry or analytics. All sessions (including bilibili-session.json, youtube-session.json, and 0600-permission renren-session.json), cross-mode history (hub.json), favorites, and resume timestamps stay strictly in local OS config folders (~/Library/Application Support on macOS, %APPDATA% on Windows) and persist across updates. FoxTV keeps its sources, favorites, and history in the Douyin/tvbox folder.",
+          q9: "Does FoxTV come with content? Do alist-tvbox PG subscriptions work?",
+          a9: "FoxTV has no built-in sources. Open Sources in FoxTV and add a TVBox subscription, an OpenList / WebDAV drive, or an M3U / TXT live source. The recommended way is the /t4/{token} address from System Config → T4 API in the alist-tvbox admin page, which needs no engine and plays Aliyun, Quark, and 115 drives and plugin sources. PG subscriptions (/sub/pg) also work after you install the Android engine in Settings.",
           creditsTitle: "Acknowledgements & Community Links", thanksHead: "Open-Source Credits", thanksIntro: "Built with and inspired by these open-source projects and contributors:",
           thMygo: "Native Go cross-platform UI, OS playback, and delta updates.", thHg: "Open-source Hongguo Short Drama protocol and Go SDK.",
           thPurego: "Calling native OS libraries from Go without CGo.", thH265: "Pure-Go HEVC / HEIC decoding for Windows drama covers.",
-          thFongmi: "Open-source Android client of the TVBox ecosystem. MyTV stays compatible with its config decryption and T4 calls.", thAlistTvbox: "Open-source server that exposes drives and plugin sources as a T4 API, the recommended way to use Aliyun, Quark, and 115 drives in MyTV.", thXiugou: "Upstream of the optional Android source engine (GPL-3.0). It runs type 3 sites in a separate process and is not bundled.",
+          thFongmi: "Open-source Android client of the TVBox ecosystem. FoxTV stays compatible with its config decryption and T4 calls.", thAlistTvbox: "Open-source server that exposes drives and plugin sources as a T4 API, the recommended way to use Aliyun, Quark, and 115 drives in FoxTV.", thXiugou: "Upstream of the optional Android source engine (GPL-3.0). It runs type 3 sites in a separate process and is not bundled.",
           friendsHead: "Community Links", friendsIntro: "Recommended open-source and developer community:", ldDesc: "A friendly, open-source and technology community",
-          disclaimer: "Disclaimer: MyDouyin is an independent, open-source, third-party cross-platform client. It is not affiliated with, authorized by, or partnered with ByteDance, Douyin, Hongguo, TikTok, bilibili, YouTube / Google, Renren Video, or any other content platform. Names and trademarks belong to their respective owners. This site has no sign-in form, and the project does not collect account passwords, telemetry, or analytics; sign-in data stays on your own device. The source code is public under the Apache-2.0 license, and installers are published on GitHub Releases with SHA256SUMS checksums. Please use your own accounts and follow each platform's terms of service. MyTV does not include, provide, or recommend any content source; everything comes from subscriptions and servers you add yourself."
+          disclaimer: "Disclaimer: FoxPlay is an independent, open-source, third-party cross-platform client. It is not affiliated with, authorized by, or partnered with ByteDance, Douyin, Hongguo, TikTok, bilibili, YouTube / Google, Renren Video, or any other content platform. Names and trademarks belong to their respective owners. This site has no sign-in form, and the project does not collect account passwords, telemetry, or analytics; sign-in data stays on your own device. The source code is public under the Apache-2.0 license, and installers are published on GitHub Releases with SHA256SUMS checksums. Please use your own accounts and follow each platform's terms of service. FoxTV does not include, provide, or recommend any content source; everything comes from subscriptions and servers you add yourself."
         }
       };
 
@@ -2996,10 +2996,10 @@
         const system = prefersDarkMQ && prefersDarkMQ.matches ? "dark" : "light";
         if (target === system) {
           if (colorSchemeMeta) colorSchemeMeta.content = "light dark";
-          try { localStorage.removeItem("mydouyin_theme"); } catch (_) {}
+          try { localStorage.removeItem("foxplay_theme"); } catch (_) {}
         } else {
           if (colorSchemeMeta) colorSchemeMeta.content = target;
-          try { localStorage.setItem("mydouyin_theme", target); } catch (_) {}
+          try { localStorage.setItem("foxplay_theme", target); } catch (_) {}
         }
         syncThemeChrome();
       }
@@ -3007,7 +3007,7 @@
         prefersDarkMQ.addEventListener("change", syncThemeChrome);
       }
       window.addEventListener("storage", (e) => {
-        if (e.key !== "mydouyin_theme") return;
+        if (e.key !== "foxplay_theme") return;
         const val = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
         if (colorSchemeMeta) colorSchemeMeta.content = val;
         syncThemeChrome();
@@ -3223,8 +3223,8 @@
       const isIOS = !isAndroid && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
       const isWin = !isAndroid && !isIOS && /Windows/i.test(ua);
       let isWinArm64 = isWin && /\b(?:ARM64|AArch64)\b/i.test(ua);
-      const ghDesktopBase = "https://github.com/margbug01/MyDouyin/releases/latest/download/";
-      const ghMobileBase = "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/";
+      const ghDesktopBase = "https://github.com/foxnangang/FoxPlay/releases/latest/download/";
+      const ghMobileBase = "https://github.com/foxnangang/FoxPlay/releases/download/mobile-latest/";
       let currentMirror = "github";
       function mirrorAssetUrl(fileName, isMobile) {
         const enc = encodeURIComponent(fileName);
@@ -3241,18 +3241,18 @@
         return last ? decodeURIComponent(last) : fallback;
       }
       const assetFiles = {
-        macDmg: extractFileName("dlMacDmg", "mydouyin-0.3.20-arm64.dmg"),
-        macIntel: extractFileName("dlMacIntel", "mydouyin-0.3.20-amd64.dmg"),
-        macTar: extractFileName("dlMacTar", "mydouyin-0.3.20-darwin-arm64.tar.gz"),
-        winExe: extractFileName("dlWinExe", "mydouyin-setup-0.3.20-amd64.exe"),
-        winArmExe: extractFileName("dlWinArmExe", "mydouyin-setup-0.3.20-arm64.exe"),
-        winTar: extractFileName("dlWinTar", "mydouyin-0.3.20-windows-amd64.tar.gz"),
-        winArmTar: extractFileName("dlWinArmTar", "mydouyin-0.3.20-windows-arm64.tar.gz"),
-        androidUniversal: extractFileName("dlAndroidUniversal", "mydouyin-tv-0.4.0-universal.apk"),
-        androidArm64: extractFileName("dlAndroidArm64", "mydouyin-tv-0.4.0-arm64-v8a.apk"),
-        androidArmv7: extractFileName("dlAndroidArmv7", "mydouyin-tv-0.4.0-armeabi-v7a.apk"),
-        androidApi22: extractFileName("dlAndroidApi22", "mydouyin-tv-api22-0.4.0-universal.apk"),
-        iosIpa: extractFileName("dlIosIpa", "mydouyin-ios-0.4.0-unsigned.ipa"),
+        macDmg: extractFileName("dlMacDmg", "foxplay-0.3.20-arm64.dmg"),
+        macIntel: extractFileName("dlMacIntel", "foxplay-0.3.20-amd64.dmg"),
+        macTar: extractFileName("dlMacTar", "foxplay-0.3.20-darwin-arm64.tar.gz"),
+        winExe: extractFileName("dlWinExe", "foxplay-setup-0.3.20-amd64.exe"),
+        winArmExe: extractFileName("dlWinArmExe", "foxplay-setup-0.3.20-arm64.exe"),
+        winTar: extractFileName("dlWinTar", "foxplay-0.3.20-windows-amd64.tar.gz"),
+        winArmTar: extractFileName("dlWinArmTar", "foxplay-0.3.20-windows-arm64.tar.gz"),
+        androidUniversal: extractFileName("dlAndroidUniversal", "foxplay-tv-0.4.0-universal.apk"),
+        androidArm64: extractFileName("dlAndroidArm64", "foxplay-tv-0.4.0-arm64-v8a.apk"),
+        androidArmv7: extractFileName("dlAndroidArmv7", "foxplay-tv-0.4.0-armeabi-v7a.apk"),
+        androidApi22: extractFileName("dlAndroidApi22", "foxplay-tv-api22-0.4.0-universal.apk"),
+        iosIpa: extractFileName("dlIosIpa", "foxplay-ios-0.4.0-unsigned.ipa"),
         sha: "SHA256SUMS"
       };
       let latestUrls = {};
@@ -3393,7 +3393,7 @@
         });
       });
 
-      fetch("https://api.github.com/repos/margbug01/MyDouyin/releases/latest")
+      fetch("https://api.github.com/repos/foxnangang/FoxPlay/releases/latest")
         .then((r) => (r.ok ? r.json() : null))
         .then((rel) => {
           if (!rel || !rel.tag_name) return;
@@ -3421,7 +3421,7 @@
         })
         .catch(() => {});
 
-      fetch("https://api.github.com/repos/margbug01/MyDouyin/releases/tags/mobile-latest")
+      fetch("https://api.github.com/repos/foxnangang/FoxPlay/releases/tags/mobile-latest")
         .then((r) => (r.ok ? r.json() : null))
         .then((rel) => {
           if (!rel) return;
@@ -3442,12 +3442,12 @@
             assets
               .filter((a) => re.test(a.name))
               .sort((a, b) => cmpVer(parseVer(b.name), parseVer(a.name)))[0];
-          const uni = find(/^mydouyin-tv-[0-9.]+-universal\.apk$/i);
-          const arm64 = find(/^mydouyin-tv-[0-9.]+-arm64-v8a\.apk$/i);
-          const armv7 = find(/^mydouyin-tv-[0-9.]+-armeabi-v7a\.apk$/i);
-          const api22 = find(/^mydouyin-tv-api22-[0-9.]+-universal\.apk$/i);
-          const ipa = find(/^mydouyin-ios-[0-9.]+-unsigned\.ipa$/i);
-          const verMatch = (uni && uni.name.match(/mydouyin-tv-([0-9.]+)-/)) || (ipa && ipa.name.match(/mydouyin-ios-([0-9.]+)-/));
+          const uni = find(/^foxplay-tv-[0-9.]+-universal\.apk$/i);
+          const arm64 = find(/^foxplay-tv-[0-9.]+-arm64-v8a\.apk$/i);
+          const armv7 = find(/^foxplay-tv-[0-9.]+-armeabi-v7a\.apk$/i);
+          const api22 = find(/^foxplay-tv-api22-[0-9.]+-universal\.apk$/i);
+          const ipa = find(/^foxplay-ios-[0-9.]+-unsigned\.ipa$/i);
+          const verMatch = (uni && uni.name.match(/foxplay-tv-([0-9.]+)-/)) || (ipa && ipa.name.match(/foxplay-ios-([0-9.]+)-/));
           if (verMatch) {
             document.getElementById("mobileReleaseTag").textContent = "mobile-v" + verMatch[1];
           }

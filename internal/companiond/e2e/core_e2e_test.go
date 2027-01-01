@@ -271,7 +271,7 @@ func TestHeadlessCompanionWebUIAndAndroidTVCoreEndToEnd(t *testing.T) {
 //    cookies configured must NOT wipe existing local Twitter login state (even
 //    if twitter-session.json was previously recorded in _applied.json).
 // 2. Importing Twitter cookies on the Docker headless companion syncs them to
-//    mobile/TV so the real MyTwitter plugin sees the synced credentials.
+//    mobile/TV so the real FoxTwitter plugin sees the synced credentials.
 func TestHeadlessCompanionTwitterSyncAndNonDestructiveMergeEndToEnd(t *testing.T) {
 	homeDir := t.TempDir()
 	t.Setenv("HOME", homeDir)
@@ -432,7 +432,7 @@ func TestHeadlessCompanionTwitterSyncAndNonDestructiveMergeEndToEnd(t *testing.T
 		t.Fatalf("twitter session did not sync from Docker companion (imp=%v sync=%v): %q, err=%v", impResp, syncRes, gotAfterDockerSync, err)
 	}
 
-	// Verify the real MyTwitter plugin bundle accepts the synced twitter-session.json.
+	// Verify the real FoxTwitter plugin bundle accepts the synced twitter-session.json.
 	twBundle, ok := plugin.BuiltinBundle("twitter")
 	if !ok {
 		t.Fatal("plugin.BuiltinBundle(twitter) not found")
@@ -468,10 +468,10 @@ func TestHeadlessCompanionTwitterSyncAndNonDestructiveMergeEndToEnd(t *testing.T
 	defer inst.Close()
 	st, err := inst.AuthStatus(t.Context())
 	if err != nil || !st.SignedIn {
-		t.Fatalf("MyTwitter plugin AuthStatus after Docker companion sync = (%+v, %v), want signedIn=true (cookie=%q csrf=%q)", st, err, gotCookieHdr, gotCSRF)
+		t.Fatalf("FoxTwitter plugin AuthStatus after Docker companion sync = (%+v, %v), want signedIn=true (cookie=%q csrf=%q)", st, err, gotCookieHdr, gotCSRF)
 	}
 	if !strings.Contains(gotCookieHdr, "auth_token=docker_tw_tok") || gotCSRF != "docker_tw_ct0" {
-		t.Fatalf("MyTwitter plugin request headers missing synced cookies: cookie=%q x-csrf-token=%q", gotCookieHdr, gotCSRF)
+		t.Fatalf("FoxTwitter plugin request headers missing synced cookies: cookie=%q x-csrf-token=%q", gotCookieHdr, gotCSRF)
 	}
 
 	// Finally, logout Twitter on Docker companion and sync again: existing local session must NOT be wiped.

@@ -29,7 +29,7 @@ const ReleaseIndexName = "release-index.json"
 const ReleasePublicKey = "B7L0fiMl3NgA3GUVbRP8BQpLcQ2dQRgQYgwPjEd2164="
 
 const (
-	releaseIndexKind       = "mydouyin-release-index" // the key signs other documents too
+	releaseIndexKind       = "foxplay-release-index" // the key signs other documents too
 	releaseIndexMaxBytes   = 64 << 10
 	releaseIndexTTL        = 10 * time.Minute
 	releaseIndexRetry      = time.Minute            // after none could be read
@@ -109,18 +109,17 @@ func (x ReleaseIndex) validate() error {
 	return nil
 }
 
-// siteFileURLs are the places that serve a file of docs/mydouyin: our own, on
+// siteFileURLs are the places that serve a file of docs/foxplay: our own, on
 // three unrelated hosts, and the GitHub mirrors, which can serve a changed
 // one. What is read from them has to be signed.
 func siteFileURLs(name string) (own, relayed []string) {
-	const repo = "margbug01/MyDouyin"
+	const repo = "foxnangang/FoxPlay"
 	own = []string{
 		"https://" + releaseHost + releasePath + name,
-		"https://margbug01.github.io/MyDouyin" + releasePath + name,
-		"https://cdn.jsdelivr.net/gh/" + repo + "@main/docs" + releasePath + name,
+		"https://cdn.jsdelivr.net/gh/" + repo + "@main/docs/foxplay/" + name,
 	}
 	for _, prefix := range defaultGitHubProxyMirrors {
-		relayed = append(relayed, prefix+"https://raw.githubusercontent.com/"+repo+"/main/docs"+releasePath+name)
+		relayed = append(relayed, prefix+"https://raw.githubusercontent.com/"+repo+"/main/docs/foxplay/"+name)
 	}
 	return own, relayed
 }

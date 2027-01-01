@@ -63,7 +63,7 @@ func (a *app) keepInTray() bool {
 
 // pauseForTray pauses what plays as the window goes to the tray, unless
 // 缩到托盘时继续播放 keeps it playing, as for music (#362): the player
-// showing, every MyLive room and the split's other side (#1191). Background
+// showing, every FoxLive room and the split's other side (#1191). Background
 // tabs fall silent while there (trayHushed). 小窗, still in sight, plays on.
 func (a *app) pauseForTray() {
 	a.leaveHoverPreviews()
@@ -339,7 +339,7 @@ func (a *app) isAppActive() bool {
 // leftApp runs as the user goes to another app (#220): with 自动暂停 it
 // pauses what plays, with 自动小窗播放 it plays it on in 小窗, where
 // there is one. 小窗 open already, 老板键 and a quit are left alone.
-// MyBili's video windows pause with 自动暂停 whatever the main window
+// FoxBili's video windows pause with 自动暂停 whatever the main window
 // shows (#1165).
 func (a *app) leftApp() {
 	a.clearHeldPlayerKey()

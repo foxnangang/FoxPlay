@@ -233,7 +233,7 @@ func TestDouyinFullscreenLeftEdgeShowsDouyinSidebar(t *testing.T) {
 			if a.edge.open {
 				t.Fatal("left-edge hover in Douyin fullscreen opened cross-mode edgeDock")
 			}
-			if _, found := tt.Find("切换到 MyHongguo"); found {
+			if _, found := tt.Find("切换到 FoxHongguo"); found {
 				t.Fatal("mode switcher tile appeared in Douyin fullscreen left edge")
 			}
 

@@ -6,11 +6,11 @@ import (
 	"testing"
 )
 
-// #1193: MyLive's 全部弹幕 starts on, and stays as the user last left it
-// across a restart: in MyLive and in a MyLive tab opened then.
-func TestMyLiveAllDanmakuKept1193(t *testing.T) {
+// #1193: FoxLive's 全部弹幕 starts on, and stays as the user last left it
+// across a restart: in FoxLive and in a FoxLive tab opened then.
+func TestFoxLiveAllDanmakuKept1193(t *testing.T) {
 	t.Parallel()
-	first := newMyLiveTestEnv(t)
+	first := newFoxLiveTestEnv(t)
 	first.a.switchMode(modeLive)
 	first.settle()
 	if !first.a.ml.danmakuOn {
@@ -30,7 +30,7 @@ func TestMyLiveAllDanmakuKept1193(t *testing.T) {
 	}
 
 	restarted := func() *myLiveTestEnv {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		env.a.loadSettings(file)
 		env.a.switchMode(modeLive)
 		env.settle()
@@ -42,7 +42,7 @@ func TestMyLiveAllDanmakuKept1193(t *testing.T) {
 	}
 	second.a.setBrowserMode(true)
 	if tab := second.a.openModeBrowserTab(modeLive, false); tab.ml == nil || tab.ml.danmakuOn {
-		t.Fatal("a MyLive tab opened after the restart shows 全部弹幕 on")
+		t.Fatal("a FoxLive tab opened after the restart shows 全部弹幕 on")
 	}
 
 	second.a.liveSetAllDanmaku(true)

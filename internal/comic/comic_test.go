@@ -1598,7 +1598,7 @@ class BaoziLike extends ComicSource {
 		{
 			name: "derives from bare domain skipping jsdelivr",
 			script: `
-class MyComicLike extends ComicSource {
+class FoxComicLike extends ComicSource {
   key = "s_mycomic"
   url = "https://cdn.jsdelivr.net/gh/venera-app/venera-configs/mycomic.js"
   domain = "mycomic.com"
@@ -1760,7 +1760,7 @@ class CheckStatusSource extends ComicSource {
 		t.Fatal("expected SignedIn == true when checkStatus returns true")
 	}
 
-	// Reload Manager and confirm __mydouyin_web_ua persisted on disk!
+	// Reload Manager and confirm __foxplay_web_ua persisted on disk!
 	_ = mgr.Close()
 	mgr2 := NewManager(mgrDir, "")
 	defer mgr2.Close()

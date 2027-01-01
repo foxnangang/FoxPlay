@@ -1,6 +1,6 @@
 package app
 
-// Register English translations for MyHongguo multi-season grouping and
+// Register English translations for FoxHongguo multi-season grouping and
 // waterfall layout controls (#509) without modifying i18n_en.go.
 func init() {
 	entries := map[string]string{

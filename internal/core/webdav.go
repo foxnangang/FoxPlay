@@ -17,7 +17,7 @@ import (
 
 // The phone and TV trade their logins with the desktop through a WebDAV
 // folder (#779): sealed with the account passphrase into
-// davsync.AccountsName, beside the desktop's settings backup. MyTV's
+// davsync.AccountsName, beside the desktop's settings backup. FoxTV's
 // subscriptions go along in the desktop's own tvbox.BackupName (#1143).
 
 const webdavTimeout = 40 * time.Second // PBKDF2 twice on a slow TV box and the server, inside the app's 45 s read timeout
@@ -65,7 +65,7 @@ type WebDAVPatch struct {
 }
 
 // WebDAVResult is POST /api/v1/webdav/upload and /restore: how many login
-// files and MyTV subscriptions the folder holds after the upload, or this
+// files and FoxTV subscriptions the folder holds after the upload, or this
 // device took in.
 type WebDAVResult struct {
 	Logins             int `json:"logins"`
@@ -136,7 +136,7 @@ func (c *Core) webdavTest(r *http.Request) (any, error) {
 }
 
 // webdavUpload seals this device's logins into the folder, over those the
-// desktop or another device put there, and adds its MyTV subscriptions to
+// desktop or another device put there, and adds its FoxTV subscriptions to
 // the folder's.
 func (c *Core) webdavUpload(r *http.Request) (any, error) {
 	cfg := c.loadWebDAV()
@@ -158,8 +158,8 @@ func (c *Core) webdavUpload(r *http.Request) (any, error) {
 }
 
 // webdavRestore signs this device in as the folder's logins say, platform
-// by platform; a platform they lack keeps its own. The folder's MyTV
-// subscriptions join this device's, and MyTV reloads on them at once.
+// by platform; a platform they lack keeps its own. The folder's FoxTV
+// subscriptions join this device's, and FoxTV reloads on them at once.
 func (c *Core) webdavRestore(r *http.Request) (any, error) {
 	cfg := c.loadWebDAV()
 	if cfg.Passphrase == "" {
@@ -193,7 +193,7 @@ func (c *Core) webdavRestore(r *http.Request) (any, error) {
 	return WebDAVResult{Logins: logins, TVBoxSubscriptions: subs}, nil
 }
 
-// localTVBoxState is this device's MyTV state as its store keeps it on disk;
+// localTVBoxState is this device's FoxTV state as its store keeps it on disk;
 // empty when there is none or it does not parse.
 func (c *Core) localTVBoxState() tvbox.State {
 	var st tvbox.State
@@ -203,7 +203,7 @@ func (c *Core) localTVBoxState() tvbox.State {
 	return st
 }
 
-// uploadTVBoxState adds this device's MyTV state to the folder's, as the
+// uploadTVBoxState adds this device's FoxTV state to the folder's, as the
 // desktop's backup writes it (no TMDB key, drive cookies or local paths),
 // and returns how many subscriptions the folder holds now. With nothing to
 // add the folder is left alone.
@@ -233,7 +233,7 @@ func (c *Core) uploadTVBoxState(ctx context.Context, dav davsync.Client) (int, e
 	return len(merged.Subscriptions), dav.Put(ctx, u, b)
 }
 
-// cloudTVBoxState is the folder's MyTV state added to this device's, ready
+// cloudTVBoxState is the folder's FoxTV state added to this device's, ready
 // to import over it, and how many subscriptions the backup holds; nil when
 // the folder has none, as a backup from before #1143.
 func (c *Core) cloudTVBoxState(ctx context.Context, dav davsync.Client) ([]byte, int, error) {

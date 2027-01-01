@@ -5,8 +5,8 @@ package app
 // interpolation, #546) without modifying i18n_en.go.
 func init() {
 	entries := map[string]string{
-		"抖音、TikTok、红果、B 站、YouTube、人人与 MyTV 的「外部播放」共用":   "Shared by \"External playback\" across Douyin, TikTok, Hongguo, Bilibili, YouTube, Renren, and MyTV",
-		"MyTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数": "MyTV default external player, mpv super resolution / picture enhancement / 60/90/120fps interpolation, and launch options",
+		"抖音、TikTok、红果、B 站、YouTube、人人与 FoxTV 的「外部播放」共用":   "Shared by \"External playback\" across Douyin, TikTok, Hongguo, Bilibili, YouTube, Renren, and FoxTV",
+		"FoxTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数": "FoxTV default external player, mpv super resolution / picture enhancement / 60/90/120fps interpolation, and launch options",
 		"超分（mpv）": "Super resolution (mpv)",
 		"自动为外部 mpv 附加超分参数，支持内置画质超分、Windows RTX 超分与 Anime4K": "Automatically passes super-resolution flags to mpv (built-in high-quality scaling, Windows RTX VSR, or Anime4K)",
 		"mpv 超分模式选择": "mpv super resolution choice",

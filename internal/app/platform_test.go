@@ -24,9 +24,9 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// MyTikTok is the brand menu's third mode: its state is swapped in on entry
-// and Douyin's put back on leaving, MyHongguo included.
-func TestMyTikTokModeIsolatesState(t *testing.T) {
+// FoxTikTok is the brand menu's third mode: its state is swapped in on entry
+// and Douyin's put back on leaving, FoxHongguo included.
+func TestFoxTikTokModeIsolatesState(t *testing.T) {
 	t.Setenv("HOME", t.TempDir()) // tiktok.New reads TikTok/cookies.json under it
 
 	home := &page{title: "引力场", grid: true}
@@ -47,12 +47,12 @@ func TestMyTikTokModeIsolatesState(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if err := tt.Click("切换到 MyTikTok"); err != nil {
+	if err := tt.Click("切换到 FoxTikTok"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if a.mode != modeTikTok || !a.isTikTok() || a.windowTitle() != "MyTikTok" {
-		t.Fatalf("brand menu did not enter MyTikTok: mode=%v title=%q", a.mode, a.windowTitle())
+	if a.mode != modeTikTok || !a.isTikTok() || a.windowTitle() != "FoxTikTok" {
+		t.Fatalf("brand menu did not enter FoxTikTok: mode=%v title=%q", a.mode, a.windowTitle())
 	}
 	if a.cur() != a.ttFeed {
 		t.Fatalf("expected current page to be ttFeed, got %v", a.cur())
@@ -64,15 +64,15 @@ func TestMyTikTokModeIsolatesState(t *testing.T) {
 		t.Fatalf("TikTok's streams should go with its headers through its proxy, got %+v", opts)
 	}
 
-	// MyHongguo from MyTikTok puts Douyin's state back live, where Douyin's
+	// FoxHongguo from FoxTikTok puts Douyin's state back live, where Douyin's
 	// answers arriving meanwhile are written.
 	tt.Key(ui.Cmd, ui.Key2)
 	tt.Frame()
 	if a.mode != modeHongguo || a.isTikTok() || !a.signedIn || a.me.Name != "DouyinUser" {
-		t.Fatalf("Douyin state not live in MyHongguo: mode=%v signedIn=%v me=%+v", a.mode, a.signedIn, a.me)
+		t.Fatalf("Douyin state not live in FoxHongguo: mode=%v signedIn=%v me=%+v", a.mode, a.signedIn, a.me)
 	}
-	// Cmd+1 returns to the Short Video group's remembered mode (MyTikTok),
-	// pressing Cmd+1 again flips to MyDouyin, and once more returns to MyTikTok.
+	// Cmd+1 returns to the Short Video group's remembered mode (FoxTikTok),
+	// pressing Cmd+1 again flips to FoxPlay, and once more returns to FoxTikTok.
 	tt.Key(ui.Cmd, ui.Key1)
 	tt.Frame()
 	if a.mode != modeTikTok || a.cur() != a.ttFeed || a.signedIn {
@@ -107,7 +107,7 @@ func TestSettingsPersistPlatformProxyAndRegion(t *testing.T) {
 	b := &app{}
 	b.loadSettings(file)
 	if b.mode != modeTikTok {
-		t.Fatalf("reloaded mode = %v, want MyTikTok", b.mode)
+		t.Fatalf("reloaded mode = %v, want FoxTikTok", b.mode)
 	}
 	if b.proxyURL != "socks5://127.0.0.1:1080" {
 		t.Fatalf("reloaded proxyURL = %q", b.proxyURL)
@@ -387,7 +387,7 @@ func TestTikTokAutoLoginRestoresSession(t *testing.T) {
 	}
 }
 
-// #19: MyTikTok's 关注 shows the accounts followed along its top, as Douyin's
+// #19: FoxTikTok's 关注 shows the accounts followed along its top, as Douyin's
 // does, and one opens that account's page; a failed load says why.
 func TestTikTokFollowPageShowsAccountsFollowed(t *testing.T) {
 	t.Parallel()
@@ -419,7 +419,7 @@ func TestTikTokFollowPageShowsAccountsFollowed(t *testing.T) {
 	}
 }
 
-// #25: a follow made on the phone shows in MyTikTok without a restart. The
+// #25: a follow made on the phone shows in FoxTikTok without a restart. The
 // account card fetches the counts anew as it opens and 关注 the accounts
 // followed as it is entered, each at most once in accountCooldown and with
 // 我的's tabs kept; a follow made here fetches 关注's list at once.
@@ -547,7 +547,7 @@ func TestTikTokAuthorVideosHeldBack(t *testing.T) {
 	}
 }
 
-// In MyTikTok (#42): 收藏 sends the author's secUid as TikTok's web app does;
+// In FoxTikTok (#42): 收藏 sends the author's secUid as TikTok's web app does;
 // the LIVE list, whose API TikTok took away, says so and stops asking; what
 // is watched or put in 稍后再看 is not written to Douyin.
 func TestTikTokWritesAndGoneAPI(t *testing.T) {
@@ -599,7 +599,7 @@ func TestTikTokWritesAndGoneAPI(t *testing.T) {
 	a.markWatched(s.v)
 	a.toggleLater(s.v)
 	if len(douyin) != 0 || len(a.watched) != 0 {
-		t.Fatalf("written to Douyin from MyTikTok: %v, queued %d", douyin, len(a.watched))
+		t.Fatalf("written to Douyin from FoxTikTok: %v, queued %d", douyin, len(a.watched))
 	}
 }
 

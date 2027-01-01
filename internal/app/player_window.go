@@ -5,7 +5,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// hidePlayerTitleBar gives a separate player window (MyBili's, MyLive's, the
+// hidePlayerTitleBar gives a separate player window (FoxBili's, FoxLive's, the
 // detached split) no title bar of its own: the minimize, maximize and close
 // buttons sit in the row the window draws at its top, barH tall, as in the
 // main window, rather than in a second row above it (#1531).

@@ -408,16 +408,16 @@ func (m Manifest) MatchOpen(text string) (itemID, rawURL, searchQuery string, ok
 	return "", foundURL, "", false
 }
 
-// LayoutWaterfall is Manifest.Layout for a note-community site (MyXHS).
+// LayoutWaterfall is Manifest.Layout for a note-community site (FoxXHS).
 const LayoutWaterfall = "waterfall"
 
-// LayoutFeed is Manifest.Layout for a two-column Q&A and article timeline site (MyZhihu).
+// LayoutFeed is Manifest.Layout for a two-column Q&A and article timeline site (FoxZhihu).
 const LayoutFeed = "feed"
 
-// LayoutTimeline is Manifest.Layout for a microblog timeline site (MyTwitter).
+// LayoutTimeline is Manifest.Layout for a microblog timeline site (FoxTwitter).
 const LayoutTimeline = "timeline"
 
-// LayoutVideo is Manifest.Layout for a horizontal video community (MyAcFun).
+// LayoutVideo is Manifest.Layout for a horizontal video community (FoxAcFun).
 const LayoutVideo = "video"
 
 // ContentKindGallery opens a photo post through detail, without episode or stream requests.
@@ -659,7 +659,7 @@ type WorkDetail struct {
 	// Related are works to watch next, which the player page lists.
 	Related []CatalogCard `json:"related,omitempty"`
 	// Social is a social note's author, counts and the viewer's own likes,
-	// for a detail laid out as the site's note page (MyXHS).
+	// for a detail laid out as the site's note page (FoxXHS).
 	Social *NoteSocial `json:"social,omitempty"`
 }
 

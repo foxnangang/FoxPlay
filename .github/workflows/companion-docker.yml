@@ -12,7 +12,7 @@ on:
       - "mygo.json"
       - "go.mod"
       - "go.sum"
-      - "cmd/mydouyin-companion/**"
+      - "cmd/foxplay-companion/**"
       - "internal/**"
   workflow_dispatch:
 

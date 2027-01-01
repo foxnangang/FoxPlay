@@ -533,7 +533,7 @@ func newInsFixtureServer(t *testing.T, state *insFixtureState) *httptest.Server 
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"comment": map[string]any{
 					"pk":             "cm_new_99",
-					"text":           "Posted from MyIns",
+					"text":           "Posted from FoxIns",
 					"created_at_utc": 1797403000,
 					"user": map[string]any{
 						"pk":        "9001",
@@ -609,7 +609,7 @@ func TestInsPluginSeedManifestAndMatchOpen(t *testing.T) {
 	if foundSeed == nil {
 		t.Fatal("SeedMarketItems missing official ins plugin")
 	}
-	if foundSeed.Name != "MyIns" || foundSeed.Label != "Instagram" || foundSeed.Group != GroupVideoCommunity || !foundSeed.Official {
+	if foundSeed.Name != "FoxIns" || foundSeed.Label != "Instagram" || foundSeed.Group != GroupVideoCommunity || !foundSeed.Official {
 		t.Fatalf("unexpected ins SeedMarketItem: %+v", *foundSeed)
 	}
 	if len(foundSeed.IconPNG) == 0 {
@@ -921,7 +921,7 @@ func TestInsPluginVerifyAndEndToEndContract(t *testing.T) {
 	if !ok {
 		t.Fatal("ins instance does not implement CommentPoster")
 	}
-	posted, err := poster.PostComment(ctx, CommentPostInput{WorkID: "ins:DC1carousel", Text: "Posted from MyIns"})
+	posted, err := poster.PostComment(ctx, CommentPostInput{WorkID: "ins:DC1carousel", Text: "Posted from FoxIns"})
 	if err != nil || posted.ID != "cm_new_99" {
 		t.Fatalf("PostComment = %+v, err=%v", posted, err)
 	}

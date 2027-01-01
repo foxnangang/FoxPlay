@@ -146,7 +146,7 @@ func (f *fakeTVService) Close() error {
 	return nil
 }
 
-// LoadConfig reads a local JSON file as MyTV's pasted configs are saved, and
+// LoadConfig reads a local JSON file as FoxTV's pasted configs are saved, and
 // answers cfg for any URL.
 func (f *fakeTVService) LoadConfig(_ context.Context, subURL, depot string) (*tvbox.LoadedConfig, error) {
 	f.mu.Lock()
@@ -462,7 +462,7 @@ func waitTV(t *testing.T, a *app, tt *ui.Tester, what string, cond func() bool) 
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	t.Fatalf("timed out waiting for MyTV: %s", what)
+	t.Fatalf("timed out waiting for FoxTV: %s", what)
 }
 
 var (
@@ -479,11 +479,11 @@ func TestTVModeWiring(t *testing.T) {
 		}
 	}
 	a := &app{mode: modeTVBox}
-	if modeTVBox.String() != "tvbox" || a.windowTitle() != "MyTV" || a.brandLogo() != tvboxLogo {
+	if modeTVBox.String() != "tvbox" || a.windowTitle() != "FoxTV" || a.brandLogo() != tvboxLogo {
 		t.Fatalf("mode identity: %s %s", modeTVBox.String(), a.windowTitle())
 	}
 	if paletteFor(true, modeTVBox).accent != tvboxAccent || hubSourceColor(hub.TVBox) != tvboxAccent {
-		t.Fatal("MyTV accent not applied")
+		t.Fatal("FoxTV accent not applied")
 	}
 	if hub.TVBox.Label() != "影视" || !hubPortrait(hub.TVBox) {
 		t.Fatal("hub source label/portrait")
@@ -817,7 +817,7 @@ func TestTVPlayEpisodeSubtitleCheckpointAutoNext(t *testing.T) {
 	}
 }
 
-// A hub history entry opens MyTV at its saved route, episode and position,
+// A hub history entry opens FoxTV at its saved route, episode and position,
 // waiting for the subscription to load first.
 func TestTVHubProviderAndOpenItem(t *testing.T) {
 	t.Parallel()
@@ -868,8 +868,8 @@ func TestTVHubProviderAndOpenItem(t *testing.T) {
 	}
 }
 
-// #319: MyTV's 外部播放 opens the player 设置 → 通用 chose, though it was
-// chosen before MyTV opened and MyTV's own old choice says IINA.
+// #319: FoxTV's 外部播放 opens the player 设置 → 通用 chose, though it was
+// chosen before FoxTV opened and FoxTV's own old choice says IINA.
 func TestTVUsesTheExternalPlayerSettingsChose(t *testing.T) {
 	t.Parallel()
 	a, tt, _ := newTVTestApp(t, newFakeTVService())
@@ -882,11 +882,11 @@ func TestTVUsesTheExternalPlayerSettingsChose(t *testing.T) {
 		t.Fatalf("label = %q", got)
 	}
 	if a.ext.id != "mpv" {
-		t.Fatalf("MyTV's old choice overrode 设置's: %q", a.ext.id)
+		t.Fatalf("FoxTV's old choice overrode 设置's: %q", a.ext.id)
 	}
 }
 
-// A player chosen in MyTV before 设置 → 通用 held the one choice carries over
+// A player chosen in FoxTV before 设置 → 通用 held the one choice carries over
 // once: 清空 in 设置 afterwards does not bring it back.
 func TestTVOldExternalPlayerChoiceCarriesOver(t *testing.T) {
 	t.Parallel()
@@ -899,7 +899,7 @@ func TestTVOldExternalPlayerChoiceCarriesOver(t *testing.T) {
 		t.Fatalf("id %q, label %q", a.ext.id, a.tvHandoffLabel())
 	}
 	if st := tvbox.NewStore(a.tvDir()).LoadState(); st.ExternalPlayerID != "" {
-		t.Fatalf("MyTV still keeps %q", st.ExternalPlayerID)
+		t.Fatalf("FoxTV still keeps %q", st.ExternalPlayerID)
 	}
 	a.ext.id = ""
 	tvFrames(a, tt, 1)
@@ -1086,7 +1086,7 @@ func TestTVDefaultExternalPlayer(t *testing.T) {
 	a.switchMode(modeDouyin)
 	a.switchMode(modeTVBox)
 	if tp.loading || len(launched) != 0 || tp.ext != tvExtHanded {
-		t.Fatal("returning to MyTV launched the external player again")
+		t.Fatal("returning to FoxTV launched the external player again")
 	}
 
 	if err := tt.Click("改用内置播放器"); err != nil {
@@ -1359,7 +1359,7 @@ func TestTVRealEndToEndAlistT4Flow(t *testing.T) {
 	}
 }
 
-// With no source, MyTV opens on 发现: shelves and moods load Douban picks,
+// With no source, FoxTV opens on 发现: shelves and moods load Douban picks,
 // and a poster asks for a source, then searches for it once one is added.
 func TestTVDiscoverAndMoodSearch(t *testing.T) {
 	t.Parallel()
@@ -1633,7 +1633,7 @@ func TestTVSiteProbeAndFilterAds(t *testing.T) {
 }
 
 // Picking another 仓库 of a multi-repo subscription, from the site menu or
-// from 片源管理, loads that repo; it used to crash MyTV (#87).
+// from 片源管理, loads that repo; it used to crash FoxTV (#87).
 func TestTVSwitchDepot(t *testing.T) {
 	t.Parallel()
 	svc := newFakeTVService()
@@ -1991,7 +1991,7 @@ func TestTVBadSourcesLeaveWorkingOneInPlace(t *testing.T) {
 }
 
 // fakeTVUI is fakeTVService with the T3 engine's dialog bridge and the
-// netdisk cookie writer: it records what MyTV sends back, and holds Play while
+// netdisk cookie writer: it records what FoxTV sends back, and holds Play while
 // playGate is open, as a spider does while its login code waits for a scan.
 type fakeTVUI struct {
 	*fakeTVService
@@ -3079,7 +3079,7 @@ func TestTVCompanionStartResetStop(t *testing.T) {
 }
 
 // 保存配置 persists custom paths, re-detects with them and reloads; leaving
-// MyTV closes the engine.
+// FoxTV closes the engine.
 func TestTVCompanionSaveConfigAndClose(t *testing.T) {
 	t.Parallel()
 	svc := newFakeTVService()
@@ -3115,7 +3115,7 @@ func TestTVCompanionSaveConfigAndClose(t *testing.T) {
 
 	a.tvClose()
 	if _, comp := svc.logs(); !strings.HasSuffix(comp, ",close") {
-		t.Fatalf("engine not closed with MyTV: %s", comp)
+		t.Fatalf("engine not closed with FoxTV: %s", comp)
 	}
 }
 
@@ -3267,15 +3267,15 @@ func TestTVSiteTimeoutAndCompanionUpdateBanner(t *testing.T) {
 	}
 }
 
-// tvOpenSettings opens 设置 from MyTV as its gear does, which lands on
-// 各模式专属 → 影视剧集 with MyTV's advanced section expanded for engine/TMDB tests.
+// tvOpenSettings opens 设置 from FoxTV as its gear does, which lands on
+// 各模式专属 → 影视剧集 with FoxTV's advanced section expanded for engine/TMDB tests.
 func tvOpenSettings(t *testing.T, a *app, tt *ui.Tester) {
 	t.Helper()
 	a.settingsOpen = true
 	a.settingsTVAdvOpen = true
 	tvFrames(a, tt, 1)
 	if a.settingsPage != settingsModes || a.settingsModeGroup != modeGroupVOD {
-		t.Fatalf("设置 opened on page %v group %v from MyTV, want 各模式专属/影视剧集", a.settingsPage, a.settingsModeGroup)
+		t.Fatalf("设置 opened on page %v group %v from FoxTV, want 各模式专属/影视剧集", a.settingsPage, a.settingsModeGroup)
 	}
 }
 
@@ -3446,7 +3446,7 @@ func TestTVNeedsExternalPlayerAutoHandoff(t *testing.T) {
 	}
 }
 
-// A MyTV video Windows has no decoder for offers the free HEVC extension,
+// A FoxTV video Windows has no decoder for offers the free HEVC extension,
 // as 红果 does, and plays again once it is in.
 func TestTVOffersHEVCInstall(t *testing.T) {
 	t.Parallel()

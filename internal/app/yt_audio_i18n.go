@@ -1,6 +1,6 @@
 package app
 
-// Register English translations for MyYouTube audio-track UI strings without
+// Register English translations for FoxYouTube audio-track UI strings without
 // touching i18n_en.go.
 func init() {
 	entries := map[string]string{

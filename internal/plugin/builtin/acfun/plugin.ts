@@ -15,7 +15,7 @@ import type {
   Suggestion,
   UserProfile,
   WorkDetail,
-} from "../../types/mydouyin-plugin";
+} from "../../types/foxplay-plugin";
 
 declare const host: {
   config(): { baseUrl: string };

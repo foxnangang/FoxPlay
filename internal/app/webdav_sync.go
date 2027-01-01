@@ -93,14 +93,14 @@ func (a *app) webdavSyncSets(force bool) []davsync.Set {
 	})
 	logins.Takes = func(key string) bool {
 		// Its session is in the system's keychain, which is not to be asked
-		// in the background: until MyFanqie is open, nothing tells what is here.
+		// in the background: until FoxFanqie is open, nothing tells what is here.
 		return davsync.IsAccountPath(key) && (key != companionFanqieSessionPath || fanqie)
 	}
 	return append([]davsync.Set{logins, a.webdavSettingsSet()}, davsync.DocSets(filepath.Dir(a.settingsFile), a.editSyncDoc)...)
 }
 
 // syncedLogins are this computer's logins as a paired TV would get them,
-// MyFanqie's only with fanqie. Douyin accounts that came from other devices
+// FoxFanqie's only with fanqie. Douyin accounts that came from other devices
 // have no page here to be signed in on; they are kept in dy.LoginsFile and
 // go along.
 func (a *app) syncedLogins(ctx context.Context, pluginIDs []string, fanqie bool) ([]davsync.File, error) {

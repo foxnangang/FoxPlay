@@ -129,7 +129,7 @@ func TestDramaCoverSources1488(t *testing.T) {
 			t.Fatal("tray did not release preview")
 		}
 	})
-	t.Run("MyTV", func(t *testing.T) {
+	t.Run("FoxTV", func(t *testing.T) {
 		a, tt, opened := newTVTestApp(t, newFakeTVService())
 		a.switchMode(modeTVBox)
 		a.tvAddSubscription("", "http://nas/t4/tok")

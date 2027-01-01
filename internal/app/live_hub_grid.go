@@ -317,7 +317,7 @@ func (cell *liveCell) applyVolume(gain float64, muted bool) {
 		effGain = 0
 	}
 	if cell.pl.live != nil {
-		// MyLive streams carry no LoudnessMeta; enabling ScalarLeveler on them
+		// FoxLive streams carry no LoudnessMeta; enabling ScalarLeveler on them
 		// applies a static -6 dB headroom cut that halves output volume (#386).
 		cell.pl.live.SetLoudnessNorm(false)
 		// MyGo holds muted videos under Reduce Motion. Silence the audio
@@ -653,7 +653,7 @@ func (a *app) liveToggleDanmakuForCell(cell *liveCell) {
 }
 
 // liveSetAllDanmaku is 全部弹幕, every cell's danmaku on or off, kept for
-// the next launch and the next MyLive tab (#1193).
+// the next launch and the next FoxLive tab (#1193).
 func (a *app) liveSetAllDanmaku(on bool) {
 	l := a.ensureLive()
 	l.danmakuOn = on
@@ -716,7 +716,7 @@ func (a *app) liveStepPip(d int) {
 	a.pipRatio = 0 // reshaped to the cell's picture
 }
 
-// liveClosePip closes 小窗 if it plays a MyLive cell.
+// liveClosePip closes 小窗 if it plays a FoxLive cell.
 func (a *app) liveClosePip() {
 	if a.ml == nil || a.ml.pipSlot < 0 {
 		return
@@ -727,7 +727,7 @@ func (a *app) liveClosePip() {
 	}
 }
 
-// livePipCell is the cell 小窗 plays, nil when it plays none of MyLive's.
+// livePipCell is the cell 小窗 plays, nil when it plays none of FoxLive's.
 func (a *app) livePipCell() (int, *liveCell) {
 	l := a.ml
 	if l == nil || !a.pipOn || a.mode != modeLive || l.pipSlot < 0 || l.pipSlot >= len(l.cells) || !l.cells[l.pipSlot].hasRoom() {
@@ -908,7 +908,7 @@ func (a *app) liveToggleFocusedPlay() {
 	a.liveToggleCellPlay(l.focusedPlaySlot())
 }
 
-// livePlayToggle pauses every MyLive room that plays, and called again plays
+// livePlayToggle pauses every FoxLive room that plays, and called again plays
 // those on, the rooms the user paused left alone; nil while none plays. A
 // grid plays several rooms at once, which the focused room's toggle would
 // leave sounding behind a closed window (#1191).
@@ -1513,7 +1513,7 @@ func (a *app) liveConnectDanmakuForCell(cell *liveCell) {
 	})
 }
 
-// liveReconnectDouyin connects the open Douyin rooms of the window's MyLive
+// liveReconnectDouyin connects the open Douyin rooms of the window's FoxLive
 // tabs again, as 无痕模式 has the account leave them or join them (#1622).
 func (a *app) liveReconnectDouyin() {
 	current := a.ml
@@ -1777,7 +1777,7 @@ func (a *app) liveCheckCell(c *ui.Context, cell *liveCell, now time.Time) {
 	}
 }
 
-// --- Main MyLive View & Multi-Pane Grid ---
+// --- Main FoxLive View & Multi-Pane Grid ---
 
 func (a *app) liveTopRight(c *ui.Context) {
 	l := a.ml
@@ -1843,7 +1843,7 @@ func (a *app) liveView(c *ui.Context) {
 		l.fullscreenRestoresGrid = false
 	}
 
-	a.syncMyLiveDouyin(l)
+	a.syncFoxLiveDouyin(l)
 	root := ui.Box(c.Key("live-root")).Fill()
 	l.drag.watch(root)
 	if !hasNativeHole {
@@ -3146,7 +3146,7 @@ func (a *app) liveStreamMenu(m *ui.Menu, cell *liveCell) {
 	}
 }
 
-// MyLive uses R to reload a stream, so its rotation keys shift to the
+// FoxLive uses R to reload a stream, so its rotation keys shift to the
 // Shift layer: Shift+R matches the bar button's one-click 90°, Alt+Shift+R
 // resets, mirroring the main player's R / Shift+R pair.
 var (

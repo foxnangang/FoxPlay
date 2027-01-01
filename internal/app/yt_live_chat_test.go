@@ -27,7 +27,7 @@ func (s *ytChatService) LiveChat(ctx context.Context, id string, onMsg func(yt.L
 	return ctx.Err()
 }
 
-// A broadcast in MyYouTube fills the side panel and the picture from one chat
+// A broadcast in FoxYouTube fills the side panel and the picture from one chat
 // connection, which ends with the broadcast.
 func TestYTLiveChatPanelAndDanmaku(t *testing.T) {
 	svc := &ytChatService{stubYTService: &stubYTService{watchFn: func(_ context.Context, id string) (*yt.WatchSession, error) {

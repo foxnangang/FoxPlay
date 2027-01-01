@@ -210,7 +210,7 @@ func (a *app) rotateVideoButton(c *ui.Context) {
 
 // rotateBarButton describes one bar's rotate button: key must be unique among
 // the bars drawn in one frame, hint adds a shortcut to its tooltip, and
-// onChange, when set, runs after a direction change (MyLive focuses its cell).
+// onChange, when set, runs after a direction change (FoxLive focuses its cell).
 type rotateBarButton struct {
 	key      string
 	hint     string

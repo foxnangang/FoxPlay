@@ -8,7 +8,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [`sdk/mydouyin-plugin.d.ts`](../../sdk/mydouyin-plugin.d.ts) | 全部类型、Hook 签名和 `host` 声明 |
+| [`sdk/foxplay-plugin.d.ts`](../../sdk/foxplay-plugin.d.ts) | 全部类型、Hook 签名和 `host` 声明 |
 | [`sdk/manifest.schema.json`](../../sdk/manifest.schema.json) | `manifest.json` 的 JSON Schema |
 | [`sdk/compat-matrix.json`](../../sdk/compat-matrix.json) | 各端能力矩阵 |
 | [`sdk/AI_GUIDE.md`](../../sdk/AI_GUIDE.md) | 可以整份交给 AI 的单文件指南 |
@@ -32,25 +32,25 @@
 
 ```sh
 # 1. 生成骨架
-mydouyin plugin init mysite --template vod --dir ./mysite
+foxplay plugin init mysite --template vod --dir ./mysite
 
 # 2. 挂载目录，改文件后自动重载
-mydouyin --plugin-dev ./mysite
+foxplay --plugin-dev ./mysite
 
 # 3. 离线体检，再联网体检
-mydouyin plugin verify ./mysite
-mydouyin plugin verify ./mysite --probe
+foxplay plugin verify ./mysite
+foxplay plugin verify ./mysite --probe
 
 # 4. 打包，再检查一次包本身
 cd mysite && zip -r ../mysite.mdp . -x '.*' -x 'node_modules/*' && cd ..
-mydouyin plugin verify ./mysite.mdp
+foxplay plugin verify ./mysite.mdp
 
 # 5. 安装到本机
-mydouyin plugin install ./mysite.mdp
+foxplay plugin install ./mysite.mdp
 ```
 
-- `init` 的完整写法是 `mydouyin plugin init <id> [--template <preset>] [--dir <outDir>]`。
-- `--plugin-dev` 可以重复写，也可以设环境变量 `MYDOUYIN_PLUGIN_DEV`。它监听 `manifest.json` 和 `.ts`、`.mts`、`.js`、`.mjs`、`.json`、`.svg`、`.png`，跳过隐藏目录和 `node_modules`。挂载的目录优先级最高，会盖过同 ID 的已装插件。
+- `init` 的完整写法是 `foxplay plugin init <id> [--template <preset>] [--dir <outDir>]`。
+- `--plugin-dev` 可以重复写，也可以设环境变量 `FOXPLAY_PLUGIN_DEV`。它监听 `manifest.json` 和 `.ts`、`.mts`、`.js`、`.mjs`、`.json`、`.svg`、`.png`，跳过隐藏目录和 `node_modules`。挂载的目录优先级最高，会盖过同 ID 的已装插件。
 - 挂载的目录不算已安装，不会同步到手机和电视。要同步，先 `plugin install`。
 - `.mdp` 就是换了扩展名的 zip。
 
@@ -169,7 +169,7 @@ Hook 可以用具名导出，也可以放在 `export default { homeFeed, ... }` 
 
 - `layout` 为 `waterfall` 或 `timeline` 时，手机和电视的频道数据来自 `browseCatalog`，`kind: "short_feed"` 的频道也是。只写 `homeFeed` 或 `shortDramaFeed` 会得到空列表。
 - `audio` 的卡片还要写 `content_kind`，线路的 `url_kind` 用 `mp3`、`aac`、`m4a`、`ogg`、`flac`、`audio` 或直播的 `live_audio`。
-- `mobile-v0.4.24` 之前，Android 端的文字阅读器只认内置的番茄小说和微信读书，第三方 `reader` 插件会走到播放页（[#1832](https://github.com/margbug01/MyDouyin/issues/1832)）。
+- `mobile-v0.4.24` 之前，Android 端的文字阅读器只认内置的番茄小说和微信读书，第三方 `reader` 插件会走到播放页（[#1832](https://github.com/foxnangang/FoxPlay/issues/1832)）。
 
 ---
 
@@ -475,7 +475,7 @@ export async function readChapter(bookId: string, itemId: string) {
 
 ## 5. 37 个 Hook
 
-全部可以是同步函数或 `async` 函数。返回字段的完整定义见 [`sdk/mydouyin-plugin.d.ts`](../../sdk/mydouyin-plugin.d.ts)。
+全部可以是同步函数或 `async` 函数。返回字段的完整定义见 [`sdk/foxplay-plugin.d.ts`](../../sdk/foxplay-plugin.d.ts)。
 
 ### 列表与搜索（7）
 
@@ -572,7 +572,7 @@ export async function readChapter(bookId: string, itemId: string) {
 | `network.user_agent.v1` | 0.3.38 | 有 | 有 | 有 | 有 | 有 | |
 | `home_preload.v1` | 0.3.22 | 有 | 无 | 无 | 无 | 无 | 滚到页尾才加载，`homeFeed` 仍要正常分页 |
 | `ui_slots.v1` | 0.3.30 | 有 | 无 | 无 | 无 | 无 | 忽略 `view`、`viewOptions` 和频道图标，按 `kind` 显示 |
-| `kit.v1` | 0.3.46 | 有 | 有 | 有 | 有 | 有 | 宿主内置 `mydouyin:kit/{danmu,tmdb,http,text}`，使用这些模块时写入 `requires` |
+| `kit.v1` | 0.3.46 | 有 | 有 | 有 | 有 | 有 | 宿主内置 `foxplay:kit/{danmu,tmdb,http,text}`，使用这些模块时写入 `requires` |
 | `media.h5e` | 0.3.19 | 有 | 无 | 无 | 无 | 无 | 改用不加密的线路 |
 
 - `media.h5e` 需要桌面窗口装载的解密器。终端命令里没有，所以写进 `requires` 的插件过不了命令行的 `verify` 和 `install`，应放在 `optionalFeatures`。
@@ -583,7 +583,7 @@ export async function readChapter(bookId: string, itemId: string) {
 ## 7. verify 体检
 
 ```sh
-mydouyin plugin verify <dir|.zip|.mdp|id> [--probe]
+foxplay plugin verify <dir|.zip|.mdp|id> [--probe]
 ```
 
 有任何一步 `FAIL`，退出码为 1，可直接用于 CI。`WARN` 不影响退出码，但每一条都要看。整次运行最多 20 秒。

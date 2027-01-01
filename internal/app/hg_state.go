@@ -16,7 +16,7 @@ import (
 	"douyin/internal/media"
 )
 
-// hgRootKind selects which top-level MyHongguo destination is active in the dock.
+// hgRootKind selects which top-level FoxHongguo destination is active in the dock.
 type hgRootKind uint8
 
 const (
@@ -175,7 +175,7 @@ func (s *hgSearchState) active() *hgSeriesList {
 	return s.results[s.filter]
 }
 
-// hgPage represents a pushed MyHongguo sub-page on top of the active root.
+// hgPage represents a pushed FoxHongguo sub-page on top of the active root.
 type hgPage struct {
 	kind  hgPageKind
 	title string
@@ -228,7 +228,7 @@ type hgPage struct {
 	gen int
 }
 
-// hgApp holds lazily initialized MyHongguo state, caches, and services.
+// hgApp holds lazily initialized FoxHongguo state, caches, and services.
 type hgApp struct {
 	svc  hg.Service
 	hist *hg.HistoryStore

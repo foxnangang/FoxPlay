@@ -8,7 +8,7 @@ import (
 )
 
 // pluginSplitOptions plays an on-demand plugin video's sound apart from its
-// picture, as 抖音's, B 站's, 红果's and MyTV's do, so that holding → to play
+// picture, as 抖音's, B 站's, 红果's and FoxTV's do, so that holding → to play
 // faster, and letting go, does not stall the picture (#26, #33): an MP4 by
 // SplitMP4Audio, an HLS stream by SplitAudio. A live stream or a sound keeps
 // its sound with it.

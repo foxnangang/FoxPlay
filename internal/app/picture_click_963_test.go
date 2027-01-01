@@ -114,8 +114,8 @@ func TestPictureRightTheaterDouyin(t *testing.T) {
 	}
 }
 
-// #963: with MyBili's own right-click action (#361) set, the right button is
-// MyBili's; the middle button still does the global choice.
+// #963: with FoxBili's own right-click action (#361) set, the right button is
+// FoxBili's; the middle button still does the global choice.
 func TestPictureMiddleClickWithBiliRightAction(t *testing.T) {
 	t.Parallel()
 	a, tt := newBiliPlayingApp(t, &stubBiliService{})
@@ -148,7 +148,7 @@ func TestPictureMiddleClickWithBiliRightAction(t *testing.T) {
 // room and back.
 func TestPictureRightTheaterLiveCell(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.a.liveSetLayout(liveLayout1x1)
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660964", "", "网页全屏直播", "虎牙主播", "")

@@ -70,7 +70,7 @@ func attachTestDouyinClient(t *testing.T, c *Core, cli *dy.Client) {
 	a.(*dyMode).c = cli
 }
 
-// #1229: MyLive search includes Huya and Douyu alongside Bilibili and Douyin on
+// #1229: FoxLive search includes Huya and Douyu alongside Bilibili and Douyin on
 // page 1 (live rooms before offline) and pages Bilibili/Douyin on page 2 without
 // re-querying or duplicating Huya/Douyu.
 func TestLiveSearchIncludesHuyaAndDouyuWithoutPaginationDuplicates(t *testing.T) {
@@ -189,7 +189,7 @@ func TestLiveSearchIncludesHuyaAndDouyuWithoutPaginationDuplicates(t *testing.T)
 	}
 }
 
-// #1229: Signed-in Douyin followed streamers who are live appear in MyLive's
+// #1229: Signed-in Douyin followed streamers who are live appear in FoxLive's
 // live/all/douyin feeds, deduplicated against live-follows.json, and degrade
 // gracefully when Douyin fails or signs out.
 func TestLiveFeedIncludesSignedInDouyinFollowedLiveAndDeduplicates(t *testing.T) {

@@ -51,7 +51,7 @@ var liveRoomCode = regexp.MustCompile(`^[0-9]+$`)
 
 var livePageRules = sync.OnceValues(func() (*mygo.ContentRules, error) {
 	// The native player owns all media playback.
-	return mygo.CompileContentRules("mydouyin-live-chat", `[
+	return mygo.CompileContentRules("foxplay-live-chat", `[
 		{"trigger":{"url-filter":".*","resource-type":["media"]},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"^https?://pull-"},"action":{"type":"block"}}
 	]`)
@@ -350,8 +350,8 @@ func (a *app) readGuestLiveRoomWebView(ctx context.Context, chat *liveRoomView) 
 // tab it is from: the tabs share one livehub, but each holds its own room page.
 type liveDouyinChat struct{}
 
-// liveSendDouyinChat posts text to the Douyin room webRID from MyLive through
-// the signed-in room page, as the Douyin mode's live room does. MyLive keeps
+// liveSendDouyinChat posts text to the Douyin room webRID from FoxLive through
+// the signed-in room page, as the Douyin mode's live room does. FoxLive keeps
 // one such page: a send to another room replaces it once it is idle.
 func (a *app) liveSendDouyinChat(ctx context.Context, l *liveApp, webRID, text string) (dy.LiveMessage, error) {
 	v, err := a.c.LiveRoom(ctx, webRID)
@@ -368,7 +368,7 @@ func (a *app) liveSendDouyinChat(ctx context.Context, l *liveApp, webRID, text s
 			if busy = old != nil && old.sending(); busy {
 				return
 			}
-			a.setMyLiveDouyinPage(l, webRID)
+			a.setFoxLiveDouyinPage(l, webRID)
 		}
 		wp = l.dyChat
 	})
@@ -376,7 +376,7 @@ func (a *app) liveSendDouyinChat(ctx context.Context, l *liveApp, webRID, text s
 		return dy.LiveMessage{}, errors.New("另一个抖音直播间的弹幕还在发送，请稍后再试")
 	}
 	if wp == nil {
-		return dy.LiveMessage{}, context.Canceled // MyLive closed meanwhile
+		return dy.LiveMessage{}, context.Canceled // FoxLive closed meanwhile
 	}
 	eval, done, err := a.liveWritePage(ctx, wp, false)
 	if err != nil {
@@ -386,8 +386,8 @@ func (a *app) liveSendDouyinChat(ctx context.Context, l *liveApp, webRID, text s
 	return dy.SendLiveComment(ctx, eval, *v.Live, text)
 }
 
-// setMyLiveDouyinPage makes webRID's room page the one l keeps, "" for none.
-func (a *app) setMyLiveDouyinPage(l *liveApp, webRID string) {
+// setFoxLiveDouyinPage makes webRID's room page the one l keeps, "" for none.
+func (a *app) setFoxLiveDouyinPage(l *liveApp, webRID string) {
 	if l.dyChat != nil {
 		l.dyChat.closeWeb()
 		l.dyChat = nil
@@ -399,9 +399,9 @@ func (a *app) setMyLiveDouyinPage(l *liveApp, webRID string) {
 	}
 }
 
-// syncMyLiveDouyin keeps the signed-in account in the focused room, when that
+// syncFoxLiveDouyin keeps the signed-in account in the focused room, when that
 // is Douyin's: one page for the whole grid, which may show many rooms.
-func (a *app) syncMyLiveDouyin(l *liveApp) {
+func (a *app) syncFoxLiveDouyin(l *liveApp) {
 	if a.win == nil {
 		return
 	}
@@ -415,7 +415,7 @@ func (a *app) syncMyLiveDouyin(l *liveApp) {
 		return // nothing to join, or a write still has the page until it idles
 	}
 	if wp == nil || wp.webRID != webRID {
-		a.setMyLiveDouyinPage(l, webRID)
+		a.setFoxLiveDouyinPage(l, webRID)
 	}
 	if wp = l.dyChat; wp != nil && wp.presence == liveOut {
 		a.joinLivePage(context.Background(), wp, liveJoinDelay)

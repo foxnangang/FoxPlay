@@ -83,7 +83,7 @@ func (a *app) dropMode(m appMode) {
 	act, say := a.sideDropOf(m)
 	switch act {
 	case dropBeside, dropPin:
-		if !a.split.on { // splitOpen would choose the side itself, and leaves MyFanqie in the main pane
+		if !a.split.on { // splitOpen would choose the side itself, and leaves FoxFanqie in the main pane
 			a.split.on, a.split.zoomed, a.split.sideMuted, a.split.sideVolumeSet = true, false, false, false
 			a.split.setSide(modeNone)
 		}

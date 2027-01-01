@@ -97,7 +97,7 @@ func measureMainRoomSize(a *app, mainT *ui.Tester) (gotW, gotH float32) {
 func TestSplitCloseMainKeepsLivePlayer(t *testing.T) {
 	for _, detached := range []bool{false, true} {
 		t.Run(onOff(detached, "detached", "docked"), func(t *testing.T) {
-			env := newMyLiveTestEnv(t)
+			env := newFoxLiveTestEnv(t)
 			a, tt := env.a, env.tt
 			a.switchMode(modeLive)
 			a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660000", "", "", "", "")
@@ -136,7 +136,7 @@ func TestSplitCloseMainKeepsLivePlayer(t *testing.T) {
 	}
 }
 
-func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
+func TestSplitWindowPopOutFoxLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 	series := []hg.Series{{ID: "s-1", Title: "测试短剧", EpisodeCount: 2}}
 	episodes := []hg.Episode{{ID: "ep-1", Index: 1, Title: "第1集"}, {ID: "ep-2", Index: 2, Title: "第2集"}}
 	hgSvc := newCLIHongguoService(series, episodes)
@@ -151,7 +151,7 @@ func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 		},
 	}
 
-	// Start on MyDouyin, switch to MyLive, and open a live stream (Huya/Bili live).
+	// Start on FoxPlay, switch to FoxLive, and open a live stream (Huya/Bili live).
 	a.switchMode(modeLive)
 	l := a.ensureLive()
 	l.svc = liveSvc
@@ -173,7 +173,7 @@ func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 	secT := ui.NewTester(a.splitWindowView, 1024, 640)
 	mainT.Frame()
 
-	// Click "弹出副窗" in MyLive's UI (#431).
+	// Click "弹出副窗" in FoxLive's UI (#431).
 	if err := mainT.Click("弹出副窗"); err != nil {
 		t.Fatalf("Click(弹出副窗): %v", err)
 	}
@@ -184,7 +184,7 @@ func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 		t.Fatalf("detached split state = (on=%v detached=%v side=%v), want (true, true, modeLive)", a.split.on, a.split.detached, a.split.side)
 	}
 	if a.mode != modeDouyin {
-		t.Fatalf("main window mode = %v, want modeDouyin after popping MyLive out", a.mode)
+		t.Fatalf("main window mode = %v, want modeDouyin after popping FoxLive out", a.mode)
 	}
 	if a.splitHorizontal() {
 		t.Fatal("splitHorizontal() = true while detached, want false")
@@ -215,7 +215,7 @@ func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 		t.Fatal("splitVideo.off = true in secondary window while playing live stream")
 	}
 
-	// Monitor 1 can switch to MyBili at 100% full width while Monitor 2 keeps streaming MyLive uninterrupted.
+	// Monitor 1 can switch to FoxBili at 100% full width while Monitor 2 keeps streaming FoxLive uninterrupted.
 	a.switchMode(modeBili)
 	mainT.Frame()
 	secT.Frame()
@@ -223,7 +223,7 @@ func TestSplitWindowPopOutMyLiveAndBrowseDouyinOrBiliFullWidth(t *testing.T) {
 		t.Fatalf("state after switching main to Bili: main=%v side=%v detached=%v", a.mode, a.split.side, a.split.detached)
 	}
 	if rw, rh := measureMainRoomSize(a, mainT); rw != 1280 || rh != 820 {
-		t.Fatalf("MyBili main window roomSize = (%v, %v), want (1280, 820)", rw, rh)
+		t.Fatalf("FoxBili main window roomSize = (%v, %v), want (1280, 820)", rw, rh)
 	}
 	mu.Lock()
 	liveClosed := (*opened)[0].player.closed
@@ -401,7 +401,7 @@ func TestSplitWindowControlsShortcutsIndependentAudioSwapDockModalIsolationAndCl
 	a.settingsOpen = false
 	a.loginOpen = false
 
-	// Switch main window to MyBili (0.8 unmuted) while secondary window has MyHongguo (0.6, let's mute it),
+	// Switch main window to FoxBili (0.8 unmuted) while secondary window has FoxHongguo (0.6, let's mute it),
 	// then click "与主屏互换" to swap main and secondary modes, titles, and audio settings.
 	a.switchMode(modeBili)
 	a.setSideVolume(0.35, true)
@@ -421,7 +421,7 @@ func TestSplitWindowControlsShortcutsIndependentAudioSwapDockModalIsolationAndCl
 	if a.split.sideMuted || math.Abs(a.sideVolume()-0.8) > 1e-6 {
 		t.Fatalf("side audio after swap = (vol=%v muted=%v), want (0.8, false)", a.sideVolume(), a.split.sideMuted)
 	}
-	if a.windowTitle() != "MyHongguo" || a.splitWindowTitle() != "MyBili 副屏窗口" {
+	if a.windowTitle() != "FoxHongguo" || a.splitWindowTitle() != "FoxBili 副屏窗口" {
 		t.Fatalf("titles after swap = (%q, %q)", a.windowTitle(), a.splitWindowTitle())
 	}
 
@@ -488,14 +488,14 @@ func TestSplitWindowBrandMenuDirectOpenAndFanqieNarrowMainWindow(t *testing.T) {
 	secT := ui.NewTester(a.splitWindowView, 1024, 640)
 	mainT.Frame()
 
-	// Open Brand Menu on MyDouyin: per-mode popout icons are omitted so only the
+	// Open Brand Menu on FoxPlay: per-mode popout icons are omitted so only the
 	// dedicated bottom action opens the secondary window.
 	if err := mainT.Click("切换模式"); err != nil {
 		t.Fatalf("Click(切换模式): %v", err)
 	}
 	mainT.Frame()
 	shot(t, mainT, "brand-menu-clean.png")
-	for _, gone := range []string{"在副屏窗口打开 MyLive", "在副屏窗口打开 MyHongguo", "在副屏窗口打开 MyBili"} {
+	for _, gone := range []string{"在副屏窗口打开 FoxLive", "在副屏窗口打开 FoxHongguo", "在副屏窗口打开 FoxBili"} {
 		if _, ok := mainT.Access(gone); ok {
 			t.Fatalf("brand menu should not render per-mode popout button %q", gone)
 		}
@@ -510,28 +510,28 @@ func TestSplitWindowBrandMenuDirectOpenAndFanqieNarrowMainWindow(t *testing.T) {
 		t.Fatalf("after brand menu 副屏独立窗口: main=%v on=%v detached=%v side=%v", a.mode, a.split.on, a.split.detached, a.split.side)
 	}
 
-	// Pop out MyBili video from main window into secondary window -> main returns to MyDouyin at 100% width.
+	// Pop out FoxBili video from main window into secondary window -> main returns to FoxPlay at 100% width.
 	a.newBiliService = func(bili.Config) bili.Service { return &stubBiliService{} }
 	a.applyLaunchCLI([]string{"bili", "BV1xx411c7mD"})
 	a.openSplitWindow(modeBili)
 	mainT.Frame()
 	secT.Frame()
 	if a.mode != modeDouyin || a.split.side != modeBili || !a.split.detached {
-		t.Fatalf("after popping MyBili to secondary window: main=%v side=%v detached=%v", a.mode, a.split.side, a.split.detached)
+		t.Fatalf("after popping FoxBili to secondary window: main=%v side=%v detached=%v", a.mode, a.split.side, a.split.detached)
 	}
 	if rw, _ := measureMainRoomSize(a, mainT); rw != 1280 {
 		t.Fatalf("main roomSize width = %v, want 1280", rw)
 	}
 
-	// #433: When main window is MyFanqie and split is detached into secondary window,
+	// #433: When main window is FoxFanqie and split is detached into secondary window,
 	// main window is NOT split side-by-side so modeMinSize() still shrinks to fqMinWinW!
 	a.switchMode(modeFanqie)
 	if minW, _ := a.modeMinSize(); minW != fqMinWinW {
-		t.Fatalf("MyFanqie modeMinSize with detached secondary window = %d, want fqMinWinW (%d)", minW, fqMinWinW)
+		t.Fatalf("FoxFanqie modeMinSize with detached secondary window = %d, want fqMinWinW (%d)", minW, fqMinWinW)
 	}
 	a.dockSplitWindow()
 	if minW, _ := a.modeMinSize(); minW != minWinW {
-		t.Fatalf("MyFanqie modeMinSize with docked side-by-side split = %d, want minWinW (%d)", minW, minWinW)
+		t.Fatalf("FoxFanqie modeMinSize with docked side-by-side split = %d, want minWinW (%d)", minW, minWinW)
 	}
 
 	// Main-window top-bar "副屏窗口" badge opens management actions ("收回分屏" / "关闭副窗").
@@ -617,7 +617,7 @@ func TestSplitWindowPickerMatchesMainScreenScaleAndAlignment(t *testing.T) {
 		t.Fatalf("recent shelf tile (X=%.1f W=%.1f) does not align with feed grid tile (X=%.1f W=%.1f)", recent0.X, recent0.W, feed0.X, feed0.W)
 	}
 
-	// Verify 16:9 wide cards (MyBili) in the detached 1024px secondary window also match main-screen scale.
+	// Verify 16:9 wide cards (FoxBili) in the detached 1024px secondary window also match main-screen scale.
 	var vids []bili.Video
 	for i := range 6 {
 		v := bili.Video{

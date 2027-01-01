@@ -18,7 +18,7 @@ import (
 	"douyin/internal/hub"
 )
 
-// biliRootKind selects which top-level MyBili tab is active in the dock.
+// biliRootKind selects which top-level FoxBili tab is active in the dock.
 type biliRootKind uint8
 
 const (
@@ -53,7 +53,7 @@ func (r biliRootKind) title() string {
 	}
 }
 
-// biliPageKind discriminates pushed sub-pages over a MyBili root.
+// biliPageKind discriminates pushed sub-pages over a FoxBili root.
 type biliPageKind uint8
 
 const (
@@ -192,7 +192,7 @@ func (l *biliUserList) appendUnique(items []bili.SearchUser) {
 	}
 }
 
-// biliPage is one pushed sub-page in MyBili (search, video/PGC player, UP space, live room).
+// biliPage is one pushed sub-page in FoxBili (search, video/PGC player, UP space, live room).
 type biliPage struct {
 	kind         biliPageKind
 	title        string
@@ -237,7 +237,7 @@ func (s *biliHistorySearch) filter(h *biliHistoryState, now time.Time) {
 	s.view.loaded, s.view.loading, s.view.hasMore, s.view.err = h.loaded, h.loading, h.hasMore, h.err
 }
 
-// biliApp holds lazily initialized MyBili state, caches, and services.
+// biliApp holds lazily initialized FoxBili state, caches, and services.
 type biliApp struct {
 	svc bili.Service
 	cfg bili.Config
@@ -379,7 +379,7 @@ func (b *biliApp) initImages(a *app) {
 	b.img = im
 }
 
-// MyBili keeps more pictures than the other modes' default (keepPictures,
+// FoxBili keeps more pictures than the other modes' default (keepPictures,
 // pictureBudget): its 首页 shows some 30 covers of 672x378, about 1 MB each,
 // which beyond the default would all go while a video's page shows, to be
 // decoded again, one after another, on the way back (#349). 40 MiB / 80 items

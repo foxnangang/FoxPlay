@@ -7,7 +7,7 @@ import (
 )
 
 func TestPluginModeVideoCardAspectAndAuthor(t *testing.T) {
-	m := plugin.Manifest{ID: "acfun", Name: "MyAcFun", Group: plugin.GroupVideoCommunity, CardAspect: "16:9", Layout: plugin.LayoutVideo}
+	m := plugin.Manifest{ID: "acfun", Name: "FoxAcFun", Group: plugin.GroupVideoCommunity, CardAspect: "16:9", Layout: plugin.LayoutVideo}
 	p := &pluginMode{e: &env{}, mode: Mode(m.ID), inst: &plugin.BaseInstance{M: m}}
 
 	card := p.catalogCard(plugin.CatalogCard{

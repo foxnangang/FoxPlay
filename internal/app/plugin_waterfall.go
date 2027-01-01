@@ -19,7 +19,7 @@ import (
 )
 
 // plugin_waterfall.go is the desktop for a plugin whose manifest says
-// "layout": "waterfall" (MyXHS), laid out as xiaohongshu.com: the plugin's
+// "layout": "waterfall" (FoxXHS), laid out as xiaohongshu.com: the plugin's
 // channels in the sidebar (发现, 视频, and 我 once signed in), a row of tabs
 // over each channel (its first filter's options), and the notes as a
 // masonry of covers that keep their shape, each with its title, author and
@@ -31,9 +31,9 @@ import (
 // 480x640, 1.2 MB each, and as many avatars, and an open note adds its
 // picture at up to 1600 (some 8 MB), its comments' avatars and emojis. Under
 // the default a note's page sent the covers away, to load again one after
-// another on the way back, as MyBili's watch page did (#349).
+// another on the way back, as FoxBili's watch page did (#349).
 //
-// MyTwitter's photos and 知乎's take 4 to 8 MB each decoded, so 64 MB kept
+// FoxTwitter's photos and 知乎's take 4 to 8 MB each decoded, so 64 MB kept
 // some ten of them. The budget counts decoded pixels, but a picture out of
 // sight holds only its compressed bytes, a few hundred KB: its pixels went as
 // it was uploaded, and the renderer lets its texture go 240 frames later.
@@ -50,7 +50,7 @@ const (
 	pluginWaterfallPrefetchMargin = 1400
 	pluginWaterfallPrefetchDwell  = 60 * time.Millisecond
 	// pluginWaterfallPagesAhead is how many pages of the list are kept below
-	// the window. A page of MyIns takes 2-3 s to come and its covers 1.5 s
+	// the window. A page of FoxIns takes 2-3 s to come and its covers 1.5 s
 	// more (measured 2026-12-21), and at a reading pace that is about two
 	// pages of scrolling; asked for 1400 DIPs ahead, it came after the end
 	// had shown 正在加载.

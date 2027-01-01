@@ -10,9 +10,9 @@ import (
 	"douyin/internal/media"
 )
 
-func TestMyLivePandaTVRoom(t *testing.T) {
+func TestFoxLivePandaTVRoom(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	const hls = "https://x.playback.live-video.net/high.m3u8"
 	env.backend.plans["pandatv:heaveninc"] = livepkg.StreamPlan{
 		Platform: livepkg.PlatformPandaTV, RoomID: "heaveninc", Anchor: "헤븐", Title: "헤븐 시즌5",
@@ -45,9 +45,9 @@ func TestMyLivePandaTVRoom(t *testing.T) {
 	shotTo(t, env.tt, "pandatv-room")
 }
 
-func TestMyLivePandaTVRefusalIsShown(t *testing.T) {
+func TestFoxLivePandaTVRefusalIsShown(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.openLiveStream = func(context.Context, string, media.StreamOptions, bool) (players, error) {
 		return players{}, pandatv.ErrIPBlocked
 	}
@@ -61,9 +61,9 @@ func TestMyLivePandaTVRefusalIsShown(t *testing.T) {
 	shotTo(t, env.tt, "pandatv-blocked")
 }
 
-func TestMyLivePandaTVHot(t *testing.T) {
+func TestFoxLivePandaTVHot(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.hotFn = func(p livepkg.Platform) dy.Pager[livepkg.SearchRoom] {
 		done := false
 		return func() ([]livepkg.SearchRoom, error) {

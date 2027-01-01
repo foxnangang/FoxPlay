@@ -1,6 +1,6 @@
 package app
 
-// enTextBiliSummary1297: English translations for the MyBili AI Video Summary tab (#1297).
+// enTextBiliSummary1297: English translations for the FoxBili AI Video Summary tab (#1297).
 var enTextBiliSummary1297 = map[string]string{
 	"总结":            "Summary",
 	"AI 视频总结":       "AI Summary",

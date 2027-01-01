@@ -46,13 +46,13 @@ func TestWheelZoomGestures(t *testing.T) {
 	}
 }
 
-// #933: on MyLive's stage the wheel still turns the cell's sound and a
+// #933: on FoxLive's stage the wheel still turns the cell's sound and a
 // click focuses without pausing; Ctrl/Cmd+Wheel zooms 100–400%, a drag
 // pans a zoomed picture, clamped to its stage, without pausing, focusing
 // elsewhere or maximizing; another room or a closed one starts at 100%.
-func TestMyLiveWheelZoomAndDragPan(t *testing.T) {
+func TestFoxLiveWheelZoomAndDragPan(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "933001", "", "缩放测试", "主播甲", "")

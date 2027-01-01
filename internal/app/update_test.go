@@ -375,25 +375,6 @@ func TestUpdateRecheckSupersedesReadyAndDialogRefresh(t *testing.T) {
 	}
 }
 
-func TestUpdateDialogSponsorOpensAfdian(t *testing.T) {
-	t.Parallel()
-	var opened string
-	a := withRoots(&app{pages: []*page{stub("推荐", 1)}, openExternalURL: func(url string) error { opened = url; return nil }})
-	a.upd.found = &release{Version: "9.9.9", Notes: "- 修复"}
-	a.upd.dialogOpen = true
-	tt := newTester(a)
-	tt.Frame()
-	if err := tt.Click(tl("在爱发电赞助")); err != nil {
-		t.Fatalf("%v: %q", err, tt.Texts())
-	}
-	tt.Frame()
-	if opened != sponsorURL {
-		t.Fatalf("opened %q", opened)
-	}
-	if !a.upd.dialogOpen {
-		t.Fatal("sponsoring should not close the update dialog")
-	}
-}
 
 func TestUpdateFormatsMirrorUnreachableErrorConcisely(t *testing.T) {
 	t.Parallel()
@@ -412,7 +393,7 @@ func TestUpdateFormatsMirrorUnreachableErrorConcisely(t *testing.T) {
 	mirrorErr := &netproxy.MirrorError{
 		Name: "update-darwin-arm64.json",
 		Attempts: []netproxy.MirrorAttempt{
-			{Mirror: "mydouyin.pages.dev", Err: errors.New("dial tcp [::1]:443: connect: connection refused")},
+			{Mirror: "foxnangang.github.io/FoxPlay", Err: errors.New("dial tcp [::1]:443: connect: connection refused")},
 			{Mirror: "github.com", Err: errors.New("dial tcp [::1]:443: connect: connection refused")},
 		},
 	}
@@ -462,7 +443,7 @@ func TestRestartReturnsToTheEpisode1869(t *testing.T) { // not parallel: relaunc
 	tt.Frame()
 	a.settingsOpen, a.settingsWasOpen, a.settingsPage = true, true, settingsAbout
 	tt.Frame()
-	tvClickScrolled(t, a, tt, "重启 MyDouyin")
+	tvClickScrolled(t, a, tt, "重启 FoxPlay")
 	if err := a.hg.hist.Flush(); err != nil {
 		t.Fatal(err)
 	}

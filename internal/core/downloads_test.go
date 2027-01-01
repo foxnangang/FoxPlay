@@ -331,7 +331,7 @@ func TestDownloadHongguoKeepsDanmaku(t *testing.T) {
 	}
 }
 
-// TestDownloadPlaysOnFromWhereItWasLeft: a finished MyTV download knows its
+// TestDownloadPlaysOnFromWhereItWasLeft: a finished FoxTV download knows its
 // drama's name and length, where it was left, and what to skip (#1542).
 func TestDownloadPlaysOnFromWhereItWasLeft(t *testing.T) {
 	cdn := fakeCDN(t)
@@ -460,7 +460,7 @@ func flakyCDN(t *testing.T, files map[string]string, breaks string, cut int) (*h
 	}
 }
 
-// startDirectCore starts a core whose MyTV plays streamURL straight from the
+// startDirectCore starts a core whose FoxTV plays streamURL straight from the
 // site: the loopback proxy would mend a broken transfer by itself.
 func startDirectCore(t *testing.T, dataDir string, streamURL func() string) (*Core, func()) {
 	t.Helper()

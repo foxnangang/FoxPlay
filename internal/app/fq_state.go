@@ -449,7 +449,7 @@ func fqBytesLabel(n int64) string {
 	return fmt.Sprintf("%.1f MB", mb)
 }
 
-// fqRootKind selects which top-level MyFanqie tab is active in the left dock.
+// fqRootKind selects which top-level FoxFanqie tab is active in the left dock.
 type fqRootKind uint8
 
 const (
@@ -477,7 +477,7 @@ const (
 	fqMallCategory
 )
 
-// fqPageKind discriminates pushed sub-pages over a MyFanqie root.
+// fqPageKind discriminates pushed sub-pages over a FoxFanqie root.
 type fqPageKind uint8
 
 const (
@@ -861,7 +861,7 @@ func fqHasFilterOption(opts []fq.FilterOption, val string) bool {
 	return false
 }
 
-// fqPage is one pushed sub-page in MyFanqie.
+// fqPage is one pushed sub-page in FoxFanqie.
 type fqPage struct {
 	kind   fqPageKind
 	title  string
@@ -869,7 +869,7 @@ type fqPage struct {
 	detail *fqDetailState
 }
 
-// fqApp holds lazily initialized MyFanqie state.
+// fqApp holds lazily initialized FoxFanqie state.
 type fqApp struct {
 	cfg     fq.Config
 	svc     *fq.Service
@@ -1978,7 +1978,7 @@ func (a *app) fqLoadSearch(st *fqSearchState, reset bool) {
 
 // --- Book detail & directory (详情与分卷目录) ---
 
-// fqOpenBookByID switches into MyFanqie if needed and opens the book detail page.
+// fqOpenBookByID switches into FoxFanqie if needed and opens the book detail page.
 // Exported inside package app so hub_ui.go and hg_ui.go can jump straight to a novel.
 func (a *app) fqOpenBookByID(sourceID, bookID, title, cover string) {
 	bookID = strings.TrimSpace(bookID)

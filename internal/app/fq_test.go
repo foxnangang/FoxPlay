@@ -92,7 +92,7 @@ func TestFanqieModeRegistrationAndShortcut(t *testing.T) {
 			t.Fatalf("parseAppMode(%q) = %v, want modeFanqie", raw, got)
 		}
 	}
-	if modeFanqie.String() != "fanqie" || modeTitle(modeFanqie) != "MyFanqie" || modeLogo(modeFanqie) != fanqieLogo {
+	if modeFanqie.String() != "fanqie" || modeTitle(modeFanqie) != "FoxFanqie" || modeLogo(modeFanqie) != fanqieLogo {
 		t.Fatalf("mode identity mismatch: str=%q title=%q logo=%v", modeFanqie.String(), modeTitle(modeFanqie), modeLogo(modeFanqie))
 	}
 	if int(modeFanqie) >= modeCount {
@@ -134,7 +134,7 @@ func TestFanqieModeRegistrationAndShortcut(t *testing.T) {
 	if !a.mainVideo.off {
 		t.Fatal("expected mainVideo.off == true in modeFanqie")
 	}
-	for _, want := range []string{"MyFanqie", "我的书架", "书架还是空的", "逛逛书城"} {
+	for _, want := range []string{"FoxFanqie", "我的书架", "书架还是空的", "逛逛书城"} {
 		if !tt.HasText(want) {
 			t.Fatalf("missing %q in empty Fanqie shelf: %q", want, tt.Texts())
 		}
@@ -157,14 +157,14 @@ func TestFanqieModeRegistrationAndShortcut(t *testing.T) {
 
 func TestFanqieSideDropMessages(t *testing.T) {
 	t.Parallel()
-	// MyFanqie dragged beside 抖音 or TikTok reads in the side pane (#341).
+	// FoxFanqie dragged beside 抖音 or TikTok reads in the side pane (#341).
 	for _, cur := range []appMode{modeDouyin, modeTikTok} {
 		a := &app{mode: cur}
 		if act, msg := a.sideDropOf(modeFanqie); act != dropBeside {
 			t.Fatalf("from %v drop fanqie: act=%v %q, want dropBeside", cur, act, msg)
 		}
 	}
-	// 抖音 dragged onto MyFanqie takes the main pane, MyFanqie going beside.
+	// 抖音 dragged onto FoxFanqie takes the main pane, FoxFanqie going beside.
 	a := &app{mode: modeFanqie}
 	if act, msg := a.sideDropOf(modeDouyin); act != dropSwap || strings.Contains(msg, "共用短视频引擎") {
 		t.Fatalf("from fanqie drop douyin: act=%v msg=%q", act, msg)
@@ -174,7 +174,7 @@ func TestFanqieSideDropMessages(t *testing.T) {
 	if act, msg := a.sideDropOf(modeTikTok); act != dropRefuse || !strings.Contains(msg, "共用短视频引擎") {
 		t.Fatalf("from douyin drop tiktok: act=%v msg=%q", act, msg)
 	}
-	// MyFanqie goes beside a long-video mode, which stays in the main pane.
+	// FoxFanqie goes beside a long-video mode, which stays in the main pane.
 	a.mode = modeHongguo
 	if act, _ := a.sideDropOf(modeFanqie); act != dropBeside {
 		t.Fatalf("from hongguo drop fanqie: act=%v, want dropBeside", act)
@@ -184,8 +184,8 @@ func TestFanqieSideDropMessages(t *testing.T) {
 	if act, _ := a.sideDropOf(modeBili); act != dropBeside {
 		t.Fatalf("from fanqie drop bili: act=%v, want dropBeside", act)
 	}
-	// MyFanqie in the main pane moves beside with its book, playing or not.
-	if act, msg := a.sideDropOf(modeFanqie); act != dropPin || msg != "把主栏的 MyFanqie 放到副栏" {
+	// FoxFanqie in the main pane moves beside with its book, playing or not.
+	if act, msg := a.sideDropOf(modeFanqie); act != dropPin || msg != "把主栏的 FoxFanqie 放到副栏" {
 		t.Fatalf("from fanqie drop fanqie: act=%v %q, want dropPin", act, msg)
 	}
 }

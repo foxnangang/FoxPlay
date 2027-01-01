@@ -14,7 +14,7 @@ import (
 
 func TestLiveMergeDouyuCookiesPersistsAndRespectsLogout(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	l := a.ensureLive()
 

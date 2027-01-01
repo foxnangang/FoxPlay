@@ -26,10 +26,10 @@ var appIcons = []struct {
 	{"B站", biliLogoPNG},
 	{"YouTube", youtubeLogoPNG},
 	{"人人视频", renrenLogoPNG},
-	{"MyTV", tvboxLogoPNG},
+	{"FoxTV", tvboxLogoPNG},
 	{"番茄小说", fanqieLogoPNG},
 	{"喜马拉雅", ximalayaLogoPNG},
-	{"MyLive", liveLogoPNG},
+	{"FoxLive", liveLogoPNG},
 }
 
 // appIconPresets are appIcons at taskMgrIconSize, and appIconBitmaps as the

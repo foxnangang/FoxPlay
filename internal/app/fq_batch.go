@@ -16,7 +16,7 @@ import (
 )
 
 // fqBatchState tracks the single active offline batch-cache job and TXT export
-// dialog in MyFanqie.
+// dialog in FoxFanqie.
 type fqBatchState struct {
 	running   bool
 	exporting bool

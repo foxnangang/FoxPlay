@@ -663,14 +663,14 @@ func waitXM(t *testing.T, a *app, tt *ui.Tester, what string, cond func() bool) 
 	t.Fatalf("timed out waiting for %s; texts=%q", what, tt.Texts())
 }
 
-func TestMyXimalayaModeRegistrationAndTenthShortcut(t *testing.T) {
+func TestFoxXimalayaModeRegistrationAndTenthShortcut(t *testing.T) {
 	t.Parallel()
 	for _, alias := range []string{"ximalaya", "xmly", "xm", "myximalaya", "XIMALAYA"} {
 		if got := parseAppMode(alias); got != modeXimalaya {
 			t.Fatalf("parseAppMode(%q) = %v, want modeXimalaya", alias, got)
 		}
 	}
-	if modeXimalaya.String() != "ximalaya" || modeTitle(modeXimalaya) != "MyXimalaya" || modeLogo(modeXimalaya) != ximalayaLogo {
+	if modeXimalaya.String() != "ximalaya" || modeTitle(modeXimalaya) != "FoxXimalaya" || modeLogo(modeXimalaya) != ximalayaLogo {
 		t.Fatalf("modeXimalaya identity mismatch: str=%q title=%q logo=%v", modeXimalaya.String(), modeTitle(modeXimalaya), modeLogo(modeXimalaya))
 	}
 	if paletteFor(true, modeXimalaya).accent != ximalayaAccent || paletteFor(false, modeXimalaya).accent != ximalayaAccent {
@@ -703,7 +703,7 @@ func TestMyXimalayaModeRegistrationAndTenthShortcut(t *testing.T) {
 		t.Fatalf("Cmd+0: mode=%v uiScale=%v, want modeDouyin and zoom reset to 1", a.mode, a.uiScale)
 	}
 
-	// Cmd+6 enters Read & Audio (MyFanqie), pressing Cmd+6 again flips to MyXimalaya.
+	// Cmd+6 enters Read & Audio (FoxFanqie), pressing Cmd+6 again flips to FoxXimalaya.
 	tt.Key(ui.Cmd, ui.Key6)
 	tt.Frame()
 	tt.Key(ui.Cmd, ui.Key6)
@@ -715,7 +715,7 @@ func TestMyXimalayaModeRegistrationAndTenthShortcut(t *testing.T) {
 	}
 }
 
-func TestMyXimalayaBrowseDetailPlaybackPageAdvanceAndDrawers(t *testing.T) {
+func TestFoxXimalayaBrowseDetailPlaybackPageAdvanceAndDrawers(t *testing.T) {
 	a, tt, svc, tracker := newXMTestApp(t, nil)
 
 	var awakeCalls []struct {
@@ -872,7 +872,7 @@ func TestMyXimalayaBrowseDetailPlaybackPageAdvanceAndDrawers(t *testing.T) {
 	}
 }
 
-func TestMyXimalayaRefreshEmptyRankBoards(t *testing.T) {
+func TestFoxXimalayaRefreshEmptyRankBoards(t *testing.T) {
 	t.Parallel()
 	svc := newFakeXMService()
 	svc.boards = nil
@@ -895,7 +895,7 @@ func TestMyXimalayaRefreshEmptyRankBoards(t *testing.T) {
 	}
 }
 
-func TestMyXimalayaSubscriptionAuthAndHubResume(t *testing.T) {
+func TestFoxXimalayaSubscriptionAuthAndHubResume(t *testing.T) {
 	t.Parallel()
 	a, tt, svc, tracker := newXMTestApp(t, nil)
 	a.switchMode(modeXimalaya)
@@ -1048,7 +1048,7 @@ func waitXMListenReports(t *testing.T, a *app, tt *ui.Tester, svc *fakeXMService
 	})
 }
 
-func TestMyXimalayaListenQuotaMetering(t *testing.T) {
+func TestFoxXimalayaListenQuotaMetering(t *testing.T) {
 	t.Parallel()
 	quotaTrack := func() xm.PlaySource {
 		return xm.PlaySource{TrackID: "90001", URL: "https://aod.cos.tx.xmcdn.com/90001.m4a", Quality: "m4a_128", Format: "m4a", DurationSec: 600, RequiresQuota: true}
@@ -1240,7 +1240,7 @@ func drainXMPosts(a *app) {
 	}
 }
 
-func TestMyXimalayaCrossDeviceResume(t *testing.T) {
+func TestFoxXimalayaCrossDeviceResume(t *testing.T) {
 	t.Parallel()
 	t.Run("newer cloud position for same track overrides local resume", func(t *testing.T) {
 		svc := newFakeXMService()
@@ -1326,7 +1326,7 @@ func TestMyXimalayaCrossDeviceResume(t *testing.T) {
 	})
 }
 
-func TestMyXimalayaMineAndHistoryDockNavigation(t *testing.T) {
+func TestFoxXimalayaMineAndHistoryDockNavigation(t *testing.T) {
 	t.Parallel()
 	svc := newFakeXMService()
 	svc.mu.Lock()
@@ -1397,7 +1397,7 @@ func TestMyXimalayaMineAndHistoryDockNavigation(t *testing.T) {
 	}
 }
 
-func TestMyXimalayaCrossModeBackgroundPlayback(t *testing.T) {
+func TestFoxXimalayaCrossModeBackgroundPlayback(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 
 	t.Run("keeps playing, checkpoints, updates tray and auto-advances while reading in modeFanqie", func(t *testing.T) {
@@ -1428,7 +1428,7 @@ func TestMyXimalayaCrossModeBackgroundPlayback(t *testing.T) {
 			t.Fatal("track 90200 did not start playing")
 		}
 
-		// Switch to MyFanqie to read a novel while listening.
+		// Switch to FoxFanqie to read a novel while listening.
 		a.switchMode(modeFanqie)
 		if a.mode != modeFanqie {
 			t.Fatalf("mode = %v, want modeFanqie", a.mode)

@@ -15,7 +15,7 @@ import (
 	"douyin/internal/media"
 )
 
-// MyBili's 加速 (#453): a DASH video fetches each byte range over several
+// FoxBili's 加速 (#453): a DASH video fetches each byte range over several
 // connections and CDN hosts at once, and the next subsegments ahead
 // (media.DASHAccel). Outside mainland China one connection to a B站 node
 // gives a few Mbps, which 1080P+ outruns; several do not.

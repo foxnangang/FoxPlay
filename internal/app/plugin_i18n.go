@@ -11,12 +11,12 @@ func init() {
 	enText["看剧AI账号"] = "Kanju Account"
 	enText["登录看剧AI"] = "Sign in to Kanju"
 	enText["登录后同步观看进度，未登录时仅保存在本机"] = "Sign in to sync watch progress. Signed-out progress stays on this device."
-	enText["MyDongpian"] = "MyDongpian"
+	enText["FoxDongpian"] = "FoxDongpian"
 	enText["懂片帝"] = "Dongpian"
 	enText["懂片帝·副"] = "Dongpian · Side"
 	enText["懂片帝 · AI 找片 · 影视 · 短剧"] = "Dongpian · AI Finder · Movies & Series · Short Dramas"
 	enText["新影视"] = "NovaVOD"
-	enText["MyNova"] = "MyNova"
+	enText["FoxNova"] = "FoxNova"
 	enText["%s 设置"] = "%s Settings"
 	enText["各模式专属 · %s"] = "Mode Settings · %s"
 	enText["%s会话与 AI 额度"] = "%s Session & AI Quota"
@@ -238,7 +238,7 @@ func init() {
 	enText["当前片源为单集或剧集列表为空"] = "Single-feature title or empty episode list"
 	enText["第%d集"] = "Ep %d"
 
-	enText["MyRadio"] = "MyRadio"
+	enText["FoxRadio"] = "FoxRadio"
 	enText["网络电台"] = "Radio"
 	enText["电台"] = "Radio"
 	enText["直播中"] = "LIVE"
@@ -307,7 +307,7 @@ func init() {
 	enText["没有找到匹配的电台"] = "No matching stations found"
 	enText["FM · LIVE"] = "FM · LIVE"
 
-	// Reader plugins (MyWXRead): a shelf for a home, books for results.
+	// Reader plugins (FoxWXRead): a shelf for a home, books for results.
 	enText["在读与书架上的书，点开直接阅读"] = "Books you're reading and on your shelf; open one to read"
 	enText["登录后这里会显示你的内容；未登录也可以先搜索"] = "Sign in to see your content here; you can search without signing in"
 	enText["这段 cURL 里没有 Cookie，请复制一个已登录状态下的请求"] = "This cURL has no Cookie; copy a request made while signed in"
@@ -344,7 +344,7 @@ func init() {
 	enText["扫码登录%s"] = "Sign in to %s with QR code"
 	enText["打开%s App 扫码登录"] = "Open the %s app and scan to sign in"
 	enText["%s账号"] = "%s account"
-	// MyXHS's QR sign-in (#1153): one code for the 小红书 app or WeChat.
+	// FoxXHS's QR sign-in (#1153): one code for the 小红书 app or WeChat.
 	enText["可用 小红书 App 或 微信 扫码登录"] = "Scan with the Xiaohongshu app or WeChat to sign in"
 	enText["电脑设备登录超限，之前的登录已失效。可用 小红书 App 或 微信 扫码登录"] = "Too many computers were signed in, so your last sign-in ended. Scan with the Xiaohongshu app or WeChat to sign in"
 	enText["已扫码，请在手机上确认"] = "Scanned; confirm on your phone"
@@ -365,7 +365,7 @@ func init() {
 	enText["登录方式"] = "Sign-in method"
 	enText["在电脑浏览器登录%s网页版，按 F12 打开开发者工具「网络」，右键任一请求选「复制为 cURL」，或复制请求头里的 Cookie，粘贴到下面："] = "Sign in to %s on the web in your computer's browser, press F12 for DevTools → Network, right-click any request and choose Copy as cURL, or copy its Cookie header, then paste it below:"
 	enText["阅读器还没准备好，请稍后重试"] = "The reader isn't ready yet; try again in a moment"
-	// Plugin comments and reader plugins' pages (were MyWXRead's own table).
+	// Plugin comments and reader plugins' pages (were FoxWXRead's own table).
 	enText["还没有评论，来抢沙发"] = "No comments yet — be the first"
 	enText["赞 %d"] = "%d likes"
 	enText[" 回复 %s"] = " Reply to %s"
@@ -398,13 +398,13 @@ func init() {
 	enText["查看全部 · %d 个"] = "See all · %d"
 	enText["书架与阅读"] = "Shelf & reading"
 	enText["首页同步书架，点书直接阅读；字号和行距在阅读页顶部调整"] = "Home syncs your shelf; open a book to read; font size and line height sit atop the reader"
-	enText["MyZhihu"] = "MyZhihu"
+	enText["FoxZhihu"] = "FoxZhihu"
 	enText["知乎"] = "Zhihu"
 	enText["搜索 知乎"] = "Search Zhihu"
 	enText["正在加载分类内容…"] = "Loading category items…"
 	enText["没有符合筛选条件的内容"] = "No items match the selected filters"
 
-	// MyZhihu feed layout (plugin_feed.go).
+	// FoxZhihu feed layout (plugin_feed.go).
 	enText["当前未登录知乎，正展示实时精选问答；登录后同步关注动态、个性化推荐与赞同评论"] = "Not signed in to Zhihu; showing live featured Q&A. Sign in to sync Following, personalized Recommendations, votes, and comments"
 	enText["登录知乎"] = "Sign in to Zhihu"
 	enText["需要登录知乎账号才能查看该频道内容"] = "Sign in to your Zhihu account to view this channel"
@@ -503,7 +503,7 @@ func init() {
 	enText["Cookie 文件超过 2 MB 上限"] = "Cookie file exceeds the 2 MB limit"
 	enText["登录凭证无效或已过期，请重新登录"] = "Credentials are invalid or expired; please sign in again"
 
-	// LayoutTimeline (MyTwitter / x.com desktop shell, thread detail, search, profile).
+	// LayoutTimeline (FoxTwitter / x.com desktop shell, thread detail, search, profile).
 	enText["搜索 X"] = "Search X"
 	enText["有什么新鲜事"] = "What's happening"
 	enText["有什么新鲜事？"] = "What is happening?!"
@@ -647,7 +647,7 @@ func init() {
 	enText["仅对当前插件生效，切换回其他模式时自动恢复全局主题"] = "Applies only to this plugin; switching to other modes restores the global theme"
 
 	// LayoutTimeline community / Reddit UI (plugin_timeline.go).
-	enText["MyReddit"] = "MyReddit"
+	enText["FoxReddit"] = "FoxReddit"
 	enText["搜索 Reddit"] = "Search Reddit"
 	enText["%s 等 %d 个社区"] = "%s and more, %d in all"
 	enText["热门社区"] = "Popular Communities"

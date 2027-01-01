@@ -24,10 +24,10 @@ import (
 
 func init() { constructors[ModeFanqie] = newFanqieMode }
 
-// newFQService builds MyFanqie's service; tests swap in one on a fake site.
+// newFQService builds FoxFanqie's service; tests swap in one on a fake site.
 var newFQService = fq.NewService
 
-// fanqieMode is MyFanqie: 番茄小说 through internal/fq, its shelf kept where
+// fanqieMode is FoxFanqie: 番茄小说 through internal/fq, its shelf kept where
 // the desktop keeps it (Douyin/fanqie). Books open a detail page whose one
 // route is the table of contents; a chapter opens the TV's reader, which reads
 // through /api/v1/fanqie/* rather than Play.

@@ -4,7 +4,7 @@
       <rect x="64" y="64" width="896" height="896" rx="206" />
     </clipPath>
 
-    <!-- Unified MyDouyin cool porcelain silver-white squircle base -->
+    <!-- Unified FoxPlay cool porcelain silver-white squircle base -->
     <linearGradient id="bgGrad" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#D7E0EC" />
       <stop offset="42%" stop-color="#EEF2F8" />
@@ -23,7 +23,7 @@
       <stop offset="100%" stop-color="#F1F5FB" />
     </linearGradient>
 
-    <!-- Deep sculpted obsidian accent matching MyBili, MyFanqie, MyWXRead & MyCCTV -->
+    <!-- Deep sculpted obsidian accent matching FoxBili, FoxFanqie, FoxWXRead & FoxCCTV -->
     <linearGradient id="obsidian" gradientUnits="userSpaceOnUse" x1="300" y1="220" x2="720" y2="780">
       <stop offset="0%" stop-color="#354361" />
       <stop offset="54%" stop-color="#161D2E" />

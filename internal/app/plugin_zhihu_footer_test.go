@@ -20,7 +20,7 @@ func installZhihuFooterTestPlugin(t *testing.T, id string) *pluginTestEnv {
 		ManifestJSON: []byte(`{
 			"id":"` + id + `",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -346,7 +346,7 @@ func TestZhihuAnswerCardLoadsQuestionAnswerCountAndVisibleDescription(t *testing
 		ManifestJSON: []byte(`{
 			"id":"zhihu_qmeta",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",

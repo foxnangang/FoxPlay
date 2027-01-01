@@ -19,13 +19,13 @@ func TestPortablePathsBootstrapAndRedirects(t *testing.T) {
 	external := t.TempDir()
 	t.Setenv("WEBVIEW2_USER_DATA_FOLDER", external)
 	defer mygo.App.SetName(mygo.App.Name())
-	mygo.App.SetName("MyDouyin")
+	mygo.App.SetName("FoxPlay")
 
 	exeDir := t.TempDir()
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -81,7 +81,7 @@ func TestPortablePathsBootstrapAndRedirects(t *testing.T) {
 	if _, set := os.LookupEnv("WEBVIEW2_USER_DATA_FOLDER"); set {
 		t.Fatal("portable mode retained the global WebView2 override")
 	}
-	dst := filepath.Join(wantData, "cache", "MyDouyin", "WebView2", "EBWebView", "Default")
+	dst := filepath.Join(wantData, "cache", "FoxPlay", "WebView2", "EBWebView", "Default")
 	cookies := filepath.Join(dst, "Network", "Cookies")
 	if got, err := os.ReadFile(cookies); err != nil || string(got) != "old-login" {
 		t.Fatalf("migrated cookies = %q, err=%v", got, err)
@@ -102,7 +102,7 @@ func TestPortableMacAppBundleAnchorAndReadOnlyGuard(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(parent); err == nil {
 		parent = resolved
 	}
-	bundleExe := filepath.Join(parent, "MyDouyin.app", "Contents", "MacOS", "MyDouyin")
+	bundleExe := filepath.Join(parent, "FoxPlay.app", "Contents", "MacOS", "FoxPlay")
 	if err := os.MkdirAll(filepath.Dir(bundleExe), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -115,10 +115,10 @@ func TestPortableMacAppBundleAnchorAndReadOnlyGuard(t *testing.T) {
 
 	for _, ro := range []string{
 		"/Applications",
-		"/Applications/MyDouyin",
+		"/Applications/FoxPlay",
 		"/usr/local/bin",
-		`C:\Program Files\MyDouyin`,
-		`C:\Program Files (x86)\MyDouyin`,
+		`C:\Program Files\FoxPlay`,
+		`C:\Program Files (x86)\FoxPlay`,
 	} {
 		if !isReadOnlyInstallDir(ro) {
 			t.Fatalf("expected %q to be treated as read-only install dir", ro)
@@ -132,7 +132,7 @@ func TestPortableMacAppBundleAnchorAndReadOnlyGuard(t *testing.T) {
 		portableState.Store(origState)
 	})
 	portableExecutablePath = func() (string, error) {
-		return "/Applications/MyDouyin.app/Contents/MacOS/MyDouyin", nil
+		return "/Applications/FoxPlay.app/Contents/MacOS/FoxPlay", nil
 	}
 	if st := initPortablePaths(); st.active {
 		t.Fatalf("portable mode must not activate under /Applications: %+v", st)
@@ -148,7 +148,7 @@ func TestPortableModeFlagToggle(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -205,7 +205,7 @@ func TestDevProfileIsolationDoesNotModifyReleaseConfig(t *testing.T) {
 	}
 
 	exeDir := t.TempDir()
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -311,7 +311,7 @@ func TestDevProfileDetectionAndPortablePrecedence(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -406,7 +406,7 @@ func TestPortableEnableMigratesConfigSessionsUserDataAndFiltersElectron(t *testi
 		t.Fatal(err)
 	}
 	srcCfg := filepath.Join(baseConfig, "Douyin")
-	// MyDouyin files that MUST be migrated.
+	// FoxPlay files that MUST be migrated.
 	writeTestFile(t, filepath.Join(srcCfg, "settings.json"), `{"volume":0.66}`)
 	writeTestFile(t, filepath.Join(srcCfg, "watched.json"), `["aweme-1"]`)
 	writeTestFile(t, filepath.Join(srcCfg, "bili", "session.json"), `{"sessdata":"bili-ok"}`)
@@ -428,14 +428,14 @@ func TestPortableEnableMigratesConfigSessionsUserDataAndFiltersElectron(t *testi
 	writeTestFile(t, filepath.Join(srcUserData, "window-state.json"), `{"w":1280}`)
 	writeTestFile(t, filepath.Join(srcUserData, "updater.json"), `{"auto":true}`)
 
-	srcWV := filepath.Join(home, "LocalAppData", "MyDouyin", "WebView2")
+	srcWV := filepath.Join(home, "LocalAppData", "FoxPlay", "WebView2")
 	writeTestFile(t, filepath.Join(srcWV, "EBWebView", "Local State"), `{"os_crypt":{}}`)
 
 	exeDir := t.TempDir()
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	writeTestFile(t, fakeExe, "bin")
 
 	origExe := portableExecutablePath
@@ -546,7 +546,7 @@ func TestPortablePhase2StartupMigrationWebViewAndIdempotency(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	writeTestFile(t, fakeExe, "bin")
 	writeTestFile(t, filepath.Join(exeDir, portableFlagFileName), "portable=1\n")
 
@@ -662,7 +662,7 @@ func TestPortablePhase2StartupMigrationWebViewAndIdempotency(t *testing.T) {
 	}
 
 	// Legacy EBWebView-named source dir nests under WebView2/EBWebView.
-	legacyEB := filepath.Join(t.TempDir(), "MyDouyin", "EBWebView")
+	legacyEB := filepath.Join(t.TempDir(), "FoxPlay", "EBWebView")
 	writeTestFile(t, filepath.Join(legacyEB, "Local State"), `{"legacy":true}`)
 	writeTestFile(t, filepath.Join(legacyEB, "Default", "GPUCache", "junk"), "skip")
 	if n := copyPortableWebViewDir(legacyEB, dstWV); n != 1 {
@@ -703,7 +703,7 @@ func TestPortableMigrationNonDestructivePreservesNewerPortableFiles(t *testing.T
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	writeTestFile(t, fakeExe, "bin")
 
 	dstCfg := filepath.Join(exeDir, portableDataDirName, "config", "Douyin")
@@ -759,7 +759,7 @@ func TestPortableModeRowDisplaysDataDirAndOpensFolder(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	writeTestFile(t, fakeExe, "bin")
 
 	origExe := portableExecutablePath
@@ -889,7 +889,7 @@ func TestReleaseSanitizesInheritedDevProfileEnv(t *testing.T) {
 	if resolved, err := filepath.EvalSymlinks(exeDir); err == nil {
 		exeDir = resolved
 	}
-	fakeExe := filepath.Join(exeDir, "MyDouyin")
+	fakeExe := filepath.Join(exeDir, "FoxPlay")
 	if err := os.WriteFile(fakeExe, []byte("bin"), 0o755); err != nil {
 		t.Fatal(err)
 	}

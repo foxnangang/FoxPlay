@@ -491,7 +491,7 @@ var enTextBili = map[string]string{
 	"私有内存 %.1f MiB": "private memory %.1f MiB",
 	"线程 %d":         "threads %d",
 	"句柄 %d":         "handles %d",
-	// MyBili's right click (#361)
+	// FoxBili's right click (#361)
 	"开关评论区":     "Toggle comments",
 	"返回上一页":     "Go back",
 	"回到首页":      "Go home",

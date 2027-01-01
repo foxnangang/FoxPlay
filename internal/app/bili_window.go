@@ -341,7 +341,7 @@ func init() {
 	biliSwitchToBili = func(a *app) { a.showSession(&browserTab{mode: modeBili, bili: a.bili}) }
 }
 
-// biliFocusMainForBrowse brings the main window to the foreground on MyBili
+// biliFocusMainForBrowse brings the main window to the foreground on FoxBili
 // when a browse/login/download-queue action is triggered from a child video
 // window.
 func (a *app) biliFocusMainForBrowse() {
@@ -658,7 +658,7 @@ func (a *app) biliOpenPGCInWindow(bw *biliWindow, seasonID, epID int64, title, c
 
 func (bw *biliWindow) title() string {
 	if bw == nil || bw.player == nil {
-		return "MyBili"
+		return "FoxBili"
 	}
 	return biliPipTitle(bw.player)
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// wheelTabsApp is 推荐 in the first of three tabs, the two others MyBili
+// wheelTabsApp is 推荐 in the first of three tabs, the two others FoxBili
 // in the background.
 func wheelTabsApp(t *testing.T) (*app, *ui.Tester) {
 	t.Helper()

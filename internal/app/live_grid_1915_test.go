@@ -31,7 +31,7 @@ func saveLiveShot(t *testing.T, tt *ui.Tester, name string) {
 }
 
 func liveGridWithLines(t *testing.T, ly liveGridLayout) *myLiveTestEnv {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(ly)

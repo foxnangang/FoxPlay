@@ -1,4 +1,4 @@
-//go:build linux && !android && !mydouyin_web
+//go:build linux && !android && !foxplay_web
 
 // Linux decodes and renders video natively via GStreamer through mygo/ui/video
 // paired with the in-memory loopback HTTP/HLS header proxy (proxy.go).
@@ -33,7 +33,7 @@ const NativeAvailable = false
 var ErrNoSystemPlayer = video.ErrUnsupported
 
 // PreferH264 prefers H.264 streams on Linux machines without HEVC hardware
-// decoding (e.g. older Intel Haswell GPUs) or when MYDOUYIN_PREFER_H264=1.
+// decoding (e.g. older Intel Haswell GPUs) or when FOXPLAY_PREFER_H264=1.
 var PreferH264 = !SupportsHEVCHardware()
 
 var (
@@ -43,7 +43,7 @@ var (
 
 func probeLinuxHWCodecs() {
 	hwCodecOnce.Do(func() {
-		if envTruthy(os.Getenv("MYDOUYIN_PREFER_H264")) {
+		if envTruthy(os.Getenv("FOXPLAY_PREFER_H264")) {
 			return
 		}
 		hwCodecs = probeGStreamerHWDecoders()

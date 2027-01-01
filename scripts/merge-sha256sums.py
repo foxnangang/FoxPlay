@@ -11,8 +11,8 @@ import re
 import sys
 import tempfile
 
-MOBILE_APK_RE = re.compile(r"^mydouyin-tv-(?:api22-)?.+\.apk$")
-MOBILE_IPA_RE = re.compile(r"^mydouyin-ios-.+\.ipa$")
+MOBILE_APK_RE = re.compile(r"^foxplay-tv-(?:api22-)?.+\.apk$")
+MOBILE_IPA_RE = re.compile(r"^foxplay-ios-.+\.ipa$")
 DESKTOP_EXTS = (".tar.gz", ".delta", ".exe", ".dmg", ".deb", ".rpm", ".zip", ".msi", ".pkg")
 SEMVER_TAIL_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+-.+$")
 SEMVER_ONLY_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
@@ -37,25 +37,25 @@ def split_desktop_ext(name: str) -> tuple[str, str]:
 def is_desktop_asset(name: str) -> bool:
     if "/" in name or is_mobile_asset(name):
         return False
-    if name.startswith(("mydouyin-tv-", "mydouyin-ios-", "mydouyin-companion-", "tvbox-engine-")):
+    if name.startswith(("foxplay-tv-", "foxplay-ios-", "foxplay-companion-", "tvbox-engine-")):
         return False
     stem, ext = split_desktop_ext(name)
     if not ext:
         return False
     if ext == ".delta":
-        if not stem.startswith("mydouyin-"):
+        if not stem.startswith("foxplay-"):
             return False
-        rest = stem[len("mydouyin-") :]
+        rest = stem[len("foxplay-") :]
         idx = rest.find("-to-")
         if idx <= 0:
             return False
         return bool(SEMVER_TAIL_RE.match(rest[idx + len("-to-") :]))
-    for prefix in ("mydouyin-setup-", "mydouyin-"):
+    for prefix in ("foxplay-setup-", "foxplay-"):
         if stem.startswith(prefix):
             if SEMVER_TAIL_RE.match(stem[len(prefix) :]):
                 return True
-    if stem.startswith("mydouyin_"):
-        rest = stem[len("mydouyin_") :]
+    if stem.startswith("foxplay_"):
+        rest = stem[len("foxplay_") :]
         if "_" in rest:
             ver, arch = rest.split("_", 1)
             if arch and SEMVER_ONLY_RE.match(ver):

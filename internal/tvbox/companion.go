@@ -36,8 +36,8 @@ import (
 
 const (
 	companionJar            = "companion-service.jar"
-	companionEnvDir         = "MYDOUYIN_TVBOX_ENGINE"
-	companionEnvReady       = "MYDOUYIN_TVBOX_READY_TIMEOUT"
+	companionEnvDir         = "FOXPLAY_TVBOX_ENGINE"
+	companionEnvReady       = "FOXPLAY_TVBOX_READY_TIMEOUT"
 	companionReadyTimeout   = 60 * time.Second // a NAS CPU verifying every class (-Xverify:all) is slow (#938)
 	companionIdleTimeout    = 15 * time.Minute
 	companionCallTimeout    = 25 * time.Second
@@ -62,7 +62,7 @@ var (
 
 // engineManifestURL lists the official engine package of each platform, so
 // installing needs no path or URL from the user.
-var engineManifestURL = "https://mydouyin.pages.dev/mydouyin/tvbox-engine.json"
+var engineManifestURL = "https://foxnangang.github.io/FoxPlay/tvbox-engine.json"
 
 // enginePackage is one platform's entry in the engine manifest, keyed by
 // GOOS-GOARCH under "packages".
@@ -850,7 +850,7 @@ func removeStaleJNA() {
 }
 
 // companionReadyWait is how long a starting engine has to print its port:
-// MYDOUYIN_TVBOX_READY_TIMEOUT, as "90s" or seconds, or 60 seconds.
+// FOXPLAY_TVBOX_READY_TIMEOUT, as "90s" or seconds, or 60 seconds.
 func companionReadyWait() time.Duration {
 	v := strings.TrimSpace(os.Getenv(companionEnvReady))
 	if n, err := strconv.Atoi(v); err == nil && n > 0 {
@@ -899,7 +899,7 @@ func engineHome(home, fallback string) string {
 }
 
 func dirWritable(dir string) bool {
-	f, err := os.CreateTemp(dir, ".mydouyin-probe-*")
+	f, err := os.CreateTemp(dir, ".foxplay-probe-*")
 	if err != nil {
 		return false
 	}
@@ -911,8 +911,8 @@ func dirWritable(dir string) bool {
 // writeJavaSecurity puts javaSecuritySources in dir whole, as a launch may
 // read it while another process writes it.
 func writeJavaSecurity(dir string) (string, error) {
-	path := filepath.Join(dir, "mydouyin-tvbox-java.security")
-	f, err := os.CreateTemp(dir, "mydouyin-tvbox-java-*.security")
+	path := filepath.Join(dir, "foxplay-tvbox-java.security")
+	f, err := os.CreateTemp(dir, "foxplay-tvbox-java-*.security")
 	if err != nil {
 		return "", err
 	}
@@ -1351,7 +1351,7 @@ func spiderError(site Site, method string, rep spiderReply, engine t3Engine, pkg
 				"伴侣端的 JVM 安卓源引擎运行不了，电视本机解析也没能运行它。请换用常规 TVBox 源"
 		default:
 			why = "这个源是带壳的安卓源：爬虫要用 Android 的 dalvik.system.DexClassLoader 动态加载第二段（常为加密的）dex，" +
-				"已配对伴侣（NAS / 电脑）的 JVM 安卓源引擎暂时运行不了这类源。可以在电视「设置 → 平台与账号」或 MyTV「片源管理」里" +
+				"已配对伴侣（NAS / 电脑）的 JVM 安卓源引擎暂时运行不了这类源。可以在电视「设置 → 平台与账号」或 FoxTV「片源管理」里" +
 				"开启「允许电视本机解析 T3 源（实验）」，由电视自己的安卓运行时解析；或换用常规 TVBox 源"
 		}
 		return dexLoaderError{fmt.Errorf("tvbox: %s 的 T3 爬虫 %s 失败：%s。原始错误：%s", site.Name, method, why, msg)}
@@ -1359,9 +1359,9 @@ func spiderError(site Site, method string, rep spiderReply, engine t3Engine, pkg
 	if needsEngineUpdateHint(rep) {
 		switch {
 		case engine == t3Desktop && pkgVer != "":
-			msg += fmt.Sprintf("。当前安卓源引擎为 v%s，请到「设置 → MyTV」点击「更新引擎」升级后重试", pkgVer)
+			msg += fmt.Sprintf("。当前安卓源引擎为 v%s，请到「设置 → FoxTV」点击「更新引擎」升级后重试", pkgVer)
 		case engine == t3Desktop:
-			msg += "。请到「设置 → MyTV」点击「更新引擎」升级安卓源引擎后重试"
+			msg += "。请到「设置 → FoxTV」点击「更新引擎」升级安卓源引擎后重试"
 		default:
 			msg += "。已配对伴侣（NAS / 电脑）的安卓源引擎缺少这个源要用的安卓接口：请在伴侣端把 FoxPlay 和安卓源引擎升级到最新后重试"
 		}

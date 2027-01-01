@@ -40,7 +40,7 @@ func TestTopBarSearchClearOfButtons1879(t *testing.T) {
 	// The room Windows' buttons leave: the brand starts at 20 there, not at
 	// brandBarLeft, whatever this runs on.
 	bar := ui.TitleBar{Height: topBarHeight, Right: 138 - (brandBarLeft() - brandBarLeftFor("windows")), Bottom: topBarHeight}
-	xhs := plugin.Manifest{ID: "xhs1879", Name: "MyXHS", Label: "小红书", Layout: plugin.LayoutWaterfall, Capabilities: []string{plugin.CapCatalog, plugin.CapSearch},
+	xhs := plugin.Manifest{ID: "xhs1879", Name: "FoxXHS", Label: "小红书", Layout: plugin.LayoutWaterfall, Capabilities: []string{plugin.CapCatalog, plugin.CapSearch},
 		Channels: []plugin.ChannelSpec{{ID: "explore", Title: "发现", Kind: "grid"}}}
 	for _, en := range []bool{false, true} {
 		uiEnglish.Store(en)

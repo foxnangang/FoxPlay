@@ -34,7 +34,7 @@ const (
 
 // liveAuthQRPreloadJS runs in top-level pages and cross-origin UDB login iframes
 // (PreloadAllFrames: true), extracting square QR canvases or images and posting
-// base64 PNG data URLs to window.top so MyLive renders a pure native QR card.
+// base64 PNG data URLs to window.top so FoxLive renders a pure native QR card.
 const liveAuthQRPreloadJS = `(function() {
   if (window === window.top) {
     window.__myliveQRState = { src: "", scanned: false, expired: false };

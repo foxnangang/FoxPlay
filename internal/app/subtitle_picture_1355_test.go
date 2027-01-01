@@ -56,7 +56,7 @@ func stageInk(tt *ui.Tester, c color.RGBA) (n int) {
 	return n
 }
 
-// MyEmby shows a disc's PGS subtitles where there are no text ones: that of
+// FoxEmby shows a disc's PGS subtitles where there are no text ones: that of
 // its 默认字幕语言 unasked, and the one picked or none from then on, through
 // 服务器转码, which has none to offer, and back (#1355).
 func TestPluginEmbyPGSSubtitles(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"douyin/internal/hg"
 )
 
-// hgOrbitSource selects which drama stream feeds the MyHongguo Orbital Home.
+// hgOrbitSource selects which drama stream feeds the FoxHongguo Orbital Home.
 // hgOrbitDual is the default: left wing 真人剧, right wing 漫剧.
 type hgOrbitSource uint8
 
@@ -43,7 +43,7 @@ var (
 	hgComicBadgeColor = ui.Hex("#7c6bff")
 )
 
-// hgOrbitState holds UI state for MyHongguo's Dual-Wing Orbital Home (红果引力场).
+// hgOrbitState holds UI state for FoxHongguo's Dual-Wing Orbital Home (红果引力场).
 type hgOrbitState struct {
 	source         hgOrbitSource
 	hidden         bool      // pure-search mode
@@ -403,7 +403,7 @@ var (
 	}
 )
 
-// hgOrbitView renders MyHongguo's Dual-Wing Orbital Home (红果引力场).
+// hgOrbitView renders FoxHongguo's Dual-Wing Orbital Home (红果引力场).
 func (a *app) hgOrbitView(c *ui.Context, h *hgApp) {
 	w, hWin := a.roomSize(c)
 	canvas := ui.Box(c.Key("hg-orbit-canvas")).Fill().DragWindow().HandleInput(a.handleHGOrbitScroll)

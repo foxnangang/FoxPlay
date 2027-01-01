@@ -34,7 +34,7 @@ const (
 	comicMaxNodes       = 600_000
 	comicMaxIdlePool    = 6
 	comicIdleWorkerTTL  = 45 * time.Second
-	webUserAgentDataKey = "__mydouyin_web_ua"
+	webUserAgentDataKey = "__foxplay_web_ua"
 )
 
 var (

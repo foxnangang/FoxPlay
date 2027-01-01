@@ -12,7 +12,7 @@ import (
 	"douyin/internal/atomicfile"
 )
 
-// The skip rules of titles outside MyTV, whose store keeps its own: a file for
+// The skip rules of titles outside FoxTV, whose store keeps its own: a file for
 // each title in the settings directory, as the desktop and the phones both do.
 // source is "renren" or "plugin:<id>".
 

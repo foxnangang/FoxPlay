@@ -1,7 +1,7 @@
 #!/bin/bash
-# Package the optional MyTV Android source engine (GPL-3.0 xiugou-tv) for
-# MyTV's one-click install and upload it to Cloudflare R2, and to the GitHub
-# release v<ver> of the upstream fork, which MyDouyin falls back to when R2
+# Package the optional FoxTV Android source engine (GPL-3.0 xiugou-tv) for
+# FoxTV's one-click install and upload it to Cloudflare R2, and to the GitHub
+# release v<ver> of the upstream fork, which FoxPlay falls back to when R2
 # cannot be reached (internal/netproxy/mirror.go):
 #   tvbox-engine-<ver>-darwin-arm64.zip   built from source with a jlink JRE
 #   tvbox-engine-<ver>-darwin-amd64.zip   the same, with an x86_64 JRE for Intel Macs
@@ -65,8 +65,8 @@ upload_dir() { # packages first, so the manifest never points at a missing file
   if gh release view "v$ver" -R "$upstream" >/dev/null 2>&1; then
     gh release upload "v$ver" -R "$upstream" --clobber "$1"/tvbox-engine*
   else
-    gh release create "v$ver" -R "$upstream" --latest --title "MyTV engine $ver" \
-      --notes "MyTV Android source engine $ver (GPL-3.0), mirror of $public_url/tvbox-engine.json" "$1"/tvbox-engine*
+    gh release create "v$ver" -R "$upstream" --latest --title "FoxTV engine $ver" \
+      --notes "FoxTV Android source engine $ver (GPL-3.0), mirror of $public_url/tvbox-engine.json" "$1"/tvbox-engine*
   fi
 }
 if [[ -n $upload_only ]]; then
@@ -75,7 +75,7 @@ if [[ -n $upload_only ]]; then
   exit 0
 fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-tvbox-publish.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-tvbox-publish.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 out=${out:-$work/out}
 mkdir -p "$out"
@@ -83,7 +83,7 @@ mkdir -p "$out"
 commit=$(git ls-remote "https://github.com/$upstream.git" "refs/tags/$tag" | cut -f1)
 [[ -n $commit ]] || { echo "tag $tag not found in $upstream" >&2; exit 1; }
 cat > "$work/SOURCE.txt" <<EOF
-MyTV Android source engine, built from $upstream $tag (GPL-3.0).
+FoxTV Android source engine, built from $upstream $tag (GPL-3.0).
 Upstream: https://github.com/$upstream/tree/$commit
 Source:   $public_url/tvbox-engine-$version-source.tar.gz
 EOF

@@ -577,7 +577,7 @@ func TestForgetRecentSearches(t *testing.T) {
 	}
 }
 
-// Every mode's dock carries the same 历史 entry: MyBili's opens the shared
+// Every mode's dock carries the same 历史 entry: FoxBili's opens the shared
 // panel over Bilibili's own pages, and Escape puts it away.
 func TestBiliDockOpensHubHistory(t *testing.T) {
 	t.Parallel()

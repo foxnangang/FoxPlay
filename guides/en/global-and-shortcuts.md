@@ -8,16 +8,16 @@ This guide covers shared desktop capabilities, the complete keyboard shortcut re
 
 ## 1. Six mode groups and unified workspace
 
-MyDouyin organizes its ten built-in modes into six content groups (installed plugins register into their declared group). Press `Cmd+1` through `Cmd+6` (macOS) or `Ctrl+1` through `Ctrl+6` (Windows / Linux) to enter a group; press the same shortcut again to cycle sibling modes inside that group:
+FoxPlay organizes its ten built-in modes into six content groups (installed plugins register into their declared group). Press `Cmd+1` through `Cmd+6` (macOS) or `Ctrl+1` through `Ctrl+6` (Windows / Linux) to enter a group; press the same shortcut again to cycle sibling modes inside that group:
 
 | Shortcut | Group | Included modes |
 | --- | --- | --- |
-| `Cmd+1` / `Ctrl+1` | Short Video | Douyin (`MyDouyin`), TikTok (`MyTikTok`) |
-| `Cmd+2` / `Ctrl+2` | Short Dramas | Hongguo Short Dramas (`MyHongguo`) |
-| `Cmd+3` / `Ctrl+3` | Video Community | bilibili (`MyBili`), YouTube (`MyYouTube`) |
-| `Cmd+4` / `Ctrl+4` | Series & Movies | Renren Video (`MyRenren`), MyTV (`TVBox`), VOD plugins (such as Dongpian) |
-| `Cmd+5` / `Ctrl+5` | Multi-Live | Multi-Live Hub (`MyLive`) |
-| `Cmd+6` / `Ctrl+6` | Reading & Audio | Fanqie Novel (`MyFanqie`), Ximalaya (`MyXimalaya`) |
+| `Cmd+1` / `Ctrl+1` | Short Video | Douyin (`FoxPlay`), TikTok (`FoxTikTok`) |
+| `Cmd+2` / `Ctrl+2` | Short Dramas | Hongguo Short Dramas (`FoxHongguo`) |
+| `Cmd+3` / `Ctrl+3` | Video Community | bilibili (`FoxBili`), YouTube (`FoxYouTube`) |
+| `Cmd+4` / `Ctrl+4` | Series & Movies | Renren Video (`FoxRenren`), FoxTV (`TVBox`), VOD plugins (such as Dongpian) |
+| `Cmd+5` / `Ctrl+5` | Multi-Live | Multi-Live Hub (`FoxLive`) |
+| `Cmd+6` / `Ctrl+6` | Reading & Audio | Fanqie Novel (`FoxFanqie`), Ximalaya (`FoxXimalaya`) |
 
 - **Lazy initialization**: Modes you do not enter stay uninitialized with zero background traffic and never touch the OS keychain at startup.
 - **Unified history and search**: Cross-mode **History** (`hub.json`) at the top of the floating rail merges watch, reading, and listening records across every mode. Every mode's search box shares recent searches and **Search across all sources**.
@@ -29,8 +29,8 @@ MyDouyin organizes its ten built-in modes into six content groups (installed plu
 
 ### Same-process split screen and dual-monitor secondary window
 
-- **In-window split screen (`T`)**: Split left/right or top/bottom to watch a video while browsing another mode, monitoring `MyLive`, or reading in `MyFanqie`. Swap primary/secondary panes or expand the side pane anytime.
-- **Independent secondary window**: Click **Pop out window** (`弹出独立窗口`) in the split bar to detach the side video stage or `MyLive` grid into an independent native window **inside the same process**. Drag it to a second monitor, resize freely, pin on top, or toggle `F11` / `F` / `H` fullscreen while the main window returns to `100%` width without multi-process WebView session conflicts. Click **Dock back** (`收回分屏`) to return to split mode without interrupting playback. You can also launch directly via CLI `--new-window [mode]` or `--secondary [mode]`.
+- **In-window split screen (`T`)**: Split left/right or top/bottom to watch a video while browsing another mode, monitoring `FoxLive`, or reading in `FoxFanqie`. Swap primary/secondary panes or expand the side pane anytime.
+- **Independent secondary window**: Click **Pop out window** (`弹出独立窗口`) in the split bar to detach the side video stage or `FoxLive` grid into an independent native window **inside the same process**. Drag it to a second monitor, resize freely, pin on top, or toggle `F11` / `F` / `H` fullscreen while the main window returns to `100%` width without multi-process WebView session conflicts. Click **Dock back** (`收回分屏`) to return to split mode without interrupting playback. You can also launch directly via CLI `--new-window [mode]` or `--secondary [mode]`.
 
 ### Stealth mode, boss key, always on top, and tray power saving
 
@@ -95,42 +95,42 @@ All bindings except fixed window/system keys can be customized under **Settings 
 | Show shortcut list / close dialog or go back | `?` / `Esc` | `?` / `Esc` |
 | Comment image viewer prev/next / zoom / reset | `Left` `Right` / `+` `-` / `0` | `Left` `Right` / `+` `-` / `0` |
 
-Mode-specific shortcut tables live in each guide: [Douyin / TikTok](douyin-tiktok.md#douyin-and-tiktok-shortcuts), [Hongguo](hongguo.md#hongguo-shortcuts), [bilibili](bilibili.md#bilibili-shortcuts), [MyFanqie](fanqie-ximalaya.md#myfanqie-default-reader-shortcuts), and [MyLive](mylive.md#mylive-shortcuts).
+Mode-specific shortcut tables live in each guide: [Douyin / TikTok](douyin-tiktok.md#douyin-and-tiktok-shortcuts), [Hongguo](hongguo.md#hongguo-shortcuts), [bilibili](bilibili.md#bilibili-shortcuts), [FoxFanqie](fanqie-ximalaya.md#myfanqie-default-reader-shortcuts), and [FoxLive](mylive.md#mylive-shortcuts).
 
 ---
 
 ## 4. Desktop CLI and background playback control
 
-MyDouyin accepts cold-start arguments and forwards them to an existing running instance so you can jump to modes, pop out a secondary window, manage plugins, or control playback **without stealing window focus**.
+FoxPlay accepts cold-start arguments and forwards them to an existing running instance so you can jump to modes, pop out a secondary window, manage plugins, or control playback **without stealing window focus**.
 
 Optional macOS symlink:
 
 ```sh
-ln -sf /Applications/MyDouyin.app/Contents/MacOS/MyDouyin /usr/local/bin/mydouyin
+ln -sf /Applications/FoxPlay.app/Contents/MacOS/FoxPlay /usr/local/bin/foxplay
 ```
 
 Common commands:
 
 ```sh
 # Switch mode and search (Hongguo auto-plays; -s searches only; -e picks episode N)
-mydouyin hg 龙王赘婿
-mydouyin hg --ep 5 龙王赘婿
-mydouyin hg -s 龙王赘婿
-mydouyin bili BV1xx411c7mD
-mydouyin dy <query>          # also supports tt / yt / rr / tv / fq / live / xm / dp
-mydouyin search <query>      # open cross-platform global search
+foxplay hg 龙王赘婿
+foxplay hg --ep 5 龙王赘婿
+foxplay hg -s 龙王赘婿
+foxplay bili BV1xx411c7mD
+foxplay dy <query>          # also supports tt / yt / rr / tv / fq / live / xm / dp
+foxplay search <query>      # open cross-platform global search
 
 # Open a mode directly in the detached secondary window (alias --secondary)
-mydouyin --new-window live
-mydouyin --secondary bili
+foxplay --new-window live
+foxplay --secondary bili
 
 # Background playback controls (never steal focus)
-mydouyin toggle | pause | next | prev | mute
+foxplay toggle | pause | next | prev | mute
 
 # Plugin management and version info
-mydouyin plugin market | list | install <id|url|dir> | remove <id> | verify [id|dir]
-mydouyin --help
-mydouyin --version
+foxplay plugin market | list | install <id|url|dir> | remove <id> | verify [id|dir]
+foxplay --help
+foxplay --version
 ```
 
 ---
@@ -152,14 +152,14 @@ sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-base gstrea
 2. Build and run:
 
 ```sh
-go build -o ./mydouyin-linux .
-./mydouyin-linux
+go build -o ./foxplay-linux .
+./foxplay-linux
 ```
 
 3. Force H.264 on older GPUs without HEVC/AV1 hardware decode:
 
 ```sh
-MYDOUYIN_PREFER_H264=1 ./mydouyin-linux
+FOXPLAY_PREFER_H264=1 ./foxplay-linux
 ```
 
 ---
@@ -172,32 +172,32 @@ All personal data stays in standard local OS application config directories (`~/
 
 | Path | Contents |
 | --- | --- |
-| `Douyin/`, `TikTok/`, `mydouyin/` | Core settings, mode state, and installed plugins |
+| `Douyin/`, `TikTok/`, `foxplay/` | Core settings, mode state, and installed plugins |
 | `hub.json` | Unified cross-mode watch, reading, and listening history |
-| `cookies.json`, `*-session.json`, `*-cookies.json`, `*-secrets.json` | Logins of each platform and plugin, encrypted on disk: DPAPI on Windows, a login keychain key on macOS, the Keystore on Android 6+, the Keychain on iOS, and on Linux or Docker once `MYDOUYIN_SECRET_KEY_FILE` is set. This stops copied folders and file scanners, not malware running as you. Portable mode keeps them unencrypted so they move between computers |
+| `cookies.json`, `*-session.json`, `*-cookies.json`, `*-secrets.json` | Logins of each platform and plugin, encrypted on disk: DPAPI on Windows, a login keychain key on macOS, the Keystore on Android 6+, the Keychain on iOS, and on Linux or Docker once `FOXPLAY_SECRET_KEY_FILE` is set. This stops copied folders and file scanners, not malware running as you. Portable mode keeps them unencrypted so they move between computers |
 | `TikTok/cookies.dpapi` (Windows) / `cookies.json` (macOS & Linux `0600`) | Isolated TikTok session, encrypted the same way |
-| `live-follows.json`, `huya-cookies.json`, `douyu-cookies.json` | MyLive subscriptions and Huya/Douyu sessions |
+| `live-follows.json`, `huya-cookies.json`, `douyu-cookies.json` | FoxLive subscriptions and Huya/Douyu sessions |
 | `Douyin/ximalaya/` | Ximalaya subscriptions, history, and session |
 | `Douyin/tvbox/` | `tvbox-state.json`, `tvbox-favorites.json`, `tvbox-history.json`, and optional `engine/` |
 | `Douyin/fanqie/` | `fanqie-shelf.json`, `fanqie-sources.json` (`0600`), `cache/` (default `100 MiB`), and `tts-cache/` (default `200 MiB`); web cookies, Sidecar token, and TTS API key stay strictly in the OS keychain |
 
 ### What works without signing in?
 
-- **Zero-account modes**: MyHongguo (local tracking and resume) and MyTV (add your own sources; only certain drive spiders require QR sign-in to that drive).
-- **Public access without login**: MyFanqie (free chapters, local shelf, offline cache, offline OS TTS), MyLive (public streams), MyXimalaya (public albums), and MyDouyin / MyBili / MyYouTube / MyRenren (public feeds, categories, search, creator pages, and public playback).
+- **Zero-account modes**: FoxHongguo (local tracking and resume) and FoxTV (add your own sources; only certain drive spiders require QR sign-in to that drive).
+- **Public access without login**: FoxFanqie (free chapters, local shelf, offline cache, offline OS TTS), FoxLive (public streams), FoxXimalaya (public albums), and FoxPlay / FoxBili / FoxYouTube / FoxRenren (public feeds, categories, search, creator pages, and public playback).
 - **Sign-in required for**: Personalized feeds, cloud shelf/history/favorites sync, likes/saves/comments/danmaku posting, bilibili AI subtitles and VIP streams, Renren Video HD streams, and Ximalaya lite listen-time unlocking.
 
-### How do I open MyDouyin on macOS when Gatekeeper blocks it?
+### How do I open FoxPlay on macOS when Gatekeeper blocks it?
 
-Because builds are not Apple-notarized yet, drag **MyDouyin.app** into `/Applications`, click **Open Anyway** under **System Settings > Privacy & Security**, or run:
+Because builds are not Apple-notarized yet, drag **FoxPlay.app** into `/Applications`, click **Open Anyway** under **System Settings > Privacy & Security**, or run:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/MyDouyin.app
+xattr -dr com.apple.quarantine /Applications/FoxPlay.app
 ```
 
 ### Does watching videos on macOS fill up disk space?
 
-No. MyDouyin sets `AVURLAssetUsesNoPersistentCacheKey` on macOS AVFoundation playback so streams buffer briefly in RAM instead of writing full MP4 files to `$TMPDIR/MediaCache`, and the local thumbnail cache enforces a strict count cap.
+No. FoxPlay sets `AVURLAssetUsesNoPersistentCacheKey` on macOS AVFoundation playback so streams buffer briefly in RAM instead of writing full MP4 files to `$TMPDIR/MediaCache`, and the local thumbnail cache enforces a strict count cap.
 
 ### Can I switch the UI language?
 

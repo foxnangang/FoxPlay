@@ -9,10 +9,10 @@ import (
 	"time"
 )
 
-// BackupKind marks a MyHongguo 追剧 backup file (#1110). The desktop and the
+// BackupKind marks a FoxHongguo 追剧 backup file (#1110). The desktop and the
 // phones write and read the same file, so a signed-out user can carry 追剧
 // and watch progress between devices by hand.
-const BackupKind = "mydouyin-hongguo-history"
+const BackupKind = "foxplay-hongguo-history"
 
 const (
 	backupVersion  = 1

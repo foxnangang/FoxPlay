@@ -62,7 +62,7 @@ func dropAt(tt *ui.Tester, x, y float32) {
 func TestModeMenuClickStillSwitches(t *testing.T) {
 	t.Parallel()
 	a, tt, _ := newModeDragEnv(t)
-	for _, label := range []string{"切换模式", "切换到 MyHongguo"} {
+	for _, label := range []string{"切换模式", "切换到 FoxHongguo"} {
 		if err := tt.Click(label); err != nil {
 			t.Fatalf("%s: %v; %q", label, err, tt.Texts())
 		}
@@ -84,11 +84,11 @@ func TestSplitDragModeOntoSidePane(t *testing.T) {
 	if a.split.side != modeHongguo {
 		t.Fatalf("setup: side %v", a.split.side)
 	}
-	dragOver(t, tt, "切换到 MyBili", 825, 400) // the side pane, the right half
+	dragOver(t, tt, "切换到 FoxBili", 825, 400) // the side pane, the right half
 	if a.brandMenuOpen {
 		t.Fatal("the menu stayed open while its mode was dragged")
 	}
-	if !tt.HasText("放到副栏 · MyBili") || !tt.HasText("副栏换成 MyBili") {
+	if !tt.HasText("放到副栏 · FoxBili") || !tt.HasText("副栏换成 FoxBili") {
 		t.Fatalf("the side pane does not say what the drop does: %q", tt.Texts())
 	}
 	shot(t, tt, "drag-side.png")
@@ -96,7 +96,7 @@ func TestSplitDragModeOntoSidePane(t *testing.T) {
 	if !a.split.on || a.split.side != modeBili || a.mode != modeDouyin {
 		t.Fatalf("after the drop: on %v, side %v, main %v", a.split.on, a.split.side, a.mode)
 	}
-	if tt.HasText("副栏换成 MyBili") {
+	if tt.HasText("副栏换成 FoxBili") {
 		t.Fatal("the drop hint outlived the drop")
 	}
 }
@@ -112,8 +112,8 @@ func TestSplitDragModeOpensSplit(t *testing.T) {
 	}
 	a.brandMenuOpen = true
 	tt.Frame()
-	dragOver(t, tt, "切换到 MyBili", 950, 400)
-	if !tt.HasText("拖到这里开启分屏 · MyBili") {
+	dragOver(t, tt, "切换到 FoxBili", 950, 400)
+	if !tt.HasText("拖到这里开启分屏 · FoxBili") {
 		t.Fatalf("no drop zone on the right: %q", tt.Texts())
 	}
 	shot(t, tt, "drag-zone.png")
@@ -129,7 +129,7 @@ func TestSplitDragModeOpensSplit(t *testing.T) {
 	a.splitClose()
 	a.brandMenuOpen = true
 	tt.Frame()
-	dragOver(t, tt, "切换到 MyBili", 950, 400)
+	dragOver(t, tt, "切换到 FoxBili", 950, 400)
 	tt.Key(0, ui.KeyEscape)
 	dropAt(tt, 950, 400)
 	if a.split.on {
@@ -156,18 +156,18 @@ func TestSplitDragShortVideoSwapsWithLongVideo(t *testing.T) {
 	a.edge = modeDock{open: true}
 	tt.Move(30, 400)
 	tt.Frame()
-	// Hover the Short Video dock tile to reveal its sibling flyout tab for MyTikTok.
-	dyTile, ok := tt.Find("切换到 MyDouyin")
+	// Hover the Short Video dock tile to reveal its sibling flyout tab for FoxTikTok.
+	dyTile, ok := tt.Find("切换到 FoxPlay")
 	if !ok {
 		t.Fatalf("no Short Video dock tile: %q", tt.Texts())
 	}
 	tt.Move(dyTile.X+dyTile.W/2, dyTile.Y+dyTile.H/2)
 	tt.Frame()
-	dragOver(t, tt, "切换到 MyTikTok", 950, 400)
+	dragOver(t, tt, "切换到 FoxTikTok", 950, 400)
 	if a.edge.open {
 		t.Fatal("the dock stayed out while its mode was dragged")
 	}
-	if !tt.HasText("MyTikTok 放主栏，MyHongguo 移入副栏") {
+	if !tt.HasText("FoxTikTok 放主栏，FoxHongguo 移入副栏") {
 		t.Fatalf("the drop zone does not say what the drop does: %q", tt.Texts())
 	}
 	dropAt(tt, 950, 400)
@@ -187,7 +187,7 @@ func TestSplitDragRefusesTwoShortVideos(t *testing.T) {
 	pages, paused := a.pages, a.paused
 	a.brandMenuOpen = true
 	tt.Frame()
-	dragOver(t, tt, "切换到 MyTikTok", 950, 400)
+	dragOver(t, tt, "切换到 FoxTikTok", 950, 400)
 	if !tt.HasText("抖音与 TikTok 共用短视频引擎，暂不能同时分屏") {
 		t.Fatalf("the drop zone does not say why it refuses: %q", tt.Texts())
 	}

@@ -51,7 +51,7 @@ type companionState struct {
 	syncMu sync.Mutex
 }
 
-// externalEngine is MyTV's hook for the desktop's TVBox T3 engine.
+// externalEngine is FoxTV's hook for the desktop's TVBox T3 engine.
 type externalEngine interface {
 	SetExternalEngine(engineURL string) error
 }
@@ -89,7 +89,7 @@ func (s *companionState) close() {
 	s.mu.Unlock()
 }
 
-// built points MyTV at the desktop's engine as it is built.
+// built points FoxTV at the desktop's engine as it is built.
 func (s *companionState) built(m Mode, a adapter) {
 	if e, ok := a.(externalEngine); ok {
 		_ = e.SetExternalEngine(s.client.EngineURL())

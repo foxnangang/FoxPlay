@@ -323,7 +323,7 @@ func TestStreamProxyHLSRewriteAndHTTPProxy(t *testing.T) {
 	t.Setenv("NO_PROXY", "")
 	t.Setenv("no_proxy", "")
 
-	ppu, prelease, err := localProxy.register(context.Background(), "http://mydouyin.test/video.mp4", nil, true)
+	ppu, prelease, err := localProxy.register(context.Background(), "http://foxplay.test/video.mp4", nil, true)
 	if err != nil {
 		t.Fatalf("proxied register: %v", err)
 	}
@@ -597,10 +597,10 @@ func TestStreamProxyHeadRestDroppedUpstreamResumes(t *testing.T) {
 	}
 }
 
-// MYDOUYIN_NO_HEAD_CACHE=1 has every read go to the upstream, for an A/B
+// FOXPLAY_NO_HEAD_CACHE=1 has every read go to the upstream, for an A/B
 // of the head cache on a user's machine (#40).
 func TestStreamProxyNoHeadCacheReadsTheUpstream(t *testing.T) {
-	t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+	t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 	payload := bytes.Repeat([]byte("0123456789abcdef"), (1<<20)/16)
 	var hits atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -663,7 +663,7 @@ func captureVideoDiag(t *testing.T) *lockedBuffer {
 	return &buf
 }
 
-// MYDOUYIN_VIDEO_DIAG=1 logs each read of a VOD with where the bytes past
+// FOXPLAY_VIDEO_DIAG=1 logs each read of a VOD with where the bytes past
 // the head came from: the preflight's body the first time, a request of
 // its own after.
 func TestStreamProxyVideoDiagLogsReads(t *testing.T) {
@@ -1609,7 +1609,7 @@ func TestStreamProxyCENCPreflightIdleDeadline(t *testing.T) {
 		}
 		t.Run("slow_trickle_"+name, func(t *testing.T) {
 			if noCache {
-				t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+				t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 			}
 			// Split the probe payload into 8 trickle chunks spaced by 22ms (~176ms
 			// total > 80ms cencPreflightIdle, each gap < cencPreflightIdle/3).
@@ -1673,7 +1673,7 @@ func TestStreamProxyCENCPreflightIdleDeadline(t *testing.T) {
 
 		t.Run("stalled_"+name, func(t *testing.T) {
 			if noCache {
-				t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+				t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 			}
 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("Content-Type", "video/mp4")

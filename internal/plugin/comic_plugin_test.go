@@ -37,7 +37,7 @@ func TestComicManifestCapabilitiesAndIsAudio(t *testing.T) {
 	if err := json.Unmarshal(b.ManifestJSON, &bm); err != nil {
 		t.Fatalf("unmarshal comic manifest: %v", err)
 	}
-	if bm.ID != "comic" || bm.Name != "MyComic" || bm.Label != "漫画" {
+	if bm.ID != "comic" || bm.Name != "FoxComic" || bm.Label != "漫画" {
 		t.Fatalf("unexpected comic manifest identity: %+v", bm)
 	}
 	if bm.Group != GroupReadListen || bm.AccentColor != "#F97316" {
@@ -80,7 +80,7 @@ func TestSeedMarketIncludesComicAndNotPreinstalled(t *testing.T) {
 	if !found {
 		t.Fatal("SeedMarketItems() missing \"comic\"")
 	}
-	if !comicItem.Official || comicItem.Name != "MyComic" || comicItem.Label != "漫画" || comicItem.LabelEn != "Comics" {
+	if !comicItem.Official || comicItem.Name != "FoxComic" || comicItem.Label != "漫画" || comicItem.LabelEn != "Comics" {
 		t.Fatalf("unexpected comic market item: %+v", comicItem)
 	}
 	if comicItem.Group != GroupReadListen || comicItem.AccentColor != "#F97316" {

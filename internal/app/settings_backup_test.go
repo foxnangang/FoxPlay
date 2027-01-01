@@ -160,7 +160,7 @@ func TestWebDAVJianguoyunRootBacksUpIntoAFolder(t *testing.T) {
 	}
 	dav.mu.Lock()
 	defer dav.mu.Unlock()
-	if _, ok := dav.files["/dav/MyDouyin/"+webdavBackupName]; !ok || len(dav.files) != 1 {
+	if _, ok := dav.files["/dav/FoxPlay/"+webdavBackupName]; !ok || len(dav.files) != 1 {
 		t.Fatalf("files on the server: %v", slices.Collect(maps.Keys(dav.files)))
 	}
 }
@@ -179,8 +179,8 @@ func TestWebDAVBackupIntoACustomFolder(t *testing.T) {
 	client := &http.Client{Transport: tr}
 	cfg := webdavConfig{URL: "http://dav.jianguoyun.com/dav/", User: "me", Password: "dav-pass"}
 	for dir, want := range map[string]string{
-		` /mydouyin//home/ `: "/dav/mydouyin/home/",
-		`mydouyin\win64`:     "/dav/mydouyin/win64/",
+		` /foxplay//home/ `: "/dav/foxplay/home/",
+		`foxplay\win64`:     "/dav/foxplay/win64/",
 		"./小米 平板":            "/dav/小米 平板/",
 	} {
 		cfg.Dir = dir
@@ -202,11 +202,11 @@ func TestWebDAVBackupIntoACustomFolder(t *testing.T) {
 	}
 	dav.mu.Lock()
 	defer dav.mu.Unlock()
-	if !slices.Contains(dav.methods, "MKCOL /dav/mydouyin/") || !dav.dirs["/dav/mydouyin/home/"] || dav.dirs["/dav/MyDouyin/"] {
+	if !slices.Contains(dav.methods, "MKCOL /dav/foxplay/") || !dav.dirs["/dav/foxplay/home/"] || dav.dirs["/dav/FoxPlay/"] {
 		t.Fatalf("folders made: %v", dav.methods)
 	}
 
-	cfg.Dir = "mydouyin/../../etc"
+	cfg.Dir = "foxplay/../../etc"
 	if err := (davClient{cfg: cfg, http: client}).upload(t.Context(), []byte("{}")); err == nil || !strings.Contains(err.Error(), "..") {
 		t.Fatalf("a folder climbing out of the address: %v", err)
 	}
@@ -257,7 +257,7 @@ func TestSettingsBackupThroughWebDAV(t *testing.T) {
 		"hgSignerToken":"from-token","proxyUrl":"http://127.0.0.1:7890","companion":true,
 		"extPlayer":"custom","extPlayerPath":"/Users/from/mpv","extPlayerArgs":"--fs",
 		"aiSub":{"baseUrl":"https://asr.example","apiKey":"sk-from","model":"whisper"}}`)
-	from.backup.dav = webdavConfig{URL: srv.URL + "/dav/MyDouyin", User: "me", Password: "dav-pass"}
+	from.backup.dav = webdavConfig{URL: srv.URL + "/dav/FoxPlay", User: "me", Password: "dav-pass"}
 	if err := from.saveWebDAV(); err != nil {
 		t.Fatal(err)
 	}
@@ -276,8 +276,8 @@ func TestSettingsBackupThroughWebDAV(t *testing.T) {
 		t.Fatal(err)
 	}
 	dav.mu.Lock()
-	made := slices.Contains(dav.methods, "MKCOL /dav/MyDouyin/")
-	uploaded := string(dav.files["/dav/MyDouyin/"+webdavBackupName])
+	made := slices.Contains(dav.methods, "MKCOL /dav/FoxPlay/")
+	uploaded := string(dav.files["/dav/FoxPlay/"+webdavBackupName])
 	dav.mu.Unlock()
 	if !made || uploaded == "" {
 		t.Fatalf("the folder was not made or the backup not put: %v", dav.methods)
@@ -321,7 +321,7 @@ func TestSettingsBackupThroughWebDAV(t *testing.T) {
 		}
 	}
 
-	wrong := davClient{cfg: webdavConfig{URL: srv.URL + "/dav/MyDouyin/", User: "me", Password: "nope"}, http: srv.Client()}
+	wrong := davClient{cfg: webdavConfig{URL: srv.URL + "/dav/FoxPlay/", User: "me", Password: "nope"}, http: srv.Client()}
 	if err := wrong.upload(ctx, data); err == nil || !strings.Contains(err.Error(), "用户名或密码不对") {
 		t.Fatalf("wrong password: %v", err)
 	}
@@ -335,10 +335,10 @@ func TestSettingsRestoreRefusesAndFillsDefaults(t *testing.T) {
 	a := settingsApp(t, `{"autoNext":true,"volume":0.3}`)
 	before, _ := os.ReadFile(a.settingsFile)
 	for name, b := range map[string]string{
-		"not json":   `{"format":"mydouyin-settings",`,
+		"not json":   `{"format":"foxplay-settings",`,
 		"other json": `{"autoNext":false}`,
-		"damaged":    `{"format":"mydouyin-settings","version":1,"settings":"oops"}`,
-		"newer":      `{"format":"mydouyin-settings","version":2,"settings":{"autoNext":false}}`,
+		"damaged":    `{"format":"foxplay-settings","version":1,"settings":"oops"}`,
+		"newer":      `{"format":"foxplay-settings","version":2,"settings":{"autoNext":false}}`,
 	} {
 		if _, err := a.restoreSettings([]byte(b)); err == nil {
 			t.Fatalf("%s: restored", name)
@@ -348,7 +348,7 @@ func TestSettingsRestoreRefusesAndFillsDefaults(t *testing.T) {
 		}
 	}
 
-	if _, err := a.restoreSettings([]byte(`{"format":"mydouyin-settings","version":1,"settings":{"autoNext":false}}`)); err != nil {
+	if _, err := a.restoreSettings([]byte(`{"format":"foxplay-settings","version":1,"settings":{"autoNext":false}}`)); err != nil {
 		t.Fatal(err)
 	}
 	if s := a.current(); s.AutoNext || s.Volume != 1 || !s.Danmaku || s.HGNextSeason != nil {
@@ -363,14 +363,14 @@ func TestWebDAVFanqieBackupRestoreMergeAnd404Compat(t *testing.T) {
 	defer srv.Close()
 	ctx := context.Background()
 
-	// 1. Machine without MyFanqie files uploads only settings and never initializes ensureFQ.
+	// 1. Machine without FoxFanqie files uploads only settings and never initializes ensureFQ.
 	plain := settingsApp(t, `{"autoNext":true}`)
 	initCalls := 0
 	plain.newFQService = func(cfg fq.Config) (*fq.Service, error) {
 		initCalls++
 		return newOfflineFQService(cfg)
 	}
-	plain.backup.dav = webdavConfig{URL: srv.URL + "/dav/MyDouyin", User: "me", Password: "dav-pass"}
+	plain.backup.dav = webdavConfig{URL: srv.URL + "/dav/FoxPlay", User: "me", Password: "dav-pass"}
 	d := davClient{cfg: plain.backup.dav, http: srv.Client()}
 
 	plainBundle, err := plain.webdavBackupBundle(time.Now())
@@ -378,7 +378,7 @@ func TestWebDAVFanqieBackupRestoreMergeAnd404Compat(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(plainBundle.fqShelf) != 0 || len(plainBundle.fqSources) != 0 || plain.fq != nil || initCalls != 0 {
-		t.Fatalf("expected no MyFanqie payloads or ensureFQ call: shelf=%d sources=%d fq=%v calls=%d",
+		t.Fatalf("expected no FoxFanqie payloads or ensureFQ call: shelf=%d sources=%d fq=%v calls=%d",
 			len(plainBundle.fqShelf), len(plainBundle.fqSources), plain.fq != nil, initCalls)
 	}
 	if err := d.uploadBundle(ctx, plainBundle); err != nil {
@@ -458,7 +458,7 @@ func TestWebDAVFanqieBackupRestoreMergeAnd404Compat(t *testing.T) {
 	}
 	dav.mu.Lock()
 	for _, name := range []string{webdavBackupName, webdavFQShelfName, webdavFQSourcesName} {
-		if _, ok := dav.files["/dav/MyDouyin/"+name]; !ok {
+		if _, ok := dav.files["/dav/FoxPlay/"+name]; !ok {
 			t.Fatalf("missing uploaded file %s: %v", name, slices.Collect(maps.Keys(dav.files)))
 		}
 	}
@@ -551,7 +551,7 @@ func TestWebDAVTVBoxStateBackupAndRestore(t *testing.T) {
 	ctx := context.Background()
 
 	from := settingsApp(t, `{"autoNext":true}`)
-	from.backup.dav = webdavConfig{URL: srv.URL + "/dav/MyDouyin", User: "me", Password: "dav-pass"}
+	from.backup.dav = webdavConfig{URL: srv.URL + "/dav/FoxPlay", User: "me", Password: "dav-pass"}
 	fromStore := tvbox.NewStore(from.tvDir())
 	subCloud, _, err := fromStore.AddSubscriptionWithUA("云端影视源", "https://cloud.example/tvbox.json", "CloudUA/1.0")
 	if err != nil {
@@ -569,7 +569,7 @@ func TestWebDAVTVBoxStateBackupAndRestore(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(bundle.tvboxState) == 0 {
-		t.Fatal("expected mydouyin-tvbox-state.json payload in WebDAV bundle")
+		t.Fatal("expected foxplay-tvbox-state.json payload in WebDAV bundle")
 	}
 	for _, secret := range []string{"/opt/from-engine", "/opt/from-java", "secret-tmdb-key"} {
 		if strings.Contains(string(bundle.tvboxState), secret) {
@@ -582,7 +582,7 @@ func TestWebDAVTVBoxStateBackupAndRestore(t *testing.T) {
 		t.Fatal(err)
 	}
 	dav.mu.Lock()
-	_, uploaded := dav.files["/dav/MyDouyin/"+tvbox.BackupName]
+	_, uploaded := dav.files["/dav/FoxPlay/"+tvbox.BackupName]
 	dav.mu.Unlock()
 	if !uploaded {
 		t.Fatalf("WebDAV server missing %s", tvbox.BackupName)

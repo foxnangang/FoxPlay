@@ -12,7 +12,7 @@ import (
 )
 
 func system() Sealer {
-	return NewKey(func() ([]byte, error) { return keychainKey(0, "dev.margbug.mydouyin", "local-data-key") })
+	return NewKey(func() ([]byte, error) { return keychainKey(0, "com.foxnangang.foxplay", "local-data-key") })
 }
 
 const (

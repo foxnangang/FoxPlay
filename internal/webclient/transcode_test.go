@@ -61,7 +61,7 @@ func TestTranscodeSetting(t *testing.T) {
 			} else {
 				t.Setenv("PATH", t.TempDir())
 			}
-			t.Setenv("MYDOUYIN_WEB_TRANSCODE_H264", tc.value)
+			t.Setenv("FOXPLAY_WEB_TRANSCODE_H264", tc.value)
 			base := server(t, webclient.New(core.Info{MediaBaseURL: "http://127.0.0.1:1"}, ""))
 			if got := transcodeState(t, base); got != tc.want {
 				t.Fatalf("state = %q, want %q", got, tc.want)
@@ -78,7 +78,7 @@ func TestTranscodeSetting(t *testing.T) {
 	}
 	t.Run("unset", func(t *testing.T) {
 		fakeFFmpeg(t)
-		os.Unsetenv("MYDOUYIN_WEB_TRANSCODE_H264")
+		os.Unsetenv("FOXPLAY_WEB_TRANSCODE_H264")
 		if got := transcodeState(t, server(t, webclient.New(core.Info{}, ""))); got != "auto" {
 			t.Fatalf("default state = %q, want auto", got)
 		}
@@ -87,7 +87,7 @@ func TestTranscodeSetting(t *testing.T) {
 
 func TestTranscodeOnlyReadsCoreMedia(t *testing.T) {
 	dir := fakeFFmpeg(t)
-	t.Setenv("MYDOUYIN_WEB_TRANSCODE_H264", "auto")
+	t.Setenv("FOXPLAY_WEB_TRANSCODE_H264", "auto")
 	media := "http://127.0.0.1:43123"
 	base := server(t, webclient.New(core.Info{APIBaseURL: "http://127.0.0.1:43124", MediaBaseURL: media, Token: coreToken}, "demo"))
 	request(t, "GET", base+"/transcode?src=/media/s/id/stream.m3u8", "", nil, 401)
@@ -152,7 +152,7 @@ func alive(pid int) bool {
 
 func TestTranscodeStopsFFmpegWhenViewerLeaves(t *testing.T) {
 	dir := fakeFFmpeg(t)
-	t.Setenv("MYDOUYIN_WEB_TRANSCODE_H264", "force")
+	t.Setenv("FOXPLAY_WEB_TRANSCODE_H264", "force")
 	base := server(t, webclient.New(core.Info{MediaBaseURL: "http://127.0.0.1:43123"}, ""))
 	addr := base + "/transcode?src=" + url.QueryEscape("/media/s/id/stream.m3u8")
 	first, cancelFirst := context.WithCancel(t.Context())
@@ -210,7 +210,7 @@ func TestTranscodeToH264(t *testing.T) {
 		t.Fatalf("make HEVC fixture: %v\n%s", err, out)
 	}
 	media := server(t, http.FileServer(http.Dir(dir)))
-	t.Setenv("MYDOUYIN_WEB_TRANSCODE_H264", "auto")
+	t.Setenv("FOXPLAY_WEB_TRANSCODE_H264", "auto")
 	base := server(t, webclient.New(core.Info{MediaBaseURL: media}, ""))
 	r, _ := http.NewRequestWithContext(t.Context(), "GET", base+"/transcode?src="+url.QueryEscape("/media/stream.m3u8"), nil)
 	resp, err := http.DefaultClient.Do(r)

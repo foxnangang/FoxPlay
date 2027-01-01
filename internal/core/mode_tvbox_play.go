@@ -635,7 +635,7 @@ func (t *tvboxMode) remember(scope *PlayScope, s tvboxSession) {
 	})
 }
 
-// Report keeps the TV's progress in MyTV's own history, which the desktop
+// Report keeps the TV's progress in FoxTV's own history, which the desktop
 // resumes from too.
 func (t *tvboxMode) Report(_ context.Context, r ProgressReport) error {
 	siteKey, vodID, err := splitTVBoxID(r.ID, "")
@@ -658,10 +658,10 @@ func (t *tvboxMode) Report(_ context.Context, r ProgressReport) error {
 	})
 }
 
-// Interact keeps favorites (collect) in MyTV's store.
+// Interact keeps favorites (collect) in FoxTV's store.
 func (t *tvboxMode) Interact(ctx context.Context, in Interaction) (PlayActions, error) {
 	if in.Action != "collect" {
-		return PlayActions{}, ErrUnsupported("MyTV 只能收藏")
+		return PlayActions{}, ErrUnsupported("FoxTV 只能收藏")
 	}
 	siteKey, vodID, err := splitTVBoxID(in.ID, "")
 	if err != nil {

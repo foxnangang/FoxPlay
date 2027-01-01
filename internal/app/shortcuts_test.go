@@ -142,8 +142,8 @@ func TestRecommendDefaultPreservesCustomP(t *testing.T) {
 	}
 }
 
-// MyTV's player takes rebound keys: 播放/暂停, 网页全屏 and 加速.
-func TestReboundKeysMyTV(t *testing.T) {
+// FoxTV's player takes rebound keys: 播放/暂停, 网页全屏 and 加速.
+func TestReboundKeysFoxTV(t *testing.T) {
 	t.Parallel()
 	svc := newFakeTVService()
 	svc.play.Subs = nil
@@ -288,9 +288,9 @@ func TestSpeedToggleRemembersLatestChoicePerModeAndWindow(t *testing.T) {
 	}
 }
 
-// MyTV's player takes the speed keys too, down to 0.5x, which its menu
+// FoxTV's player takes the speed keys too, down to 0.5x, which its menu
 // offers; its live channels keep to 1x.
-func TestSpeedKeysMyTV(t *testing.T) {
+func TestSpeedKeysFoxTV(t *testing.T) {
 	svc := newFakeTVService()
 	svc.play.Subs = nil
 	a, tt, opened := newTVTestApp(t, svc)
@@ -309,7 +309,7 @@ func TestSpeedKeysMyTV(t *testing.T) {
 	got := fp.speed
 	fp.mu.Unlock()
 	if got != 1 {
-		t.Fatalf("[ ×2 in MyTV, pressing: player at %g; want 1 until the presses stop", got)
+		t.Fatalf("[ ×2 in FoxTV, pressing: player at %g; want 1 until the presses stop", got)
 	}
 	time.Sleep(speedSettle)
 	tt.Frame()
@@ -317,7 +317,7 @@ func TestSpeedKeysMyTV(t *testing.T) {
 	got = fp.speed
 	fp.mu.Unlock()
 	if a.playSpeed() != 0.5 || got != 0.5 {
-		t.Fatalf("[ ×2 in MyTV: speed %g, player at %g; want 0.5", a.playSpeed(), got)
+		t.Fatalf("[ ×2 in FoxTV: speed %g, player at %g; want 0.5", a.playSpeed(), got)
 	}
 
 	a.tvPop()
@@ -689,7 +689,7 @@ func TestBoostBadgeAcrossLongVideoStages(t *testing.T) {
 			},
 		},
 		{
-			name: "MyTV",
+			name: "FoxTV",
 			stage: func(a *app, vp *fakeHGVideoPlayer) func(*ui.Context) {
 				tp := &tvPlayer{pl: players{vp: vp}}
 				a.mode, a.tv = modeTVBox, &tvApp{player: tp}
@@ -981,17 +981,17 @@ func TestSpaceNonShortVideoInstantToggle(t *testing.T) {
 	a.tvOpenVod(tvbox.Vod{SiteKey: "alist", ID: "v1"})
 	waitTV(t, a, tt, "playing", func() bool { return a.tv.player != nil && a.tv.player.pl.vp != nil })
 	if a.tv.player.paused {
-		t.Fatal("expected MyTV player to start playing")
+		t.Fatal("expected FoxTV player to start playing")
 	}
 	tt.Key(0, ui.KeySpace)
 	tt.Frame()
 	if !a.tv.player.paused {
-		t.Fatal("MyTV Space did not pause immediately")
+		t.Fatal("FoxTV Space did not pause immediately")
 	}
 	tt.Key(0, ui.KeySpace)
 	tt.Frame()
 	if a.tv.player.paused || a.likeHeart.slot != nil {
-		t.Fatalf("MyTV second Space: paused=%v likeHeart=%+v", a.tv.player.paused, a.likeHeart)
+		t.Fatalf("FoxTV second Space: paused=%v likeHeart=%+v", a.tv.player.paused, a.likeHeart)
 	}
 }
 

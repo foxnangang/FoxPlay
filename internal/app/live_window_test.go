@@ -12,7 +12,7 @@ import (
 )
 
 func TestLiveWindowPopOutAndDock(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout2x2)
@@ -70,7 +70,7 @@ func TestLiveWindowPopOutAndDock(t *testing.T) {
 }
 
 func TestLiveWindowIndependentPlaybackAndChat(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a, b := env.a, env.backend
 	a.now = nil // Use the tester's time base for flying messages.
 	b.canSend[livepkg.PlatformBili] = true
@@ -239,7 +239,7 @@ func TestLiveWindowIndependentPlaybackAndChat(t *testing.T) {
 
 func TestLiveWindowFullGridAndDuplicateRoom(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	lw := a.liveOpenRoomInWindow(livepkg.PlatformHuya, "9", "", "", "", "")
@@ -264,7 +264,7 @@ func TestLiveWindowFullGridAndDuplicateRoom(t *testing.T) {
 }
 
 func TestLiveWindowRoomMenusAndMinimumSize(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "10", "", "", "", "")
@@ -316,7 +316,7 @@ func TestLiveWindowRoomMenusAndMinimumSize(t *testing.T) {
 // #1874: the title bar lies over the picture, gone once the pointer leaves,
 // and 屏幕尺寸 sizes the window by the picture.
 func TestLiveWindowFloatingBarAndSizes(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.now = nil
 	a.switchMode(modeLive)
@@ -378,7 +378,7 @@ func TestLiveWindowFloatingBarAndSizes(t *testing.T) {
 
 func TestLiveWindowSizeAndCascade(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	work := mygo.Rectangle{X: -1600, Y: 80, Width: 1600, Height: 900}
 	if r := a.liveWindowBounds(work); r.Width != 1080 || r.Height != 680 {
@@ -402,10 +402,10 @@ func TestLiveWindowSizeAndCascade(t *testing.T) {
 }
 
 // A window outlives the tab it was opened from showing another mode, or
-// nothing at all: 收回主窗口 goes back to its own MyLive tab (#1810).
+// nothing at all: 收回主窗口 goes back to its own FoxLive tab (#1810).
 func TestLiveWindowDocksIntoItsOwnTab(t *testing.T) {
 	open := func(t *testing.T) (*myLiveTestEnv, *browserTab, *browserTab, *liveWindow) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		a := env.a
 		a.setBrowserMode(true)
 		liveTab := a.openModeBrowserTab(modeLive, false)
@@ -477,7 +477,7 @@ func TestLiveWindowDocksIntoItsOwnTab(t *testing.T) {
 
 // A window belongs to the tab it was opened from, whichever shows.
 func TestWindowKeepsItsOwnTab(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.setBrowserMode(true)
 	first := a.openModeBrowserTab(modeLive, false)
@@ -502,12 +502,12 @@ func TestWindowKeepsItsOwnTab(t *testing.T) {
 	}
 }
 
-// #1916: a minimized main window builds no frame, so the rooms of MyLive's
+// #1916: a minimized main window builds no frame, so the rooms of FoxLive's
 // grid are followed as the other modes' players are: a stream that breaks
 // meanwhile plays again before the window is back.
 func TestLiveGridFollowedWhileMinimized(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "6", "", "", "", "")

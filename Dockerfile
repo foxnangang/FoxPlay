@@ -18,7 +18,7 @@ COPY . .
 ARG COMPANION_VERSION=""
 RUN COMPANION_VERSION=${COMPANION_VERSION:-$(awk -F '"' '/"version"/ {print $4; exit}' mygo.json)} && \
 	test -n "$COMPANION_VERSION" && CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
-	go build -trimpath -ldflags="-s -w -X douyin/internal/companiond.Version=${COMPANION_VERSION}" -o /out/mydouyin-companion ./cmd/mydouyin-companion
+	go build -trimpath -ldflags="-s -w -X douyin/internal/companiond.Version=${COMPANION_VERSION}" -o /out/foxplay-companion ./cmd/foxplay-companion
 
 FROM ${RUNTIME_IMAGE}
 
@@ -33,19 +33,19 @@ RUN if [ -n "${APT_MIRROR}" ] && [ -f /etc/apt/sources.list ]; then \
 	&& apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl tzdata \
 	&& rm -rf /var/lib/apt/lists/* \
-	&& groupadd -f -g 10001 mydouyin \
-	&& useradd -u 10001 -g 10001 -d /data -s /usr/sbin/nologin -M mydouyin \
+	&& groupadd -f -g 10001 foxplay \
+	&& useradd -u 10001 -g 10001 -d /data -s /usr/sbin/nologin -M foxplay \
 	&& mkdir -p /data \
 	&& chown -R 10001:10001 /data
 
-COPY --from=builder /out/mydouyin-companion /usr/local/bin/mydouyin-companion
+COPY --from=builder /out/foxplay-companion /usr/local/bin/foxplay-companion
 
 # HOME=/data: a `user:` UID with no passwd entry would otherwise get HOME=/,
 # and the TVBox engine caches spider jars under ~/.xiugou_tv_companion.
-ENV MYDOUYIN_DATA_DIR=/data \
+ENV FOXPLAY_DATA_DIR=/data \
 	HOME=/data \
-	MYDOUYIN_COMPANION_PORT=43220 \
-	MYDOUYIN_ADMIN_ADDR=0.0.0.0:43221 \
+	FOXPLAY_COMPANION_PORT=43220 \
+	FOXPLAY_ADMIN_ADDR=0.0.0.0:43221 \
 	TZ=Asia/Shanghai
 
 VOLUME ["/data"]
@@ -63,4 +63,4 @@ USER 10001:10001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 	CMD curl -fsS http://127.0.0.1:43221/healthz >/dev/null || exit 1
 
-ENTRYPOINT ["/usr/local/bin/mydouyin-companion"]
+ENTRYPOINT ["/usr/local/bin/foxplay-companion"]

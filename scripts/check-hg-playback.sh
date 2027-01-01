@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 cd "$repo"
 
 if go run ./cmd/hgdiag --no-ablate "$@"; then

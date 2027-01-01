@@ -11,10 +11,10 @@ import (
 )
 
 const (
-	taskMgrAliasMetaFile   = ".mydouyin-taskmgr-alias.json"
-	taskMgrAliasSourceEnv  = "MYDOUYIN_ALIAS_SOURCE"
-	taskMgrAliasHopEnv     = "MYDOUYIN_ALIAS_HOP"
-	taskMgrAliasCleanupEnv = "MYDOUYIN_ALIAS_CLEANUP"
+	taskMgrAliasMetaFile   = ".foxplay-taskmgr-alias.json"
+	taskMgrAliasSourceEnv  = "FOXPLAY_ALIAS_SOURCE"
+	taskMgrAliasHopEnv     = "FOXPLAY_ALIAS_HOP"
+	taskMgrAliasCleanupEnv = "FOXPLAY_ALIAS_CLEANUP"
 	taskMgrAliasMaxHops    = 2
 )
 

@@ -1,6 +1,6 @@
 // TMDB fills in what a Jellyfin item lacks, for a user who set a key.
 
-import { enrichMediaItem, TmdbEnrichment } from "mydouyin:kit/tmdb";
+import { enrichMediaItem, TmdbEnrichment } from "foxplay:kit/tmdb";
 import { JellyfinItem, JellyfinPrefs, SEC_TMDB_KEY } from "./api.ts";
 
 declare const host: { secretGet(key: string): string | undefined };

@@ -72,12 +72,12 @@ func fqWideCols(listW, inset float32) int {
 	return 1
 }
 
-// fqBeside reports whether MyFanqie shows in the side pane (#341).
+// fqBeside reports whether FoxFanqie shows in the side pane (#341).
 func (a *app) fqBeside() bool {
 	return a.split.on && a.split.side == modeFanqie
 }
 
-// fqRoom is the room MyFanqie lays out in: the side pane's while it is
+// fqRoom is the room FoxFanqie lays out in: the side pane's while it is
 // beside, else the main pane's.
 func (a *app) fqRoom(c *ui.Context) (float32, float32) {
 	if a.fqBeside() {
@@ -86,7 +86,7 @@ func (a *app) fqRoom(c *ui.Context) (float32, float32) {
 	return a.roomSize(c)
 }
 
-// fqListW is the width MyFanqie's pages lay out in: its room's, less the
+// fqListW is the width FoxFanqie's pages lay out in: its room's, less the
 // dock's beside them in the main pane. The side pane has no dock.
 func (a *app) fqListW(c *ui.Context) float32 {
 	w, _ := a.fqRoom(c)
@@ -96,7 +96,7 @@ func (a *app) fqListW(c *ui.Context) float32 {
 	return w - a.pageLeft()
 }
 
-// fqQuery is MyFanqie's search text: the side pane's own while it is beside,
+// fqQuery is FoxFanqie's search text: the side pane's own while it is beside,
 // as a.query stays the main pane's mode's.
 func (a *app) fqQuery() *string {
 	if a.fqBeside() {
@@ -105,7 +105,7 @@ func (a *app) fqQuery() *string {
 	return &a.query
 }
 
-// fqRoots are MyFanqie's four home pages, in the dock's order.
+// fqRoots are FoxFanqie's four home pages, in the dock's order.
 var fqRoots = []dockSpec{
 	{id: "shelf", icon: fqIconBook, label: "书架", isPage: true, root: int(fqRootShelf)},
 	{id: "mall", icon: iconCompass, label: "书城", isPage: true, root: int(fqRootMall)},
@@ -113,7 +113,7 @@ var fqRoots = []dockSpec{
 	{id: "recent", icon: iconHistory, label: "历史", isPage: true, root: int(fqRootRecent)},
 }
 
-// fqView renders MyFanqie (番茄小说) with a floating glass left dock, unified top
+// fqView renders FoxFanqie (番茄小说) with a floating glass left dock, unified top
 // bar, bookshelf, bookmall, ranks, reading history, search, book detail with
 // collapsible virtualized volume TOC, and full-canvas reader dispatch. In the
 // side pane (#341) a row of chips and its own search box take the place of
@@ -246,7 +246,7 @@ func (a *app) fqTopBar(c *ui.Context, f *fqApp) {
 	})
 }
 
-// fqSideNav heads MyFanqie in the side pane (#341), in place of the window's
+// fqSideNav heads FoxFanqie in the side pane (#341), in place of the window's
 // top bar and the dock: 返回 while a page is open, the search box, and the
 // four home pages as chips.
 func (a *app) fqSideNav(c *ui.Context, f *fqApp) {
@@ -268,7 +268,7 @@ func (a *app) fqSideNav(c *ui.Context, f *fqApp) {
 	})
 }
 
-// fqSearchField styles field as MyFanqie's search box and fills it, with 搜索
+// fqSearchField styles field as FoxFanqie's search box and fills it, with 搜索
 // beside its icon where label.
 func (a *app) fqSearchField(c *ui.Context, f *fqApp, field ui.Element, label bool) {
 	q := a.fqQuery()

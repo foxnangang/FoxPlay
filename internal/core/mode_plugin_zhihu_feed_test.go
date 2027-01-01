@@ -41,7 +41,7 @@ func (f *fakeFeedInstance) SaveChapterProgress(_ context.Context, _ plugin.Chapt
 func feedManifest() plugin.Manifest {
 	return plugin.Manifest{
 		ID:           "zhihu_feed_test",
-		Name:         "MyZhihuTest",
+		Name:         "FoxZhihuTest",
 		Label:        "知乎测试",
 		Group:        plugin.GroupReadListen,
 		AccentColor:  "#1772F6",

@@ -57,10 +57,10 @@ func TestAwaitLivePage1564(t *testing.T) {
 }
 
 // #1835: a send goes through the room page of the tab it is from. The tabs share
-// one livehub, whose sender looked at the page of a MyLive no tab shows.
-func TestMyLiveTabSendsThroughItsOwnRoomPage1835(t *testing.T) {
+// one livehub, whose sender looked at the page of a FoxLive no tab shows.
+func TestFoxLiveTabSendsThroughItsOwnRoomPage1835(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	tr := &http.Transport{}
 	tr.RegisterProtocol("https", embedTransport(func(r *http.Request) (*http.Response, error) {
@@ -78,7 +78,7 @@ func TestMyLiveTabSendsThroughItsOwnRoomPage1835(t *testing.T) {
 	a.newLiveService = nil // the real hub, which every tab shares
 	a.ml = a.browserNewLiveInstance()
 	if a.ml == a.browser.sharedML {
-		t.Fatal("the tab is the shared MyLive itself")
+		t.Fatal("the tab is the shared FoxLive itself")
 	}
 	cell := a.ml.cells[0]
 	cell.platform, cell.roomID, cell.chatDraft = livepkg.PlatformDouyin, "123", "你好"
@@ -97,7 +97,7 @@ func TestMyLiveTabSendsThroughItsOwnRoomPage1835(t *testing.T) {
 // login was just saved or read back at the next start.
 func TestHuyaChatSendsTheRoomPagesCookies1564(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	past, later := time.Now().Add(-time.Hour).Unix(), time.Now().Add(time.Hour).Unix()

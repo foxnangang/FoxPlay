@@ -218,7 +218,7 @@ func TestRegistryDevDirOverridesEmbeddedSeedAndReloadsSafely(t *testing.T) {
 	writeDevPluginFiles(t, filepath.Join(pluginsDir, "xhs"), `{
 		"id": "xhs",
 		"version": "0.1.0",
-		"name": "MyXHS",
+		"name": "FoxXHS",
 		"label": "旧版小红书",
 		"entry": "plugin.ts"
 	}`, `export function homeFeed() { return { sections: [] }; }`)
@@ -226,7 +226,7 @@ func TestRegistryDevDirOverridesEmbeddedSeedAndReloadsSafely(t *testing.T) {
 	writeDevPluginFiles(t, devDir, `{
 		"id": "xhs",
 		"version": "0.0.1-dev",
-		"name": "MyXHSDev",
+		"name": "FoxXHSDev",
 		"label": "开发版小红书V1",
 		"entry": "plugin.ts",
 		"capabilities": ["home"]
@@ -282,7 +282,7 @@ export function homeFeed() {
 	writeDevPluginFiles(t, devDir, `{
 		"id": "xhs",
 		"version": "0.0.1-dev",
-		"name": "MyXHSDev",
+		"name": "FoxXHSDev",
 		"label": "开发版小红书V2",
 		"entry": "plugin.ts",
 		"capabilities": ["home"]

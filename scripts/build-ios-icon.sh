@@ -14,7 +14,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/resources/icon.svg"
-OUT="$ROOT/ios/MyDouyin/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+OUT="$ROOT/ios/FoxPlay/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 

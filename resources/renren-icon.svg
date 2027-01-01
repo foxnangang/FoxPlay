@@ -18,7 +18,7 @@
       <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.55" />
     </linearGradient>
 
-    <!-- Obsidian widescreen cinema chassis matching MyDouyin & MyTikTok -->
+    <!-- Obsidian widescreen cinema chassis matching FoxPlay & FoxTikTok -->
     <radialGradient id="screenBody" cx="0.36" cy="0.22" r="0.86">
       <stop offset="0%" stop-color="#253352" />
       <stop offset="56%" stop-color="#121829" />
@@ -67,7 +67,7 @@
       <g clip-path="url(#screenClip)">
         <rect x="178" y="260" width="668" height="504" fill="url(#blueBounce)" />
 
-        <!-- Subtle curved architectural cinema grid matching MyDouyin & MyTikTok -->
+        <!-- Subtle curved architectural cinema grid matching FoxPlay & FoxTikTok -->
         <g fill="none" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="2">
           <path d="M 366 258 Q 344 512 366 766" />
           <line x1="512" y1="258" x2="512" y2="766" />

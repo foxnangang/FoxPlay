@@ -11,7 +11,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// noteWheelEnv is MyXHS showing the first of two notes, 三张图 with three
+// noteWheelEnv is FoxXHS showing the first of two notes, 三张图 with three
 // pictures and 一张图 with one, on a clock the test moves.
 func noteWheelEnv(t *testing.T, layout string) (*pluginTestEnv, *pluginApp, func(time.Duration)) {
 	t.Helper()
@@ -21,7 +21,7 @@ func noteWheelEnv(t *testing.T, layout string) (*pluginTestEnv, *pluginApp, func
 	env.a.now = func() time.Time { return now }
 	_, err := env.a.applyInstalledBundle(plugin.Bundle{
 		ID:           "wheelnotes",
-		ManifestJSON: fmt.Appendf(nil, `{"id":"wheelnotes","version":"1.0.0","name":"MyXHS","label":"小红书",%s"group":"video_community","entry":"plugin.ts","capabilities":["home","detail"],"channels":[{"id":"home","title":"发现","kind":"grid"}]}`, layout),
+		ManifestJSON: fmt.Appendf(nil, `{"id":"wheelnotes","version":"1.0.0","name":"FoxXHS","label":"小红书",%s"group":"video_community","entry":"plugin.ts","capabilities":["home","detail"],"channels":[{"id":"home","title":"发现","kind":"grid"}]}`, layout),
 		Files: map[string][]byte{"plugin.ts": []byte(`
             const cards = [
                 {id:"three", title:"三张图", content_kind:"gallery"},

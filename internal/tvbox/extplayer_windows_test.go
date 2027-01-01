@@ -20,7 +20,7 @@ func TestDetectFindsAPlayerWhereItsUninstallEntrySays(t *testing.T) {
 	if err := os.WriteFile(exe, nil, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	key := `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\MyDouyinTest-` + strconv.Itoa(os.Getpid())
+	key := `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\FoxPlayTest-` + strconv.Itoa(os.Getpid())
 	k, _, err := registry.CreateKey(registry.CURRENT_USER, key, registry.SET_VALUE)
 	if err != nil {
 		t.Fatal(err)

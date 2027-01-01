@@ -194,7 +194,7 @@ func TestLogShownOnce(t *testing.T) {
 	}
 }
 
-// mygo.App.Run calls debug.SetCrashOutput for MyDouyin/logs/crash.log after
+// mygo.App.Run calls debug.SetCrashOutput for FoxPlay/logs/crash.log after
 // startLog ran; calling setCrashLog again in WhenReady restores Douyin/logs/crash.log.
 func TestCrashLogRestoredAfterOverwrite(t *testing.T) {
 	if os.Getenv("DIAG_CRASH_RESTORE_CHILD") != "" {
@@ -236,7 +236,7 @@ func TestDisplayDiagnosticsFormattingAndOverlayMatch(t *testing.T) {
 			t.Errorf("expected overlay DLL match for %q", wantMatch)
 		}
 	}
-	for _, wantSkip := range []string{"d3d11.dll", "dxgi.dll", "gpprefcl.dll", "kernel32.dll", "MyDouyin.exe"} {
+	for _, wantSkip := range []string{"d3d11.dll", "dxgi.dll", "gpprefcl.dll", "kernel32.dll", "FoxPlay.exe"} {
 		if matchOverlayDLL(wantSkip) {
 			t.Errorf("unexpected overlay DLL match for %q", wantSkip)
 		}
@@ -328,7 +328,7 @@ func TestFeedbackIssueURLMatchesBugTemplateAndBoundsLength(t *testing.T) {
 	}
 	q := parsed.Query()
 	if q.Get("template") != "bug.yml" || q.Get("version") != "0.3.12" || q.Get("platform") != "Windows 10 / 11" ||
-		q.Get("mode") != "哔哩哔哩（MyBili）" || q.Get("os-detail") != "Windows 11 24H2，RTX 4060" {
+		q.Get("mode") != "哔哩哔哩（FoxBili）" || q.Get("os-detail") != "Windows 11 24H2，RTX 4060" {
 		t.Fatalf("unexpected prefill query: %v", q)
 	}
 	diagParam := q.Get("diagnostics")
@@ -383,7 +383,7 @@ func TestOpenFeedbackIssueButton(t *testing.T) {
 	if len(opened) != 1 || !strings.HasPrefix(opened[0], feedbackIssueBaseURL+"?") {
 		t.Fatalf("opened URLs = %v", opened)
 	}
-	if !strings.Contains(opened[0], "template=bug.yml") || !strings.Contains(opened[0], url.QueryEscape("红果短剧（MyHongguo）")) {
+	if !strings.Contains(opened[0], "template=bug.yml") || !strings.Contains(opened[0], url.QueryEscape("红果短剧（FoxHongguo）")) {
 		t.Fatalf("prefilled URL missing expected params: %s", opened[0])
 	}
 

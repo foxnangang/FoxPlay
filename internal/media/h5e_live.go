@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-// The CCTV live streams that the MyCCTV plugin receives from the VDN API are
+// The CCTV live streams that the FoxCCTV plugin receives from the VDN API are
 // H5E-encrypted at the H.264 NAL layer ("cdrm"). Their video packets are valid
 // H.264 whose slice data is TEA/G-obfuscated, so a normal player decodes a
 // flat grey picture while the audio plays. A platform layer running the

@@ -22,10 +22,10 @@ func (s *splitLiveService) LoadLive(ctx context.Context, src tvbox.LiveSource) (
 	return s.fakeTVService.LoadLive(ctx, src)
 }
 
-// newSplitMyTVEnv sets up Douyin playing in the main pane and MyTV in the
+// newSplitFoxTVEnv sets up Douyin playing in the main pane and FoxTV in the
 // secondary split pane, with VOD sites, multiple live sources/groups, history,
 // and favorites ready.
-func newSplitMyTVEnv(t *testing.T) (*app, *ui.Tester, *splitLiveService, *tvOpened, func() bool) {
+func newSplitFoxTVEnv(t *testing.T) (*app, *ui.Tester, *splitLiveService, *tvOpened, func() bool) {
 	t.Helper()
 	base := newFakeTVService()
 	base.cfg = &tvbox.LoadedConfig{
@@ -151,10 +151,10 @@ func clickSideLabel(t *testing.T, tt *ui.Tester, label string, minX float32) {
 // #508: Switching between 点播 / 直播 / 我的 in the secondary pane works directly
 // without disturbing Douyin in the main pane, and clicking a live channel or
 // history/favorite entry plays it in the secondary pane.
-func TestSplitMyTVMenuTabsLiveAndMine(t *testing.T) {
+func TestSplitFoxTVMenuTabsLiveAndMine(t *testing.T) {
 	t.Parallel()
-	a, tt, _, opened, dyCanceled := newSplitMyTVEnv(t)
-	waitUntil(t, a, tt, "MyTV VOD home in secondary pane", func() bool { return tt.HasText("流浪地球2") })
+	a, tt, _, opened, dyCanceled := newSplitFoxTVEnv(t)
+	waitUntil(t, a, tt, "FoxTV VOD home in secondary pane", func() bool { return tt.HasText("流浪地球2") })
 
 	stage, ok := tt.Find("副栏画面")
 	if !ok {
@@ -162,7 +162,7 @@ func TestSplitMyTVMenuTabsLiveAndMine(t *testing.T) {
 	}
 	sideX := stage.X
 
-	// All three MyTV dock entries are visible while browsing.
+	// All three FoxTV dock entries are visible while browsing.
 	for _, lbl := range []string{"点播", "直播", "我的"} {
 		r, ok := sideAccess(t, tt, lbl, sideX)
 		if !ok || r.W <= 0 {
@@ -241,18 +241,18 @@ func TestSplitMyTVMenuTabsLiveAndMine(t *testing.T) {
 	}
 }
 
-// #508 + #331: While MyTV is playing in the secondary pane, the left menu tucks
+// #508 + #331: While FoxTV is playing in the secondary pane, the left menu tucks
 // off the secondary pane's left edge, slides out on left-edge hover, and hides
 // again when the pointer leaves—in both in-window split and detached window.
-func TestSplitMyTVDockAutoHideAndEdgeReveal(t *testing.T) {
+func TestSplitFoxTVDockAutoHideAndEdgeReveal(t *testing.T) {
 	t.Parallel()
-	a, tt, _, _, _ := newSplitMyTVEnv(t)
+	a, tt, _, _, _ := newSplitFoxTVEnv(t)
 	settle := func(tester *ui.Tester) {
 		tester.Frame()
 		tester.Advance(time.Second)
 		tester.Frame()
 	}
-	waitUntil(t, a, tt, "MyTV VOD home", func() bool { return tt.HasText("流浪地球2") })
+	waitUntil(t, a, tt, "FoxTV VOD home", func() bool { return tt.HasText("流浪地球2") })
 	stage, ok := tt.Find("副栏画面")
 	if !ok {
 		t.Fatalf("no 副栏画面: %q", tt.Texts())
@@ -339,13 +339,13 @@ func TestSplitMyTVDockAutoHideAndEdgeReveal(t *testing.T) {
 	}
 }
 
-// #508: Searching "CCTV5" in the secondary pane's MyTV search box loads live
+// #508: Searching "CCTV5" in the secondary pane's FoxTV search box loads live
 // groups on demand, lists matching live channels FIRST ahead of VOD results,
 // and clicking a live channel plays it directly in the secondary pane.
-func TestSplitMyTVSearchIncludesLiveChannelsFirst(t *testing.T) {
+func TestSplitFoxTVSearchIncludesLiveChannelsFirst(t *testing.T) {
 	t.Parallel()
-	a, tt, _, opened, dyCanceled := newSplitMyTVEnv(t)
-	waitUntil(t, a, tt, "MyTV config loaded", func() bool { return a.tv != nil && a.tv.loaded != nil })
+	a, tt, _, opened, dyCanceled := newSplitFoxTVEnv(t)
+	waitUntil(t, a, tt, "FoxTV config loaded", func() bool { return a.tv != nil && a.tv.loaded != nil })
 	if a.tv.liveLoaded {
 		t.Fatal("precondition: expected live groups not yet loaded before search")
 	}

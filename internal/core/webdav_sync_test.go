@@ -16,7 +16,7 @@ import (
 )
 
 // Two devices on one folder: 立即同步 on each brings the other's login, watch
-// history, MyTV sources and settings, with MyTV open all along, and a source
+// history, FoxTV sources and settings, with FoxTV open all along, and a source
 // removed on one goes from the other.
 func TestWebDAVSyncBetweenDevices(t *testing.T) {
 	srv := httptest.NewServer(&webdav.Handler{Prefix: "/dav", FileSystem: webdav.NewMemFS(), LockSystem: webdav.NewMemLS()})
@@ -30,7 +30,7 @@ func TestWebDAVSyncBetweenDevices(t *testing.T) {
 	phone.env.hub.Record(hub.Item{Source: hub.Bili, ID: "BV1", Title: "手机看过", Progress: time.Minute})
 	writeProfileFile(t, tv, "Douyin/tvbox/tvbox-state.json", `{"subscriptions":[{"id":"t1","name":"电视源","url":"http://127.0.0.1:1/tv.json"}],"activeSubId":"t1","tmdbKey":"tv-own-key"}`)
 	var sources tvSourcesView
-	call(t, tv, "GET", "/api/v1/tvbox/sources", nil, &sources) // MyTV is open now
+	call(t, tv, "GET", "/api/v1/tvbox/sources", nil, &sources) // FoxTV is open now
 	call(t, phone, "PUT", "/api/v1/settings", map[string]any{"defaultSpeed": 1.5, "danmakuBlock": []string{"剧透"}}, nil)
 
 	for _, c := range []*Core{phone, tv} {
@@ -75,7 +75,7 @@ func TestWebDAVSyncBetweenDevices(t *testing.T) {
 	}
 	both := []string{"http://127.0.0.1:1/a.json", "http://127.0.0.1:1/tv.json"}
 	if !slices.Equal(urls(tv), both) || !slices.Equal(urls(phone), both) {
-		t.Fatalf("MyTV sources: %v and %v", urls(tv), urls(phone))
+		t.Fatalf("FoxTV sources: %v and %v", urls(tv), urls(phone))
 	}
 
 	if code := call(t, tv, "DELETE", "/api/v1/tvbox/sources/t1?kind=sub", nil, nil); code != http.StatusOK {

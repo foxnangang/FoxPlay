@@ -33,7 +33,7 @@ func TestFocusSearchShortcut(t *testing.T) {
 			case modeFanqie:
 				a, tt = newFQTestApp(t, nil)
 			case modeLive:
-				env := newMyLiveTestEnv(t)
+				env := newFoxLiveTestEnv(t)
 				a, tt = env.a, env.tt
 			case modeXimalaya:
 				a, tt, _, _ = newXMTestApp(t, nil)

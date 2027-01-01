@@ -88,7 +88,7 @@ func TestRedditBundleIconMarketAndMatchOpen(t *testing.T) {
 		t.Fatal("SeedMarketItems() missing official reddit entry")
 	}
 	rd := seeds[idx]
-	if !rd.Official || rd.Name != "MyReddit" || rd.Label != "Reddit" || rd.Group != GroupVideoCommunity || rd.AccentColor != "#FF4500" || len(rd.IconPNG) == 0 {
+	if !rd.Official || rd.Name != "FoxReddit" || rd.Label != "Reddit" || rd.Group != GroupVideoCommunity || rd.AccentColor != "#FF4500" || len(rd.IconPNG) == 0 {
 		t.Fatalf("unexpected reddit market seed: official=%v name=%q label=%q group=%q accent=%q iconBytes=%d",
 			rd.Official, rd.Name, rd.Label, rd.Group, rd.AccentColor, len(rd.IconPNG))
 	}
@@ -1108,7 +1108,7 @@ func TestRedditSettingsAndOAuthMode(t *testing.T) {
 	if err != nil || !auth.SignedIn || auth.UserID != "oauth_user" {
 		t.Fatalf("AuthStatus(oauth) = %+v err=%v", auth, err)
 	}
-	if seenAuthHeader != "Bearer oauth_tok_xyz" || !strings.Contains(seenUA, "MyReddit") {
+	if seenAuthHeader != "Bearer oauth_tok_xyz" || !strings.Contains(seenUA, "FoxReddit") {
 		t.Fatalf("OAuth headers mismatch: auth=%q ua=%q", seenAuthHeader, seenUA)
 	}
 

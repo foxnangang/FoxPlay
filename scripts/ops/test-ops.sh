@@ -6,7 +6,7 @@ DIFF_GUARD="$SCRIPT_DIR/diff-guard.sh"
 TRIAGE="$SCRIPT_DIR/triage-candidates.sh"
 CLOSE_FIXED="$SCRIPT_DIR/close-fixed.sh"
 
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-ops-test.XXXXXX")"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/foxplay-ops-test.XXXXXX")"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 PASS_COUNT=0
@@ -572,8 +572,8 @@ cat >"$FIXED_ISSUES" <<'EOF'
 ]
 EOF
 
-DESKTOP_CLOSE_OUT="$("$CLOSE_FIXED" desktop 0.3.20 --repo margbug01/MyDouyin --dry-run --input "$FIXED_ISSUES")"
-assert_contains "close-fixed desktop: release URL uses v0.3.20" "$DESKTOP_CLOSE_OUT" "https://github.com/margbug01/MyDouyin/releases/tag/v0.3.20"
+DESKTOP_CLOSE_OUT="$("$CLOSE_FIXED" desktop 0.3.20 --repo foxnangang/FoxPlay --dry-run --input "$FIXED_ISSUES")"
+assert_contains "close-fixed desktop: release URL uses v0.3.20" "$DESKTOP_CLOSE_OUT" "https://github.com/foxnangang/FoxPlay/releases/tag/v0.3.20"
 assert_contains "close-fixed desktop: closes #101" "$DESKTOP_CLOSE_OUT" "close #101:"
 assert_contains "close-fixed desktop: closes #102" "$DESKTOP_CLOSE_OUT" "close #102:"
 assert_not_contains "close-fixed desktop: skips mobile #103" "$DESKTOP_CLOSE_OUT" "close #103:"
@@ -584,8 +584,8 @@ assert_not_contains "close-fixed desktop: skips non-fixed #106" "$DESKTOP_CLOSE_
 assert_not_contains "close-fixed desktop: does not auto-close dual-track #107" "$DESKTOP_CLOSE_OUT" "close #107:"
 assert_contains "close-fixed desktop: notes dual-track #107" "$DESKTOP_CLOSE_OUT" "skip #107"
 
-MOBILE_CLOSE_OUT="$("$CLOSE_FIXED" mobile 0.4.0 --repo margbug01/MyDouyin --dry-run --input "$FIXED_ISSUES")"
-assert_contains "close-fixed mobile: release URL uses mobile-v0.4.0" "$MOBILE_CLOSE_OUT" "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.0"
+MOBILE_CLOSE_OUT="$("$CLOSE_FIXED" mobile 0.4.0 --repo foxnangang/FoxPlay --dry-run --input "$FIXED_ISSUES")"
+assert_contains "close-fixed mobile: release URL uses mobile-v0.4.0" "$MOBILE_CLOSE_OUT" "https://github.com/foxnangang/FoxPlay/releases/tag/mobile-v0.4.0"
 assert_contains "close-fixed mobile: closes #103" "$MOBILE_CLOSE_OUT" "close #103:"
 assert_contains "close-fixed mobile: closes #104" "$MOBILE_CLOSE_OUT" "close #104:"
 assert_contains "close-fixed mobile: closes lane:ios #108" "$MOBILE_CLOSE_OUT" "close #108:"

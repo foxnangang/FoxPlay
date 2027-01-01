@@ -183,7 +183,7 @@ func TestTVBoxSubscriptionToPlayback(t *testing.T) {
 		t.Fatalf("stream served %q", body)
 	}
 
-	// Progress lands in MyTV's history, which the detail resumes from.
+	// Progress lands in FoxTV's history, which the detail resumes from.
 	api.do("POST", "/api/v1/play/progress", ProgressReport{SessionID: s.SessionID, Source: ModeTVBox, ID: "cms::42", EpisodeIndex: 1, PositionSec: 100, DurationSec: 2000}, nil)
 	deadline := time.Now().Add(5 * time.Second)
 	for {
@@ -702,7 +702,7 @@ func TestTVBoxLiveCustomUserAgent(t *testing.T) {
 	}
 }
 
-// MyTV defaults to direct connections even when the global YouTube/TikTok proxy
+// FoxTV defaults to direct connections even when the global YouTube/TikTok proxy
 // or Android's runtime system proxy is active, and opts in live when
 // tvboxUseProxy is toggled via /api/v1/settings (#494).
 func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
@@ -732,7 +732,7 @@ func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
 		t.Fatalf("initial settings: status=%d tvboxUseProxy=%v, want false", st, s.TVBoxUseProxy)
 	}
 
-	// Setting the global overseas proxy (for YouTube/TikTok) must NOT route MyTV through it.
+	// Setting the global overseas proxy (for YouTube/TikTok) must NOT route FoxTV through it.
 	if st := call(t, c, "PUT", "/api/v1/settings", map[string]any{"proxyUrl": proxy1.URL}, &s); st != http.StatusOK || s.ProxyURL != proxy1.URL || s.TVBoxUseProxy {
 		t.Fatalf("set global proxy: status=%d s=%+v", st, s)
 	}
@@ -751,10 +751,10 @@ func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
 		t.Fatalf("expected direct request to unroutable test IP to fail without proxy, proxy1Hits=%d", proxy1Hits.Load())
 	}
 	if proxy1Hits.Load() != 0 {
-		t.Fatalf("MyTV hit proxy1 (%d times) while tvboxUseProxy=false", proxy1Hits.Load())
+		t.Fatalf("FoxTV hit proxy1 (%d times) while tvboxUseProxy=false", proxy1Hits.Load())
 	}
 
-	// Changing proxyUrl while tvboxUseProxy=false still keeps MyTV direct.
+	// Changing proxyUrl while tvboxUseProxy=false still keeps FoxTV direct.
 	if st := call(t, c, "PUT", "/api/v1/settings", map[string]any{"proxyUrl": proxy2.URL}, &s); st != http.StatusOK {
 		t.Fatalf("update global proxy: status=%d", st)
 	}
@@ -762,10 +762,10 @@ func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
 	_, _ = tv.AddSource(ctx, TVSourceInput{Kind: "sub", Name: "外网源", URL: "http://203.0.113.1/config.json"})
 	cancel()
 	if proxy1Hits.Load() != 0 || proxy2Hits.Load() != 0 {
-		t.Fatalf("MyTV hit proxy while tvboxUseProxy=false: p1=%d p2=%d", proxy1Hits.Load(), proxy2Hits.Load())
+		t.Fatalf("FoxTV hit proxy while tvboxUseProxy=false: p1=%d p2=%d", proxy1Hits.Load(), proxy2Hits.Load())
 	}
 
-	// Enabling tvboxUseProxy routes MyTV through the active proxyUrl (proxy2) live.
+	// Enabling tvboxUseProxy routes FoxTV through the active proxyUrl (proxy2) live.
 	if st := call(t, c, "PUT", "/api/v1/settings", map[string]any{"tvboxUseProxy": true}, &s); st != http.StatusOK || !s.TVBoxUseProxy {
 		t.Fatalf("enable tvboxUseProxy: status=%d s=%+v", st, s)
 	}
@@ -777,7 +777,7 @@ func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
 		t.Fatalf("after enabling tvboxUseProxy, hits p1=%d p2=%d, want p1=0 p2=1", proxy1Hits.Load(), proxy2Hits.Load())
 	}
 
-	// Updating proxyUrl while tvboxUseProxy=true switches MyTV to proxy1 live.
+	// Updating proxyUrl while tvboxUseProxy=true switches FoxTV to proxy1 live.
 	if st := call(t, c, "PUT", "/api/v1/settings", map[string]any{"proxyUrl": proxy1.URL}, &s); st != http.StatusOK {
 		t.Fatalf("switch proxyUrl: status=%d", st)
 	}
@@ -802,7 +802,7 @@ func TestTVBoxProxyDefaultsDirectAndOptInUpdatesLive(t *testing.T) {
 		t.Fatalf("runtime system proxy fallback proxy2Hits=%d, want 2", proxy2Hits.Load())
 	}
 
-	// Disabling tvboxUseProxy reverts MyTV back to direct even while runtime system proxy stays set.
+	// Disabling tvboxUseProxy reverts FoxTV back to direct even while runtime system proxy stays set.
 	if st := call(t, c, "PUT", "/api/v1/settings", map[string]any{"tvboxUseProxy": false}, &s); st != http.StatusOK || s.TVBoxUseProxy {
 		t.Fatalf("disable tvboxUseProxy: status=%d s=%+v", st, s)
 	}

@@ -378,7 +378,7 @@ func TestEnglishModes(t *testing.T) {
 		registerEmptyPlugin(a, dm)
 		registerEmptyPlugin(a, plugin.Manifest{
 			ID:           "novavod",
-			Name:         "MyNova",
+			Name:         "FoxNova",
 			Label:        "新影视",
 			Group:        plugin.GroupVODDrama,
 			AccentColor:  "#14B8A6",

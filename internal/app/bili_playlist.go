@@ -47,7 +47,7 @@ func nextBiliPlaylistSeed() uint64 {
 	return uint64(time.Now().UnixNano()) ^ (biliPlaylistSeedSeq.Add(1) * 0x9e3779b97f4a7c15)
 }
 
-// biliPlaylist holds the MyBili playback queue across sequential, reverse,
+// biliPlaylist holds the FoxBili playback queue across sequential, reverse,
 // and deterministic shuffle orders (#397).
 type biliPlaylist struct {
 	source      biliPlaylistSource
@@ -455,7 +455,7 @@ func (a *app) biliLoadPlaylistMore(pl *biliPlaylist) {
 }
 
 // biliPlaylistActionBarWithExtra renders the "播放全部 / 倒序播放 / 随机播放"
-// bar at the top of MyBili Watch Later and favorite folder views (#397).
+// bar at the top of FoxBili Watch Later and favorite folder views (#397).
 func (a *app) biliPlaylistActionBarWithExtra(c *ui.Context, key string, inset float32, total int, onPlay func(order biliPlayOrder), extra func()) {
 	ui.Row(c.Key("bili-pl-bar:"+key)).Padding(8, inset+barGutter, 4, inset).Gap(8).AlignItems(ui.Center).Children(func() {
 		playAll := ui.ButtonBase(c.Key("bili-pl-all:" + key)).Row().Height(32).PaddingX(14).Gap(6).Radius(16).
@@ -518,7 +518,7 @@ func (a *app) biliPlaylistRemoveButton(c *ui.Context, b *biliApp, bp *biliPlayer
 	}
 }
 
-// biliPlaylistDrawerBody renders the in-player playlist tab in MyBili's right
+// biliPlaylistDrawerBody renders the in-player playlist tab in FoxBili's right
 // drawer with source header, order selector (顺序/倒序/随机), prev/next controls,
 // and virtualized video entries (#397).
 func (a *app) biliPlaylistDrawerBody(c *ui.Context, b *biliApp, bp *biliPlayer) {

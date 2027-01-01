@@ -8,16 +8,16 @@
 
 ## 一、六大模式分组与统一工作台
 
-MyDouyin 将十种内置模式按内容形态归并为六大分类组（已安装插件按清单归入对应组），按 `⌘1` 到 `⌘6`（macOS）或 `Ctrl+1` 到 `Ctrl+6`（Windows / Linux）进入分组，在分组内再次按下同一快捷键即可循环切换组内子模式：
+FoxPlay 将十种内置模式按内容形态归并为六大分类组（已安装插件按清单归入对应组），按 `⌘1` 到 `⌘6`（macOS）或 `Ctrl+1` 到 `Ctrl+6`（Windows / Linux）进入分组，在分组内再次按下同一快捷键即可循环切换组内子模式：
 
 | 快捷键 | 分组 | 包含模式 |
 | --- | --- | --- |
-| `⌘1` / `Ctrl+1` | 短视频 | 抖音（MyDouyin）、TikTok（MyTikTok） |
-| `⌘2` / `Ctrl+2` | 红果短剧 | 红果短剧（MyHongguo） |
-| `⌘3` / `Ctrl+3` | 视频社区 | 哔哩哔哩（MyBili）、YouTube（MyYouTube） |
-| `⌘4` / `Ctrl+4` | 影视剧集 | 人人视频（MyRenren）、TVBox 影视（MyTV）、影视类插件（如懂片帝） |
-| `⌘5` / `Ctrl+5` | 聚合直播 | 聚合直播（MyLive） |
-| `⌘6` / `Ctrl+6` | 阅读听书 | 番茄小说（MyFanqie）、喜马拉雅（MyXimalaya） |
+| `⌘1` / `Ctrl+1` | 短视频 | 抖音（FoxPlay）、TikTok（FoxTikTok） |
+| `⌘2` / `Ctrl+2` | 红果短剧 | 红果短剧（FoxHongguo） |
+| `⌘3` / `Ctrl+3` | 视频社区 | 哔哩哔哩（FoxBili）、YouTube（FoxYouTube） |
+| `⌘4` / `Ctrl+4` | 影视剧集 | 人人视频（FoxRenren）、TVBox 影视（FoxTV）、影视类插件（如懂片帝） |
+| `⌘5` / `Ctrl+5` | 聚合直播 | 聚合直播（FoxLive） |
+| `⌘6` / `Ctrl+6` | 阅读听书 | 番茄小说（FoxFanqie）、喜马拉雅（FoxXimalaya） |
 
 - **按需懒加载**：未切入的模式不初始化，零后台网络请求，冷启动不主动读取系统钥匙串。
 - **跨平台历史与全局搜索**：左侧悬浮栏顶部提供统一的跨模式 **历史**（`hub.json`），汇总全部模式的观看、阅读与收听记录；任意模式搜索框均共享「最近搜索」与「在所有来源中搜索」。
@@ -29,8 +29,8 @@ MyDouyin 将十种内置模式按内容形态归并为六大分类组（已安�
 
 ### 同进程分屏与双屏独立副窗口
 
-- **窗口内分屏（`T` 键）**：支持左右或上下分屏，可一边看视频一边在右侧副栏浏览另一模式、看 `MyLive` 多路直播或用 `MyFanqie` 读小说；支持交换主副栏与副栏全屏。
-- **弹出独立副窗口**：在分屏栏点击 **弹出独立窗口**，可在**同一进程内**将副栏视频舞台或 `MyLive` 多路网格无损迁出为独立原生窗口，拖至第二块显示器独立缩放、`F11` / `F` / `H` 全屏或置顶，主窗口立即恢复 `100%` 宽度且避免双进程 WebView 互踢掉线。点击 **收回分屏** 平滑迁回主窗口不中断播放。也可通过 CLI 参数 `--new-window [模式]` 或 `--secondary [模式]` 直接唤起。
+- **窗口内分屏（`T` 键）**：支持左右或上下分屏，可一边看视频一边在右侧副栏浏览另一模式、看 `FoxLive` 多路直播或用 `FoxFanqie` 读小说；支持交换主副栏与副栏全屏。
+- **弹出独立副窗口**：在分屏栏点击 **弹出独立窗口**，可在**同一进程内**将副栏视频舞台或 `FoxLive` 多路网格无损迁出为独立原生窗口，拖至第二块显示器独立缩放、`F11` / `F` / `H` 全屏或置顶，主窗口立即恢复 `100%` 宽度且避免双进程 WebView 互踢掉线。点击 **收回分屏** 平滑迁回主窗口不中断播放。也可通过 CLI 参数 `--new-window [模式]` 或 `--secondary [模式]` 直接唤起。
 
 ### 隐身模式、老板键、窗口置顶与托盘省电
 
@@ -101,36 +101,36 @@ MyDouyin 将十种内置模式按内容形态归并为六大分类组（已安�
 
 ## 四、桌面命令行（CLI）唤起与后台控播
 
-MyDouyin 支持冷启动参数与单实例转发，可直接切模式搜索、弹出独立副窗口、管理插件或在**不抢窗口焦点**的情况下控制播放。
+FoxPlay 支持冷启动参数与单实例转发，可直接切模式搜索、弹出独立副窗口、管理插件或在**不抢窗口焦点**的情况下控制播放。
 
 macOS 终端可先建立软链或别名：
 
 ```sh
-ln -sf /Applications/MyDouyin.app/Contents/MacOS/MyDouyin /usr/local/bin/mydouyin
+ln -sf /Applications/FoxPlay.app/Contents/MacOS/FoxPlay /usr/local/bin/foxplay
 ```
 
 常用命令：
 
 ```sh
 # 切模式并搜索（红果支持直接开播，-s 仅搜索，-e 指定第 N 集）
-mydouyin hg 龙王赘婿
-mydouyin hg --ep 5 龙王赘婿
-mydouyin hg -s 龙王赘婿
-mydouyin bili BV1xx411c7mD
-mydouyin dy <关键词>          # 同理支持 tt / yt / rr / tv / fq / live / xm / dp
-mydouyin search 凡人修仙传     # 打开引力场跨平台全局搜索
+foxplay hg 龙王赘婿
+foxplay hg --ep 5 龙王赘婿
+foxplay hg -s 龙王赘婿
+foxplay bili BV1xx411c7mD
+foxplay dy <关键词>          # 同理支持 tt / yt / rr / tv / fq / live / xm / dp
+foxplay search 凡人修仙传     # 打开引力场跨平台全局搜索
 
 # 在独立副屏窗口打开指定模式（别名 --secondary）
-mydouyin --new-window live
-mydouyin --secondary bili
+foxplay --new-window live
+foxplay --secondary bili
 
 # 后台播放控制（不抢当前应用焦点）
-mydouyin toggle | pause | next | prev | mute
+foxplay toggle | pause | next | prev | mute
 
 # 插件市场管理与版本帮助
-mydouyin plugin market | list | install <ID|URL|目录> | remove <ID> | verify [ID|目录]
-mydouyin --help
-mydouyin --version
+foxplay plugin market | list | install <ID|URL|目录> | remove <ID> | verify [ID|目录]
+foxplay --help
+foxplay --version
 ```
 
 ---
@@ -152,14 +152,14 @@ sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-base gstrea
 2. 编译与运行：
 
 ```sh
-go build -o ./mydouyin-linux .
-./mydouyin-linux
+go build -o ./foxplay-linux .
+./foxplay-linux
 ```
 
 3. 仅支持 H.264 硬解的老显卡（自动检测之外）可手动强制 H.264：
 
 ```sh
-MYDOUYIN_PREFER_H264=1 ./mydouyin-linux
+FOXPLAY_PREFER_H264=1 ./foxplay-linux
 ```
 
 ---
@@ -172,7 +172,7 @@ MYDOUYIN_PREFER_H264=1 ./mydouyin-linux
 
 | 目录或文件 | 内容 |
 | --- | --- |
-| `Douyin/`、`TikTok/`、`mydouyin/` | 核心偏好设置、各模式配置与插件目录 |
+| `Douyin/`、`TikTok/`、`foxplay/` | 核心偏好设置、各模式配置与插件目录 |
 | `hub.json` | 跨平台全局观看 / 阅读 / 收听历史 |
 | `cookies.json`、`*-session.json`、`*-cookies.json`、`*-secrets.json`（`0600`） | 各平台与插件的登录会话，加密保存（见下文） |
 | `TikTok/cookies.dpapi`（Windows） / `cookies.json`（macOS / Linux `0600`） | TikTok 独立登录会话，加密保存 |
@@ -188,13 +188,13 @@ MYDOUYIN_PREFER_H264=1 ./mydouyin-linux
 | 系统 | 密钥在哪里 |
 | --- | --- |
 | Windows | 系统 DPAPI，绑定当前 Windows 用户 |
-| macOS | 登录钥匙串里的一条随机密钥（名称 `MyDouyin`），数据用 AES-256-GCM 加密 |
+| macOS | 登录钥匙串里的一条随机密钥（名称 `FoxPlay`），数据用 AES-256-GCM 加密 |
 | Android 6 及以上 | Android Keystore 保护的随机密钥 |
 | iOS | 本机钥匙串，不随备份迁移到别的设备 |
-| Linux、Docker | 默认只有 `0600` 权限；设置 `MYDOUYIN_SECRET_KEY_FILE` 后加密 |
+| Linux、Docker | 默认只有 `0600` 权限；设置 `FOXPLAY_SECRET_KEY_FILE` 后加密 |
 
 - **能防住**：别人拷走配置文件夹或硬盘、同一台电脑的其他用户，以及只扫描文件找 Cookie 的程序。
-- **防不住**：以你的身份运行的恶意软件。它可以像 MyDouyin 一样向系统要密钥，也可以读内存。电脑中毒后仍要到各平台退出登录并改密码。
+- **防不住**：以你的身份运行的恶意软件。它可以像 FoxPlay 一样向系统要密钥，也可以读内存。电脑中毒后仍要到各平台退出登录并改密码。
 - **不在范围内**：内置网页自己的 Cookie 由系统浏览器组件保存；`settings.json` 里的 AI 字幕 API Key 和红果签名 Token，以及 Docker 伴侣的管理口令，仍是明文加 `0600`。
 - **换电脑**：密文拿到另一台设备上解不开。请用「导出加密登录会话」、WebDAV 或客厅伴侣迁移。重装系统、把 iPhone 备份恢复到新手机后，需要重新登录。
 - **退回旧版本**：0.3.42 及更早的版本读不了密文，需要重新登录。
@@ -202,16 +202,16 @@ MYDOUYIN_PREFER_H264=1 ./mydouyin-linux
 
 ### 不登录账号可以使用哪些功能？
 
-- **完全免登录**：红果短剧（本地追剧与续播）、MyTV（添加自有片源后即用，仅个别网盘源需扫码登录对应网盘）。
+- **完全免登录**：红果短剧（本地追剧与续播）、FoxTV（添加自有片源后即用，仅个别网盘源需扫码登录对应网盘）。
 - **免登录可用公开内容**：番茄小说（直读免费章节、本地书架、缓存与系统离线听书）、聚合直播（观看四平台公开直播）、喜马拉雅（收听公开专辑）、抖音 / B 站 / YouTube / 人人视频（浏览公开推荐、分区、搜索、主页并播放公开视频）。
 - **需要登录的场景**：个性化推荐流、云端书架 / 历史 / 收藏同步、评论互动、点赞收藏、发弹幕、B 站 AI 字幕与大会员高码率流、人人视频高清画质、喜马拉雅免费收听时长解锁 VIP 章节。
 
 ### macOS 首次打开提示「无法验证开发者」或「已损坏」怎么办？
 
-因应用尚未做 Apple 官方公证，将 `MyDouyin.app` 拖入 `/Applications` 后，在「系统设置 › 隐私与安全性」点击 **仍要打开**，或在终端执行：
+因应用尚未做 Apple 官方公证，将 `FoxPlay.app` 拖入 `/Applications` 后，在「系统设置 › 隐私与安全性」点击 **仍要打开**，或在终端执行：
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/MyDouyin.app
+xattr -dr com.apple.quarantine /Applications/FoxPlay.app
 ```
 
 ### Mac 长时间刷视频会把缓存写满硬盘吗？

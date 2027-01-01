@@ -25,7 +25,7 @@ import (
 
 func init() { constructors[ModeHongguo] = newHongguoMode }
 
-// newHGService builds MyHongguo's catalog client; tests swap in a fake.
+// newHGService builds FoxHongguo's catalog client; tests swap in a fake.
 var newHGService = func(c hg.Config) (hg.Service, error) { return hg.New(c) }
 
 // newHGAccount is the signed-in side over svc, nil when svc cannot hold an
@@ -37,7 +37,7 @@ var newHGAccount = func(svc hg.Service, profileDir string) hgAccount {
 	return nil
 }
 
-// hgAccount is what MyHongguo uses of *hg.AccountService.
+// hgAccount is what FoxHongguo uses of *hg.AccountService.
 type hgAccount interface {
 	LoggedIn() bool
 	CurrentAccount() hg.Account
@@ -64,7 +64,7 @@ type hgCloudSync struct {
 	err  error
 }
 
-// hongguoMode is MyHongguo: 红果短剧 through internal/hg, with the desktop's
+// hongguoMode is FoxHongguo: 红果短剧 through internal/hg, with the desktop's
 // local watch history (hongguo-history.json) and the official QR account.
 type hongguoMode struct {
 	base

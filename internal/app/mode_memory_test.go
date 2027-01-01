@@ -219,7 +219,7 @@ func TestModeMemoryRenrenTVAndNonVideoModes(t *testing.T) {
 
 func TestModeMemoryLiveGrid(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout2x2)

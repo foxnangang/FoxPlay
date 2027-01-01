@@ -278,7 +278,7 @@ func pluginSubtitleMatchesLang(tr plugin.SubtitleTrack, preferredLang string) bo
 	}
 }
 
-// pluginOwnsSubtitleDefault reports plugins (MyEmby, MyJellyfin, MyWebDAV) whose own
+// pluginOwnsSubtitleDefault reports plugins (FoxEmby, FoxJellyfin, MyWebDAV) whose own
 // 默认字幕语言 picks the subtitle: it marks that track Default, or none where
 // the user wants none (#1363). For any other plugin pluginPickInitialSubtitle picks.
 func pluginOwnsSubtitleDefault(p *pluginApp) bool {
@@ -506,7 +506,7 @@ func (a *app) pluginSyncMKVTracks(p *pluginApp, pl *pluginPlayer) {
 	left := pluginOwnsSubtitleDefault(p) && len(pl.subTracks) > 0
 	if len(subs) > 0 && !left && pl.subIdx < 0 && !pl.subOff && !a.subtitlesOff && !a.aiSub.on && !pl.embedSubAuto {
 		pl.embedSubAuto = true
-		lang := pluginFirstNonEmpty(pl.stream.SubtitleLang, a.preferredSubtitleLang()) // MyEmby / MyJellyfin have their own 默认字幕语言
+		lang := pluginFirstNonEmpty(pl.stream.SubtitleLang, a.preferredSubtitleLang()) // FoxEmby / FoxJellyfin have their own 默认字幕语言
 		if pick := pickEmbeddedSubtitle(subs, lang); pick != 0 && pl.embedSubNum == 0 {
 			pl.embedSubNum = pick
 		}

@@ -245,7 +245,7 @@ func sideloadHEVC(ctx context.Context, progress func(int)) error {
 	if err != nil {
 		return err
 	}
-	dir, err := os.MkdirTemp("", "mydouyin-hevc-")
+	dir, err := os.MkdirTemp("", "foxplay-hevc-")
 	if err != nil {
 		return err
 	}

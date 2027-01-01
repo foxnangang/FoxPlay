@@ -28,7 +28,7 @@ func init() {
 		"加载弹幕直链":  "Load direct feed",
 		"片源弹幕":    "Video source",
 		"加载片源弹幕":  "Load danmaku from video source",
-		"请在设置 → MyTV 中填写自定义弹幕源": "Add a source in Settings → MyTV",
+		"请在设置 → FoxTV 中填写自定义弹幕源": "Add a source in Settings → FoxTV",
 	} {
 		if _, ok := enText[zh]; !ok {
 			enText[zh] = en

@@ -12,7 +12,7 @@ import (
 )
 
 // newWindowsApp is a browser-mode app at 100,100 on the screen, 1200×800,
-// with a Douyin tab and a MyYouTube one that plays, which shows.
+// with a Douyin tab and a FoxYouTube one that plays, which shows.
 func newWindowsApp(t *testing.T) (*app, *browserTab, *fakeHGVideoPlayer) {
 	t.Helper()
 	a, _, _ := newTestBrowserApp()

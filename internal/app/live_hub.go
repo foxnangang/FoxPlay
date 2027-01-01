@@ -123,7 +123,7 @@ func (ly liveGridLayout) description() string {
 	}
 }
 
-// livePlatforms are MyLive's platforms, as its filter and pickers list them.
+// livePlatforms are FoxLive's platforms, as its filter and pickers list them.
 var livePlatforms = []livepkg.Platform{
 	livepkg.PlatformHuya,
 	livepkg.PlatformDouyu,
@@ -326,7 +326,7 @@ type liveCookies struct {
 	overseas             map[livepkg.Platform][]dy.Cookie
 }
 
-// liveApp holds all runtime state for MyLive (modeLive).
+// liveApp holds all runtime state for FoxLive (modeLive).
 type liveApp struct {
 	hub           *livehub.Hub
 	ytSvc         yt.Service
@@ -669,7 +669,7 @@ func (a *app) liveLoggedInCount(l *liveApp) int {
 	return n
 }
 
-// ensureLive lazily constructs the MyLive singleton backed by *livehub.Hub.
+// ensureLive lazily constructs the FoxLive singleton backed by *livehub.Hub.
 func (a *app) ensureLive() *liveApp {
 	if a.ml != nil {
 		return a.ml
@@ -860,7 +860,7 @@ func (a *app) liveSuspend() {
 		a.liveClosePip()
 		l.modeSuspended = true
 		if l.dyChat != nil && !l.dyChat.sending() {
-			a.setMyLiveDouyinPage(l, "") // the account leaves the room with the viewer
+			a.setFoxLiveDouyinPage(l, "") // the account leaves the room with the viewer
 		}
 		l.dmSettingsOpen = false
 		for _, cell := range l.cells {
@@ -1068,7 +1068,7 @@ func (a *app) liveKeys(c *ui.Context) {
 	if !a.livePlaying() {
 		return
 	}
-	// X opens or closes 互动 as MyBili's and 红果's side panels do; Enter
+	// X opens or closes 互动 as FoxBili's and 红果's side panels do; Enter
 	// opens it on the focused cell with the cursor in its 弹幕 box.
 	c.OnShortcut(0, ui.KeyX, func() {
 		if !c.ShortcutRepeated() {
@@ -1719,7 +1719,7 @@ func (a *app) liveRestoreDefaultGroups() {
 	a.toast = "已恢复默认分组"
 }
 
-var liveBackupFilters = []mygo.FileFilter{{Name: "MyLive 直播订阅备份", Extensions: []string{"json"}}}
+var liveBackupFilters = []mygo.FileFilter{{Name: "FoxLive 直播订阅备份", Extensions: []string{"json"}}}
 
 func (a *app) liveExportFollowsDialog() {
 	l := a.ensureLive()
@@ -1737,7 +1737,7 @@ func (a *app) liveExportFollowsDialog() {
 		dest, err := mygo.Dialog.Save(mygo.SaveDialogOptions{
 			Parent:      win,
 			Title:       tl("导出直播订阅"),
-			DefaultPath: "MyLive-follows-" + now.Format("20060102-1504") + ".json",
+			DefaultPath: "FoxLive-follows-" + now.Format("20060102-1504") + ".json",
 			Filters:     liveBackupFilters,
 		})
 		if err == nil && dest != "" {

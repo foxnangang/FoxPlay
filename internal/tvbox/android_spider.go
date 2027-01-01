@@ -129,7 +129,7 @@ func (a *androidSpider) result(s Site) (works, failed bool) {
 	return seen && r.err == nil, r.err != nil && time.Now().Before(r.until)
 }
 
-// jarProxy is the proxy MyTV's settings give the JAR's download, or "".
+// jarProxy is the proxy FoxTV's settings give the JAR's download, or "".
 func (a *androidSpider) jarProxy(jar string) string {
 	ref, _, _ := strings.Cut(jar, ";")
 	req, err := http.NewRequest(http.MethodGet, strings.TrimSpace(ref), nil)

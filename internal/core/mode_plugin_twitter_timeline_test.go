@@ -29,7 +29,7 @@ func (f *fakeTimelineInstance) AllEpisodes(_ context.Context, _ string) ([]plugi
 func timelineManifest() plugin.Manifest {
 	return plugin.Manifest{
 		ID:           "twitter_timeline_test",
-		Name:         "MyTwitterTest",
+		Name:         "FoxTwitterTest",
 		Label:        "推特测试",
 		Group:        plugin.GroupVideoCommunity,
 		AccentColor:  "#1D9BF0",

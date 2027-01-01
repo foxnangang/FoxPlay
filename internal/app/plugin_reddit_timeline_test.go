@@ -75,7 +75,7 @@ func newFakeRedditManifest(t *testing.T) plugin.Manifest {
 	t.Helper()
 	return plugin.Manifest{
 		ID:          "reddit",
-		Name:        "MyReddit",
+		Name:        "FoxReddit",
 		Label:       "Reddit",
 		Version:     "0.1.0",
 		Group:       plugin.GroupVideoCommunity,

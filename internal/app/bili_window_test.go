@@ -155,11 +155,11 @@ func TestBiliWindowModeSettingsToggleAndPersistence(t *testing.T) {
 		t.Fatal("expected default Bilibili window mode to be single-window")
 	}
 
-	// Open Settings on the MyBili section and toggle to 多窗口.
+	// Open Settings on the FoxBili section and toggle to 多窗口.
 	a.openModeSettings(modeBili)
 	tt.Frame()
 	if !tt.HasText("窗口模式") {
-		t.Fatalf("MyBili settings missing 窗口模式 row; texts=%q", tt.Texts())
+		t.Fatalf("FoxBili settings missing 窗口模式 row; texts=%q", tt.Texts())
 	}
 	if err := tt.Click("多窗口"); err != nil {
 		t.Fatalf("Click(多窗口): %v", err)
@@ -845,7 +845,7 @@ func TestBiliMultiWindowModeSwitchSurvivalAndAppQuitCleanup(t *testing.T) {
 		t.Fatal("biliAnyWindowPlaying() = false while 3 child windows are actively playing")
 	}
 
-	// Switching main window away from MyBili keeps independent child windows alive.
+	// Switching main window away from FoxBili keeps independent child windows alive.
 	a.switchMode(modeDouyin)
 	mainT.Frame()
 	if len(a.bili.windows) != 3 {

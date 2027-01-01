@@ -205,7 +205,7 @@ func (c *silentConn) Close() error {
 }
 
 // A desktop switched off at the wall goes offline within one ping instead
-// of after TCP's minutes-long timeout, so MyTV stops sending T3 calls to it
+// of after TCP's minutes-long timeout, so FoxTV stops sending T3 calls to it
 // and falls back to the TV's own engine (#812).
 func TestPoweredOffDesktopGoesOffline(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {

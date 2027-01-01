@@ -105,7 +105,7 @@ func (a *app) hubHistoryNow(ctx context.Context, providers []hub.Provider) []hub
 	return a.hub.Visible(hub.Merge(local, server))
 }
 
-// dyHubProvider is FoxPlay's (and, swapped in, MyTikTok's) way into the hub.
+// dyHubProvider is FoxPlay's (and, swapped in, FoxTikTok's) way into the hub.
 type dyHubProvider struct{ a *app }
 
 func (p dyHubProvider) Source() hub.Source { return hub.Douyin }
@@ -162,7 +162,7 @@ func dyHubItems(vs []dy.Video, src hub.Source) []hub.Item {
 	return out
 }
 
-// ttHubProvider serves MyTikTok's search; TikTok has no history API, so its
+// ttHubProvider serves FoxTikTok's search; TikTok has no history API, so its
 // timeline comes from the local log alone.
 type ttHubProvider struct{ a *app }
 
@@ -244,7 +244,7 @@ func (p hgHubProvider) Search(ctx context.Context, q string) ([]hub.Item, error)
 	return out, nil
 }
 
-// biliHubProvider serves MyBili: its search, and its history when signed in.
+// biliHubProvider serves FoxBili: its search, and its history when signed in.
 // A Bangumi episode goes on the timeline as its season, with the episode in
 // Ref, so the card reopens it in the Bangumi player.
 type biliHubProvider struct {
@@ -328,7 +328,7 @@ func (p biliHubProvider) Search(ctx context.Context, q string) ([]hub.Item, erro
 	return out, nil
 }
 
-// ytHubProvider serves MyYouTube: its search, and its library history when
+// ytHubProvider serves FoxYouTube: its search, and its library history when
 // signed in. YouTube's feed carries no watch time, so its items stay undated
 // and keep the feed's order after the timed ones.
 type ytHubProvider struct {
@@ -376,7 +376,7 @@ func (p ytHubProvider) Search(ctx context.Context, q string) ([]hub.Item, error)
 	return ytHubItems(page.Items), nil
 }
 
-// rrHubProvider serves MyRenren: its search, and its server watch history when
+// rrHubProvider serves FoxRenren: its search, and its server watch history when
 // signed in.
 type rrHubProvider struct {
 	a *app
@@ -446,7 +446,7 @@ func rrNonEmpty(vals ...string) []string {
 	return out
 }
 
-// fqHubProvider serves MyFanqie's built-in novel search. Reading history is
+// fqHubProvider serves FoxFanqie's built-in novel search. Reading history is
 // recorded into hub.Log directly via fqRecordHubProgress when enabled, so
 // Recent avoids extra work or network requests.
 type fqHubProvider struct {
@@ -485,7 +485,7 @@ func (p fqHubProvider) Search(ctx context.Context, q string) ([]hub.Item, error)
 	return out, nil
 }
 
-// liveHubProvider integrates MyLive (hub.Live) with cross-mode history and search:
+// liveHubProvider integrates FoxLive (hub.Live) with cross-mode history and search:
 // Recent returns watch log entries for hub.Live, while Search resolves direct live
 // links/commands via livehub.ResolveInput and matches subscribed channels.
 type liveHubProvider struct {

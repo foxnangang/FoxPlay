@@ -24,15 +24,15 @@ import (
 )
 
 const (
-	companionBackupFormat  = "mydouyin-companion-backup"
-	pcSettingsBackupFormat = "mydouyin-settings"
+	companionBackupFormat  = "foxplay-companion-backup"
+	pcSettingsBackupFormat = "foxplay-settings"
 	backupFormatVersion    = 1
 	maxBackupImportBytes   = 24 << 20 // 24 MiB
 )
 
 // BackupArchive is the JSON archive produced by GET /admin/api/backup/export
 // and accepted by POST /admin/api/backup/import (which also accepts desktop
-// "mydouyin-settings" envelopes).
+// "foxplay-settings" envelopes).
 type BackupArchive struct {
 	Format          string                     `json:"format"`
 	Version         int                        `json:"version"`
@@ -78,7 +78,7 @@ func (s *Server) handleBackupExport(w http.ResponseWriter, _ *http.Request) {
 		writeAdminError(w, http.StatusInternalServerError, "序列化备份失败："+err.Error())
 		return
 	}
-	filename := "mydouyin-companion-backup-" + now.Local().Format("20060102-1504") + ".json"
+	filename := "foxplay-companion-backup-" + now.Local().Format("20060102-1504") + ".json"
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, filename))
 	w.WriteHeader(http.StatusOK)

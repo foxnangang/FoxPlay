@@ -1,7 +1,7 @@
 // Films and series on TMDB, with the user's own key.
 
-import { baseUrlOr } from "mydouyin:kit/http";
-import { parseJSON } from "mydouyin:kit/text";
+import { baseUrlOr } from "foxplay:kit/http";
+import { parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   cacheGet(key: string): string;

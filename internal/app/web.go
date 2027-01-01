@@ -105,7 +105,7 @@ var douyinWebRules = sync.OnceValues(func() (*mygo.ContentRules, error) {
 	// The native player owns all media playback; blocking video/audio media on
 	// the hidden signing/search WebView prevents douyinHome from decoding
 	// background previews while keeping QR codes, captchas, and security SDKs intact.
-	return mygo.CompileContentRules("mydouyin-web-media", `[
+	return mygo.CompileContentRules("foxplay-web-media", `[
 		{"trigger":{"url-filter":".*","resource-type":["media"]},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"^https?://[^/]*douyinvod\\.com/"},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"^https?://pull-"},"action":{"type":"block"}}
@@ -431,7 +431,7 @@ func (w *web) Load(ctx context.Context, url string, layout bool) error {
 // cookie is written (Capacitor #8700, measured on iOS 26.5). Taken for the
 // store, such a read lost the login at launch: cookies.json went and the
 // login showed, every launch (#4). WebView2 has shown neither, and keeps no mark.
-var readMark = mygo.Cookie{Name: "mydouyin_whole_read", Value: "1", Domain: "whole-read.mydouyin.invalid", Path: "/"}
+var readMark = mygo.Cookie{Name: "foxplay_whole_read", Value: "1", Domain: "whole-read.foxplay.invalid", Path: "/"}
 
 func isReadMark(k mygo.Cookie) bool { return k.Name == readMark.Name }
 

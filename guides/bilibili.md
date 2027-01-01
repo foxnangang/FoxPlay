@@ -1,8 +1,8 @@
-# 哔哩哔哩模式（MyBili）指南
+# 哔哩哔哩模式（FoxBili）指南
 
 [返回 README 总览](../README.md) · [English](en/bilibili.md)
 
-哔哩哔哩（`MyBili`）与 YouTube 同属「视频社区」模式分组，按 `⌘3`（macOS）或 `Ctrl+3`（Windows / Linux）进入（同组再按在 B 站与 YouTube 之间切换）。左侧悬浮导航轨提供 **首页、动态、热门、排行榜、番剧、直播、我的** 七个入口。
+哔哩哔哩（`FoxBili`）与 YouTube 同属「视频社区」模式分组，按 `⌘3`（macOS）或 `Ctrl+3`（Windows / Linux）进入（同组再按在 B 站与 YouTube 之间切换）。左侧悬浮导航轨提供 **首页、动态、热门、排行榜、番剧、直播、我的** 七个入口。
 
 ---
 

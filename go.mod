@@ -43,7 +43,7 @@ tool github.com/egoist/mygo/cmd/mygo
 // their series_cover), plus zeroing x-medusa device flags (playback rejects
 // bit 8 in 04 05 since 2026-12-02), and series search tabs leaving out the
 // discussion posts and readers interleaved in them (blank cards), on
-// margbug01/openhongguo's mydouyin branch. Remove once openhongguo releases
+// margbug01/openhongguo's foxplay branch. Remove once openhongguo releases
 // them.
 replace github.com/beilunyang/openhongguo => github.com/margbug01/openhongguo v0.4.2-0.20261203031615-37a904767800
 

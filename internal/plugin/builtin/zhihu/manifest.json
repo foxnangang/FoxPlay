@@ -1,7 +1,7 @@
 {
   "id": "zhihu",
   "version": "0.1.6",
-  "name": "MyZhihu",
+  "name": "FoxZhihu",
   "label": "知乎",
   "aliases": ["zhihu", "myzhihu", "zh", "知乎", "zhuanlan"],
   "group": "read_listen",

@@ -14,7 +14,7 @@ import (
 	"douyin/internal/media"
 )
 
-func TestMyLiveDelaySettingsPersistence(t *testing.T) {
+func TestFoxLiveDelaySettingsPersistence(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
 	path := filepath.Join(dir, "settings.json")
@@ -53,7 +53,7 @@ func TestMyLiveDelaySettingsPersistence(t *testing.T) {
 	}
 }
 
-func TestMyLiveDelayDanmakuQueueTimingPauseOverloadAndRebase(t *testing.T) {
+func TestFoxLiveDelayDanmakuQueueTimingPauseOverloadAndRebase(t *testing.T) {
 	t.Parallel()
 	t.Run("brief pause rebases and long pause stale-drops normal while preserving SC", func(t *testing.T) {
 		var q liveDanmakuDelayQueue
@@ -138,7 +138,7 @@ func (e *fakeDelayWatchdogEngine) Ended() bool          { return false }
 func (e *fakeDelayWatchdogEngine) Buffering() bool      { return e.buffering }
 func (e *fakeDelayWatchdogEngine) Muted() bool          { return e.muted }
 
-func TestMyLiveDelayWatchdogSuppressesStallWhileBuffering(t *testing.T) {
+func TestFoxLiveDelayWatchdogSuppressesStallWhileBuffering(t *testing.T) {
 	t.Parallel()
 	eng := &fakeDelayWatchdogEngine{ready: true, pictures: 1}
 	delayBuffering := true
@@ -166,9 +166,9 @@ func TestMyLiveDelayWatchdogSuppressesStallWhileBuffering(t *testing.T) {
 	}
 }
 
-func TestMyLiveDelaySetReloadRestoreAndDanmakuSync(t *testing.T) {
+func TestFoxLiveDelaySetReloadRestoreAndDanmakuSync(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	var mu sync.Mutex
 	var seenDelays []time.Duration
 	origOpen := env.a.openLiveStream
@@ -283,9 +283,9 @@ func TestMyLiveDelaySetReloadRestoreAndDanmakuSync(t *testing.T) {
 	}
 }
 
-func TestMyLiveDelaySuperChatFollowsDelayedPicture(t *testing.T) {
+func TestFoxLiveDelaySuperChatFollowsDelayedPicture(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.tt.Key(ui.Cmd, ui.Key5)
 	env.settle()
 	cell := env.a.ml.cells[0]

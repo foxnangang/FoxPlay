@@ -11,7 +11,7 @@ import (
 )
 
 // plugin_video.go is the desktop surface for Manifest.Layout == LayoutVideo:
-// a horizontal video community like AcFun, laid out like MyBili. Channels
+// a horizontal video community like AcFun, laid out like FoxBili. Channels
 // from the manifest fill the left sidebar and the home partition pills, each
 // list is loaded through BrowseCatalog(Kind: channel.ID), and cards use 16:9
 // covers with duration, view count, uploader name and the standard plugin

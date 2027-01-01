@@ -22,10 +22,10 @@ import (
 )
 
 // AccountsName is the sealed accounts file, beside the settings backup.
-const AccountsName = "mydouyin-accounts.enc.json"
+const AccountsName = "foxplay-accounts.enc.json"
 
 const (
-	accountsFormat   = "mydouyin-accounts"
+	accountsFormat   = "foxplay-accounts"
 	accountsVersion  = 1
 	accountsKDF      = "pbkdf2-sha256"
 	accountsIter     = 600_000 // OWASP's floor for PBKDF2-HMAC-SHA256

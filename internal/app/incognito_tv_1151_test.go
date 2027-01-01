@@ -7,7 +7,7 @@ import (
 	"douyin/internal/tvbox"
 )
 
-// 无痕模式 hides MyTV's own 继续观看 and adds nothing to it; what was there
+// 无痕模式 hides FoxTV's own 继续观看 and adds nothing to it; what was there
 // shows again once it is off (#1151).
 func TestTVIncognitoHidesAndKeepsHistory(t *testing.T) {
 	t.Parallel()

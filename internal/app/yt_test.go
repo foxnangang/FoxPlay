@@ -384,14 +384,14 @@ func TestYTModeSwitchLazyInitAndPersistence(t *testing.T) {
 		t.Fatalf("expected lazy YT init in Douyin mode, got yt=%v calls=%d", a.yt, initCalls)
 	}
 
-	// Cmd+3 enters Video Community (MyBili), pressing Cmd+3 again flips to MyYouTube.
+	// Cmd+3 enters Video Community (FoxBili), pressing Cmd+3 again flips to FoxYouTube.
 	tt.Key(ui.Cmd, ui.Key3)
 	tt.Frame()
 	tt.Key(ui.Cmd, ui.Key3)
 	waitYTPost(t, a, tt, func() bool {
 		return a.yt != nil && a.yt.home.loaded && len(a.yt.home.items) == 1
 	})
-	if a.mode != modeYouTube || a.windowTitle() != "MyYouTube" || a.brandLogo() != youtubeLogo {
+	if a.mode != modeYouTube || a.windowTitle() != "FoxYouTube" || a.brandLogo() != youtubeLogo {
 		t.Fatalf("mode=%v title=%q logo=%v", a.mode, a.windowTitle(), a.brandLogo())
 	}
 	if p := paletteFor(true, modeYouTube); p.accent != youtubeAccent {
@@ -1403,7 +1403,7 @@ func TestYTHoverPrefetchDebouncesConsumesOnceAndPreconnects(t *testing.T) {
 	}
 }
 
-// ytPlayerHarness is a MyYouTube app whose videos open on fake players: each
+// ytPlayerHarness is a FoxYouTube app whose videos open on fake players: each
 // video offers formats[id] (1080p, 720p and 480p H.264 when unset), and
 // hold, when set, runs inside the stream's opening, as YouTube's pre-roll
 // wait does.
@@ -1740,7 +1740,7 @@ func TestYTTheaterOpensCommentsAndLeavesAtOnce(t *testing.T) {
 	}
 }
 
-// 清屏, kept from another mode or the settings, leaves MyYouTube's play bar
+// 清屏, kept from another mode or the settings, leaves FoxYouTube's play bar
 // to the pointer as the other players do: 剧场 hides the Dock and the top
 // bar, so without it nothing shows and nothing leads out (#318).
 func TestYTClearScreenKeepsBarOnHover(t *testing.T) {

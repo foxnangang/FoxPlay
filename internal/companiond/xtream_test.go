@@ -58,7 +58,7 @@ func TestXtream(t *testing.T) {
 	if !strings.Contains(request("/get.php"+q, "").Body.String(), "/"+list[0].EPG+".ts") {
 		t.Fatal("m3u")
 	}
-	if request("/live/mydouyin/wrong/123.ts", "").Code != 404 {
+	if request("/live/foxplay/wrong/123.ts", "").Code != 404 {
 		t.Fatal("stream auth")
 	}
 	request("/admin/api/xtream", `{"enabled":true,"reset":true}`)

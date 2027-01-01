@@ -33,15 +33,15 @@ import (
 // is, so 导入设置 and 从云端恢复 refuse any other file and a newer format.
 // FoxPlay on Windows, macOS and Linux writes and reads the same one.
 const (
-	settingsBackupFormat   = "mydouyin-settings"
+	settingsBackupFormat   = "foxplay-settings"
 	settingsBackupVersion  = 1
-	webdavBackupName       = "mydouyin-settings.json"
-	webdavFQShelfName      = "mydouyin-fanqie-shelf.json"
-	webdavFQSourcesName    = "mydouyin-fanqie-sources.json"
-	webdavLiveFollowsName  = "mydouyin-live-follows.json"
-	webdavXMSubsName       = "mydouyin-ximalaya-subs.json"
-	webdavPluginsIndexName = "mydouyin-plugins-index.json"
-	webdavProbeName        = "mydouyin-test.json" // 测试连接 puts it and takes it away
+	webdavBackupName       = "foxplay-settings.json"
+	webdavFQShelfName      = "foxplay-fanqie-shelf.json"
+	webdavFQSourcesName    = "foxplay-fanqie-sources.json"
+	webdavLiveFollowsName  = "foxplay-live-follows.json"
+	webdavXMSubsName       = "foxplay-ximalaya-subs.json"
+	webdavPluginsIndexName = "foxplay-plugins-index.json"
+	webdavProbeName        = "foxplay-test.json" // 测试连接 puts it and takes it away
 	webdavTimeout          = 30 * time.Second
 	liveMaxFollowsBytes    = 8 << 20
 	xmMaxSubsBytes         = 8 << 20
@@ -50,11 +50,11 @@ const (
 )
 
 func webdavPluginHistoryName(id string) string {
-	return "mydouyin-" + strings.TrimSpace(id) + "-history.json"
+	return "foxplay-" + strings.TrimSpace(id) + "-history.json"
 }
 
 func webdavPluginSessionName(id string) string {
-	return "mydouyin-" + strings.TrimSpace(id) + "-session.json"
+	return "foxplay-" + strings.TrimSpace(id) + "-session.json"
 }
 
 type backupFile struct {
@@ -187,12 +187,12 @@ func (a *app) restoreSettings(b []byte) (backupFile, error) {
 // settings.json, so no backup carries it.
 type webdavConfig struct {
 	URL string `json:"url"` // the folder, as https://dav.jianguoyun.com/dav/FoxPlay/
-	// Dir is a folder under URL, as home or mydouyin/office, so each
+	// Dir is a folder under URL, as home or foxplay/office, so each
 	// computer can keep its own backup (#292); "" backs up into URL itself.
 	Dir           string `json:"dir,omitempty"`
 	User          string `json:"user"`
 	Password      string `json:"password"`
-	SyncFanqieOff bool   `json:"syncFanqieOff,omitempty"` // default false: include MyFanqie shelf & sources siblings
+	SyncFanqieOff bool   `json:"syncFanqieOff,omitempty"` // default false: include FoxFanqie shelf & sources siblings
 	// Passphrase seals the logins into davsync.AccountsName (#779); ""
 	// keeps them off the server.
 	Passphrase string `json:"passphrase,omitempty"`
@@ -446,7 +446,7 @@ func localFileExists(path string) bool {
 	return err == nil && !info.IsDir()
 }
 
-// fqBackupPayloads exports optional MyFanqie shelf and custom sources JSON
+// fqBackupPayloads exports optional FoxFanqie shelf and custom sources JSON
 // without calling ensureFQ, so WebDAV sync never touches OS Keychain passively.
 func (a *app) fqBackupPayloads() (shelf, sources []byte, err error) {
 	dir := a.fqDir()
@@ -495,7 +495,7 @@ func (a *app) fqBackupPayloads() (shelf, sources []byte, err error) {
 	return shelf, sources, nil
 }
 
-// restoreFQBackup merges optional MyFanqie shelf and custom source backups
+// restoreFQBackup merges optional FoxFanqie shelf and custom source backups
 // without wiping existing local records or lazily initializing ensureFQ.
 func (a *app) restoreFQBackup(shelf, sources []byte) error {
 	if len(shelf) == 0 && len(sources) == 0 {
@@ -1227,7 +1227,7 @@ func (a *app) backupInlineRows(c *ui.Context, row func(string, string, func()), 
 		row("地址", "网盘里的文件夹，如坚果云 https://dav.jianguoyun.com/dav/FoxPlay/", func() {
 			input("davURL", &b.urlBox, &b.dav.URL, "https://...", "WebDAV 地址", false)
 		})
-		row("目录", "地址下的子文件夹，如 home、mydouyin/office；自动同步的设备要填同一个，留空就存在地址里", func() {
+		row("目录", "地址下的子文件夹，如 home、foxplay/office；自动同步的设备要填同一个，留空就存在地址里", func() {
 			input("davDir", &b.dirBox, &b.dav.Dir, "留空", "WebDAV 目录", false)
 		})
 		row("用户名", "", func() {
@@ -1241,7 +1241,7 @@ func (a *app) backupInlineRows(c *ui.Context, row func(string, string, func()), 
 		})
 		a.webdavSyncRows(c, row, button)
 		syncFQ := !b.dav.SyncFanqieOff
-		row("手动备份范围", "勾选后会附带同步 mydouyin-fanqie-shelf.json（合并恢复，不清空本地）与 mydouyin-fanqie-sources.json", func() {
+		row("手动备份范围", "勾选后会附带同步 foxplay-fanqie-shelf.json（合并恢复，不清空本地）与 foxplay-fanqie-sources.json", func() {
 			ui.Checkbox(c.Key("davSyncFQ"), &syncFQ, tl("包含番茄小说书架与自定义书源"))
 			b.dav.SyncFanqieOff = !syncFQ
 		})

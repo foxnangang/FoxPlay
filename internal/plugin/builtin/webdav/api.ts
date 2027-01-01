@@ -1,7 +1,7 @@
 // WebDAV client, configured servers and preferences of MyWebDAV.
 
-import { normalizeBaseUrl } from "mydouyin:kit/http";
-import { decodeEntities, parseJSON } from "mydouyin:kit/text";
+import { normalizeBaseUrl } from "foxplay:kit/http";
+import { decodeEntities, parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   kvGet(key: string): string | undefined;

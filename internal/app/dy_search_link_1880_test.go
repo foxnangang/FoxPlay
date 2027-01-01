@@ -11,7 +11,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// A Douyin link entered in the search box opens what it names, as MyBili's
+// A Douyin link entered in the search box opens what it names, as FoxBili's
 // box does; anything else is searched for (#1880).
 func TestSearchBoxOpensDouyinLinks1880(t *testing.T) {
 	t.Parallel()

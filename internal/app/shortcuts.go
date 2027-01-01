@@ -34,7 +34,7 @@ const (
 	scopeDouyin                     // 抖音 and TikTok's short videos
 	scopeDouyinOnly                 // 抖音 only
 	scopeHG                         // 红果短剧's episodes
-	scopeBili                       // MyBili's videos and live rooms
+	scopeBili                       // FoxBili's videos and live rooms
 	scopeFanqie                     // 番茄小说阅读
 	scopeSearch                     // the window outside the Fanqie reader
 	scopeWindow                     // the window, whatever it shows: 循环切换模式
@@ -321,7 +321,7 @@ var keyActions = [actCount]keyAction{
 	actQuickTikTok:   {"quickTikTok", scopeWindow, "快速打开 TikTok", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeTikTok) }},
 	actQuickHongguo:  {"quickHongguo", scopeWindow, "快速打开红果", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeHongguo) }},
 	actQuickLive:     {"quickLive", scopeWindow, "快速打开聚合直播", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeLive) }},
-	actQuickTV:       {"quickTV", scopeWindow, "快速打开影视 / MyTV", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeTVBox) }},
+	actQuickTV:       {"quickTV", scopeWindow, "快速打开影视 / FoxTV", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeTVBox) }},
 	actQuickFanqie:   {"quickFanqie", scopeWindow, "快速打开番茄小说", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeFanqie) }},
 	actQuickXimalaya: {"quickXimalaya", scopeWindow, "快速打开喜马拉雅", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeXimalaya) }},
 	actQuickRenren:   {"quickRenren", scopeWindow, "快速打开人人影视", nil, func(a *app, _ *slot) { quickOpenModeFn(a, modeRenren) }},
@@ -1061,7 +1061,7 @@ func (a *app) searchKeys(c *ui.Context, textFocused bool) {
 		}
 	}
 	if !zoomed && a.fqHosted() {
-		return // so does MyFanqie's reader on a reader plugin's page
+		return // so does FoxFanqie's reader on a reader plugin's page
 	}
 	if !zoomed && mode == modeDouyin {
 		a.commentFindKeys(c, textFocused)
@@ -1436,7 +1436,7 @@ var pipActs = map[keyActionID]bool{
 	actBiliDanmaku: true, actBiliMute: true, actBiliPrev: true, actBiliNext: true, actBiliAutoNext: true,
 }
 
-// liveOwnActs are the player keys MyLive leaves to liveKeys or has no use
+// liveOwnActs are the player keys FoxLive leaves to liveKeys or has no use
 // for: the sound is a cell's, R reloads a stream, a live stream has no speed.
 var liveOwnActs = map[keyActionID]bool{
 	actVolumeUp: true, actVolumeDown: true, actSpeedUp: true, actSpeedDown: true, actSpeedReset: true,
@@ -1674,7 +1674,7 @@ func (a *app) playerKeys(c *ui.Context, blocked, pip bool) {
 	}
 	scope := scopePlayer // the players without keys of their own
 	s := a.shownVideo()
-	live := false // MyLive: its cells' sound and R (刷新) are its own keys'
+	live := false // FoxLive: its cells' sound and R (刷新) are its own keys'
 	xmAudio := false
 	switch {
 	case a.hgPlaying() && a.hg.player != nil:
@@ -2074,7 +2074,7 @@ func (in *indicator) elsewhere(c *ui.Context) {
 }
 
 // toggleTheater fills the window with the video (网页全屏), or not; out of
-// the full screen it took either way. MyYouTube opens its next video as this left it
+// the full screen it took either way. FoxYouTube opens its next video as this left it
 // (#130); Escape only leaves it.
 func (a *app) toggleTheater() {
 	took := a.tookScreen

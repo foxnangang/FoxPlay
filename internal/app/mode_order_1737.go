@@ -8,7 +8,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-const modeGroupNameMax = 12 // in runes, as MyLive's groups
+const modeGroupNameMax = 12 // in runes, as FoxLive's groups
 
 func cleanModeGroupName(raw string) string {
 	r := []rune(strings.TrimSpace(raw))

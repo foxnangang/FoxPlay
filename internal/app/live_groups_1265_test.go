@@ -153,7 +153,7 @@ func TestLiveRenameDefaultGroupHidesOldNameAcrossReload(t *testing.T) {
 
 func TestLiveHubUIDeleteDefaultGroupAndRestore(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 

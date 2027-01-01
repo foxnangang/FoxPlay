@@ -131,12 +131,12 @@ var enTextFanqie = map[string]string{
 	"自动保存最近阅读的小说与章节位置":         "Automatically save recent novels and chapter progress",
 	"记录阅读历史开关":                 "Record reading history switch",
 	"%s 仅支持在主栏使用，暂不能与 %s 同时分屏": "%s only works in the main pane and can't split with %s",
-	// MyFanqie hub & hg link
+	// FoxFanqie hub & hg link
 	"第 %d 章": "Chapter %d",
 	"阅读原著":   "Read original",
 	"搜改编短剧":  "Find short dramas",
 	"搜改编漫剧":  "Find comic dramas",
-	// MyFanqie auth, sidecar & sources
+	// FoxFanqie auth, sidecar & sources
 	"JSON 文件": "JSON files",
 	"系统钥匙串不可用（Linux 需启用 libsecret 密钥环），无法保存凭证：%w": "System keychain unavailable (Linux requires an active libsecret keyring); couldn't save credentials: %w",
 	"写入系统钥匙串失败：%w":                              "Couldn't write to system keychain: %w",
@@ -204,7 +204,7 @@ var enTextFanqie = map[string]string{
 	"不允许从 HTTPS 降级重定向到 HTTP":                                    "Refused HTTPS-to-HTTP redirect",
 	"链接返回 404，未找到书源 JSON":                                       "URL returned 404; book source JSON not found",
 	"请求超时，请检查网络或链接是否可访问":                                        "Request timed out; check your network or verify the URL is reachable",
-	"检测到 Legado（阅读）书源字段，当前仅支持 MyFanqie 声明式 JSON / 正则书源":         "Legado source fields detected; only MyFanqie declarative JSON / regex sources are supported",
+	"检测到 Legado（阅读）书源字段，当前仅支持 FoxFanqie 声明式 JSON / 正则书源":         "Legado source fields detected; only FoxFanqie declarative JSON / regex sources are supported",
 	"第 %d 行第 %d 列：%s":                                           "Line %d, column %d: %s",
 	"version=%d，当前仅支持版本 1":                                      "version=%d; only version 1 is supported",
 	"%s 被安全策略拦截（默认禁止本机/内网/元数据地址；如为可信本机服务请设置 allow_local: true）": "%s blocked by safety policy (loopback/LAN/metadata addresses are blocked by default; set allow_local: true for trusted local services)",
@@ -233,7 +233,7 @@ var enTextFanqie = map[string]string{
 	"读取书源文件失败":                                    "Couldn't read book source file",
 	"导出书源失败":                                      "Couldn't export book sources",
 	"导出书源 JSON":                                   "Export sources JSON",
-	"MyFanqie-书源-%s.json":                         "MyFanqie-sources-%s.json",
+	"FoxFanqie-书源-%s.json":                         "FoxFanqie-sources-%s.json",
 	"已导出书源 JSON":                                  "Exported book sources JSON",
 	"更新书源状态失败":                                    "Couldn't update book source state",
 	"删除书源失败":                                      "Couldn't delete book source",
@@ -242,7 +242,7 @@ var enTextFanqie = map[string]string{
 	"已导入 %d 本书籍":                                  "Imported %d books",
 	"导出书架失败：%s":                                   "Couldn't export bookshelf: %s",
 	"导出书架备份":                                      "Export bookshelf backup",
-	"MyFanqie-书架备份-%s.json":                       "MyFanqie-shelf-%s.json",
+	"FoxFanqie-书架备份-%s.json":                       "FoxFanqie-shelf-%s.json",
 	"已导出书架备份":                                     "Bookshelf backup exported",
 	"导入书架备份":                                      "Import bookshelf backup",
 	"导入书架失败：%s":                                   "Couldn't import bookshelf: %s",
@@ -284,7 +284,7 @@ var enTextFanqie = map[string]string{
 	"连接正常 · %d ms":   "Connected · %d ms",
 	"停用并清空":          "Disable & clear",
 	"查看开放 HTTP 接口约定": "View open HTTP JSON contract",
-	"仅支持 MyFanqie 声明式 JSON / 正则规则，支持文件、链接与粘贴导入，不执行 JavaScript；暂不支持 Legado（阅读）书源": "Supports MyFanqie declarative JSON / regex rules via file, URL, or paste (no JavaScript); Legado sources are not supported",
+	"仅支持 FoxFanqie 声明式 JSON / 正则规则，支持文件、链接与粘贴导入，不执行 JavaScript；暂不支持 Legado（阅读）书源": "Supports FoxFanqie declarative JSON / regex rules via file, URL, or paste (no JavaScript); Legado sources are not supported",
 	"从文件导入 JSON": "Import JSON file",
 	"从链接导入":      "Import from URL",
 	"下载并导入":      "Fetch & import",
@@ -319,7 +319,7 @@ var enTextFanqie = map[string]string{
 	"书架数据":                      "Bookshelf data",
 	"导出 JSON":                   "Export JSON",
 	"导入 JSON":                   "Import JSON",
-	// MyFanqie reader
+	// FoxFanqie reader
 	"素纸":          "Paper",
 	"羊皮":          "Sepia",
 	"护眼":          "Sage",
@@ -345,7 +345,7 @@ var enTextFanqie = map[string]string{
 	"默认阅读通道暂不可用，当前已回退网页试读；可点击重新加载，或登录 SVIP 网页账号 / 配置外部解析": "Built-in reading channel is temporarily unavailable and fell back to a web preview. Reload, sign in with an SVIP web account, or configure an external resolver.",
 	"付费章节": "Paid chapter",
 	"当前为付费章节，仅支持阅读已授权内容": "Paid chapter; only authorized content can be read",
-	// fq_tts.go (#355 MyFanqie TTS / Read aloud, #832 Fanqie official AI reading)
+	// fq_tts.go (#355 FoxFanqie TTS / Read aloud, #832 Fanqie official AI reading)
 	"听书":       "Listen",
 	"听书（语音朗读）": "Read aloud (TTS)",
 	"离线系统朗读或 OpenAI 兼容在线 / 本地音色":        "Offline system speech or OpenAI-compatible online/local voices",

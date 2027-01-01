@@ -1,4 +1,4 @@
-// MyComic official plugin seed entry stub.
+// FoxComic official plugin seed entry stub.
 // In production, the native Go comic runtime registered via
 // plugin.RegisterBuiltinFactory("comic", ...) handles execution.
 

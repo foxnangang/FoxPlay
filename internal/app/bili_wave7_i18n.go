@@ -1,7 +1,7 @@
 package app
 
 func init() {
-	// #395 MyBili shortcuts
+	// #395 FoxBili shortcuts
 	enText["全屏（B 站）"] = "Fullscreen (Bilibili)"
 	enText["网页全屏 / 宽屏（B 站）"] = "Web fullscreen / Theater (Bilibili)"
 	enText["点赞 / 取消点赞"] = "Like / Unlike"
@@ -11,7 +11,7 @@ func init() {
 	enText["下一集 / 播放列表下一条"] = "Next episode / playlist item"
 	enText["已静音"] = "Muted"
 
-	// #397 MyBili playlist
+	// #397 FoxBili playlist
 	enText["上一条"] = "Previous"
 	enText["下一条"] = "Next"
 	enText["播放列表"] = "Playlist"

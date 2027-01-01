@@ -16,7 +16,7 @@ import (
 // graphics hardware does: the HEVC Video Extension adds no software decoder
 // for them, so such a browser plays the sound with no picture (#944). The
 // gateway can then re-encode the stream to H.264 with the NAS's ffmpeg.
-const transcodeEnv = "MYDOUYIN_WEB_TRANSCODE_H264"
+const transcodeEnv = "FOXPLAY_WEB_TRANSCODE_H264"
 
 // transcodeState is what /session tells the browser: whether it may switch
 // an HEVC stream to /transcode, always does, or why it cannot.

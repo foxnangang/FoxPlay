@@ -1,4 +1,4 @@
-// Package pandatv connects MyLive to PandaTV's (pandalive.co.kr) public web
+// Package pandatv connects FoxLive to PandaTV's (pandalive.co.kr) public web
 // endpoints.
 package pandatv
 

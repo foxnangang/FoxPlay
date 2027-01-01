@@ -25,7 +25,7 @@ func init() {
 	}
 }
 
-// fqTTSBehind is whether MyFanqie is out of sight, so what it reads aloud
+// fqTTSBehind is whether FoxFanqie is out of sight, so what it reads aloud
 // plays behind another mode. A browser tab is not: its tab shows it plays.
 func (a *app) fqTTSBehind() bool {
 	return a.mode != modeFanqie && !a.fqBeside() && !a.fqHosted() && !a.browser.on
@@ -83,7 +83,7 @@ func (a *app) backgroundBook() (appMode, mediaSession, bool) {
 }
 
 // bookPlayToggle is what pauses the audiobook playing, nil while none does.
-// 番茄听书 read in MyFanqie itself is not among them.
+// 番茄听书 read in FoxFanqie itself is not among them.
 func (a *app) bookPlayToggle() func() {
 	switch {
 	case a.xmActivelyPlaying():

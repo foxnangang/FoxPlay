@@ -1,7 +1,7 @@
 // Core Jellyfin API client, URL normalization, persistent state, Quick Connect, and transactional auth.
 
-import { normalizeBaseUrl } from "mydouyin:kit/http";
-import { parseJSON } from "mydouyin:kit/text";
+import { normalizeBaseUrl } from "foxplay:kit/http";
+import { parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   config(): { baseUrl?: string; proxyUrl?: string; direct?: boolean };
@@ -245,7 +245,7 @@ export function getOrCreateDeviceId(): string {
   const formatted =
     hex.length >= 32
       ? `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`
-      : hex || "mydouyin-jellyfin-device";
+      : hex || "foxplay-jellyfin-device";
   host.kvSet(KV_DEVICE_ID, formatted);
   return formatted;
 }
@@ -262,7 +262,7 @@ export function extractOrigin(raw: string): string {
 
 export function buildJellyfinHeaders(token?: string, extra?: Record<string, string>): Record<string, string> {
   const deviceId = getOrCreateDeviceId();
-  let auth = `MediaBrowser Client="MyDouyin", Device="MyDouyin", DeviceId="${deviceId}", Version="${PLUGIN_VERSION}"`;
+  let auth = `MediaBrowser Client="FoxPlay", Device="FoxPlay", DeviceId="${deviceId}", Version="${PLUGIN_VERSION}"`;
   if (token) {
     auth += `, Token="${token}"`;
   }

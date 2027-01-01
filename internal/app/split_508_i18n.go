@@ -1,6 +1,6 @@
 package app
 
-// English translations for the secondary-pane MyTV menu and live search (#508),
+// English translations for the secondary-pane FoxTV menu and live search (#508),
 // registered without modifying i18n_en.go.
 func init() {
 	entries := map[string]string{
@@ -10,7 +10,7 @@ func init() {
 		"点播结果":                    "VOD Results",
 		"没有匹配的频道":                 "No matching channels",
 		"正在载入订阅…":                 "Loading subscription…",
-		"先在 MyTV 里添加订阅":           "Add a subscription in MyTV first",
+		"先在 FoxTV 里添加订阅":           "Add a subscription in FoxTV first",
 		"添加带 M3U / TXT 直播源的订阅后即可在这里直接看直播": "Add a subscription with an M3U / TXT live source to watch live TV here",
 	}
 	for zh, en := range entries {

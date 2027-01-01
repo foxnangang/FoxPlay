@@ -961,7 +961,7 @@ dialog[open] {
 <section id="loginView" class="auth-wrap" hidden>
   <div class="auth-card">
     <h1>管理员验证</h1>
-    <p>请输入伴侣服务管理口令（环境变量 <code>MYDOUYIN_ADMIN_TOKEN</code> 或容器数据目录 <code>/data/admin-token</code>）。</p>
+    <p>请输入伴侣服务管理口令（环境变量 <code>FOXPLAY_ADMIN_TOKEN</code> 或容器数据目录 <code>/data/admin-token</code>）。</p>
     <form id="loginForm">
       <label for="loginToken">管理口令 (Admin Token)</label>
       <input id="loginToken" type="password" class="mono" autocomplete="current-password" placeholder="粘贴 32 位管理口令…" required>
@@ -1252,7 +1252,7 @@ dialog[open] {
         <form id="pluginInstallForm">
           <label for="pluginUrlInput">插件包 URL（支持 .mdp / .zip / GitHub 仓库或 manifest.json 地址）</label>
           <div class="inline-form">
-            <input id="pluginUrlInput" type="text" inputmode="url" autocapitalize="off" class="mono" placeholder="https://mydouyin.pages.dev/mydouyin/plugins/example.mdp" required>
+            <input id="pluginUrlInput" type="text" inputmode="url" autocapitalize="off" class="mono" placeholder="https://foxnangang.github.io/FoxPlay/plugins/example.mdp" required>
             <button type="submit" class="btn" id="btnInstallPlugin">安装 / 更新插件</button>
           </div>
         </form>
@@ -3428,7 +3428,7 @@ dialog[open] {
       }
       var cd = res.headers.get('Content-Disposition') || '';
       var match = /filename="([^"]+)"/.exec(cd);
-      var filename = (match && match[1]) || 'mydouyin-companion-backup.json';
+      var filename = (match && match[1]) || 'foxplay-companion-backup.json';
       return res.blob().then(function(blob) {
         var dlUrl = URL.createObjectURL(blob);
         var a = document.createElement('a');

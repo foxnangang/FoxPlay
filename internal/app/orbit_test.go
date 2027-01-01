@@ -462,7 +462,7 @@ func TestOrbitScrollIgnoredWhenHiddenOrOverSidePanel(t *testing.T) {
 	}
 }
 
-// #25: MyTikTok has the account card too, with the account's @handle and
+// #25: FoxTikTok has the account card too, with the account's @handle and
 // only the lists TikTok keeps.
 func TestTikTokAccountCard(t *testing.T) {
 	t.Parallel()

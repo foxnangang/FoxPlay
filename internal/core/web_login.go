@@ -49,7 +49,7 @@ const topRightLogin = "向左滑动页面，点右上角的「登录」"
 
 var qqAndWeibo = []string{"qq.com", "weibo.com"}
 
-// webLogins are the built-in modes' login pages. MyLive has one per platform.
+// webLogins are the built-in modes' login pages. FoxLive has one per platform.
 var webLogins = map[Mode][]WebLogin{
 	ModeDouyin: {{URL: "https://www.douyin.com/user/self", Domains: []string{"douyin.com"}, SessionCookies: []string{"sessionid"}}},
 	ModeTikTok: {{URL: "https://www.tiktok.com/login", Domains: []string{"tiktok.com"}, SessionCookies: []string{"sessionid", "sessionid_ss", "sid_tt"}, Proxied: true}},

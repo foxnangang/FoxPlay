@@ -543,7 +543,7 @@ func TestEmbyManifestBundleIconAndSeedMarket(t *testing.T) {
 	if err := json.Unmarshal(b.ManifestJSON, &m); err != nil {
 		t.Fatalf("unmarshal emby manifest: %v", err)
 	}
-	if m.ID != "emby" || m.Version != "0.1.8" || m.Name != "MyEmby" || m.Label != "Emby" {
+	if m.ID != "emby" || m.Version != "0.1.8" || m.Name != "FoxEmby" || m.Label != "Emby" {
 		t.Fatalf("unexpected emby manifest identity: %+v", m)
 	}
 	if m.Group != GroupVODDrama || m.AccentColor != "#52B54B" {
@@ -592,7 +592,7 @@ func TestEmbyManifestBundleIconAndSeedMarket(t *testing.T) {
 	if !found {
 		t.Fatal("SeedMarketItems() missing \"emby\"")
 	}
-	if !embyItem.Official || embyItem.Name != "MyEmby" || embyItem.Label != "Emby" || embyItem.AccentColor != "#52B54B" {
+	if !embyItem.Official || embyItem.Name != "FoxEmby" || embyItem.Label != "Emby" || embyItem.AccentColor != "#52B54B" {
 		t.Fatalf("unexpected emby market item: %+v", embyItem)
 	}
 	if len(embyItem.IconPNG) == 0 {
@@ -761,7 +761,7 @@ func TestEmbyEndToEndWorkflow(t *testing.T) {
 	embyLog.mu.Lock()
 	hasDeviceAuth := false
 	for _, h := range embyLog.authHeaders {
-		if strings.Contains(h, `Client="MyDouyin"`) && strings.Contains(h, `Device="MyDouyin"`) && strings.Contains(h, `DeviceId="`) && strings.Contains(h, `Version="0.1.8"`) {
+		if strings.Contains(h, `Client="FoxPlay"`) && strings.Contains(h, `Device="FoxPlay"`) && strings.Contains(h, `DeviceId="`) && strings.Contains(h, `Version="0.1.8"`) {
 			hasDeviceAuth = true
 			break
 		}
@@ -1336,8 +1336,8 @@ func TestEmbyCompatClientIsOptIn(t *testing.T) {
 	}
 	_, err := cfg.CallAction(ctx, "test_and_save", signIn)
 	wantBlocked("test_and_save", err)
-	if got := takeSeen(); len(got) != 1 || !strings.Contains(got[0], `Client="MyDouyin"`) {
-		t.Fatalf("requests while off = %q, want a single one as MyDouyin", got)
+	if got := takeSeen(); len(got) != 1 || !strings.Contains(got[0], `Client="FoxPlay"`) {
+		t.Fatalf("requests while off = %q, want a single one as FoxPlay", got)
 	}
 
 	if _, err := cfg.CallAction(ctx, "set_compat_client", map[string]string{"value": "true"}); err != nil {

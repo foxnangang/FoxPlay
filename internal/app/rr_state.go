@@ -23,7 +23,7 @@ const (
 	rrMinePageSize   = 24
 )
 
-// rrRootKind selects which top-level MyRenren tab is active in the dock.
+// rrRootKind selects which top-level FoxRenren tab is active in the dock.
 type rrRootKind uint8
 
 const (
@@ -46,7 +46,7 @@ func (r rrRootKind) title() string {
 	}
 }
 
-// rrPageKind discriminates pushed sub-pages over a MyRenren root.
+// rrPageKind discriminates pushed sub-pages over a FoxRenren root.
 type rrPageKind uint8
 
 const (
@@ -216,7 +216,7 @@ func (f *rrHomeFeed) shelves() []rr.Section {
 	return append(f.sections[:len(f.sections):len(f.sections)], flow)
 }
 
-// rrPage is one pushed sub-page in MyRenren (search results or watch player).
+// rrPage is one pushed sub-page in FoxRenren (search results or watch player).
 type rrPage struct {
 	kind   rrPageKind
 	title  string
@@ -225,7 +225,7 @@ type rrPage struct {
 	player *rrPlayer
 }
 
-// rrApp holds lazily initialized MyRenren state, feeds, search, and auth state.
+// rrApp holds lazily initialized FoxRenren state, feeds, search, and auth state.
 type rrApp struct {
 	cfg rr.Config
 	svc rr.Service

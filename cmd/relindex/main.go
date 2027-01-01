@@ -1,8 +1,8 @@
 // Command relindex signs the index of the release files and checks what the
 // places and mirrors the apps download from really serve.
 //
-//	relindex build -out docs/mydouyin/release-index.json [-mirrors a,b] [-key file]
-//	relindex check -index docs/mydouyin/release-index.json
+//	relindex build -out docs/foxplay/release-index.json [-mirrors a,b] [-key file]
+//	relindex check -index docs/foxplay/release-index.json
 package main
 
 import (

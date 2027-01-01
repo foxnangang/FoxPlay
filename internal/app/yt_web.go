@@ -535,7 +535,7 @@ func (w *ytWeb) solveAndMint(ctx context.Context, p ytSigningPage, origN string,
 	return out.N, tok, nil
 }
 
-// ytPrewarm, on entering MyYouTube, gets playback signing ready before the
+// ytPrewarm, on entering FoxYouTube, gets playback signing ready before the
 // first video asks for it (1.3 to 2.6 s of its opening, measured 2026-11-30).
 func (a *app) ytPrewarm() {
 	if a.win == nil || a.yt == nil || a.prepareYTSABR != nil {

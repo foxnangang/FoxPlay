@@ -28,7 +28,7 @@ func onlyBackup(t *testing.T, dir, name string) string {
 	return m[0]
 }
 
-// #1138: a corrupt shelf no longer stops MyFanqie from opening. It is moved
+// #1138: a corrupt shelf no longer stops FoxFanqie from opening. It is moved
 // aside byte for byte, the shelf opens empty, and the next save writes a
 // shelf the next start reads.
 func TestCorruptShelfIsMovedAsideAndShelfStartsEmpty(t *testing.T) {
@@ -98,7 +98,7 @@ func TestCorruptSourcesAreMovedAside(t *testing.T) {
 }
 
 // #1138: NewService opens over a corrupt shelf and names the backup, which
-// MyFanqie shows in a toast, instead of failing with "parse shelf".
+// FoxFanqie shows in a toast, instead of failing with "parse shelf".
 func TestServiceOpensOverCorruptShelf(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, shelfFileName), corruptShelves["nul"], 0o600); err != nil {

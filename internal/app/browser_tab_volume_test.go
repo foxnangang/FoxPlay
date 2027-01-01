@@ -13,7 +13,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// addPlayingTab opens a MyYouTube tab whose video plays, and shows it.
+// addPlayingTab opens a FoxYouTube tab whose video plays, and shows it.
 func addPlayingTab(a *app, id string) (*browserTab, *fakeHGVideoPlayer) {
 	tab := a.openModeBrowserTab(modeYouTube, false)
 	vp := &fakeHGVideoPlayer{playing: true, pos: 15 * time.Second, dur: time.Hour}
@@ -200,7 +200,7 @@ func TestTabVolumeMenu1574(t *testing.T) {
 	wantVolume(t, "the other tab", vp1, 0.25)
 }
 
-// MyLive's cells keep their own volumes, times the tab's 标签页音量.
+// FoxLive's cells keep their own volumes, times the tab's 标签页音量.
 func TestTabVolumeLiveTab1574(t *testing.T) {
 	a, _, _ := newWindowsApp(t)
 	live := a.openModeBrowserTab(modeLive, false)

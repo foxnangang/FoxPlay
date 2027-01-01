@@ -575,7 +575,7 @@ type pluginPage struct {
 	comicDetail *pluginComicDetailState // a comic's detail and chapters (plugin_comic.go)
 	comicReader *pluginComicReaderState // a comic chapter reader (plugin_comic.go)
 
-	// A reader page hosts MyFanqie's reader (plugin_reader.go).
+	// A reader page hosts FoxFanqie's reader (plugin_reader.go).
 	readerOpening bool               // waiting for the book's resume position
 	readerErr     string             // why opening failed
 	readerBook    string             // the book to reopen, set while the mode is away
@@ -612,7 +612,7 @@ type pluginApp struct {
 	img      *images
 	posters  plugin.PosterStore
 
-	bookSource *pluginBookSource // a reader plugin's books in MyFanqie's reader
+	bookSource *pluginBookSource // a reader plugin's books in FoxFanqie's reader
 	comic      pluginComicState  // comic reader prefs & source manager state (plugin_comic*.go)
 	settings   pluginSettingsState
 
@@ -765,7 +765,7 @@ func (p *pluginApp) hubSource() hub.Source {
 
 func (p *pluginApp) displayTitle() string {
 	if p == nil {
-		return "MyDongpian"
+		return "FoxDongpian"
 	}
 	return pluginDisplayTitle(p.manifest)
 }
@@ -1237,7 +1237,7 @@ func (a *app) pluginSuspend(id string) {
 		}
 		a.pluginCheckpointFor(p, true)
 		if top := p.top(); top != nil && top.kind == pluginPageReader && a.pluginHostsReader(p) {
-			// MyFanqie's reader is shared: hand it back, and reopen the book on return.
+			// FoxFanqie's reader is shared: hand it back, and reopen the book on return.
 			top.readerBook = a.fq.reader.bookID
 			a.pluginCloseReader(p)
 		}

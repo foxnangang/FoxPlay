@@ -9,9 +9,9 @@ import (
 	"douyin/internal/live/livehub"
 )
 
-func TestMyLiveAnonymous1447(t *testing.T) {
+func TestFoxLiveAnonymous1447(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	var cfg livehub.Config
 	a.newLiveService = func(c livehub.Config, _ *livehub.Hub) liveService { cfg = c; return env.backend }
@@ -54,7 +54,7 @@ func TestMyLiveAnonymous1447(t *testing.T) {
 		t.Fatal("guest playback must not sync follows or add history")
 	}
 	flushTestSettings(t, a)
-	restarted := newMyLiveTestEnv(t)
+	restarted := newFoxLiveTestEnv(t)
 	restarted.a.loadSettings(a.settingsFile)
 	if !restarted.a.liveAnonymous {
 		t.Fatal("isolation lost on restart")

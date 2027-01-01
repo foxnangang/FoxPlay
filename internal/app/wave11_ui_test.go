@@ -219,10 +219,10 @@ func TestWave11ClearScreenMiniProgressBar(t *testing.T) {
 	}
 }
 
-// #433: Standalone MyFanqie allows shrinking the window down to fqMinWinW (500)
+// #433: Standalone FoxFanqie allows shrinking the window down to fqMinWinW (500)
 // without snapping back to 960, renders shelf & reader cleanly at 500x620, and
 // supports widening the text column up to fqMaxPageWidth (1800).
-func TestWave11MyFanqieNarrowWindowAndMaxPageWidth(t *testing.T) {
+func TestWave11FoxFanqieNarrowWindowAndMaxPageWidth(t *testing.T) {
 	t.Parallel()
 	const bookID = "7200000000000011001"
 	const ch1ID = "7200000000000011101"
@@ -251,14 +251,14 @@ func TestWave11MyFanqieNarrowWindowAndMaxPageWidth(t *testing.T) {
 	}
 	a.split.on = false
 
-	// Shrink window to 500x620 in MyFanqie bookshelf: must NOT be treated as too small.
+	// Shrink window to 500x620 in FoxFanqie bookshelf: must NOT be treated as too small.
 	tt.SetSize(fqMinWinW, minWinH)
 	tt.Frame()
 	if a.wasSmall {
-		t.Fatalf("MyFanqie at %dx%d should not be flagged as small", fqMinWinW, minWinH)
+		t.Fatalf("FoxFanqie at %dx%d should not be flagged as small", fqMinWinW, minWinH)
 	}
 	if a.regularSize != [2]int{fqMinWinW, minWinH} {
-		t.Fatalf("MyFanqie regularSize = %v, want [%d %d]", a.regularSize, fqMinWinW, minWinH)
+		t.Fatalf("FoxFanqie regularSize = %v, want [%d %d]", a.regularSize, fqMinWinW, minWinH)
 	}
 
 	// Open reader at 500x620 and verify critical controls fit cleanly within [0, 500] with no overlap.
@@ -295,20 +295,20 @@ func TestWave11MyFanqieNarrowWindowAndMaxPageWidth(t *testing.T) {
 		t.Fatalf("clampFQPageWidth(2400) = %d, want 1800", got)
 	}
 
-	// Switching from a narrow MyFanqie window (500px) back to Douyin (min 960px)
+	// Switching from a narrow FoxFanqie window (500px) back to Douyin (min 960px)
 	// must NOT falsely trigger autoTheater ("shrunk just now").
 	a.switchMode(modeDouyin)
 	tt.Frame()
 	if a.theater || a.autoTheater {
-		t.Fatalf("switching from narrow MyFanqie to Douyin falsely entered theater=%v autoTheater=%v", a.theater, a.autoTheater)
+		t.Fatalf("switching from narrow FoxFanqie to Douyin falsely entered theater=%v autoTheater=%v", a.theater, a.autoTheater)
 	}
 }
 
-// #432 / #408-item3: In MyFanqie scroll mode, a fresh non-momentum downward
+// #432 / #408-item3: In FoxFanqie scroll mode, a fresh non-momentum downward
 // scroll when already at the bottom of a chapter auto-advances to the next
 // chapter, while mid-chapter scrolls, upward scrolls, momentum coasting,
 // loading state, last chapter, and paged mode do not misfire.
-func TestWave11MyFanqieScrollModeChapterEndAutoAdvance(t *testing.T) {
+func TestWave11FoxFanqieScrollModeChapterEndAutoAdvance(t *testing.T) {
 	t.Parallel()
 	const bookID = "7200000000000012001"
 	const ch1ID = "7200000000000012101"

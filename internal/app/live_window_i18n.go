@@ -21,7 +21,7 @@ func init() {
 	enText["窗口贴合画面比例"] = "Fit window to picture"
 	enText["最小化"] = "Minimize"
 	enText["最大化 / 还原"] = "Maximize / restore"
-	enText["聚合直播独立窗口"] = "MyLive separate window"
+	enText["聚合直播独立窗口"] = "FoxLive separate window"
 	enText["窗口调为视频原始大小的 0.5 / 1 / 1.5 / 2 倍"] = "Size the window to 0.5 / 1 / 1.5 / 2 times the video"
 	enText["窗口调为显示器的 30% / 45% / 60% / 75%"] = "Size the window to 30% / 45% / 60% / 75% of the screen"
 }

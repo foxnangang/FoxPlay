@@ -1,5 +1,5 @@
-// plugin.ts — 微信读书（MyWXRead）插件入口。
-// 实现 MyDouyin 插件契约：homeFeed/browseCatalog/suggest/detail/episodes/
+// plugin.ts — 微信读书（FoxWXRead）插件入口。
+// 实现 FoxPlay 插件契约：homeFeed/browseCatalog/suggest/detail/episodes/
 // readChapter/saveChapterProgress/authStatus/importCookie/logout。
 // 正文解密链（encodeE/rollhash/chkStrip/dT）见 crypto.ts/chapter.ts，
 // 端点与协议见 api.ts。

@@ -39,7 +39,7 @@ const (
 	DefaultAdminAddr = "0.0.0.0:43221"
 
 	// AdminCookieName is the HttpOnly session cookie set by POST /admin/api/login.
-	AdminCookieName = "mydouyin_admin"
+	AdminCookieName = "foxplay_admin"
 
 	adminTokenFileName = "admin-token"
 )

@@ -108,14 +108,14 @@ func appSlug(cfg appConfig) string {
 	if s := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(cfg.Name), " ", "-")); s != "" {
 		return s
 	}
-	return "mydouyin"
+	return "foxplay"
 }
 
 func defaultKeepPrevious(cfg appConfig) int {
-	if raw := strings.TrimSpace(os.Getenv("MYDOUYIN_R2_KEEP_PREVIOUS")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("FOXPLAY_R2_KEEP_PREVIOUS")); raw != "" {
 		n, err := strconv.Atoi(raw)
 		if err != nil || n < 0 {
-			die("invalid MYDOUYIN_R2_KEEP_PREVIOUS=%q", raw)
+			die("invalid FOXPLAY_R2_KEEP_PREVIOUS=%q", raw)
 		}
 		return n
 	}

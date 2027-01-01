@@ -1251,7 +1251,7 @@ func (a *app) browserSuspendTabMedia(t *browserTab, backgroundOnly bool) {
 		}
 		l.modeSuspended = true
 		if l.dyChat != nil && !l.dyChat.sending() {
-			a.setMyLiveDouyinPage(l, "") // the account leaves the room with the viewer
+			a.setFoxLiveDouyinPage(l, "") // the account leaves the room with the viewer
 		}
 		l.dmSettingsOpen = false
 		for _, cell := range l.cells {

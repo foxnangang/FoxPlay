@@ -10,7 +10,7 @@ import (
 // BackupName is the TVBox state in a WebDAV backup folder, beside the
 // settings and the sealed logins: what the desktop and the phone both write
 // and read (#1143).
-const BackupName = "mydouyin-tvbox-state.json"
+const BackupName = "foxplay-tvbox-state.json"
 
 // BackupMaxBytes caps a backed-up state read back from the folder.
 const BackupMaxBytes = 8 << 20

@@ -24,12 +24,12 @@
 #   -h, --help            Show this help
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
 public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
-gh_repo=${GH_REPO:-margbug01/MyDouyin}
+gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 r2_jobs=${R2_JOBS:-8}
 
 version_override=""
@@ -107,7 +107,7 @@ fi
 tag="mobile-v${version}"
 rolling_tag="mobile-latest"
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-mobile-release.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-mobile-release.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 if [[ -n $out_dir ]]; then
@@ -253,9 +253,9 @@ if only_os and existing_manifest_path and os.path.isfile(existing_manifest_path)
             sha = str(entry.get("sha256") or "").strip().lower()
             if len(sha) != 64:
                 continue
-            if only_os == "ios" and name.startswith("mydouyin-tv-") and name.endswith(".apk"):
+            if only_os == "ios" and name.startswith("foxplay-tv-") and name.endswith(".apk"):
                 assets[name] = {"sha256": sha}
-            elif only_os == "android" and name.startswith("mydouyin-ios-") and name.endswith(".ipa"):
+            elif only_os == "android" and name.startswith("foxplay-ios-") and name.endswith(".ipa"):
                 assets[name] = {"sha256": sha}
     except Exception:
         pass
@@ -282,30 +282,30 @@ sums_path.write_text("".join(sum_lines), encoding="utf-8")
 
 # AltStore and SideStore refuse an IPA whose version, build, size or privacy
 # keys differ from what the source declares, so those come from the IPA itself.
-ipa_name = f"mydouyin-ios-{ver}-unsigned.ipa"
+ipa_name = f"foxplay-ios-{ver}-unsigned.ipa"
 for ipa_path in (pathlib.Path(f) for f in files if os.path.basename(f) == ipa_name):
     with zipfile.ZipFile(ipa_path) as ipa:
-        info = plistlib.loads(ipa.read("Payload/MyDouyin.app/Info.plist"))
+        info = plistlib.loads(ipa.read("Payload/FoxPlay.app/Info.plist"))
     icon_url = (
         f"https://raw.githubusercontent.com/{gh_repo}/main/"
-        "ios/MyDouyin/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+        "ios/FoxPlay/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
     )
     source = {
-        "name": "MyDouyin",
-        "identifier": "dev.margbug.mydouyin.source",
+        "name": "FoxPlay",
+        "identifier": "com.foxnangang.foxplay.source",
         "sourceURL": f"{public_url}/sidestore-source.json",
         "subtitle": "一款面向手机、平板与电视的多平台媒体客户端",
         "iconURL": icon_url,
-        "website": "https://mydouyin.pages.dev/",
+        "website": "https://foxnangang.github.io/FoxPlay/",
         "tintColor": "#FE2C55",
         "apps": [
             {
-                "name": "MyDouyin",
+                "name": "FoxPlay",
                 "bundleIdentifier": info["CFBundleIdentifier"],
-                "developerName": "margbug01",
+                "developerName": "FoxPlay",
                 "subtitle": "原生 iOS 多平台媒体客户端",
                 "localizedDescription": (
-                    "MyDouyin 是一款原生 iOS / iPadOS 多平台媒体客户端。"
+                    "FoxPlay 是一款原生 iOS / iPadOS 多平台媒体客户端。"
                     "应用数据仅保存在本机沙盒内。"
                 ),
                 "iconURL": icon_url,
@@ -319,7 +319,7 @@ for ipa_path in (pathlib.Path(f) for f in files if os.path.basename(f) == ipa_na
                         "version": info["CFBundleShortVersionString"],
                         "buildVersion": info["CFBundleVersion"],
                         "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
-                        "localizedDescription": notes or f"MyDouyin Mobile v{ver}",
+                        "localizedDescription": notes or f"FoxPlay Mobile v{ver}",
                         "downloadURL": f"{public_url}/{ipa_path.name}",
                         "size": ipa_path.stat().st_size,
                         "minOSVersion": info["MinimumOSVersion"],
@@ -495,28 +495,28 @@ desktop_url = f"https://github.com/{gh_repo}/releases/latest"
 
 header = (
     "> [!TIP]\n"
-    f"> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-{ver}-universal.apk`（Android 6.0+）；"
-    f"确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-{ver}-unsigned.ipa`。\n"
-    f"> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版]({desktop_url})** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n"
+    f"> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `foxplay-tv-{ver}-universal.apk`（Android 6.0+）；"
+    f"确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `foxplay-ios-{ver}-unsigned.ipa`。\n"
+    f"> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版]({desktop_url})** · [官网全平台加速下载](https://foxnangang.github.io/FoxPlay/#install)\n\n"
 )
-body = (m.get("notes") or "").strip() or f"MyDouyin Mobile v{ver}"
+body = (m.get("notes") or "").strip() or f"FoxPlay Mobile v{ver}"
 footer = (
     "\n\n---\n"
     "iOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n"
     f"SideStore Source：`{url}/sidestore-source.json`\n"
-    f"国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/{gh_repo}/releases/download/mobile-latest/mydouyin-tv-{ver}-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n"
+    f"国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/{gh_repo}/releases/download/mobile-latest/foxplay-tv-{ver}-universal.apk`（官网 [多线路下载](https://foxnangang.github.io/FoxPlay/#install) 支持一键切换）\n"
 )
 notes_file.write_text(header + body + footer, encoding="utf-8")
 rolling_file.write_text(
-    header + f"Rolling mirror of latest MyDouyin Mobile release (`mobile-v{ver}`).\n\n" + body + footer,
+    header + f"Rolling mirror of latest FoxPlay Mobile release (`mobile-v{ver}`).\n\n" + body + footer,
     encoding="utf-8",
 )
 PY
 
   local gh_assets=("$manifest_path" "$sums_path" "${asset_files[@]}")
   [[ -f $sidestore_source_path ]] && gh_assets+=("$sidestore_source_path")
-  publish_github_tag "$tag" "MyDouyin Mobile v${version}" "$notes_file" "${gh_assets[@]}"
-  publish_github_tag "$rolling_tag" "MyDouyin Mobile Latest (v${version})" "$rolling_notes_file" "${gh_assets[@]}"
+  publish_github_tag "$tag" "FoxPlay Mobile v${version}" "$notes_file" "${gh_assets[@]}"
+  publish_github_tag "$rolling_tag" "FoxPlay Mobile Latest (v${version})" "$rolling_notes_file" "${gh_assets[@]}"
 }
 
 if [[ $github_only -eq 0 ]]; then

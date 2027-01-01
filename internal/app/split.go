@@ -19,7 +19,7 @@ import (
 // one state, so the two panes are always two modes, and opening the side's
 // mode in the main pane swaps them.
 //
-// The side holds the long-video modes and MyFanqie, whose books read beside
+// The side holds the long-video modes and FoxFanqie, whose books read beside
 // a video (#341). 抖音 and TikTok share a.pages, a.paused and the live room,
 // which isShortVideo ties to a.mode, so they play in the main pane only.
 type splitState struct {
@@ -134,7 +134,7 @@ func sideable(m appMode) bool {
 
 // movable reports whether the main pane's m moves beside as it is: a
 // long-video mode while it plays, as one playing nothing would only say so
-// there (#217), and MyFanqie always, its book open wherever it is (#341).
+// there (#217), and FoxFanqie always, its book open wherever it is (#341).
 func (a *app) movable(m appMode) bool {
 	if m == modeFanqie {
 		return true
@@ -776,7 +776,7 @@ func (a *app) sidePane(c *ui.Context, sp sidePlay, playing bool, sideW float32) 
 	defer surface.end()
 	surface.rotation = &a.split.rotation
 	if cell, ok := sp.target.item.(*liveCell); ok {
-		surface.rotation = &cell.rotation // MyLive keeps the direction of each room separately.
+		surface.rotation = &cell.rotation // FoxLive keeps the direction of each room separately.
 	}
 	surface.rotation.show(sp.target, sp.vp)
 	// The side's picture sits above the window's web views: a main-pane dialog
@@ -856,7 +856,7 @@ func (a *app) sidePane(c *ui.Context, sp sidePlay, playing bool, sideW float32) 
 				title()
 			}
 			if side != modeNone {
-				if !book && button(iconSearch, "副栏搜索") { // MyFanqie's search box is in its pane
+				if !book && button(iconSearch, "副栏搜索") { // FoxFanqie's search box is in its pane
 					a.splitSearch()
 				}
 				if button(iconShuffle, "交换主副栏") {

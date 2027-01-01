@@ -127,7 +127,7 @@ func portableDirWritable(dir string) bool {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return false
 	}
-	f, err := os.CreateTemp(dir, ".mydouyin-portable-*")
+	f, err := os.CreateTemp(dir, ".foxplay-portable-*")
 	if err != nil {
 		return false
 	}

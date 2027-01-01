@@ -101,9 +101,9 @@ func TestBrowserTabsChromeTopBarToggleAndNewTabLaunch(t *testing.T) {
 	}
 
 	// 4. Middle-click a platform card to open it in a background tab.
-	ytRect, ok := tt.Find("MyYouTube")
+	ytRect, ok := tt.Find("FoxYouTube")
 	if !ok {
-		t.Fatal("expected MyYouTube quick-launch card on New Tab Page")
+		t.Fatal("expected FoxYouTube quick-launch card on New Tab Page")
 	}
 	tt.PressButton(2, ytRect.X+ytRect.W/2, ytRect.Y+ytRect.H/2)
 	tt.ReleaseButton(2, ytRect.X+ytRect.W/2, ytRect.Y+ytRect.H/2)
@@ -116,9 +116,9 @@ func TestBrowserTabsChromeTopBarToggleAndNewTabLaunch(t *testing.T) {
 		t.Fatal("middle-clicking platform card should keep New Tab active")
 	}
 
-	// 5. Left-click MyBili quick-launch card to launch it in current tab.
-	if err := tt.Click("MyBili"); err != nil {
-		t.Fatalf("click MyBili card: %v", err)
+	// 5. Left-click FoxBili quick-launch card to launch it in current tab.
+	if err := tt.Click("FoxBili"); err != nil {
+		t.Fatalf("click FoxBili card: %v", err)
 	}
 	tt.Frame()
 
@@ -330,7 +330,7 @@ func TestBrowserTabsChromeShortcutsContextMenuAndMiddleClickClose(t *testing.T) 
 		t.Fatal("expected t1 to be pinned via context menu")
 	}
 
-	// Middle-click unpinned tab t2 (MyBili) closes it without starting autoScroll.
+	// Middle-click unpinned tab t2 (FoxBili) closes it without starting autoScroll.
 	t2Title := a.browserTabTitle(t2)
 	biliRect, ok := tt.Find(t2Title)
 	if !ok {
@@ -586,8 +586,8 @@ func TestBrowserTabsTopBarAlignmentAndSleepingTooltip(t *testing.T) {
 		}
 	}
 
-	if got := a.browserTabTooltip(t2, "MyBili"); got != "MyBili (休眠)" {
-		t.Fatalf("sleeping tab tooltip = %q, want %q", got, "MyBili (休眠)")
+	if got := a.browserTabTooltip(t2, "FoxBili"); got != "FoxBili (休眠)" {
+		t.Fatalf("sleeping tab tooltip = %q, want %q", got, "FoxBili (休眠)")
 	}
 }
 

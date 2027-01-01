@@ -7,7 +7,7 @@ import (
 	livepkg "douyin/internal/live"
 )
 
-func TestMyLiveSuperChatPanelBackfillLiveDeleteAndClear(t *testing.T) {
+func TestFoxLiveSuperChatPanelBackfillLiveDeleteAndClear(t *testing.T) {
 	t.Parallel()
 	now := time.Unix(1_700_000_000, 0)
 	a := &app{now: func() time.Time { return now }}

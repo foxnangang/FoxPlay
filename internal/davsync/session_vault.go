@@ -10,9 +10,9 @@ import (
 	"time"
 )
 
-// Local .mydouyin-sessions files group logins by platform. The WebDAV account file has a separate envelope.
+// Local .foxplay-sessions files group logins by platform. The WebDAV account file has a separate envelope.
 const (
-	SessionVaultFormat     = "mydouyin-encrypted-sessions"
+	SessionVaultFormat     = "foxplay-encrypted-sessions"
 	SessionVaultVersion    = 1
 	SessionVaultKDF        = "pbkdf2-sha256"
 	SessionVaultIterations = 210_000

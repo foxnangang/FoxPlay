@@ -1,7 +1,7 @@
 // Core Emby API client, URL normalization, persistent state, and transactional auth.
 
-import { normalizeBaseUrl } from "mydouyin:kit/http";
-import { parseJSON } from "mydouyin:kit/text";
+import { normalizeBaseUrl } from "foxplay:kit/http";
+import { parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   config(): { baseUrl?: string; proxyUrl?: string; direct?: boolean };
@@ -22,7 +22,7 @@ declare const host: {
 };
 
 export const PLUGIN_VERSION = "0.1.8";
-export const CLIENT_NAME = "MyDouyin";
+export const CLIENT_NAME = "FoxPlay";
 export const COMPAT_CLIENT_NAME = "Emby for Android";
 export const TICKS_PER_SECOND = 10_000_000;
 
@@ -229,7 +229,7 @@ export function getOrCreateDeviceId(): string {
   const formatted =
     hex.length >= 32
       ? `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`
-      : hex || "mydouyin-emby-device";
+      : hex || "foxplay-emby-device";
   host.kvSet(KV_DEVICE_ID, formatted);
   return formatted;
 }
@@ -247,7 +247,7 @@ export function extractOrigin(raw: string): string {
 export function buildEmbyHeaders(token?: string, extra?: Record<string, string>): Record<string, string> {
   const deviceId = getOrCreateDeviceId();
   const client = getPrefs().compatClient ? COMPAT_CLIENT_NAME : CLIENT_NAME;
-  let auth = `MediaBrowser Client="${client}", Device="MyDouyin", DeviceId="${deviceId}", Version="${PLUGIN_VERSION}"`;
+  let auth = `MediaBrowser Client="${client}", Device="FoxPlay", DeviceId="${deviceId}", Version="${PLUGIN_VERSION}"`;
   if (token) {
     auth += `, Token="${token}"`;
   }
@@ -413,7 +413,7 @@ export class ClientBlockedError extends Error {
     super(
       getPrefs().compatClient
         ? `该 Emby 服务器也拦截了兼容客户端名「${COMPAT_CLIENT_NAME}」（HTTP 403 CLIENT_BLOCKED），请联系服务器管理员`
-        : `该 Emby 服务器拦截了客户端名「${CLIENT_NAME}」（HTTP 403 CLIENT_BLOCKED），可按需到 MyEmby 设置中手动开启「兼容客户端名」后重试`,
+        : `该 Emby 服务器拦截了客户端名「${CLIENT_NAME}」（HTTP 403 CLIENT_BLOCKED），可按需到 FoxEmby 设置中手动开启「兼容客户端名」后重试`,
     );
   }
 }

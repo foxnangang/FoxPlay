@@ -27,7 +27,7 @@ import (
 // The window is laid out as Douyin's own, with less in it: a floating dock
 // down the left (引力场, 精选, 推荐, 关注…), the search field centered along
 // the top, and under it a grid of covers or the video playing. The components
-// are MySpotify's: its buttons, its rows, its type sizes.
+// are FoxSpotify's: its buttons, its rows, its type sizes.
 
 const (
 	// barGutter is the room a scroll keeps clear for its bar, which MyGo
@@ -586,7 +586,7 @@ func (a *app) view(c *ui.Context) {
 		a.quickModeKeys(c) // #1178
 		for _, k := range a.bound(actCycleMode).combos {
 			if a.mode == modeLive && a.livePlaying() && k.mods == 0 && k.key == ui.KeyM {
-				continue // M mutes the focused cell while MyLive has a stream loaded
+				continue // M mutes the focused cell while FoxLive has a stream loaded
 			}
 			c.OnShortcut(k.mods, k.key, func() {
 				if !c.ShortcutRepeated() {
@@ -677,7 +677,7 @@ func (a *app) view(c *ui.Context) {
 			}
 		}
 	}
-	// F5 reloads MyBili's list showing (#351), after the player's keys so
+	// F5 reloads FoxBili's list showing (#351), after the player's keys so
 	// an action bound to F5 there keeps it.
 	if a.mode == modeBili && !modalOpen && !textFocused {
 		c.OnShortcut(0, ui.KeyF5, func() {
@@ -687,7 +687,7 @@ func (a *app) view(c *ui.Context) {
 		})
 	}
 	// F5 and ⌘R (Ctrl+R) load the list showing anew in 抖音 and YouTube as
-	// in MyBili (#1010); a video playing plays on. Plain R rotates the video.
+	// in FoxBili (#1010); a video playing plays on. Plain R rotates the video.
 	if refresh := a.refreshFunc(); refresh != nil && a.mode != modeBili && !modalOpen && !textFocused {
 		key := func() {
 			if !c.ShortcutRepeated() {
@@ -720,7 +720,7 @@ func (a *app) view(c *ui.Context) {
 	shortVideoBlocked := modalOpen || textFocused
 	if !a.browserActiveIsNewTab() {
 		if toggle := a.playPause(modalOpen || textFocused, shortVideoBlocked); toggle != nil {
-			// 播放/暂停 works wherever the focus is, as in MySpotify: on the box
+			// 播放/暂停 works wherever the focus is, as in FoxSpotify: on the box
 			// around everything it comes before a button the pointer focused,
 			// which would take Space as a click; on the window, as nothing has
 			// the focus.
@@ -3798,7 +3798,7 @@ func (a *app) pipView(c *ui.Context) {
 	if pp != nil {
 		pl = pp.player
 	}
-	// MyLive's cell, the wheel and ↑/↓ going through the cells playing.
+	// FoxLive's cell, the wheel and ↑/↓ going through the cells playing.
 	ls, lcell := a.livePipCell()
 	toggle := a.toggle
 	switch {
@@ -4076,7 +4076,7 @@ func (a *app) pipView(c *ui.Context) {
 				ui.Text(c, tl(waiting)).FontSize(13).TextColor(white).PassThrough()
 			})
 		}
-		dmShown := true // a MyLive cell's fly comes only while its own 弹 is on
+		dmShown := true // a FoxLive cell's fly comes only while its own 弹 is on
 		switch {
 		case hp != nil:
 			dmShown = !a.dmHidden(modeHongguo)
@@ -4326,7 +4326,7 @@ func (a *app) redraw() {
 const (
 	minWinW, minWinH         = 960, 620
 	launchWinW, launchWinH   = 1280, 820 // a first launch's, before window-state.json has one
-	fqMinWinW                = 500       // MyFanqie reading/browsing shrinks narrower than video modes (#433)
+	fqMinWinW                = 500       // FoxFanqie reading/browsing shrinks narrower than video modes (#433)
 	theaterMinW, theaterMinH = 400, 200  // a side panel, 360, floats in it
 )
 
@@ -4438,7 +4438,7 @@ func (a *app) panelWidth(panel ui.Element, w float32) ui.Element {
 const theaterDragH = 44
 
 // modeMinSize returns the non-player minimum window size for the active mode.
-// Standalone MyFanqie allows narrower windows so readers can place the novel
+// Standalone FoxFanqie allows narrower windows so readers can place the novel
 // beside other apps on scaled screens (#433).
 func (a *app) modeMinSize() (int, int) {
 	if a.mode == modeFanqie && (!a.split.on || a.split.detached) {
@@ -5838,7 +5838,7 @@ func (a *app) moreMenu(c *ui.Context, anchor ui.Element, s *slot) {
 	})
 }
 
-// menuItem is an item of a dropdown: an icon and its label, MySpotify's.
+// menuItem is an item of a dropdown: an icon and its label, FoxSpotify's.
 func menuItem(c *ui.Context, ic *ui.SVG, label string) ui.Element {
 	b := ui.ButtonBase(c.Key(label)).Role(ui.RoleMenuItem).Label(tl(label)).Height(32).PaddingX(9).Gap(9).Radius(7).
 		AlignItems(ui.Center).Justify(ui.Start).FocusRing(false)
@@ -8023,7 +8023,7 @@ func countBadge(c *ui.Context, n int) {
 
 // iconButton is a borderless round button showing an icon, which a soft
 // circle marks under the pointer and which gives a little as it is
-// pressed: MySpotify's.
+// pressed: FoxSpotify's.
 func iconButton(c *ui.Context, icon *ui.SVG, size float32, color ui.Color, label string) ui.Element {
 	return iconButtonWith(c, icon, size, color, label, pressedIcon)
 }
@@ -8166,7 +8166,7 @@ func count(n int) string {
 	return fmt.Sprint(n)
 }
 
-// Icons on a 24-point grid in the color of the text, as MySpotify's: the
+// Icons on a 24-point grid in the color of the text, as FoxSpotify's: the
 // play marks, the heart and the star filled, the rest in a 1.75-point stroke.
 func strokeIcon(paths string) *ui.SVG {
 	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">` + paths + `</svg>`))

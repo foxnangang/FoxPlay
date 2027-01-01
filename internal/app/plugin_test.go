@@ -104,7 +104,7 @@ func registerFakeDPPlugin(a *app) *fakeDPPlugin {
 	if !ok {
 		dm = plugin.Manifest{
 			ID:          "dongpian",
-			Name:        "MyDongpian",
+			Name:        "FoxDongpian",
 			Label:       "懂片帝",
 			Aliases:     []string{"dp", "mydongpian", "懂片帝"},
 			Group:       plugin.GroupVODDrama,
@@ -508,7 +508,7 @@ func novaVODTestManifest() plugin.Manifest {
 	return plugin.Manifest{
 		ID:          "novavod",
 		Version:     "1.0.0",
-		Name:        "MyNova",
+		Name:        "FoxNova",
 		Label:       "新影视",
 		Aliases:     []string{"nova"},
 		Group:       plugin.GroupVODDrama,
@@ -807,12 +807,12 @@ func (e *pluginTestEnv) lastStreamURL() string {
 func TestPluginDongpianIdentityLazyInitAndSchemeBVODGroup(t *testing.T) {
 	t.Parallel()
 	dpMode := pluginMode("dongpian")
-	for _, alias := range []string{"dongpian", "dp", "mydongpian", "MyDongpian", "懂片帝"} {
+	for _, alias := range []string{"dongpian", "dp", "mydongpian", "FoxDongpian", "懂片帝"} {
 		if got := parseAppMode(alias); got != dpMode {
 			t.Fatalf("parseAppMode(%q) = %v, want %v", alias, got, dpMode)
 		}
 	}
-	if dpMode.String() != "dongpian" || modeTitle(dpMode) != "MyDongpian" || modeLogo(dpMode) == nil {
+	if dpMode.String() != "dongpian" || modeTitle(dpMode) != "FoxDongpian" || modeLogo(dpMode) == nil {
 		t.Fatalf("dongpian mode identity mismatch: str=%q title=%q logo=%v", dpMode.String(), modeTitle(dpMode), modeLogo(dpMode))
 	}
 	wantAccent := parsePluginAccent("#6366F1")
@@ -829,13 +829,13 @@ func TestPluginDongpianIdentityLazyInitAndSchemeBVODGroup(t *testing.T) {
 	}
 
 	env.a.switchMode(dpMode)
-	env.wait(t, "MyDongpian HomeFeed loaded", func() bool {
+	env.wait(t, "FoxDongpian HomeFeed loaded", func() bool {
 		p := env.a.activePlugin()
 		return p != nil && p.homeLoaded
 	})
-	for _, want := range []string{"MyDongpian", "推荐", "影视库", "短剧", "追剧周表", "AI 找片", "大家都在看", "凡人修仙传"} {
+	for _, want := range []string{"FoxDongpian", "推荐", "影视库", "短剧", "追剧周表", "AI 找片", "大家都在看", "凡人修仙传"} {
 		if !env.tt.HasText(want) {
-			t.Fatalf("MyDongpian home missing %q: %q", want, env.tt.Texts())
+			t.Fatalf("FoxDongpian home missing %q: %q", want, env.tt.Texts())
 		}
 	}
 
@@ -1119,7 +1119,7 @@ func TestPluginDongpianHubSearchResumeSplitCompanionCLIAndEnglishUI(t *testing.T
 		t.Fatalf("PartConfig missing Douyin/dongpian-history.json: %v", companionFiles[companion.PartConfig])
 	}
 
-	// 2. CLI aliases and --mode launch MyDongpian and run fast search.
+	// 2. CLI aliases and --mode launch FoxDongpian and run fast search.
 	for _, args := range [][]string{
 		{"dp", "凡人修仙传"},
 		{"dongpian", "凡人修仙传"},
@@ -1143,7 +1143,7 @@ func TestPluginDongpianHubSearchResumeSplitCompanionCLIAndEnglishUI(t *testing.T
 		t.Fatalf("CLI search view missing result: %q", env.tt.Texts())
 	}
 
-	// 3. Global Cmd+K Hub search includes hub.Source("dongpian") and opening resumes in MyDongpian.
+	// 3. Global Cmd+K Hub search includes hub.Source("dongpian") and opening resumes in FoxDongpian.
 	p := env.a.ensurePlugin("dongpian")
 	env.a.switchMode(modeDouyin)
 	p.hist.Put(plugin.HistoryEntry{
@@ -1167,7 +1167,7 @@ func TestPluginDongpianHubSearchResumeSplitCompanionCLIAndEnglishUI(t *testing.T
 		Title:    "凡人修仙传",
 		Progress: 75 * time.Second,
 	})
-	env.wait(t, "Hub item resumed in MyDongpian", func() bool {
+	env.wait(t, "Hub item resumed in FoxDongpian", func() bool {
 		return env.a.mode == dpMode && env.a.activePluginID == "dongpian" && p.player != nil && p.player.pl.vp != nil && !p.player.loading
 	})
 	if env.lastVideo().Position() != 75*time.Second || p.player.stream.ProviderID != "bytevod-lv5" {
@@ -1177,7 +1177,7 @@ func TestPluginDongpianHubSearchResumeSplitCompanionCLIAndEnglishUI(t *testing.T
 	// 4. Split view side-pane playback for dongpian.
 	env.a.splitOpen()
 	if env.a.split.side != dpMode {
-		t.Fatalf("splitOpen from playing MyDongpian: side=%v, want %v", env.a.split.side, dpMode)
+		t.Fatalf("splitOpen from playing FoxDongpian: side=%v, want %v", env.a.split.side, dpMode)
 	}
 	sp, playing := env.a.sidePlayback()
 	if !playing || sp.qualities == nil || len(sp.qualities()) < 2 {
@@ -1203,7 +1203,7 @@ func TestPluginDongpianHubSearchResumeSplitCompanionCLIAndEnglishUI(t *testing.T
 	checkNoChineseChrome := func(where string) {
 		env.tt.Frame()
 		if left := han(env.tt.Texts(), fixtures...); len(left) > 0 {
-			t.Fatalf("MyDongpian %s in English still shows Chinese chrome: %q", where, left)
+			t.Fatalf("FoxDongpian %s in English still shows Chinese chrome: %q", where, left)
 		}
 	}
 	for _, root := range []pluginRootKind{pluginRootHome, pluginRootCatalog, pluginRootShortDrama, pluginRootCalendar, pluginRootAISearch} {
@@ -1266,11 +1266,11 @@ func TestMultiPluginCapabilityDrivenDockIsolationHubAndBackup(t *testing.T) {
 		t.Fatal(err)
 	}
 	env.tt.Frame()
-	if _, okDP := env.tt.Find("切换到 MyDongpian"); !okDP {
-		t.Fatalf("brand menu missing MyDongpian tab: %q", env.tt.Texts())
+	if _, okDP := env.tt.Find("切换到 FoxDongpian"); !okDP {
+		t.Fatalf("brand menu missing FoxDongpian tab: %q", env.tt.Texts())
 	}
-	if _, okNV := env.tt.Find("切换到 MyNova"); !okNV {
-		t.Fatalf("brand menu missing MyNova tab: %q", env.tt.Texts())
+	if _, okNV := env.tt.Find("切换到 FoxNova"); !okNV {
+		t.Fatalf("brand menu missing FoxNova tab: %q", env.tt.Texts())
 	}
 	env.a.brandMenuOpen = false
 
@@ -1298,7 +1298,7 @@ func TestMultiPluginCapabilityDrivenDockIsolationHubAndBackup(t *testing.T) {
 	env.wait(t, "novavod home loaded", func() bool {
 		return env.a.activePlugin() != nil && env.a.activePlugin().homeLoaded
 	})
-	for _, want := range []string{"MyNova", "推荐", "影视库", "新影视热播", "沙丘2", "庆余年第二季"} {
+	for _, want := range []string{"FoxNova", "推荐", "影视库", "新影视热播", "沙丘2", "庆余年第二季"} {
 		if !env.tt.HasText(want) {
 			t.Fatalf("novavod home missing %q: %q", want, env.tt.Texts())
 		}
@@ -1402,7 +1402,7 @@ func TestMultiPluginCapabilityDrivenDockIsolationHubAndBackup(t *testing.T) {
 	dav := &fakeDAV{dirs: map[string]bool{"/dav/": true}, files: map[string][]byte{}}
 	srv := httptest.NewServer(dav)
 	defer srv.Close()
-	davCfg := webdavConfig{URL: srv.URL + "/dav/MyDouyin", User: "me", Password: "dav-pass"}
+	davCfg := webdavConfig{URL: srv.URL + "/dav/FoxPlay", User: "me", Password: "dav-pass"}
 	env.a.backup.dav = davCfg
 	bundle, err := env.a.webdavBackupBundle(time.Now())
 	if err != nil {
@@ -1463,7 +1463,7 @@ func TestPluginMarketTabOneClickPullAndUninstall(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	writeZipEntry("cinehub/manifest.json", `{"id":"cinehub","version":"1.2.0","name":"MyCine","label":"星幕影院","group":"vod_drama","accentColor":"#10B981","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`)
+	writeZipEntry("cinehub/manifest.json", `{"id":"cinehub","version":"1.2.0","name":"FoxCine","label":"星幕影院","group":"vod_drama","accentColor":"#10B981","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`)
 	writeZipEntry("cinehub/plugin.ts", `export async function homeFeed(_c: string) { return { sections: [{ id: "s1", title: "星幕热播", cards: [{ id: "ch_1", title: "星际穿越" }] }] }; }
 export async function browseCatalog(_q: { query?: string }) { return { cards: [], page: 1, has_more: false }; }`)
 	if err := zw.Close(); err != nil {
@@ -1476,7 +1476,7 @@ export async function browseCatalog(_q: { query?: string }) { return { cards: []
 		switch r.URL.Path {
 		case "/market.json":
 			w.Header().Set("Content-Type", "application/json")
-			fmt.Fprintf(w, `{"plugins":[{"id":"cinehub","name":"MyCine","label":"星幕影院","labelEn":"CineHub","version":"1.2.0","description":"第三方远程市场一键拉取测试插件","descriptionEn":"Remote market one-click pull test plugin","group":"vod_drama","accentColor":"#10B981","tags":["4K直连"],"tagsEn":["4K"],"downloadUrl":%q}]}`, srvURL+"/cinehub.mdp")
+			fmt.Fprintf(w, `{"plugins":[{"id":"cinehub","name":"FoxCine","label":"星幕影院","labelEn":"CineHub","version":"1.2.0","description":"第三方远程市场一键拉取测试插件","descriptionEn":"Remote market one-click pull test plugin","group":"vod_drama","accentColor":"#10B981","tags":["4K直连"],"tagsEn":["4K"],"downloadUrl":%q}]}`, srvURL+"/cinehub.mdp")
 		case "/cinehub.mdp":
 			w.Header().Set("Content-Type", "application/zip")
 			_, _ = w.Write(mdpBytes)
@@ -2068,7 +2068,7 @@ func buildTestDongpianMDP(t *testing.T, ver string) []byte {
 			t.Fatal(err)
 		}
 	}
-	put("dongpian/manifest.json", fmt.Sprintf(`{"id":"dongpian","version":%q,"name":"MyDongpian","label":"懂片帝","group":"vod_drama","accentColor":"#6366F1","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`, ver))
+	put("dongpian/manifest.json", fmt.Sprintf(`{"id":"dongpian","version":%q,"name":"FoxDongpian","label":"懂片帝","group":"vod_drama","accentColor":"#6366F1","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`, ver))
 	put("dongpian/plugin.ts", `export async function homeFeed(_c: string) {
   return { sections: [{ id: "s1", title: "热播", cards: [{ id: "dp_1", title: "凡人修仙传", playable: true }] }], has_more: false };
 }
@@ -2108,7 +2108,7 @@ func TestPluginBackgroundUpdateNotificationDotUpdateAllAndSilentHotUpdate(t *tes
 		switch r.URL.Path {
 		case "/market.json":
 			w.Header().Set("Content-Type", "application/json")
-			fmt.Fprintf(w, `{"plugins":[{"id":"dongpian","name":"MyDongpian","label":"懂片帝","labelEn":"Dongpian","version":%q,"description":"聚合影视与短剧","descriptionEn":"Movies and short dramas","group":"vod_drama","accentColor":"#6366F1","official":true,"downloadUrl":%q}]}`, ver, srvURL+"/dongpian.mdp")
+			fmt.Fprintf(w, `{"plugins":[{"id":"dongpian","name":"FoxDongpian","label":"懂片帝","labelEn":"Dongpian","version":%q,"description":"聚合影视与短剧","descriptionEn":"Movies and short dramas","group":"vod_drama","accentColor":"#6366F1","official":true,"downloadUrl":%q}]}`, ver, srvURL+"/dongpian.mdp")
 		case "/dongpian.mdp":
 			w.Header().Set("Content-Type", "application/zip")
 			_, _ = w.Write(pkg)
@@ -2398,7 +2398,7 @@ func TestPluginPlayerLiveAudioRadioStageAndTransportBar(t *testing.T) {
 	radioManifest := plugin.Manifest{
 		ID:           "radio",
 		Version:      "0.1.0",
-		Name:         "MyRadio",
+		Name:         "FoxRadio",
 		Label:        "网络电台",
 		Group:        plugin.GroupReadListen,
 		AccentColor:  "#0EA5E9",

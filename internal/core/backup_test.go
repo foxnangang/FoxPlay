@@ -28,7 +28,7 @@ func TestAndroidPortableSettings(t *testing.T) {
 		Version  int
 		Settings map[string]any
 	}
-	if json.Unmarshal([]byte(data), &file) != nil || file.Format != "mydouyin-settings" || file.Version != 1 || file.Settings["theme"] != "light" || strings.Contains(data, "secret") {
+	if json.Unmarshal([]byte(data), &file) != nil || file.Format != "foxplay-settings" || file.Version != 1 || file.Settings["theme"] != "light" || strings.Contains(data, "secret") {
 		t.Fatal("expected desktop format and actual theme without credentials")
 	}
 	other := startCore(t, Config{})
@@ -38,11 +38,11 @@ func TestAndroidPortableSettings(t *testing.T) {
 	old := other.env.settings.Get()
 	for _, bad := range []string{
 		data[:len(data)/2],
-		strings.Replace(data, "mydouyin-settings", "another", 1),
+		strings.Replace(data, "foxplay-settings", "another", 1),
 		strings.Replace(data, `"version": 1`, `"version": 2`, 1),
-		`{"format":"mydouyin-settings","version":1,"settings":null}`,
-		`{"format":"mydouyin-settings","version":1,"settings":{"danmaku":false,"defaultSpeed":"oops"}}`,
-		`{"format":"mydouyin-settings","version":1,"settings":{"danmaku":false,"defaultSpeed":99}}`,
+		`{"format":"foxplay-settings","version":1,"settings":null}`,
+		`{"format":"foxplay-settings","version":1,"settings":{"danmaku":false,"defaultSpeed":"oops"}}`,
+		`{"format":"foxplay-settings","version":1,"settings":{"danmaku":false,"defaultSpeed":99}}`,
 	} {
 		if apply(bad) == 200 || !reflect.DeepEqual(old, other.env.settings.Get()) {
 			t.Fatal("invalid file accepted or changed local settings")
@@ -91,7 +91,7 @@ func TestAndroidSessionVault(t *testing.T) {
 	}
 	var data string
 	req := map[string]string{"password": "good password"}
-	if call(t, phone, "POST", path+"export", req, &data) != 200 || !strings.Contains(data, "mydouyin-encrypted-sessions") || strings.Contains(data, "secret-cookie") || strings.Contains(data, "good password") {
+	if call(t, phone, "POST", path+"export", req, &data) != 200 || !strings.Contains(data, "foxplay-encrypted-sessions") || strings.Contains(data, "secret-cookie") || strings.Contains(data, "good password") {
 		t.Fatal("expected encrypted session file")
 	}
 	read := func() string {
@@ -111,7 +111,7 @@ func TestAndroidSessionVault(t *testing.T) {
 // the danmaku size in other units and name Bilibili differently.
 func TestSettingsBackupIsTheDesktops(t *testing.T) {
 	c := startCore(t, Config{})
-	in := `{"format":"mydouyin-settings","version":1,"platform":"windows/amd64","settings":{"danmakuSize":22.5,"hiddenModes":["bilibili","live"]}}`
+	in := `{"format":"foxplay-settings","version":1,"platform":"windows/amd64","settings":{"danmakuSize":22.5,"hiddenModes":["bilibili","live"]}}`
 	if st := call(t, c, "POST", "/api/v1/backup/settings/import", map[string]string{"data": in}, nil); st != 200 {
 		t.Fatalf("import: %d", st)
 	}

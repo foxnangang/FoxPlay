@@ -1895,7 +1895,7 @@ func parseLiveCookiePayload(raw []byte) (live.Platform, string, []dy.Cookie, err
 
 // parsePlainCookieText parses Cookie header strings ("k1=v1; k2=v2" or
 // "Cookie: ..."), Netscape cookies.txt tab-separated lines, or newline-delimited
-// key=value pairs for MyLive.
+// key=value pairs for FoxLive.
 func parsePlainCookieText(raw string) []dy.Cookie {
 	var out []dy.Cookie
 	seen := map[string]int{}

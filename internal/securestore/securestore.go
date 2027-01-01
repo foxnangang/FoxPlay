@@ -240,8 +240,8 @@ func (k keySealer) Unprotect(sealed []byte) ([]byte, error) {
 // The key of a machine without a system key store: 32 bytes in hex or
 // base64, in the variable itself or in the file it names, as a Docker secret.
 const (
-	envKey     = "MYDOUYIN_SECRET_KEY"
-	envKeyFile = "MYDOUYIN_SECRET_KEY_FILE"
+	envKey     = "FOXPLAY_SECRET_KEY"
+	envKeyFile = "FOXPLAY_SECRET_KEY_FILE"
 )
 
 // Default is the sealer of this machine: the key the environment sets, else

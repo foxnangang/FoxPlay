@@ -64,7 +64,7 @@ func TestMarqueeOffset(t *testing.T) {
 
 // #824: the picker names each work once and lists its episodes by number,
 // a long one glides only while hovered, and 弹幕设置 in the same picker
-// changes how MyTV draws its comments and saves it.
+// changes how FoxTV draws its comments and saves it.
 func TestTVDanmakuPickerEpisodesAndStyle(t *testing.T) {
 	const work = "余红旧事(2026)【电视剧】from iqiyi"
 	long := "【qiyi】余红旧事 第3集 一个很长很长很长很长很长很长的分集标题无论窗口多宽都会超出弹幕菜单宽度"
@@ -178,7 +178,7 @@ func TestTVDanmakuPickerEpisodesAndStyle(t *testing.T) {
 		t.Fatal("picker did not close")
 	}
 	if n := green(); n != 0 {
-		t.Fatalf("MyTV still draws its comments at full opacity: %d green pixels", n)
+		t.Fatalf("FoxTV still draws its comments at full opacity: %d green pixels", n)
 	}
 	st := a.danmakuStyle()
 	st.Opacity = 1

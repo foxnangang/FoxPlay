@@ -33,9 +33,9 @@ func TestLivePlatformLogosTransparentCorners(t *testing.T) {
 	}
 }
 
-func TestMyLiveSOOPRoomUsesHLSAndReadOnlyChat(t *testing.T) {
+func TestFoxLiveSOOPRoomUsesHLSAndReadOnlyChat(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	const hls = "https://live-global-cdn.sooplive.com/live.m3u8?aid=test"
 	env.backend.mu.Lock()

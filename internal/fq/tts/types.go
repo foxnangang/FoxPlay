@@ -3,7 +3,7 @@
 
 // Package tts provides offline system and OpenAI-compatible HTTP text-to-speech
 // synthesis, bounded LRU disk caching, and paragraph-queued audio playback for
-// MyFanqie (番茄小说 听书).
+// FoxFanqie (番茄小说 听书).
 package tts
 
 import (

@@ -45,16 +45,16 @@ body:
     attributes:
       label: 涉及的模式
       options:
-        - 抖音（MyDouyin）
-        - 红果短剧（MyHongguo）
-        - TikTok（MyTikTok）
-        - 哔哩哔哩（MyBili）
-        - YouTube（MyYouTube）
-        - 人人视频（MyRenren）
-        - 影视（MyTV / TVBox）
-        - 番茄小说（MyFanqie）
-        - 聚合直播（MyLive）
-        - 喜马拉雅（MyXimalaya）
+        - 抖音（FoxPlay）
+        - 红果短剧（FoxHongguo）
+        - TikTok（FoxTikTok）
+        - 哔哩哔哩（FoxBili）
+        - YouTube（FoxYouTube）
+        - 人人视频（FoxRenren）
+        - 影视（FoxTV / TVBox）
+        - 番茄小说（FoxFanqie）
+        - 聚合直播（FoxLive）
+        - 喜马拉雅（FoxXimalaya）
         - 插件市场 / 扩展插件
         - 不分模式（窗口、设置、更新、快捷键等）
     validations:

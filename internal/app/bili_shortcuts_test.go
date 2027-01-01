@@ -52,7 +52,7 @@ func TestBiliShortcutDefaultsHaveNoConflicts(t *testing.T) {
 		}
 	}
 
-	// Custom bindings take precedence over newly introduced MyBili defaults.
+	// Custom bindings take precedence over newly introduced FoxBili defaults.
 	custom := resolveKeys(map[string]string{
 		"clear":   "Q", // scopePlayer -> clears actBiliLike (Q)
 		"theater": "N", // scopePlayer -> clears actBiliNext (N / PageDown)

@@ -139,7 +139,7 @@ func TestDouyinSkipAds(t *testing.T) {
 	restore := func(settings string) Settings {
 		t.Helper()
 		var s Settings
-		file := `{"format":"mydouyin-settings","version":1,"platform":"darwin/arm64","settings":` + settings + `}`
+		file := `{"format":"foxplay-settings","version":1,"platform":"darwin/arm64","settings":` + settings + `}`
 		if code := call(t, c, "POST", "/api/v1/backup/settings/import", map[string]string{"data": file}, &s); code != http.StatusOK {
 			t.Fatalf("restore: HTTP %d", code)
 		}

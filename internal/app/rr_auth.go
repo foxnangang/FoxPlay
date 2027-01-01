@@ -23,7 +23,7 @@ const (
 	rrSMSCountdownSeconds  = 60
 )
 
-// rrCheckAuth validates any persisted Renren Video session on entry to MyRenren.
+// rrCheckAuth validates any persisted Renren Video session on entry to FoxRenren.
 func (a *app) rrCheckAuth() {
 	r := a.rr
 	if r == nil || r.svc == nil || r.authChecked {

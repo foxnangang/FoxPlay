@@ -19,7 +19,7 @@ func TestSeekWaitsForFirstByte1492(t *testing.T) {
 	for _, mode := range []string{"cached", "uncached"} {
 		t.Run(mode, func(t *testing.T) {
 			if mode == "uncached" {
-				t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+				t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 			}
 			up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				start, end, _, _ := parseSingleByteRange(r.Header.Get("Range"), int64(len(payload)))

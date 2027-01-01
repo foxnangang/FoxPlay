@@ -1,4 +1,4 @@
-//go:build linux && !android && !mydouyin_web
+//go:build linux && !android && !foxplay_web
 
 package app
 

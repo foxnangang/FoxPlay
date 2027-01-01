@@ -38,7 +38,7 @@ func TestPluginQRDialogSaysWhyTheCodeFailed(t *testing.T) {
 	}
 }
 
-// qrCookiePlugin signs in by QR code or by a pasted cookie, as MyXHS does.
+// qrCookiePlugin signs in by QR code or by a pasted cookie, as FoxXHS does.
 type qrCookiePlugin struct {
 	plugin.BaseInstance
 	mu     sync.Mutex

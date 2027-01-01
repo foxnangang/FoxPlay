@@ -471,21 +471,21 @@ const runScript = new Function("github", "context", "return (async () => {\n" + 
 const releases = [
   {
     tag_name: "v0.3.12",
-    html_url: "https://github.com/margbug01/MyDouyin/releases/tag/v0.3.12",
+    html_url: "https://github.com/foxnangang/FoxPlay/releases/tag/v0.3.12",
     draft: false,
     prerelease: false,
     body: "- 修复 Windows 直播选流与回环卡死\n- 修复红果封面 HEIF 解码\n- 修复抖音关注入口",
   },
   {
     tag_name: "v0.3.11",
-    html_url: "https://github.com/margbug01/MyDouyin/releases/tag/v0.3.11",
+    html_url: "https://github.com/foxnangang/FoxPlay/releases/tag/v0.3.11",
     draft: false,
     prerelease: false,
     body: "- 修复 Windows B站音画不同步问题",
   },
   {
     tag_name: "v0.3.13-rc.1",
-    html_url: "https://github.com/margbug01/MyDouyin/releases/tag/v0.3.13-rc.1",
+    html_url: "https://github.com/foxnangang/FoxPlay/releases/tag/v0.3.13-rc.1",
     draft: false,
     prerelease: true,
     body: "- prerelease ignored",
@@ -515,7 +515,7 @@ async function execCase(tc) {
     },
   };
   const context = {
-    repo: { owner: "margbug01", repo: "MyDouyin" },
+    repo: { owner: "foxnangang", repo: "FoxPlay" },
     payload: {
       issue: {
         number: tc.number || 700,
@@ -560,21 +560,21 @@ async function execCase(tc) {
 		{
 			Name:  "stale_win_media_with_diag",
 			Title: "B站播放一分钟后音画不同步",
-			Body: "### 应用版本\n0.3.10\n### 系统\nWindows 10 / 11\n### 出问题的模式\n哔哩哔哩（MyBili）\n" +
+			Body: "### 应用版本\n0.3.10\n### 系统\nWindows 10 / 11\n### 出问题的模式\n哔哩哔哩（FoxBili）\n" +
 				"### 复现步骤\n1. 打开 B 站视频\n2. 连续播放 90 秒\n### 实际发生了什么\n声音落后画面 1 秒\n### 诊断信息\n" + validDiag,
 		},
 		{
 			Name:   "edited_to_latest_clears_stale",
 			Title:  "B站播放一分钟后音画不同步",
 			Labels: []string{"bug", "stale-version", "platform:windows", "mode:bili", "lane:media-win"},
-			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n哔哩哔哩（MyBili）\n" +
+			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n哔哩哔哩（FoxBili）\n" +
 				"### 复现步骤\n1. 打开 B 站视频\n2. 连续播放 90 秒\n### 实际发生了什么\n声音落后画面 1 秒\n### 诊断信息\n" + validDiag,
-			Comments: []triageComment{{ID: 1, Body: "<!-- mydouyin-issue-triage -->\n旧版提醒"}},
+			Comments: []triageComment{{ID: 1, Body: "<!-- foxplay-issue-triage -->\n旧版提醒"}},
 		},
 		{
 			Name:  "missing_diag_empty_fence",
 			Title: "Windows 播放红果短剧一直黑屏转圈",
-			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n红果短剧（MyHongguo）\n" +
+			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n红果短剧（FoxHongguo）\n" +
 				"### 复现步骤\n1. 切到红果\n2. 点任意剧集播放\n### 实际发生了什么\n一直黑屏转圈不加载，本地没找到 app.log\n### 诊断信息\n```text\n\n```",
 		},
 		{
@@ -586,14 +586,14 @@ async function execCase(tc) {
 		{
 			Name:  "isolated_mode_with_source_analysis",
 			Title: "抖音评论区的楼中楼加载不出来了",
-			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（MyDouyin）\n" +
+			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（FoxPlay）\n" +
 				"### 复现步骤\n1. 打开抖音任意视频评论区\n2. 点击展开楼中楼回复\n### 实际发生了什么\n楼中楼回复列表一直空白无法加载\n" +
 				"### 源码分析（选填）\n定位到 internal/dy/client.go:1280 返回 cursor 未透传导致楼中楼分页请求失败。",
 		},
 		{
 			Name:  "android_tv_screenshot_and_device_passes",
 			Title: "当贝盒子播放红果短剧闪退",
-			Body: "### 应用版本\n0.3.12\n### 系统\nAndroid TV\n### 系统版本和硬件\n当贝 B3，Android 9\n### 出问题的模式\n红果短剧（MyHongguo）\n" +
+			Body: "### 应用版本\n0.3.12\n### 系统\nAndroid TV\n### 系统版本和硬件\n当贝 B3，Android 9\n### 出问题的模式\n红果短剧（FoxHongguo）\n" +
 				"### 复现步骤\n1. 电视打开红果\n2. 点选剧集播放\n### 实际发生了什么\n直接闪退，拍照截图如下 ![crash](https://example.com/a.png)\n### 诊断信息\n```text\n\n```",
 		},
 		{
@@ -606,7 +606,7 @@ async function execCase(tc) {
 			Name:   "manual_lane_preserved_on_edit",
 			Title:  "抖音评论区的楼中楼加载不出来了",
 			Labels: []string{"bug", "lane:media-win"},
-			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（MyDouyin）\n" +
+			Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（FoxPlay）\n" +
 				"### 复现步骤\n1. 打开抖音评论区\n2. 展开楼中楼\n### 实际发生了什么\n点击展开后无内容\n### 诊断信息\n" + validDiag,
 		},
 	}
@@ -703,26 +703,26 @@ async function execCase(tc) {
 			{
 				Name:  "ios_platform_field",
 				Title: "抖音播放视频画面卡顿",
-				Body: "### 应用版本\n0.3.12\n### 系统\niOS\n### 系统版本和硬件\niPhone 16 Pro, iOS 18.2\n### 出问题的模式\n抖音（MyDouyin）\n" +
+				Body: "### 应用版本\n0.3.12\n### 系统\niOS\n### 系统版本和硬件\niPhone 16 Pro, iOS 18.2\n### 出问题的模式\n抖音（FoxPlay）\n" +
 					"### 复现步骤\n1. 打开抖音推荐页\n2. 连续滑 5 条视频\n### 实际发生了什么\n播放卡顿，截图如下 ![shot](https://example.com/ios.png)\n### 诊断信息\n```text\n\n```",
 			},
 			{
 				Name:  "ios_iphone_title_no_android_false_positive",
 				Title: "iPhone 手机端打开红果闪退",
-				Body: "### 应用版本\n0.3.12\n### 系统\n其他\n### 系统版本和硬件\niPhone 15, iOS 18.1\n### 出问题的模式\n红果短剧（MyHongguo）\n" +
+				Body: "### 应用版本\n0.3.12\n### 系统\n其他\n### 系统版本和硬件\niPhone 15, iOS 18.1\n### 出问题的模式\n红果短剧（FoxHongguo）\n" +
 					"### 复现步骤\n1. 打开红果\n2. 点击播放\n### 实际发生了什么\n直接闪退 ![crash](https://example.com/iphone.png)\n### 诊断信息\n```text\n\n```",
 			},
 			{
 				Name:  "ios_ipad_keyword",
 				Title: "iPad 横屏切竖屏导航栏错位",
-				Body: "### 应用版本\n0.3.12\n### 系统\n其他\n### 出问题的模式\n抖音（MyDouyin）\n" +
+				Body: "### 应用版本\n0.3.12\n### 系统\n其他\n### 出问题的模式\n抖音（FoxPlay）\n" +
 					"### 复现步骤\n1. 打开应用\n2. 旋转屏幕\n### 实际发生了什么\n导航栏重叠",
 			},
 			{
 				Name:   "ops_labels_preserved_on_edit",
 				Title:  "Windows 抖音评论加载失败",
 				Labels: []string{"bug", "bot:working", "fixed-in-main", "approved", "triage:deep-dive", "P0:critical", "needs-info", "stale-version", "platform:windows", "mode:douyin"},
-				Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（MyDouyin）\n" +
+				Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（FoxPlay）\n" +
 					"### 复现步骤\n1. 打开评论区\n2. 往下滑动\n### 实际发生了什么\n评论区加载失败\n### 诊断信息\n" + validDiag,
 			},
 			{
@@ -746,7 +746,7 @@ async function execCase(tc) {
 			{
 				Name:  "win_ui_mentions_playing_not_media_win",
 				Title: "抖音「TA的作品」点击「正在播放」无法定位当前视频",
-				Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（MyDouyin）\n" +
+				Body: "### 应用版本\n0.3.12\n### 系统\nWindows 10 / 11\n### 出问题的模式\n抖音（FoxPlay）\n" +
 					"### 复现步骤\n1. 打开任意视频右侧 TA 的作品\n2. 点击「正在播放」按钮\n### 实际发生了什么\n提示没找到正在播放的视频",
 			},
 			{
@@ -910,7 +910,7 @@ func TestDesignIconsExcludedFromAppResources(t *testing.T) {
 		}) {
 			continue
 		}
-		t.Errorf("resources/%s would ship next to MyDouyin.exe: exclude it in mygo.json, or change this test if the app reads it at run time", e.Name())
+		t.Errorf("resources/%s would ship next to FoxPlay.exe: exclude it in mygo.json, or change this test if the app reads it at run time", e.Name())
 	}
 }
 
@@ -956,24 +956,24 @@ var hostPluginIDRefs = map[string]int{
 	"internal/core/server.go":                                             2,
 	"internal/plugin/cctv_live_bridge.go":                                 1,
 	"internal/plugin/host_http.go":                                        2,
-	"ios/MyDouyin/Core/MockMediaRepository.swift":                         7,
-	"ios/MyDouyin/Core/ModeRegistry.swift":                                6,
-	"ios/MyDouyin/Features/Browse/BrowseViewController.swift":             2,
-	"ios/MyDouyin/Features/Settings/AuthLoginControllers.swift":           1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/core/Models.kt": 3,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/player/PlaybackController.kt":      1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/player/PlayerScreens.kt":           8,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/AppViewModel.kt":                13,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/ContextMenu.kt":                 1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/ModeGroups.kt":                  1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/SleepTimer.kt":                  1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/designsystem/MyDouyinTokens.kt": 2,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneBrowseScreen.kt":     4,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneLongOverviewTab.kt":  2,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneLongPlayerScreen.kt": 1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneMediaCards.kt":       3,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneModeDeckSheet.kt":    1,
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/ui/phone/PhoneSettingsSubpages.kt": 1,
+	"ios/FoxPlay/Core/MockMediaRepository.swift":                         7,
+	"ios/FoxPlay/Core/ModeRegistry.swift":                                6,
+	"ios/FoxPlay/Features/Browse/BrowseViewController.swift":             2,
+	"ios/FoxPlay/Features/Settings/AuthLoginControllers.swift":           1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/core/Models.kt": 3,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/player/PlaybackController.kt":      1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/player/PlayerScreens.kt":           8,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/AppViewModel.kt":                13,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/ContextMenu.kt":                 1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/ModeGroups.kt":                  1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/SleepTimer.kt":                  1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/designsystem/FoxPlayTokens.kt": 2,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneBrowseScreen.kt":     4,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneLongOverviewTab.kt":  2,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneLongPlayerScreen.kt": 1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneMediaCards.kt":       3,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneModeDeckSheet.kt":    1,
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/ui/phone/PhoneSettingsSubpages.kt": 1,
 }
 
 // hostPluginIDFree are files whose plugin IDs were all replaced by what the
@@ -984,7 +984,7 @@ var hostPluginIDFree = []string{
 	"internal/app/plugin_timeline.go",
 	"internal/companion/plugin_auth.go",
 	"internal/plugin/auth_spec.go",
-	"tv/android/app/src/main/java/dev/margbug/mydouyin/tv/core/NativeReverseBridge.kt",
+	"tv/android/app/src/main/java/com/foxnangang/foxplay/tv/core/NativeReverseBridge.kt",
 }
 
 // pluginIDPattern matches the code that names one of ids: any string that is an
@@ -1118,7 +1118,7 @@ func TestNoNewHardcodedPluginIDBranches(t *testing.T) {
 	seen := map[string]bool{}
 	for _, root := range []string{
 		"internal/plugin", "internal/app", "internal/core", "internal/companion", "internal/companiond",
-		"tv/android/app/src/main", "ios/MyDouyin",
+		"tv/android/app/src/main", "ios/FoxPlay",
 	} {
 		err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 			if err != nil {

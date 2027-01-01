@@ -262,9 +262,9 @@ func TestPipSpeedPlayers(t *testing.T) {
 	}
 }
 
-func TestMyLivePipVolume(t *testing.T) {
+func TestFoxLivePipVolume(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "1001", "", "", "", "")
@@ -280,7 +280,7 @@ func TestMyLivePipVolume(t *testing.T) {
 	pt.Move(240, 100)
 	pt.Frame()
 	if _, ok := pt.Find("倍速：1.0x"); ok {
-		t.Fatal("speed control on MyLive")
+		t.Fatal("speed control on FoxLive")
 	}
 	pt.Key(ui.Shift, ui.KeyEqual)
 	if v := a.ml.cells[0].volume; v != .5 || a.volume != 1 {

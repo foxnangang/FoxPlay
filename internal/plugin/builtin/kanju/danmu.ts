@@ -1,7 +1,7 @@
 // The site's own danmaku: a manifest on its CDN that lists 5-minute segments.
 
-import { fetchWithRetry } from "mydouyin:kit/http";
-import type { DanmakuItem } from "../../../../sdk/mydouyin-plugin";
+import { fetchWithRetry } from "foxplay:kit/http";
+import type { DanmakuItem } from "../../../../sdk/foxplay-plugin";
 import { api, trimStr } from "./site.ts";
 
 const CONCURRENCY = 3;

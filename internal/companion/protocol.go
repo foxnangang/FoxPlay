@@ -31,7 +31,7 @@ import (
 
 const (
 	// ServiceType is the mDNS service the desktop registers.
-	ServiceType = "_mydouyin-companion._tcp"
+	ServiceType = "_foxplay-companion._tcp"
 	// DiscoveryPort is the UDP port the desktop answers broadcast probes on,
 	// for networks that drop multicast.
 	DiscoveryPort = 43219
@@ -39,7 +39,7 @@ const (
 	// when no port is configured, so port-forwarding rules stay stable across
 	// restarts (#417).
 	DefaultPort  = 43220
-	probeMessage = "MYDOUYIN-COMPANION?"
+	probeMessage = "FOXPLAY-COMPANION?"
 	// Version is the protocol's.
 	Version = "1"
 	// signSkew is how far a request's time may be from the server's.
@@ -96,7 +96,7 @@ type PingInfo struct {
 const (
 	PartConfig   = "config"   // settings and TVBox sources, disks, lives, TMDB key
 	PartSessions = "sessions" // the seven sites' sign-ins
-	// PartComic is MyComic's sources, shelf and progress (#1371). They are a
+	// PartComic is FoxComic's sources, shelf and progress (#1371). They are a
 	// part of their own because a client must merge them: one that does not
 	// know them would write them over its own shelf.
 	PartComic = "comic"
@@ -231,7 +231,7 @@ func deriveKey(priv *ecdh.PrivateKey, peerPub, tvPub, desktopPub []byte) ([]byte
 		return nil, err
 	}
 	h := sha256.New()
-	h.Write([]byte("mydouyin-companion-v1"))
+	h.Write([]byte("foxplay-companion-v1"))
 	h.Write(shared)
 	h.Write(tvPub)
 	h.Write(desktopPub)

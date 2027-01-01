@@ -1,35 +1,18 @@
-# 参与 MyDouyin
+# 参与 FoxPlay
 
-谢谢你愿意来反馈和贡献！下面几条是最低要求，不满足的 issue 和 PR 会被直接关闭。
+感谢反馈与贡献！提 issue / PR 前请先看以下约定：
 
-## 提 issue
-
-- 只能用「问题反馈」或「功能建议」两个表单提，带 * 的项都要填。
-- 一个 issue 只写一个问题或一个建议。好几件事请分开提。
-- 提之前先搜已有 issue，已关闭的也要搜。旧问题修完后又出现，请在原 issue 下回复，不要另开新的。
-- 应用版本在「设置 → 更新」页最上面一行。播放类问题请写系统版本和显卡型号。
-- 报错原文直接复制成文字，截图和录屏作为补充。
-
-## 写第三方插件
-
-接入新站点优先写成插件，不用改主仓代码，也不用等合并就能自己安装和分享。
-
-- [插件开发者手册](guides/dev/plugin-sdk.md)和[踩坑宝典](guides/dev/plugin-pitfalls.md)讲接口、模板和常见问题。用 AI 写时，把 [`sdk/AI_GUIDE.md`](sdk/AI_GUIDE.md) 整份交给它。
-- 类型、清单 Schema 和各端能力矩阵在 [`sdk/`](sdk/)。用 `mydouyin plugin init` 生成骨架，发布前 `mydouyin plugin verify <目录>` 不能有 `FAIL`。
-- 改动插件接口的 PR，要同步更新 `sdk/`，并通过 `go test ./internal/plugin -run TestPluginSDKArtifactsInSync`。
+## 提 Issue
+- 先搜索已有 issue；一个 issue 只写一个问题或建议。
+- 请写明：FoxPlay 版本（设置 → 关于与更新）、系统版本、显卡型号、复现步骤与报错原文。
+- 播放类问题请附日志片段（数据目录 `logs/app.log`）。
 
 ## 提 PR
+- 先对齐再写代码：修 bug 可直接提；新功能 / UI 改动请先开 issue 讨论。
+- 一个 PR 只做一件事，不要夹带无关重构或格式化。
+- 提交前本地跑 `go test -short ./...` 与 `gofmt`。
+- 改动插件接口时同步更新 `sdk/` 并运行 `go test ./internal/plugin -run TestPluginSDKArtifactsInSync -update-sdk`。
+- 不要提交密钥、keystore、token 或构建产物。
 
-- **先对齐再写代码。**
-  - 修复已有 bug issue、明确安全问题或测试不稳定：可直接提 PR，并在描述里写明 `Fixes #编号`（修测试稳定性写明失败日志或复现方式）。
-  - 新功能（`feat`）、UI / 快捷键改动、以及非 bug 触发的性能优化（`perf`）：**必须先开 issue 或在已有 issue 下获得维护者确认后再写代码与提 PR**。未经确认直接提交的 `feat` / `perf` PR 会直接关闭，不进入审阅。
-- **并发上限。** 每位外部贡献者同一时间最多保留 **2 个 Open PR**，等前一批处理完再开新的，超出上限的 PR 会被 CI 拦截或直接关闭。
-- **用 pstack 分析和修改代码。** 用 AI Agent（Claude Code、Codex、Cursor 等）分析本仓库或写代码前，先安装 pstack 并加载 poteto-mode：
-  - Claude Code、Codex 等：`npx skills add backnotprop/pstack`
-  - Cursor：在聊天里输入 `/add-plugin pstack`
-  - **不得删除或跳过 PR 模板里的 `poteto-mode` 自查项。**
-- **一个 PR 只做一件事。** 一个功能或一个修复。顺手的重构、无关 `gofmt` 格式化、顺手加的额外修复都拆到别的 PR。
-- **代码要真正接上。** 新代码在同一个 PR 里接进真正的调用方。写不出「用户做什么操作会触发它」的代码不要提交，「以后复用」不算理由。
-- **说法要有证据，且必须评估副作用。** 性能类改动（零分配、对象池、缓存、预取、HTTP/2、异步写盘等）必须附改前改后的实测数据和测量方法，同时在「副作用与退化边界」里写清最坏场景（如拖动/seek、静默断连恢复、高码率缓存与重复下载、退出落盘）及未引入回归的验证。单次节省远小于一帧（16 ms）却增加协程或状态复杂度的微优化不收。
-- **测试只测这次改的行为。** 不要为了凑数量加测试。提交前本地跑过 `go test ./...` 与跨平台 `go vet`。
-- **完整填写 PR 模板。** 按 `.github/pull_request_template.md` 逐节填写并勾选全部自查项，删项、缺项或未通过最低标准的 PR 会被直接关闭，不再多轮指导返工。
+## 开发环境
+见 README「开发与构建」；Go 1.27+，桌面端可用 `go tool mygo build`，Android / iOS 需要额外工具链（见 `scripts/` 与 `guides/`）。

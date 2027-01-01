@@ -23,7 +23,7 @@ type TVBoxQR struct {
 // it waits for a play and opens a site's folders. iOS and the web client send
 // none: they get no folders in a search, and no wait for a scan they cannot
 // offer (#1411).
-const tvboxHeader = "X-MyDouyin-TVBox"
+const tvboxHeader = "X-FoxPlay-TVBox"
 
 type tvboxClientKey struct{}
 
@@ -43,7 +43,7 @@ func (r *qrRelay) stop() {
 
 // relayQR sends clients the QR codes the paired engine shows until stopped,
 // which a call to one of its spiders is bracketed with (#1411). The engine
-// keeps the dialog of the desktop's MyTV; only its picture, and the toast that
+// keeps the dialog of the desktop's FoxTV; only its picture, and the toast that
 // names the app to scan with, are of use here. With login, a route's name such
 // as 优汐智1, it also presses that netdisk's button in the login list the
 // config center opens, and closes what that opened when stopped.

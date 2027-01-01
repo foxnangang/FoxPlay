@@ -12,11 +12,11 @@ import (
 )
 
 const (
-	sdkTypesFile  = "mydouyin-plugin.d.ts"
+	sdkTypesFile  = "foxplay-plugin.d.ts"
 	sdkSchemaFile = "manifest.schema.json"
 	sdkMatrixFile = "compat-matrix.json"
 
-	manifestSchemaURL = "https://raw.githubusercontent.com/margbug01/MyDouyin/main/sdk/" + sdkSchemaFile
+	manifestSchemaURL = "https://raw.githubusercontent.com/foxnangang/FoxPlay/main/sdk/" + sdkSchemaFile
 	sdkUpdateCommand  = "go test ./internal/plugin -run TestPluginSDKArtifactsInSync -update-sdk"
 )
 
@@ -578,7 +578,7 @@ func sdkKitTypes() (string, error) {
 // 主程序内置的工具模块，直接 import，不用打进插件包。
 // 本文件是模块，下面的声明要和一个同名的空声明合并才生效：在插件目录放一个
 // 没有 import、export 的 kit.d.ts，每个用到的模块写一行，例如
-//   declare module "mydouyin:kit/text" {}
+//   declare module "foxplay:kit/text" {}
 `)
 	for _, name := range slices.Sorted(maps.Keys(kitModules)) {
 		src, err := kitSource(name)

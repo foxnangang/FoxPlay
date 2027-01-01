@@ -22,10 +22,10 @@ import (
 
 func init() { constructors[ModeRenren] = newRenrenMode }
 
-// newRRService builds MyRenren's client; tests swap in a fake.
+// newRRService builds FoxRenren's client; tests swap in a fake.
 var newRRService = func(c rr.Config) rr.Service { return rr.New(c) }
 
-// renrenMode is MyRenren: 人人视频's dramas through internal/rr, configured
+// renrenMode is FoxRenren: 人人视频's dramas through internal/rr, configured
 // as the desktop's ensureRR does.
 type renrenMode struct {
 	base

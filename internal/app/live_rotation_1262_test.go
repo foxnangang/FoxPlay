@@ -11,7 +11,7 @@ import (
 
 func TestLiveRotationGridMenuIndependentAndLifecycle(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout1x2)
@@ -116,7 +116,7 @@ func TestLiveRotationGridMenuIndependentAndLifecycle(t *testing.T) {
 }
 
 func TestLiveRotationIndependentWindowPopOutAndDockBack(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "669", "", "独立窗旋转", "主播甲", "")
@@ -171,7 +171,7 @@ func TestLiveRotationIndependentWindowPopOutAndDockBack(t *testing.T) {
 
 func TestLiveRotationPiPBindingAndNoLeakToNonLive(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.pages = []*page{stub("推荐", 1)}
 	ready(t, a.pages[0].list[0])
@@ -190,10 +190,10 @@ func TestLiveRotationPiPBindingAndNoLeakToNonLive(t *testing.T) {
 	pt := newPipTester(a, 480, 270)
 	pt.Frame()
 	if a.pipVideo.rotation != &cell.rotation {
-		t.Fatalf("MyLive PiP did not bind pipVideo.rotation to &cell.rotation: got %p, want %p", a.pipVideo.rotation, &cell.rotation)
+		t.Fatalf("FoxLive PiP did not bind pipVideo.rotation to &cell.rotation: got %p, want %p", a.pipVideo.rotation, &cell.rotation)
 	}
 	if got := a.pipVideo.rotation.of(cell.pl.vp); got != want {
-		t.Fatalf("MyLive PiP orientation = %+v, want %+v", got, want)
+		t.Fatalf("FoxLive PiP orientation = %+v, want %+v", got, want)
 	}
 
 	// Switching PiP to non-live mode (Douyin) must clear pipVideo.rotation so live rotation never leaks.
@@ -201,12 +201,12 @@ func TestLiveRotationPiPBindingAndNoLeakToNonLive(t *testing.T) {
 	a.mode = modeDouyin
 	pt.Frame()
 	if a.pipVideo.rotation != nil {
-		t.Fatalf("non-live PiP leaked MyLive pipVideo.rotation: %+v", a.pipVideo.rotation)
+		t.Fatalf("non-live PiP leaked FoxLive pipVideo.rotation: %+v", a.pipVideo.rotation)
 	}
 }
 
 func TestLiveRotationBarButtonAndKeys(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout1x2)
@@ -226,11 +226,11 @@ func TestLiveRotationBarButtonAndKeys(t *testing.T) {
 		}
 	}
 	if buttons != 2 {
-		t.Fatalf("got %d rotate buttons in 1x2 MyLive, want 2", buttons)
+		t.Fatalf("got %d rotate buttons in 1x2 FoxLive, want 2", buttons)
 	}
 	btn, ok := env.tt.Find("旋转画面")
 	if !ok {
-		t.Fatal("MyLive bar missing 旋转画面 button")
+		t.Fatal("FoxLive bar missing 旋转画面 button")
 	}
 	env.tt.ClickAt(btn.X+btn.W/2, btn.Y+btn.H/2)
 	env.settle()
@@ -293,7 +293,7 @@ func TestLiveRotationBarButtonAndKeys(t *testing.T) {
 
 // In 九宫格 the rotate button pushed 互动 out of each cell.
 func TestLiveRotationButtonLeavesRoomForChat(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout3x3)

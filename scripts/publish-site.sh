@@ -1,12 +1,12 @@
 #!/bin/bash
-# Deploys docs/ to Cloudflare Pages (https://mydouyin.pages.dev), with the
+# Deploys docs/ to Cloudflare Pages (https://foxnangang.github.io/FoxPlay), with the
 # page's version (download links, release tag, softwareVersion) stamped to
 # the release being published, so the site never lags a release.
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
-project=${PAGES_PROJECT:-mydouyin}
-site_url=${PAGES_URL:-https://mydouyin.pages.dev}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+project=${PAGES_PROJECT:-foxplay}
+site_url=${PAGES_URL:-https://foxnangang.github.io/FoxPlay}
 
 die() { printf 'publish-site: %s\n' "$*" >&2; exit 1; }
 
@@ -14,7 +14,7 @@ version=${1:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "bad version: $version"
 command -v wrangler >/dev/null 2>&1 || die "wrangler not found (install via brew install cloudflare-wrangler)"
 
-stage=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-site.XXXXXX")
+stage=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-site.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cp -R "$repo/docs/." "$stage/"
 
@@ -40,9 +40,9 @@ s = p.read_text(encoding="utf-8")
 for pat in (
     f'data-mobile-version="{old_m}"',
     f'mobile-v{old_m}',
-    f'mydouyin-tv-{old_m}-',
-    f'mydouyin-tv-api22-{old_m}-',
-    f'mydouyin-ios-{old_m}-',
+    f'foxplay-tv-{old_m}-',
+    f'foxplay-tv-api22-{old_m}-',
+    f'foxplay-ios-{old_m}-',
 ):
     s = s.replace(pat, pat.replace(old_m, new_m))
 p.write_text(s, encoding="utf-8")
@@ -52,11 +52,11 @@ fi
 
 # Serve the install scripts of the latest release from the site. Releases up to
 # v0.3.32 have the suspended dl.imclawd.tech baked in.
-mkdir -p "$stage/mydouyin"
+mkdir -p "$stage/foxplay"
 for f in install.ps1 install.sh install-companion.sh; do
-  curl -fsSL --connect-timeout 10 --max-time 60 "https://github.com/margbug01/MyDouyin/releases/latest/download/$f" |
-    sed "s#https://dl\.imclawd\.tech/mydouyin#$site_url/mydouyin#g" > "$stage/mydouyin/$f"
-  [[ -s "$stage/mydouyin/$f" ]] || die "could not fetch $f from the latest release"
+  curl -fsSL --connect-timeout 10 --max-time 60 "https://github.com/foxnangang/FoxPlay/releases/latest/download/$f" |
+    sed "s#https://dl\.imclawd\.tech/foxplay#$site_url/foxplay#g" > "$stage/foxplay/$f"
+  [[ -s "$stage/foxplay/$f" ]] || die "could not fetch $f from the latest release"
 done
 
 printf 'Deploying site %s (v%s, was v%s) to Pages project %s\n' "$site_url" "$version" "$old" "$project"

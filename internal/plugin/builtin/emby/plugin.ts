@@ -1,4 +1,4 @@
-// MyEmby official pure-native Emby client plugin for MyDouyin.
+// FoxEmby official pure-native Emby client plugin for FoxPlay.
 
 import {
   ActiveConnection,
@@ -49,9 +49,9 @@ import {
 } from "./api.ts";
 import { fetchDanmakuForItem } from "./danmu.ts";
 import { enrichItemWithTmdb } from "./tmdb.ts";
-import { DanmakuItem } from "mydouyin:kit/danmu";
-import { normalizeBaseUrl } from "mydouyin:kit/http";
-import { htmlToText, parseJSON } from "mydouyin:kit/text";
+import { DanmakuItem } from "foxplay:kit/danmu";
+import { normalizeBaseUrl } from "foxplay:kit/http";
+import { htmlToText, parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   secretGet(key: string): string | undefined;
@@ -635,7 +635,7 @@ export function settingsSchema() {
     key: "compat_client",
     kind: "toggle",
     label: "兼容客户端名",
-    description: `仅当服务器拦截 MyDouyin（CLIENT_BLOCKED）时按需开启：改以「${COMPAT_CLIENT_NAME}」的名义访问，是否允许请先确认服主规则`,
+    description: `仅当服务器拦截 FoxPlay（CLIENT_BLOCKED）时按需开启：改以「${COMPAT_CLIENT_NAME}」的名义访问，是否允许请先确认服主规则`,
     bool_value: prefs.compatClient,
     action_id: "set_compat_client",
   });
@@ -791,7 +791,7 @@ export function settingsSchema() {
     : "未配置 Emby 服务器，请填写服务器地址与凭证并点击「测试并保存连接」";
 
   return {
-    title: "MyEmby 设置",
+    title: "FoxEmby 设置",
     status,
     status_tone: conn ? "ok" : "warn",
     sections,
@@ -2030,7 +2030,7 @@ async function resolvePlaybackInternal(episodeToken: string, preferredProviderID
       MaxStreamingBitrate: requestMaxBitrate,
       AutoOpenLiveStream: true,
       DeviceProfile: {
-        Name: "MyDouyin Native",
+        Name: "FoxPlay Native",
         MaxStreamingBitrate: requestMaxBitrate,
         DirectPlayProfiles: [
           {

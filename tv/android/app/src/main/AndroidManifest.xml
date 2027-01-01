@@ -47,7 +47,7 @@
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="false"
-        android:theme="@style/Theme.MyDouyinTV">
+        android:theme="@style/Theme.FoxPlayTV">
 
         <activity
             android:name=".AppActivity"
@@ -59,7 +59,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mydouyin" />
+                <data android:scheme="foxplay" />
                 <data android:host="mode" />
                 <data android:host="search" />
                 <data android:host="library" />
@@ -256,7 +256,7 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density"
             android:exported="false"
             android:process=":tvbox_dex"
-            android:theme="@style/Theme.MyDouyinTV.Spider" />
+            android:theme="@style/Theme.FoxPlayTV.Spider" />
 
         <service
             android:name=".player.AudioPlaybackService"

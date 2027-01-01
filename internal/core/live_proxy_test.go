@@ -116,7 +116,7 @@ func continuousLiveFLVHandler(file []byte, onBytes func(int64), onDone func()) h
 
 // Regression for #468: exiting a live room on Android sends DELETE /api/v1/play/{id},
 // which must immediately tear down the core PlayScope, cancel the upstream HTTP-FLV
-// connection, and stop all background traffic for both Douyin and Huya/MyLive streams.
+// connection, and stop all background traffic for both Douyin and Huya/FoxLive streams.
 func TestDeletePlaySessionStopsLiveFLVUpstreamTraffic(t *testing.T) {
 	avcFLV, err := os.ReadFile(filepath.Join("..", "..", "testdata", "flv", "avc_aac.flv"))
 	if err != nil {

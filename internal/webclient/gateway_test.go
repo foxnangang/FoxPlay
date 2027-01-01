@@ -152,7 +152,7 @@ func TestCompanionNeedsPassword(t *testing.T) {
 		{"POST", "/api/v1/companion/activate"}, {"DELETE", "/api/v1/companion/pair"}, {"GET", "/api/v1/companion/discover"},
 		{"GET", "/api/v1/companion/status"}, {"DELETE", "/api/v1/companion/saved/x"}} {
 		body := read(t, request(t, call[0], open+call[1], `{"host":"10.0.0.9:43220","code":"123456"}`, nil, 403))
-		if !strings.Contains(body, "MYDOUYIN_WEB_PASSWORD") {
+		if !strings.Contains(body, "FOXPLAY_WEB_PASSWORD") {
 			t.Fatalf("%s %s: %q does not say how to enable it", call[0], call[1], body)
 		}
 	}

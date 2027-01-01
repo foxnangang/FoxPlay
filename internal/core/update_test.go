@@ -21,12 +21,12 @@ import (
 
 // The names v0.2.91 published, as SHA256SUMS lists them.
 var releasedAPKs = []string{
-	"mydouyin-tv-0.2.91-arm64-v8a.apk", "mydouyin-tv-0.2.91-armeabi-v7a.apk", "mydouyin-tv-0.2.91-universal.apk",
-	"mydouyin-tv-api22-0.2.91-arm64-v8a.apk", "mydouyin-tv-api22-0.2.91-armeabi-v7a.apk", "mydouyin-tv-api22-0.2.91-universal.apk",
+	"foxplay-tv-0.2.91-arm64-v8a.apk", "foxplay-tv-0.2.91-armeabi-v7a.apk", "foxplay-tv-0.2.91-universal.apk",
+	"foxplay-tv-api22-0.2.91-arm64-v8a.apk", "foxplay-tv-api22-0.2.91-armeabi-v7a.apk", "foxplay-tv-api22-0.2.91-universal.apk",
 }
 
 func sumsOf(names ...string) map[string]string {
-	m := map[string]string{"mydouyin-0.2.91-linux-amd64.tar.gz": strings.Repeat("0", 64)}
+	m := map[string]string{"foxplay-0.2.91-linux-amd64.tar.gz": strings.Repeat("0", 64)}
 	for _, n := range names {
 		m[n] = strings.Repeat("a", 64)
 	}
@@ -61,7 +61,7 @@ func TestVersionsCompareByNumber(t *testing.T) {
 
 func TestLatestTVVersionReadsTheVariantsAPKNames(t *testing.T) {
 	t.Parallel()
-	sums := sumsOf(append(releasedAPKs, "mydouyin-tv-0.2.100-universal.apk", "mydouyin-tv-api22-0.2.95-universal.apk")...)
+	sums := sumsOf(append(releasedAPKs, "foxplay-tv-0.2.100-universal.apk", "foxplay-tv-api22-0.2.95-universal.apk")...)
 	if got := latestTVVersion(sums, false); got != "0.2.100" {
 		t.Errorf("standard latest = %s", got)
 	}
@@ -83,14 +83,14 @@ func TestPickTVAssetFollowsTheDevicesABIsAndTheInstalledVariant(t *testing.T) {
 		abis   []string
 		want   string
 	}{
-		{"64-bit box, API 34", all, false, []string{"arm64-v8a", "armeabi-v7a", "armeabi"}, "mydouyin-tv-0.2.91-arm64-v8a.apk"},
-		{"64-bit chip on a 32-bit system, API 28", all, false, []string{"armeabi-v7a", "armeabi"}, "mydouyin-tv-0.2.91-armeabi-v7a.apk"},
-		{"Android 5.1 box, API 22", all, true, []string{"armeabi-v7a", "armeabi"}, "mydouyin-tv-api22-0.2.91-armeabi-v7a.apk"},
-		{"api22 package on a newer system keeps its variant", all, true, []string{"arm64-v8a", "armeabi-v7a"}, "mydouyin-tv-api22-0.2.91-arm64-v8a.apk"},
-		{"x86 box", all, false, []string{"x86_64", "x86"}, "mydouyin-tv-0.2.91-universal.apk"},
-		{"no ABIs reported", all, false, nil, "mydouyin-tv-0.2.91-universal.apk"},
-		{"missing split falls to the next ABI", sumsOf("mydouyin-tv-0.2.91-armeabi-v7a.apk"), false, []string{"arm64-v8a", "armeabi-v7a"}, "mydouyin-tv-0.2.91-armeabi-v7a.apk"},
-		{"nothing this box runs", sumsOf("mydouyin-tv-0.2.91-arm64-v8a.apk"), false, []string{"armeabi-v7a"}, ""},
+		{"64-bit box, API 34", all, false, []string{"arm64-v8a", "armeabi-v7a", "armeabi"}, "foxplay-tv-0.2.91-arm64-v8a.apk"},
+		{"64-bit chip on a 32-bit system, API 28", all, false, []string{"armeabi-v7a", "armeabi"}, "foxplay-tv-0.2.91-armeabi-v7a.apk"},
+		{"Android 5.1 box, API 22", all, true, []string{"armeabi-v7a", "armeabi"}, "foxplay-tv-api22-0.2.91-armeabi-v7a.apk"},
+		{"api22 package on a newer system keeps its variant", all, true, []string{"arm64-v8a", "armeabi-v7a"}, "foxplay-tv-api22-0.2.91-arm64-v8a.apk"},
+		{"x86 box", all, false, []string{"x86_64", "x86"}, "foxplay-tv-0.2.91-universal.apk"},
+		{"no ABIs reported", all, false, nil, "foxplay-tv-0.2.91-universal.apk"},
+		{"missing split falls to the next ABI", sumsOf("foxplay-tv-0.2.91-armeabi-v7a.apk"), false, []string{"arm64-v8a", "armeabi-v7a"}, "foxplay-tv-0.2.91-armeabi-v7a.apk"},
+		{"nothing this box runs", sumsOf("foxplay-tv-0.2.91-arm64-v8a.apk"), false, []string{"armeabi-v7a"}, ""},
 	} {
 		if got := pickTVAsset(tc.sums, "0.2.91", tc.legacy, tc.abis); got != tc.want {
 			t.Errorf("%s: got %q, want %q", tc.name, got, tc.want)
@@ -156,7 +156,7 @@ func TestUpdateCheckDownloadsTheBoxsAPKAndChecksIt(t *testing.T) {
 	if st := call(t, c, "GET", "/api/v1/update?abis=armeabi-v7a,armeabi", nil, &u); st != 200 {
 		t.Fatalf("check = %d", st)
 	}
-	if !u.Newer || u.Current != "0.2.91" || u.Latest != "0.2.92" || u.Asset != "mydouyin-tv-0.2.92-armeabi-v7a.apk" || !strings.Contains(u.Notes, "设置里更新") {
+	if !u.Newer || u.Current != "0.2.91" || u.Latest != "0.2.92" || u.Asset != "foxplay-tv-0.2.92-armeabi-v7a.apk" || !strings.Contains(u.Notes, "设置里更新") {
 		t.Fatalf("update = %+v", u)
 	}
 	// An APK of an earlier update is cleared.
@@ -176,17 +176,17 @@ func TestUpdateCheckDownloadsTheBoxsAPKAndChecksIt(t *testing.T) {
 	if _, err := os.Stat(d.Path + ".part"); !os.IsNotExist(err) {
 		t.Errorf(".part left behind: %v", err)
 	}
-	if st := call(t, c, "POST", "/api/v1/update/download", map[string]string{"asset": "mydouyin-tv-9.9.9-universal.apk"}, nil); st != 400 {
+	if st := call(t, c, "POST", "/api/v1/update/download", map[string]string{"asset": "foxplay-tv-9.9.9-universal.apk"}, nil); st != 400 {
 		t.Errorf("unchecked asset = %d", st)
 	}
 }
 
 func TestUpdateRejectsACorruptAPKAndCancelLeavesNothing(t *testing.T) {
-	fakeRelease(t, "0.2.92", "mydouyin-tv-api22-0.2.92-universal.apk", "mydouyin-tv-api22-0.2.92-arm64-v8a.apk")
+	fakeRelease(t, "0.2.92", "foxplay-tv-api22-0.2.92-universal.apk", "foxplay-tv-api22-0.2.92-arm64-v8a.apk")
 	c := startCore(t, Config{AppVersion: "0.2.91-tv-api22"})
 	var u TVUpdate
 	call(t, c, "GET", "/api/v1/update?abis=x86", nil, &u)
-	if u.Asset != "mydouyin-tv-api22-0.2.92-universal.apk" {
+	if u.Asset != "foxplay-tv-api22-0.2.92-universal.apk" {
 		t.Fatalf("api22 x86 asset = %q", u.Asset)
 	}
 	call(t, c, "POST", "/api/v1/update/download", map[string]string{"asset": u.Asset}, nil)
@@ -230,7 +230,7 @@ func TestUpdateCheckFallsBackToGitHubWhenPrimaryR2Stalls(t *testing.T) {
 	oldClient := updateClient
 	updateClient = &http.Client{
 		Transport: netproxy.WithReleaseMirror(roundTripFunc(func(req *http.Request) (*http.Response, error) {
-			switch strings.TrimPrefix(req.URL.Path, "/margbug01/MyDouyin/releases/latest/download/") {
+			switch strings.TrimPrefix(req.URL.Path, "/foxnangang/FoxPlay/releases/latest/download/") {
 			case "SHA256SUMS":
 				return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(sums.String())), Request: req}, nil
 			case "update-linux-amd64.json":
@@ -257,17 +257,17 @@ func TestUpdateCheckFallsBackToGitHubWhenPrimaryR2Stalls(t *testing.T) {
 		t.Fatalf("checkUpdate with stalled R2 primary = %d: %s", resp.StatusCode, b)
 	}
 	var u TVUpdate
-	if err := json.NewDecoder(resp.Body).Decode(&u); err != nil || !u.Newer || u.Latest != "0.3.1" || u.Asset != "mydouyin-tv-0.3.1-armeabi-v7a.apk" {
+	if err := json.NewDecoder(resp.Body).Decode(&u); err != nil || !u.Newer || u.Latest != "0.3.1" || u.Asset != "foxplay-tv-0.3.1-armeabi-v7a.apk" {
 		t.Fatalf("decoded update = %+v, err=%v", u, err)
 	}
 }
 
 func TestUpdateUsesMobileLatestManifestIndependentlyOfDesktop(t *testing.T) {
-	apkName := "mydouyin-tv-0.4.0-arm64-v8a.apk"
+	apkName := "foxplay-tv-0.4.0-arm64-v8a.apk"
 	apkBytes := []byte(strings.Repeat(apkName, 2048))
 	apkSum := sha256.Sum256(apkBytes)
 	apkHexUpper := strings.ToUpper(hex.EncodeToString(apkSum[:]))
-	ipaName := "mydouyin-ios-0.4.0-unsigned.ipa"
+	ipaName := "foxplay-ios-0.4.0-unsigned.ipa"
 	manifestJSON := fmt.Sprintf(`{
 		"version": "0.4.0",
 		"notes": "  - 移动端独立发版 0.4.0\n",
@@ -350,7 +350,7 @@ func TestUpdateUsesMobileLatestManifestIndependentlyOfDesktop(t *testing.T) {
 }
 
 func TestUpdateFallsBackToSHA256SUMSWhenMobileLatestUnavailable(t *testing.T) {
-	apkName := "mydouyin-tv-0.3.20-arm64-v8a.apk"
+	apkName := "foxplay-tv-0.3.20-arm64-v8a.apk"
 	apkBytes := []byte(strings.Repeat(apkName, 1024))
 	apkSum := sha256.Sum256(apkBytes)
 	sumsBody := fmt.Sprintf("%s  %s\n", hex.EncodeToString(apkSum[:]), apkName)
@@ -425,7 +425,7 @@ func TestUpdateFallsBackToSHA256SUMSWhenMobileLatestUnavailable(t *testing.T) {
 }
 
 func TestUpdateMobileMirrorFallbackUsesMobileLatestReleaseTag(t *testing.T) {
-	apkName := "mydouyin-tv-0.4.0-arm64-v8a.apk"
+	apkName := "foxplay-tv-0.4.0-arm64-v8a.apk"
 	apkBytes := []byte(strings.Repeat(apkName, 1024))
 	apkSum := sha256.Sum256(apkBytes)
 	manifestJSON := fmt.Sprintf(`{
@@ -445,7 +445,7 @@ func TestUpdateMobileMirrorFallbackUsesMobileLatestReleaseTag(t *testing.T) {
 			githubPaths = append(githubPaths, req.URL.Path)
 			mu.Unlock()
 			switch req.URL.Path {
-			case "/margbug01/MyDouyin/releases/download/mobile-latest/mobile-latest.json":
+			case "/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json":
 				return &http.Response{
 					StatusCode:    200,
 					Header:        http.Header{"Content-Type": {"application/json"}},
@@ -453,7 +453,7 @@ func TestUpdateMobileMirrorFallbackUsesMobileLatestReleaseTag(t *testing.T) {
 					ContentLength: int64(len(manifestJSON)),
 					Request:       req,
 				}, nil
-			case "/margbug01/MyDouyin/releases/download/mobile-latest/" + apkName:
+			case "/foxnangang/FoxPlay/releases/download/mobile-latest/" + apkName:
 				return &http.Response{
 					StatusCode:    200,
 					Body:          io.NopCloser(strings.NewReader(string(apkBytes))),
@@ -496,20 +496,20 @@ func TestUpdateMobileMirrorFallbackUsesMobileLatestReleaseTag(t *testing.T) {
 	mu.Lock()
 	paths := append([]string(nil), githubPaths...)
 	mu.Unlock()
-	wantManifest := "/margbug01/MyDouyin/releases/download/mobile-latest/mobile-latest.json"
-	wantAPK := "/margbug01/MyDouyin/releases/download/mobile-latest/" + apkName
+	wantManifest := "/foxnangang/FoxPlay/releases/download/mobile-latest/mobile-latest.json"
+	wantAPK := "/foxnangang/FoxPlay/releases/download/mobile-latest/" + apkName
 	if len(paths) != 2 || paths[0] != wantManifest || paths[1] != wantAPK {
 		t.Fatalf("github mirror paths = %v, want [%s %s]", paths, wantManifest, wantAPK)
 	}
 }
 
 func TestUpdateFallsBackToSumsWhenMobileManifestHasOnlyIOS(t *testing.T) {
-	apkName := "mydouyin-tv-0.4.0-arm64-v8a.apk"
+	apkName := "foxplay-tv-0.4.0-arm64-v8a.apk"
 	apkHash := strings.Repeat("b", 64)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch strings.TrimPrefix(r.URL.Path, "/") {
 		case "mobile-latest.json":
-			fmt.Fprintf(w, `{"version":"0.4.1","notes":"- iOS only","assets":{"mydouyin-ios-0.4.1-unsigned.ipa":{"sha256":%q}}}`, strings.Repeat("c", 64))
+			fmt.Fprintf(w, `{"version":"0.4.1","notes":"- iOS only","assets":{"foxplay-ios-0.4.1-unsigned.ipa":{"sha256":%q}}}`, strings.Repeat("c", 64))
 		case "SHA256SUMS":
 			fmt.Fprintf(w, "%s  %s\n", apkHash, apkName)
 		case "update-linux-amd64.json":
@@ -534,7 +534,7 @@ func TestUpdateFallsBackToSumsWhenMobileManifestHasOnlyIOS(t *testing.T) {
 }
 
 func TestUpdateFallsBackToChinaGitHubMirrorWhenR2AndDirectGitHubFail(t *testing.T) {
-	apkName := "mydouyin-tv-0.4.12-arm64-v8a.apk"
+	apkName := "foxplay-tv-0.4.12-arm64-v8a.apk"
 	apkBytes := []byte(strings.Repeat(apkName, 1024))
 	apkSum := sha256.Sum256(apkBytes)
 	manifestJSON := fmt.Sprintf(`{

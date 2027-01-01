@@ -724,10 +724,10 @@ func TestSettingsSmartContextEntryAndQuickJump(t *testing.T) {
 		firstCard string
 		sibCard   string
 	}{
-		{"douyin", modeDouyin, modeGroupShort, "抖音（MyDouyin）", "TikTok（MyTikTok）"},
-		{"bili", modeBili, modeGroupVideo, "哔哩哔哩（MyBili）", "YouTube（MyYouTube）"},
-		{"tvbox", modeTVBox, modeGroupVOD, "MyTV 影视（TVBox 订阅与网盘）", "人人视频（MyRenren）"},
-		{"fanqie", modeFanqie, modeGroupRead, "番茄小说（MyFanqie）", "喜马拉雅（MyXimalaya）"},
+		{"douyin", modeDouyin, modeGroupShort, "抖音（FoxPlay）", "TikTok（FoxTikTok）"},
+		{"bili", modeBili, modeGroupVideo, "哔哩哔哩（FoxBili）", "YouTube（FoxYouTube）"},
+		{"tvbox", modeTVBox, modeGroupVOD, "FoxTV 影视（TVBox 订阅与网盘）", "人人视频（FoxRenren）"},
+		{"fanqie", modeFanqie, modeGroupRead, "番茄小说（FoxFanqie）", "喜马拉雅（FoxXimalaya）"},
 		{"hongguo", modeHongguo, modeGroupHongguo, "红果 · 播放与浏览", ""},
 	}
 	for _, tc := range cases {
@@ -830,9 +830,9 @@ func TestSettingsSingleRowModeGroupCapsules(t *testing.T) {
 		{"短视频", modeGroupShort, "抖音启动页"},
 		{"红果", modeGroupHongguo, "红果网络与签名"},
 		{"视频社区", modeGroupVideo, "B 站空降助手"},
-		{"影视剧集", modeGroupVOD, "MyTV 片源"},
+		{"影视剧集", modeGroupVOD, "FoxTV 片源"},
 		{"聚合直播", modeGroupLive, "八平台直播状态"},
-		{"阅读听书", modeGroupRead, "番茄小说（MyFanqie）"},
+		{"阅读听书", modeGroupRead, "番茄小说（FoxFanqie）"},
 	}
 
 	var baseY float32
@@ -862,9 +862,9 @@ func TestSettingsSingleRowModeGroupCapsules(t *testing.T) {
 	}
 }
 
-// Hongguo network/signing is cleanly decoupled from MyTV TMDB/engine, and
+// Hongguo network/signing is cleanly decoupled from FoxTV TMDB/engine, and
 // Douyin + TikTok accounts coexist under 短视频 without state corruption.
-func TestSettingsDecoupledHongguoMyTVAndCoexistingShortAccounts(t *testing.T) {
+func TestSettingsDecoupledHongguoFoxTVAndCoexistingShortAccounts(t *testing.T) {
 	t.Parallel()
 	a := withRoots(&app{
 		pages:    []*page{stub("推荐", 1)},
@@ -886,12 +886,12 @@ func TestSettingsDecoupledHongguoMyTVAndCoexistingShortAccounts(t *testing.T) {
 	}
 
 	// Collapsing sibling TikTok card hides its rows and keeps Douyin intact; clicking again expands it.
-	tvClickScrolled(t, a, tt, "TikTok（MyTikTok）")
+	tvClickScrolled(t, a, tt, "TikTok（FoxTikTok）")
 	tt.Frame()
 	if !a.settingsCollapsedMode[modeTikTok] || tt.HasText("TikTok 区域") || !tt.HasText("抖音启动页") {
 		t.Fatalf("collapsing TikTok sibling failed: collapsed=%v texts=%q", a.settingsCollapsedMode[modeTikTok], tt.Texts())
 	}
-	tvClickScrolled(t, a, tt, "TikTok（MyTikTok）")
+	tvClickScrolled(t, a, tt, "TikTok（FoxTikTok）")
 	tt.Frame()
 	if a.settingsCollapsedMode[modeTikTok] || !tt.HasText("TikTok 区域") {
 		t.Fatalf("expanding TikTok sibling failed: collapsed=%v texts=%q", a.settingsCollapsedMode[modeTikTok], tt.Texts())
@@ -909,18 +909,18 @@ func TestSettingsDecoupledHongguoMyTVAndCoexistingShortAccounts(t *testing.T) {
 		}
 	}
 
-	// Hongguo has its own network/signer card with zero MyTV coupling.
+	// Hongguo has its own network/signer card with zero FoxTV coupling.
 	a.openModeSettings(modeHongguo)
 	tt.Frame()
 	if !tt.HasText("红果网络与签名") || !tt.HasText("红果签名服务地址") || tt.HasText("TMDB 密钥") {
 		t.Fatalf("Hongguo page coupling check failed: %q", tt.Texts())
 	}
 
-	// MyTV has its own TMDB/Android engine disclosure with zero Hongguo coupling.
+	// FoxTV has its own TMDB/Android engine disclosure with zero Hongguo coupling.
 	a.openModeSettings(modeTVBox)
 	tt.Frame()
-	if !tt.HasText("MyTV 高级 · TMDB 与安卓源引擎") || tt.HasText("红果签名服务地址") || tt.HasText("红果匿名设备") {
-		t.Fatalf("MyTV page coupling check failed: %q", tt.Texts())
+	if !tt.HasText("FoxTV 高级 · TMDB 与安卓源引擎") || tt.HasText("红果签名服务地址") || tt.HasText("红果匿名设备") {
+		t.Fatalf("FoxTV page coupling check failed: %q", tt.Texts())
 	}
 }
 
@@ -966,7 +966,7 @@ func TestSettingsGlobalSearch(t *testing.T) {
 		query string
 		want  []string
 	}{
-		{"TMDB", []string{"搜索结果", "MyTV 高级 · TMDB 与安卓源引擎"}},
+		{"TMDB", []string{"搜索结果", "FoxTV 高级 · TMDB 与安卓源引擎"}},
 		{"空降", []string{"搜索结果", "B 站空降助手"}},
 		{"代理", []string{"搜索结果", "海外网络代理", "红果绕过系统代理"}},
 		{"proxy", []string{"搜索结果", "海外网络代理"}},

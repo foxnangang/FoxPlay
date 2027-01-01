@@ -12,7 +12,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// plugin_people.go is people on a waterfall plugin (MyXHS), as on
+// plugin_people.go is people on a waterfall plugin (FoxXHS), as on
 // xiaohongshu.com: an author, a commenter or an @mention opens their page,
 // its head (Profiler: who they are, their counts, 关注) over their notes
 // (the BrowseCatalog list plugin.UserList); and texts, a note's or a

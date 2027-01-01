@@ -63,7 +63,7 @@ func TestIncognitoStopsAndHidesHistoryUntilTurnedOff(t *testing.T) {
 	}
 }
 
-// 发现, 我的 and 媒体库 list what was watched from MyTV's and the sites' own
+// 发现, 我的 and 媒体库 list what was watched from FoxTV's and the sites' own
 // records, beside the hub's: 无痕模式 hides those too, and turned off they are
 // all back.
 func TestIncognitoHidesTheModesOwnHistory(t *testing.T) {

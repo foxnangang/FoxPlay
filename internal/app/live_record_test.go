@@ -15,7 +15,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-func TestMyLiveRecording(t *testing.T) {
+func TestFoxLiveRecording(t *testing.T) {
 	flv := []byte("FLV\x01\x01\x00\x00\x00\x09\x00\x00\x00\x00" + "\x09\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x17\x00\x00\x00\x0c")
 	ts := func(id byte) []byte { return append([]byte{0x47}, bytes.Repeat([]byte{id}, 187)...) }
 	for _, proto := range []string{"FLV", "HLS"} {
@@ -99,7 +99,7 @@ func TestMyLiveRecording(t *testing.T) {
 	}
 }
 
-func TestMyLiveRecordingSettings(t *testing.T) {
+func TestFoxLiveRecordingSettings(t *testing.T) {
 	dir := t.TempDir()
 	file := filepath.Join(dir, "settings.json")
 	a := &app{mode: modeLive, settingsModeGroup: modeGroupLive}

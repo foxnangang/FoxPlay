@@ -66,7 +66,7 @@ func TestIPTVMediaHosts(t *testing.T) {
 }
 
 func TestIPTVFirstSaveAndScope(t *testing.T) {
-	t.Setenv("MYDOUYIN_IPTV_BASE_URL", "")
+	t.Setenv("FOXPLAY_IPTV_BASE_URL", "")
 	dir := t.TempDir()
 	v, err := newIPTV(dir)
 	if err != nil {
@@ -100,7 +100,7 @@ func TestIPTVFirstSaveAndScope(t *testing.T) {
 		}
 	}
 	for _, base := range []string{"", "https://tv.example:443"} {
-		t.Setenv("MYDOUYIN_IPTV_BASE_URL", base)
+		t.Setenv("FOXPLAY_IPTV_BASE_URL", base)
 		next, err := newIPTV(dir)
 		if err != nil || next.key != v.key {
 			t.Fatal("unstable key", err)

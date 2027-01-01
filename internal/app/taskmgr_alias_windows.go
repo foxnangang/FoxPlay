@@ -221,7 +221,7 @@ func materializeTaskMgrAlias(curExe, sourceExe string, sourceSize, sourceMtime i
 	if err := os.MkdirAll(aliasDir, 0o755); err != nil {
 		return err
 	}
-	tmpFile, err := os.CreateTemp(aliasDir, ".mydouyin-alias-tmp-*.exe")
+	tmpFile, err := os.CreateTemp(aliasDir, ".foxplay-alias-tmp-*.exe")
 	if err != nil {
 		return err
 	}
@@ -260,13 +260,13 @@ func materializeTaskMgrAlias(curExe, sourceExe string, sourceSize, sourceMtime i
 
 	var asidePath string
 	if sameAliasPath(curExe, targetExe) {
-		asidePath = filepath.Join(aliasDir, "."+filepath.Base(curExe)+".mydouyin-alias-old-"+strconv.Itoa(os.Getpid()))
+		asidePath = filepath.Join(aliasDir, "."+filepath.Base(curExe)+".foxplay-alias-old-"+strconv.Itoa(os.Getpid()))
 		if err := os.Rename(curExe, asidePath); err != nil {
 			return err
 		}
 	} else if onDiskFile(targetExe) {
 		if err := os.Remove(targetExe); err != nil {
-			asidePath = filepath.Join(aliasDir, "."+filepath.Base(targetExe)+".mydouyin-alias-old-"+strconv.Itoa(os.Getpid()))
+			asidePath = filepath.Join(aliasDir, "."+filepath.Base(targetExe)+".foxplay-alias-old-"+strconv.Itoa(os.Getpid()))
 			if rerr := os.Rename(targetExe, asidePath); rerr != nil {
 				return err
 			}
@@ -509,7 +509,7 @@ func cleanupAliasArtifacts(aliasDir, curExe, sourceExe, staleExe string, removeM
 					continue
 				}
 				name := e.Name()
-				if strings.Contains(name, ".mydouyin-alias-old-") || strings.HasPrefix(name, ".mydouyin-alias-tmp-") {
+				if strings.Contains(name, ".foxplay-alias-old-") || strings.HasPrefix(name, ".foxplay-alias-tmp-") {
 					tryRemove(filepath.Join(aliasDir, name))
 				}
 			}

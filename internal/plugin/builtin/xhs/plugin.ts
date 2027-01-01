@@ -1,5 +1,5 @@
 // plugin.ts — 小红书（XHS）插件入口。
-// 实现 MyDouyin 插件契约：homeFeed/browseCatalog/suggest/detail/episodes/
+// 实现 FoxPlay 插件契约：homeFeed/browseCatalog/suggest/detail/episodes/
 // resolveEpisode/resolvePlayable/authStatus/importCookie/logout/qrStart/qrPoll。
 // 签名与协议细节见 crypto.ts / sign.ts / api.ts 与 guides/dev/xhs-web-signing-spec.md。
 

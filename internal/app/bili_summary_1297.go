@@ -12,7 +12,7 @@ import (
 )
 
 // biliSummaryState holds lazy-loaded AI video summary / chapter-subtitle digest
-// state for the active MyBili video part (#1297).
+// state for the active FoxBili video part (#1297).
 type biliSummaryState struct {
 	bvid      string
 	cid       int64

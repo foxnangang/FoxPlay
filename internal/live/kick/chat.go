@@ -176,7 +176,7 @@ func (c *Client) chatSession(ctx context.Context, chatroomID int64, onMsg func(l
 		defer cancel()
 		return conn.Write(writeCtx, websocket.MessageText, data)
 	}
-	if err := write(map[string]any{"id": 1, "connect": map[string]string{"token": token, "name": "mydouyin"}}); err != nil {
+	if err := write(map[string]any{"id": 1, "connect": map[string]string{"token": token, "name": "foxplay"}}); err != nil {
 		return false, err
 	}
 	connected := false

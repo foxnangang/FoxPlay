@@ -3,7 +3,7 @@ package app
 import livepkg "douyin/internal/live"
 
 // platformVolumeKey returns the stable key used by per-platform startup volume.
-// MyLive uses the platform name of the focused room. Other players use their
+// FoxLive uses the platform name of the focused room. Other players use their
 // app mode name, which also keeps Douyin and TikTok separate.
 func (a *app) platformVolumeKey() string {
 	if a.mode == modeLive && a.ml != nil {

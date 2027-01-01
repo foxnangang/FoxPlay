@@ -64,7 +64,7 @@ func TestComicCoreEndToEnd(t *testing.T) {
 	// Fake plugin market serving the embedded comic bundle.
 	mux.HandleFunc("/market/index.json", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, `{"plugins":[
-			{"id":"comic","name":"MyComic","label":"漫画","version":%q,"group":"read_listen","accentColor":"#F97316","capabilities":["home","catalog","detail","search","interact","comic","comic_sources"],"official":true,"downloadUrl":%q}
+			{"id":"comic","name":"FoxComic","label":"漫画","version":%q,"group":"read_listen","accentColor":"#F97316","capabilities":["home","catalog","detail","search","interact","comic","comic_sources"],"official":true,"downloadUrl":%q}
 		]}`, comicVer, srvURL+"/market/comic.mdp")
 	})
 	mux.HandleFunc("/market/comic.mdp", func(w http.ResponseWriter, r *http.Request) {
@@ -547,7 +547,7 @@ func TestComicCoreNetworkRoutingWebAuthPromptsAndDynamicFeeds(t *testing.T) {
 
 	mux.HandleFunc("/market/index.json", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, `{"plugins":[
-			{"id":"comic","name":"MyComic","label":"漫画","version":%q,"group":"read_listen","accentColor":"#F97316","capabilities":["home","catalog","detail","search","interact","comic","comic_sources"],"official":true,"downloadUrl":%q}
+			{"id":"comic","name":"FoxComic","label":"漫画","version":%q,"group":"read_listen","accentColor":"#F97316","capabilities":["home","catalog","detail","search","interact","comic","comic_sources"],"official":true,"downloadUrl":%q}
 		]}`, comicVer, srvURL+"/market/comic.mdp")
 	})
 	mux.HandleFunc("/market/comic.mdp", func(w http.ResponseWriter, r *http.Request) {

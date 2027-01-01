@@ -211,7 +211,7 @@ func TestWheelZoomOverPlayers(t *testing.T) {
 		}
 	})
 	t.Run("live", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		env.a.wheelZoom = true
 		env.a.switchMode(modeLive)
 		env.a.liveSetLayout(liveLayout1x1)

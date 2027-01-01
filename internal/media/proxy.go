@@ -598,7 +598,7 @@ func (r *proxyRoute) logMFPlaybackFailure(message string) {
 	line := fmt.Sprintf("MF playback failure:%s decoder_input_subtype=unobserved (IMFMediaEngine) error=%s", diag, message)
 	VideoDiagf("%s", line)
 	// Once a failure, so always: the app's log, which 复制诊断信息 brings,
-	// has it without MYDOUYIN_VIDEO_DIAG (#52).
+	// has it without FOXPLAY_VIDEO_DIAG (#52).
 	log.Print(line)
 	if strings.Contains(message, "0xc00d0035") {
 		// NS_E_SERVER_NOT_FOUND on every video of a machine (#193, #258, #572):
@@ -2187,7 +2187,7 @@ func (p *streamProxy) registerAt(ctx context.Context, host, source string, opts 
 			setRouteSource(cand)
 			pCtx, pDL, pStop := withIdleDeadline(ctx, cencPreflightIdle, cencPreflightMax)
 			candClient := client
-			if vod && !opts.SourceReader && os.Getenv("MYDOUYIN_NO_HEAD_CACHE") != "1" {
+			if vod && !opts.SourceReader && os.Getenv("FOXPLAY_NO_HEAD_CACHE") != "1" {
 				route.vodCache = defaultVODCache.newRoute(0)
 				route.vodCache.onBytes = route.noteBytes
 				candClient = wrapClientWithVODCache(client, route.vodCache)
@@ -2520,7 +2520,7 @@ func (p *streamProxy) registerAt(ctx context.Context, host, source string, opts 
 			if urlExt(source, "") == "" && (strings.Contains(strings.ToLower(ct), "audio/mpeg") || queryNamesMP3(source)) {
 				ext = ".mp3"
 			}
-			noHeadCache := opts.SourceReader || os.Getenv("MYDOUYIN_NO_HEAD_CACHE") == "1"
+			noHeadCache := opts.SourceReader || os.Getenv("FOXPLAY_NO_HEAD_CACHE") == "1"
 			from := int64(len(kept.data))
 			toEnd := kept.continues(resp) && responseReachesEnd(resp) || from == 0 && wholeResponse(resp)
 			canMP4Split := opts.SplitMP4Audio && splitAudioSupported && !route.passthrough && !noHeadCache &&
@@ -3526,7 +3526,7 @@ func (p *streamProxy) serveCachedHead(w http.ResponseWriter, r *http.Request, ro
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		return false
 	}
-	// MYDOUYIN_VIDEO_DIAG: when the bytes past the head came, and from where.
+	// FOXPLAY_VIDEO_DIAG: when the bytes past the head came, and from where.
 	t0 := time.Now()
 	restState := "none"
 	var headWrite, tailFirst time.Duration

@@ -13,7 +13,7 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// splitTVTab selects the active MyTV tab in the secondary split pane (#508).
+// splitTVTab selects the active FoxTV tab in the secondary split pane (#508).
 type splitTVTab uint8
 
 const (
@@ -29,7 +29,7 @@ const (
 type splitPicker struct {
 	open      bool       // shown over what the side plays; a side playing nothing shows it anyway
 	mode      appMode    // the side mode the search below is for
-	tvTab     splitTVTab // MyTV secondary-pane tab: 点播 / 直播 / 我的
+	tvTab     splitTVTab // FoxTV secondary-pane tab: 点播 / 直播 / 我的
 	query     string
 	searchBox ui.Handle
 	searched  string // the query results answer, "" before a search
@@ -55,7 +55,7 @@ const (
 	splitPickFeedWide  = 24
 	splitWideThreshold = float32(720)
 
-	// A pick is a poster for the portrait sources (红果, 人人, MyTV) and a
+	// A pick is a poster for the portrait sources (红果, 人人, FoxTV) and a
 	// 16:9 cover for the rest. Wide panes (detached secondary windows or zoomed
 	// split panes) align with the main screen's card scale; narrow docked panes
 	// stay compact and fall back to list rows when two 16:9 covers do not fit.
@@ -276,7 +276,7 @@ func (a *app) splitFeed(m appMode) (items []hub.Item, loading bool, errText stri
 			if !t.configLoading && t.configErr == "" {
 				sub, ok := t.initialSub()
 				if !ok {
-					return nil, false, "先在 MyTV 里添加订阅"
+					return nil, false, "先在 FoxTV 里添加订阅"
 				}
 				a.tvActivateSub(sub)
 			}
@@ -403,7 +403,7 @@ func (a *app) sidePicker(c *ui.Context, playing bool, w float32) {
 	})
 }
 
-// sideTVDock renders the secondary pane's MyTV left icon menu (点播 / 直播 / 我的),
+// sideTVDock renders the secondary pane's FoxTV left icon menu (点播 / 直播 / 我的),
 // styled after the main pane's dockFrame/dockRow. While playing video/live, it
 // tucks off the secondary pane's left edge and reveals on left-edge hover (#331, #508).
 func (a *app) sideTVDock(c *ui.Context, stageH float32, away bool) {
@@ -520,7 +520,7 @@ func (a *app) sidePickerTVLive(c *ui.Context, playing bool, w float32) {
 		if !t.configLoading && t.configErr == "" {
 			sub, ok := t.initialSub()
 			if !ok {
-				a.tvEmpty(c, "先在 MyTV 里添加订阅", "添加带 M3U / TXT 直播源的订阅后即可在这里直接看直播")
+				a.tvEmpty(c, "先在 FoxTV 里添加订阅", "添加带 M3U / TXT 直播源的订阅后即可在这里直接看直播")
 				return
 			}
 			a.tvActivateSub(sub)
@@ -930,7 +930,7 @@ func (a *app) pickSideMode(m appMode, inMain bool) {
 const sideModeGroupColumns = 3
 
 // sideModeGroupRow renders a multi-mode sideable group (e.g. [B站 | YouTube],
-// [人人 | MyTV]) as compact side-by-side segmented pill items,
+// [人人 | FoxTV]) as compact side-by-side segmented pill items,
 // sideModeGroupColumns a row.
 func (a *app) sideModeGroupRow(c *ui.Context, g modeGroup) {
 	ui.Column(c.Key("split-side-group:"+g.key)).Padding(3).Gap(4).Radius(9).

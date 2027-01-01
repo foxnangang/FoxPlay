@@ -45,7 +45,7 @@ func (*liveSigningPage) EvalContext(ctx context.Context, _ string) (any, error) 
 	return `{"ok":true,"n":"solved"}`, ctx.Err()
 }
 
-func TestMyLiveConcurrentSABRSigning(t *testing.T) {
+func TestFoxLiveConcurrentSABRSigning(t *testing.T) {
 	t.Parallel()
 	a := newYTReadyTestApp(t)
 	a.prepareYTSABR = func(ctx context.Context, _ yt.Service, ws *yt.WatchSession) (string, []byte, error) {
@@ -77,7 +77,7 @@ func TestMyLiveConcurrentSABRSigning(t *testing.T) {
 	wg.Wait()
 }
 
-func TestMyLiveYouTubeSABROptionsAndReload(t *testing.T) {
+func TestFoxLiveYouTubeSABROptionsAndReload(t *testing.T) {
 	t.Parallel()
 	ws := liveSABRTestSession()
 	svc := &liveSABRTestService{stubYTService: &stubYTService{watchFn: func(context.Context, string) (*yt.WatchSession, error) {
@@ -138,7 +138,7 @@ func TestMyLiveYouTubeSABROptionsAndReload(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeSABRCandidates(t *testing.T) {
+func TestFoxLiveYouTubeSABRCandidates(t *testing.T) {
 	t.Parallel()
 	p := livepkg.StreamPlan{Platform: livepkg.PlatformYouTube, HlsURL: "https://example.test/live.m3u8", DesktopSource: liveSABRTestSession()}
 	c := buildLiveStreamCandidates(p, 0, false)
@@ -157,7 +157,7 @@ func TestMyLiveYouTubeSABRCandidates(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeManualQualitySelectsExactVideo(t *testing.T) {
+func TestFoxLiveYouTubeManualQualitySelectsExactVideo(t *testing.T) {
 	t.Parallel()
 	ws := liveSABRTestSession()
 	svc := &liveSABRTestService{stubYTService: &stubYTService{}, ws: ws}
@@ -181,9 +181,9 @@ func TestMyLiveYouTubeManualQualitySelectsExactVideo(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeQualityChangeReopensAndClosesPreviousStream(t *testing.T) {
+func TestFoxLiveYouTubeQualityChangeReopensAndClosesPreviousStream(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.ensureYT()
@@ -221,9 +221,9 @@ func TestMyLiveYouTubeQualityChangeReopensAndClosesPreviousStream(t *testing.T) 
 	}
 }
 
-func TestMyLiveYouTubeSABRFallback(t *testing.T) {
+func TestFoxLiveYouTubeSABRFallback(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.ensureYT()

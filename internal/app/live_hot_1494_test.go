@@ -18,7 +18,7 @@ import (
 
 func TestLiveHotBrowseAndPlay1494(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	hot := func(p livepkg.Platform, from, n int) (rooms []livepkg.SearchRoom) {
 		for i := from; i < from+n; i++ {
 			rooms = append(rooms, livepkg.SearchRoom{

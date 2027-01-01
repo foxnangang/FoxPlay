@@ -20,7 +20,7 @@ declare const host: {
 export const WEB_UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36";
 
-export const OAUTH_UA = "desktop:MyDouyin.MyReddit:v0.1.0";
+export const OAUTH_UA = "desktop:FoxPlay.FoxReddit:v0.1.0";
 export const REDDIT_ORIGIN = "https://www.reddit.com";
 export const REDDIT_REFERER = "https://www.reddit.com/";
 const DEFAULT_WEB_BASE = "https://www.reddit.com";

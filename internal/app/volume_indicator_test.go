@@ -26,11 +26,11 @@ func says(t *testing.T, tt *ui.Tester, label, value string) ui.Rect {
 	return l
 }
 
-// The wheel over a MyLive picture says the volume on that picture, as the
+// The wheel over a FoxLive picture says the volume on that picture, as the
 // other players do, and one muted comes back from 0 rather than at full.
-func TestMyLiveWheelSaysVolumeOnThePicture(t *testing.T) {
+func TestFoxLiveWheelSaysVolumeOnThePicture(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.a.liveSetLayout(liveLayout2x2)
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660000", "", "左边的直播间", "主播甲", "")

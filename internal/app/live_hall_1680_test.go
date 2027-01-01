@@ -14,7 +14,7 @@ import (
 	livepkg "douyin/internal/live"
 )
 
-// hallTestImages gives a's MyLive a picture for each https://img/0 to 9.
+// hallTestImages gives a's FoxLive a picture for each https://img/0 to 9.
 func hallTestImages(l *liveApp) {
 	for i := range 10 {
 		img := image.NewRGBA(image.Rect(0, 0, 160, 90))
@@ -27,7 +27,7 @@ func hallTestImages(l *liveApp) {
 // back to look for another by its words, the room playing on (#1680).
 func TestLiveHall(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	rooms := func(p livepkg.Platform, area string) dy.Pager[livepkg.SearchRoom] {
 		page := 0
 		return func() (out []livepkg.SearchRoom, err error) {
@@ -112,7 +112,7 @@ func TestLiveHall(t *testing.T) {
 // and a group folded stays so over a restart (#1680).
 func TestLiveSidebarGroups(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml
@@ -155,7 +155,7 @@ func TestLiveSidebarGroups(t *testing.T) {
 // there over a restart and a rename, and 未分组 stays last (#1680).
 func TestLiveSidebarGroupOrder(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml

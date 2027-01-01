@@ -118,7 +118,7 @@ func TestPluginThemeEffectiveResolutionAndModeSwitch(t *testing.T) {
 	}
 	zhManifest := plugin.Manifest{
 		ID:          "zhihu",
-		Name:        "MyZhihu",
+		Name:        "FoxZhihu",
 		Label:       "知乎",
 		Layout:      plugin.LayoutFeed,
 		Group:       plugin.GroupReadListen,
@@ -129,7 +129,7 @@ func TestPluginThemeEffectiveResolutionAndModeSwitch(t *testing.T) {
 	}
 	xhsManifest := plugin.Manifest{
 		ID:          "xhs",
-		Name:        "MyXHS",
+		Name:        "FoxXHS",
 		Label:       "小红书",
 		Layout:      plugin.LayoutWaterfall,
 		Group:       plugin.GroupReadListen,
@@ -140,7 +140,7 @@ func TestPluginThemeEffectiveResolutionAndModeSwitch(t *testing.T) {
 	}
 	dpManifest := plugin.Manifest{
 		ID:          "dongpian",
-		Name:        "MyDongpian",
+		Name:        "FoxDongpian",
 		Label:       "懂片帝",
 		Group:       plugin.GroupVODDrama,
 		AccentColor: "#6366F1",
@@ -231,7 +231,7 @@ func TestPluginThemeLiveSwitchingInPluginSettingsModal(t *testing.T) {
 		})
 		xhsManifest := plugin.Manifest{
 			ID:          "xhs",
-			Name:        "MyXHS",
+			Name:        "FoxXHS",
 			Label:       "小红书",
 			Layout:      plugin.LayoutWaterfall,
 			Group:       plugin.GroupReadListen,
@@ -315,7 +315,7 @@ func TestPluginThemeLiveSwitchingInPluginSettingsModal(t *testing.T) {
 		})
 		zhManifest := plugin.Manifest{
 			ID:          "zhihu",
-			Name:        "MyZhihu",
+			Name:        "FoxZhihu",
 			Label:       "知乎",
 			Layout:      plugin.LayoutFeed,
 			Group:       plugin.GroupReadListen,
@@ -367,7 +367,7 @@ func TestPluginThemeEnglishTranslations(t *testing.T) {
 	})
 	registerEmptyPlugin(a, plugin.Manifest{
 		ID:          "xhs",
-		Name:        "MyXHS",
+		Name:        "FoxXHS",
 		Label:       "小红书",
 		Layout:      plugin.LayoutWaterfall,
 		Group:       plugin.GroupReadListen,

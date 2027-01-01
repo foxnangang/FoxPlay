@@ -40,7 +40,7 @@ func TestFailedUpdateOffersTheDownloadPageAndAMirror(t *testing.T) {
 	a.upd.found = &release{Version: "9.9.9"}
 	tt.Frame()
 	click(t, tt, "复制镜像链接")
-	if !strings.HasPrefix(copied, "https://wget.la/https://github.com/foxnangang/FoxPlay/releases/latest/download/mydouyin") || !strings.Contains(copied, "9.9.9") {
+	if !strings.HasPrefix(copied, "https://wget.la/https://github.com/foxnangang/FoxPlay/releases/latest/download/foxplay") || !strings.Contains(copied, "9.9.9") {
 		t.Errorf("copied %q", copied)
 	}
 
@@ -62,9 +62,9 @@ func TestFailedUpdateOffersTheDownloadPageAndAMirror(t *testing.T) {
 func TestInstallerNamesAreThoseOfARelease(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ goos, arch, want string }{
-		{"windows", "amd64", "mydouyin-setup-0.3.32-amd64.exe"},
-		{"darwin", "arm64", "mydouyin-0.3.32-arm64.dmg"},
-		{"linux", "amd64", "mydouyin_0.3.32_amd64.deb"},
+		{"windows", "amd64", "foxplay-setup-0.3.32-amd64.exe"},
+		{"darwin", "arm64", "foxplay-0.3.32-arm64.dmg"},
+		{"linux", "amd64", "foxplay_0.3.32_amd64.deb"},
 		{"linux", "arm64", ""},
 	} {
 		if got := installerName(tc.goos, tc.arch, "0.3.32"); got != tc.want {

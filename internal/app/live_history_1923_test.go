@@ -17,7 +17,7 @@ import (
 // #1923: a streamer on air shows for how long, about as wide as 未开播, and one
 // whose platform does not say, or who is off air, shows no made-up time.
 func TestLiveSidebarOnAirTime1923(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	l := a.ensureLive()
 	now := env.clock
@@ -58,7 +58,7 @@ func TestLiveSidebarOnAirTime1923(t *testing.T) {
 // #1923: 历史记录 lists the rooms watched, each once, the last first, and
 // opens, removes and clears them; it is there after a restart.
 func TestLiveHistoryTab1923(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	env.settle()

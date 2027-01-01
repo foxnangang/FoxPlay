@@ -398,23 +398,23 @@ func feedbackModeLabel(m appMode) string {
 	case modeDouyin:
 		return "抖音（FoxPlay）"
 	case modeHongguo:
-		return "红果短剧（MyHongguo）"
+		return "红果短剧（FoxHongguo）"
 	case modeTikTok:
-		return "TikTok（MyTikTok）"
+		return "TikTok（FoxTikTok）"
 	case modeBili:
-		return "哔哩哔哩（MyBili）"
+		return "哔哩哔哩（FoxBili）"
 	case modeYouTube:
-		return "YouTube（MyYouTube）"
+		return "YouTube（FoxYouTube）"
 	case modeRenren:
-		return "人人视频（MyRenren）"
+		return "人人视频（FoxRenren）"
 	case modeTVBox:
-		return "影视（MyTV / TVBox）"
+		return "影视（FoxTV / TVBox）"
 	case modeFanqie:
-		return "番茄小说（MyFanqie）"
+		return "番茄小说（FoxFanqie）"
 	case modeLive:
-		return "聚合直播（MyLive）"
+		return "聚合直播（FoxLive）"
 	case modeXimalaya:
-		return "喜马拉雅（MyXimalaya）"
+		return "喜马拉雅（FoxXimalaya）"
 	default:
 		return "不分模式（窗口、设置、更新、快捷键等）"
 	}

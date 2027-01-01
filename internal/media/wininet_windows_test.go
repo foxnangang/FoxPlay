@@ -50,9 +50,9 @@ func TestWinINetProxyOptions(t *testing.T) {
 func TestWinINetIndependentSession(t *testing.T) {
 	t.Parallel()
 	// Isolate the temporary proxy from any players in other tests.
-	if os.Getenv("MYDOUYIN_TEST_WININET_CHILD") != "1" {
+	if os.Getenv("FOXPLAY_TEST_WININET_CHILD") != "1" {
 		cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestWinINetIndependentSession$")
-		cmd.Env = append(os.Environ(), "MYDOUYIN_TEST_WININET_CHILD=1")
+		cmd.Env = append(os.Environ(), "FOXPLAY_TEST_WININET_CHILD=1")
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("WinINet child: %v\n%s", err, out)
 		}
@@ -65,7 +65,7 @@ func TestWinINetIndependentSession(t *testing.T) {
 	query := wininet.NewProc("InternetQueryOptionW")
 	read := func() loopbackProxyConfig {
 		t.Helper()
-		agent, _ := windows.UTF16PtrFromString("MyDouyinTest")
+		agent, _ := windows.UTF16PtrFromString("FoxPlayTest")
 		h, _, err := internetOpen.Call(uintptr(unsafe.Pointer(agent)), openPreconfig, 0, 0, 0)
 		if h == 0 {
 			t.Fatal(err)

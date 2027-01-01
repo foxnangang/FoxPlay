@@ -79,7 +79,7 @@ func TestHGWatchTimeCountsPlaybackOnly1903(t *testing.T) {
 }
 
 // Both 我的追剧 and 最近观看 show it beside 已看完, or under it where the
-// window is too narrow, with the buttons still inside. MYDOUYIN_SHOTS keeps
+// window is too narrow, with the buttons still inside. FOXPLAY_SHOTS keeps
 // the pictures.
 func TestHGWatchTimeShown1903(t *testing.T) {
 	defer uiEnglish.Store(uiEnglish.Load())
@@ -106,7 +106,7 @@ func TestHGWatchTimeShown1903(t *testing.T) {
 				a.hg.trackTab, a.hg.trackPicked = tab, true
 				tt.Frame()
 				tt.Frame()
-				if dir := os.Getenv("MYDOUYIN_SHOTS"); dir != "" {
+				if dir := os.Getenv("FOXPLAY_SHOTS"); dir != "" {
 					f, err := os.Create(filepath.Join(dir, fmt.Sprintf("1903-%s-%d-%s.png", onOff(tab == 0, "follow", "recent"), w, onOff(en, "en", "zh"))))
 					if err != nil {
 						t.Fatal(err)

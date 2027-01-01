@@ -1,15 +1,15 @@
-# 抖音（MyDouyin）与 TikTok（MyTikTok）模式指南
+# 抖音（FoxPlay）与 TikTok（FoxTikTok）模式指南
 
 [返回 README 总览](../README.md) · [English](en/douyin-tiktok.md)
 
-抖音（`MyDouyin`）与 TikTok（`MyTikTok`）同属「短视频」模式分组。按下 `⌘1`（macOS）或 `Ctrl+1`（Windows / Linux）可进入该分组，在分组内再次按下即可在抖音与 TikTok 之间切换。两者共用原生短视频界面与硬解播放器，但页面栈、登录会话、观看历史和网络链路各自隔离。
+抖音（`FoxPlay`）与 TikTok（`FoxTikTok`）同属「短视频」模式分组。按下 `⌘1`（macOS）或 `Ctrl+1`（Windows / Linux）可进入该分组，在分组内再次按下即可在抖音与 TikTok 之间切换。两者共用原生短视频界面与硬解播放器，但页面栈、登录会话、观看历史和网络链路各自隔离。
 
 ---
 
-## 抖音模式（MyDouyin）
+## 抖音模式（FoxPlay）
 
 <div align="center">
-<img src="../docs/screenshots/player.webp" width="880" alt="MyDouyin 抖音原生视频播放页截图，展示 1080p 原生视频画面、右侧关注点赞评论收藏互动栏与底部实时弹幕控制条">
+<img src="../docs/screenshots/player.webp" width="880" alt="FoxPlay 抖音原生视频播放页截图，展示 1080p 原生视频画面、右侧关注点赞评论收藏互动栏与底部实时弹幕控制条">
 </div>
 
 ### 核心能力
@@ -47,7 +47,7 @@
 
 ---
 
-## TikTok 模式（MyTikTok）
+## TikTok 模式（FoxTikTok）
 
 TikTok 模式复用抖音原生短视频播放器、引力场与 7 档画面缩放裁切，同时增加多语言字幕翻译、海外代理隔离与系统加密会话存储。
 
@@ -64,7 +64,7 @@ TikTok 模式复用抖音原生短视频播放器、引力场与 7 档画面缩�
 
 ## 海外代理隔离与分流规则
 
-1. **自动识别与手动指定**：进入 `MyTikTok` 或 `MyYouTube` 时，API 请求、视频拉流与字幕翻译默认自动跟随系统代理（macOS 读取网络代理设置、Windows 读取 Internet 选项，代理开关 5 秒内自动生效）。你也可以在「设置 → 网络与代理」手动填写 `http://` 或 `socks5://` 海外代理（TikTok、YouTube 与 MyTV 共用）并指定 TikTok 区域。
+1. **自动识别与手动指定**：进入 `FoxTikTok` 或 `FoxYouTube` 时，API 请求、视频拉流与字幕翻译默认自动跟随系统代理（macOS 读取网络代理设置、Windows 读取 Internet 选项，代理开关 5 秒内自动生效）。你也可以在「设置 → 网络与代理」手动填写 `http://` 或 `socks5://` 海外代理（TikTok、YouTube 与 FoxTV 共用）并指定 TikTok 区域。
 2. **国内模式直连互不干扰**：该海外代理**不会影响**抖音、红果短剧、哔哩哔哩、人人视频、番茄小说、聚合直播与喜马拉雅的直连访问。
 3. **Clash 等分流工具规则顺序**：若在系统中开启分流代理，请将整个字节跳动域名设为直连，不要仅直连 `GEOSITE,douyin`。抖音验证码和登录页会请求 `zijieapi.com`、`bytedance.com`、`byteimg.com` 等公共域名，走海外节点会导致同一会话同时出现国内外 IP，触发「网络环境较差 `[5014]`」。推荐按以下顺序配置规则（`bytedance` 列表包含 `tiktok.com`，因此 TikTok 必须排在前面）：
 

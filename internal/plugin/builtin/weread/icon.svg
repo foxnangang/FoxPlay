@@ -4,7 +4,7 @@
       <rect x="64" y="64" width="896" height="896" rx="206" />
     </clipPath>
 
-    <!-- Cool porcelain silver-white backdrop matching MyFanqie, MyBili, MyYouTube & MyXimalaya -->
+    <!-- Cool porcelain silver-white backdrop matching FoxFanqie, FoxBili, FoxYouTube & FoxXimalaya -->
     <linearGradient id="bgGrad" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#D7E0EC" />
       <stop offset="42%" stop-color="#EEF2F8" />
@@ -16,14 +16,14 @@
       <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.55" />
     </linearGradient>
 
-    <!-- Elevated sculpted pure-white cushion matching MyXimalaya & MyCCTV -->
+    <!-- Elevated sculpted pure-white cushion matching FoxXimalaya & FoxCCTV -->
     <linearGradient id="porcelainCushion" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="74%" stop-color="#FCFDFE" />
       <stop offset="100%" stop-color="#F1F5FB" />
     </linearGradient>
 
-    <!-- Sculpted deep obsidian bookmark ribbon echoing MyFanqie leaves & MyXimalaya band -->
+    <!-- Sculpted deep obsidian bookmark ribbon echoing FoxFanqie leaves & FoxXimalaya band -->
     <linearGradient id="obsidianTab" x1="0.2" y1="0" x2="0.8" y2="1">
       <stop offset="0%" stop-color="#354361" />
       <stop offset="54%" stop-color="#161D2E" />

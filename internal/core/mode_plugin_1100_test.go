@@ -9,7 +9,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// videoTabNotes is MyXHS as a visitor sees it (#1100): the site's video feed
+// videoTabNotes is FoxXHS as a visitor sees it (#1100): the site's video feed
 // (shortDramaFeed) comes back empty, while browseCatalog for the 视频 channel
 // answers with the notes of 推荐, photo notes among them.
 type videoTabNotes struct {

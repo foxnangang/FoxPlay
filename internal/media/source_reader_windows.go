@@ -137,7 +137,7 @@ func openSourceReaderStream(ctx context.Context, source string, opts StreamOptio
 		return nil, err
 	}
 	defer release()
-	file, err := os.CreateTemp("", "mydouyin-source-reader-*.mp4")
+	file, err := os.CreateTemp("", "foxplay-source-reader-*.mp4")
 	if err != nil {
 		return nil, err
 	}

@@ -27,7 +27,7 @@ const cctvH5EIdle = 45 * time.Second
 var cctvPageRules = sync.OnceValues(func() (*mygo.ContentRules, error) {
 	// The native player owns media playback; the hidden page only supplies
 	// CNTVModule for H5E slice decryption.
-	return mygo.CompileContentRules("mydouyin-cctv-h5e", `[
+	return mygo.CompileContentRules("foxplay-cctv-h5e", `[
 		{"trigger":{"url-filter":".*","resource-type":["media"]},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"\\.ts$"},"action":{"type":"block"}},
 		{"trigger":{"url-filter":"\\.ts[?#]"},"action":{"type":"block"}}

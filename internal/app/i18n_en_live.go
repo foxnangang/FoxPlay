@@ -1,11 +1,11 @@
 package app
 
-// enTextLive: MyLive aggregated live streaming UI and controls.
+// enTextLive: FoxLive aggregated live streaming UI and controls.
 var enTextLive = map[string]string{
-	// MyLive (聚合直播)
-	"聚合直播": "MyLive",
+	// FoxLive (聚合直播)
+	"聚合直播": "FoxLive",
 	"聚合直播 · 虎牙 · 斗鱼 · B站 · 抖音 · Twitch · Kick · SOOP · PandaTV":         "Live Hub · Huya · Douyu · Bilibili · Douyin · Twitch · Kick · SOOP · PandaTV",
-	"切换抖音 / 红果短剧 / TikTok / 哔哩哔哩 / YouTube / 人人视频 / MyTV / 番茄小说 / 聚合直播": "Switch Douyin / Hongguo / TikTok / Bilibili / YouTube / Renren / MyTV / Fanqie / MyLive",
+	"切换抖音 / 红果短剧 / TikTok / 哔哩哔哩 / YouTube / 人人视频 / FoxTV / 番茄小说 / 聚合直播": "Switch Douyin / Hongguo / TikTok / Bilibili / YouTube / Renren / FoxTV / Fanqie / FoxLive",
 	"独听对应画面（其他画面静音，再按恢复）":                                               "Solo audio on that pane (mutes others; press again to restore)",
 	"当前选中画面静音 / 恢复声音":                                                   "Mute / unmute focused pane",
 	"当前选中画面顺时针旋转 90°":                                                   "Rotate focused pane 90° clockwise",
@@ -37,7 +37,7 @@ var enTextLive = map[string]string{
 	"订阅失败：%s":                         "Subscribe failed: %s",
 	"已加入直播订阅":                         "Added to live subscriptions",
 	"该主播已在订阅列表中":                      "Streamer is already in subscriptions",
-	"MyLive 直播订阅备份":                   "MyLive Subscription Backup",
+	"FoxLive 直播订阅备份":                   "FoxLive Subscription Backup",
 	"导出直播订阅":                          "Export Live Subscriptions",
 	"已导出直播订阅备份":                       "Exported live subscription backup",
 	"导入直播订阅":                          "Import Live Subscriptions",
@@ -136,10 +136,10 @@ var enTextLive = map[string]string{
 	"直播平台账号登录":                     "Live Platform Sign-In",
 	"登录后可解锁虎牙、斗鱼、B站原画蓝光码率与弹幕发送": "Sign in to unlock original Blu-ray bitrates on Huya, Douyu, and Bilibili and send danmaku",
 	"未登录":              "Signed out",
-	"复用 MyBili 账号会话":   "Shares MyBili session",
+	"复用 FoxBili 账号会话":   "Shares FoxBili session",
 	"复用 FoxPlay 账号会话": "Shares FoxPlay session",
-	"前往 MyBili 管理":     "Manage in MyBili",
-	"前往 MyBili 登录":     "Sign in via MyBili",
+	"前往 FoxBili 管理":     "Manage in FoxBili",
+	"前往 FoxBili 登录":     "Sign in via FoxBili",
 	"前往 FoxPlay 管理":   "Manage in FoxPlay",
 	"前往 FoxPlay 登录":   "Sign in via FoxPlay",
 	"粘贴 %s 浏览器 Cookie、Copy as cURL 或 Cookie-Editor JSON：": "Paste %s browser Cookie header, Copy as cURL, or Cookie-Editor JSON:",
@@ -226,7 +226,7 @@ var enTextLive = map[string]string{
 	"切换线路":   "Switch Line",
 	"调节本窗音量": "Pane Volume",
 	"画面音量":   "Pane Volume",
-	// MyLive search, drag-to-partition, two-column QR auth & danmaku status
+	// FoxLive search, drag-to-partition, two-column QR auth & danmaku status
 	"已订阅 %s":  "Subscribed to %s",
 	"已在订阅列表中": "Already in subscriptions",
 	"请输入主播/游戏名搜索，或粘贴链接 / 口令": "Search a streamer or game, or paste a link / share text",
@@ -336,9 +336,9 @@ var enTextLive = map[string]string{
 	"画面 #2（右上）":              "Pane #2 (Top-Right)",
 	"画面 #3（左下）":              "Pane #3 (Bottom-Left)",
 	"画面 #4（右下）":              "Pane #4 (Bottom-Right)",
-	// MyLive 音量增益 (#386)
+	// FoxLive 音量增益 (#386)
 	"重置为 100%": "Reset to 100%",
-	// MyLive 虎牙 / 斗鱼发弹幕 (#750)
+	// FoxLive 虎牙 / 斗鱼发弹幕 (#750)
 	"登录%s账号后可直接发送弹幕":              "Sign in to %s to send danmaku",
 	"当前%s登录缺少发言凭证，重新登录后可发送弹幕":     "This %s sign-in can't chat. Sign in again to send danmaku",
 	"请先登录%s账号再发送弹幕":               "Sign in to %s before sending danmaku",
@@ -352,7 +352,7 @@ var enTextLive = map[string]string{
 	"抖音直播间网页没有加载出来，请检查网络后再试":       "Douyin's live room page didn't load. Check your network and try again",
 	"抖音直播间网页的签名还没就绪，请稍后再试":         "Douyin's live room page isn't ready to sign yet. Try again later",
 	"虎牙要求先绑定手机号，请在虎牙官网或 App 绑定后再发": "Huya wants a phone number first. Link one on Huya's site or app, then send again",
-	// MyLive Twitch 与 AI 字幕 (#797)
+	// FoxLive Twitch 与 AI 字幕 (#797)
 	"Twitch 弹幕只能查看，暂不支持发送":            "Twitch chat is read-only here; sending isn't supported",
 	"Kick 弹幕只能查看，暂不支持发送":              "Kick chat is read-only here; sending isn't supported",
 	"SOOP 弹幕只能查看，暂不支持发送":              "SOOP chat is read-only here; sending isn't supported",

@@ -1,6 +1,6 @@
 package app
 
-// Register English translations for MyTV MKV audio-track and embedded-subtitle
+// Register English translations for FoxTV MKV audio-track and embedded-subtitle
 // UI strings without touching i18n_en.go.
 func init() {
 	entries := map[string]string{

@@ -31,7 +31,7 @@ var radioCoverPalettes = []radioCoverPalette{
 }
 
 // isRadioPlugin: the 阅读听书 group's listening plugins; its reading ones
-// (reader/comic capability, like MyWXRead/MyComic) show books/comics, not stations.
+// (reader/comic capability, like FoxWXRead/FoxComic) show books/comics, not stations.
 func isRadioPlugin(p *pluginApp) bool {
 	return p != nil && (p.manifest.EffectiveGroup() == plugin.GroupReadListen && !p.hasCap(plugin.CapReader) && !p.hasCap(plugin.CapComic) || p.id == "radio")
 }
@@ -212,7 +212,7 @@ func (a *app) pluginView(c *ui.Context) {
 			return
 		}
 		if top := p.top(); top != nil && top.kind == pluginPageReader {
-			a.pluginReaderView(c, p, top) // full-canvas, as in MyFanqie
+			a.pluginReaderView(c, p, top) // full-canvas, as in FoxFanqie
 			return
 		}
 		if top := p.top(); top != nil && top.kind == pluginPageComicReader {
@@ -1250,7 +1250,7 @@ func (a *app) pluginHomeView(c *ui.Context, p *pluginApp) {
 	}
 }
 
-// pluginReaderHome: a reader plugin (MyWXRead) on its home, where the
+// pluginReaderHome: a reader plugin (FoxWXRead) on its home, where the
 // centered search field replaces the top bar's.
 func pluginReaderHome(p *pluginApp) bool {
 	return p != nil && p.hasCap(plugin.CapReader) && !pluginIsFeed(p) && p.root == pluginRootHome && p.top() == nil

@@ -1,6 +1,6 @@
 // Danmaku for a file, by the name it goes by.
 
-import { DanmakuItem, fetchDanmaku as fetchByTitle } from "mydouyin:kit/danmu";
+import { DanmakuItem, fetchDanmaku as fetchByTitle } from "foxplay:kit/danmu";
 import { Prefs } from "./api.ts";
 import { Parsed } from "./library.ts";
 

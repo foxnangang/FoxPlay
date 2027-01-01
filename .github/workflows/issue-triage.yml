@@ -28,7 +28,7 @@ jobs:
             const number = issue.number;
             const title = (issue.title || "").trim();
             const body = issue.body || "";
-            const marker = "<!-- mydouyin-issue-triage -->";
+            const marker = "<!-- foxplay-issue-triage -->";
             const existingLabels = new Set((issue.labels || []).map(l => l.name));
 
             const labelDefs = {
@@ -50,7 +50,7 @@ jobs:
               "mode:renren": { color: "1e88e5", description: "人人视频模式" },
               "mode:mytv": { color: "7c4dff", description: "影视 / TVBox 模式" },
               "mode:fanqie": { color: "ff6b35", description: "番茄小说模式" },
-              "mode:live": { color: "ff8c00", description: "聚合直播（MyLive）模式" },
+              "mode:live": { color: "ff8c00", description: "聚合直播（FoxLive）模式" },
               "mode:ximalaya": { color: "f86442", description: "喜马拉雅听书 / 播客模式" },
               "mode:plugin": { color: "8b5cf6", description: "插件市场与扩展插件" },
               "area:window": { color: "5319e7", description: "小窗 / 分屏 / 多窗口" },
@@ -227,18 +227,18 @@ jobs:
 
             const modeOnly = `${sections["出问题的模式"] || ""} ${sections["涉及的模式"] || ""}`.trim();
             const modeField = `${modeOnly} ${title}`;
-            if (/红果|MyHongguo/i.test(modeField)) toAdd.add("mode:hongguo");
+            if (/红果|FoxHongguo/i.test(modeField)) toAdd.add("mode:hongguo");
             if (/TikTok/i.test(modeField)) toAdd.add("mode:tiktok");
             if (/哔哩|B站|Bili/i.test(modeField)) toAdd.add("mode:bili");
             if (/YouTube/i.test(modeField)) toAdd.add("mode:youtube");
-            if (/人人|MyRenren/i.test(modeField)) toAdd.add("mode:renren");
-            if (/MyTV|TVBox|影视/i.test(modeField)) toAdd.add("mode:mytv");
-            if (/番茄|MyFanqie/i.test(modeField)) toAdd.add("mode:fanqie");
-            if (/MyLive|聚合直播|虎牙|斗鱼/i.test(modeField)) toAdd.add("mode:live");
-            if (/喜马拉雅|MyXimalaya|Ximalaya/i.test(modeField)) toAdd.add("mode:ximalaya");
-            if (/插件市场|扩展插件|MyRadio|网络电台|懂片帝|小红书|MyXHS|央视|MyCCTV/i.test(modeField)) toAdd.add("mode:plugin");
+            if (/人人|FoxRenren/i.test(modeField)) toAdd.add("mode:renren");
+            if (/FoxTV|TVBox|影视/i.test(modeField)) toAdd.add("mode:mytv");
+            if (/番茄|FoxFanqie/i.test(modeField)) toAdd.add("mode:fanqie");
+            if (/FoxLive|聚合直播|虎牙|斗鱼/i.test(modeField)) toAdd.add("mode:live");
+            if (/喜马拉雅|FoxXimalaya|Ximalaya/i.test(modeField)) toAdd.add("mode:ximalaya");
+            if (/插件市场|扩展插件|FoxRadio|网络电台|懂片帝|小红书|FoxXHS|央视|FoxCCTV/i.test(modeField)) toAdd.add("mode:plugin");
             const hasOtherMode = [...toAdd].some(l => l.startsWith("mode:"));
-            if (/抖音/i.test(modeField) || (!hasOtherMode && /MyDouyin/i.test(modeOnly))) {
+            if (/抖音/i.test(modeField) || (!hasOtherMode && /FoxPlay/i.test(modeOnly))) {
               toAdd.add("mode:douyin");
             }
             if (/小窗|画中画|\bPiP\b|分屏|副窗口|副屏|多窗口/i.test(modeField)) {

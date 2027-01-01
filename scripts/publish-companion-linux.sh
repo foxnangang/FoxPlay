@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cross-compile mydouyin-companion for Linux (amd64 + arm64), generate the
+# Cross-compile foxplay-companion for Linux (amd64 + arm64), generate the
 # companion-latest.json manifest and POSIX one-line installer install-companion.sh,
 # and optionally publish them to Cloudflare R2 and GitHub Releases.
 #
@@ -7,11 +7,11 @@
 #   scripts/publish-companion-linux.sh [--version 0.3.3] [--out DIR] [--dry-run] [--no-upload] [--r2-only | --github-only]
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
 public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
-gh_repo=${GH_REPO:-margbug01/MyDouyin}
+gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 
 version_override=""
 out_dir=""
@@ -26,7 +26,7 @@ usage() {
   cat <<'EOF'
 Usage: scripts/publish-companion-linux.sh [options]
 
-Builds static Linux amd64/arm64 binaries of cmd/mydouyin-companion, writes
+Builds static Linux amd64/arm64 binaries of cmd/foxplay-companion, writes
 companion-latest.json and install-companion.sh, and uploads them to Cloudflare R2
 and GitHub Releases (unless --dry-run or --no-upload is set).
 
@@ -73,7 +73,7 @@ fi
 [[ -n $version ]] || die "could not determine version"
 tag="v${version}"
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-companion-linux.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-companion-linux.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 if [[ -n $out_dir ]]; then
@@ -95,26 +95,26 @@ sha256_of() {
 build_arch() {
   local arch=$1
   local stage="$work/stage-$arch"
-  local archive="$out/mydouyin-companion-${version}-linux-${arch}.tar.gz"
+  local archive="$out/foxplay-companion-${version}-linux-${arch}.tar.gz"
   mkdir -p "$stage"
-  printf '==> Building mydouyin-companion %s (linux/%s)\n' "$version" "$arch"
+  printf '==> Building foxplay-companion %s (linux/%s)\n' "$version" "$arch"
   (
     cd "$repo"
     CGO_ENABLED=0 GOOS=linux GOARCH="$arch" \
       go build -trimpath \
       -ldflags="-s -w -X douyin/internal/companiond.Version=${version}" \
-      -o "$stage/mydouyin-companion" \
-      ./cmd/mydouyin-companion
+      -o "$stage/foxplay-companion" \
+      ./cmd/foxplay-companion
   )
-  chmod 0755 "$stage/mydouyin-companion"
-  COPYFILE_DISABLE=1 tar -czf "$archive" -C "$stage" mydouyin-companion
+  chmod 0755 "$stage/foxplay-companion"
+  COPYFILE_DISABLE=1 tar -czf "$archive" -C "$stage" foxplay-companion
 }
 
 build_arch amd64
 build_arch arm64
 
-amd64_archive="$out/mydouyin-companion-${version}-linux-amd64.tar.gz"
-arm64_archive="$out/mydouyin-companion-${version}-linux-arm64.tar.gz"
+amd64_archive="$out/foxplay-companion-${version}-linux-amd64.tar.gz"
+arm64_archive="$out/foxplay-companion-${version}-linux-arm64.tar.gz"
 amd64_sha=$(sha256_of "$amd64_archive")
 arm64_sha=$(sha256_of "$arm64_archive")
 
@@ -123,11 +123,11 @@ cat > "$out/companion-latest.json" <<EOF
   "version": "${version}",
   "packages": {
     "linux-amd64": {
-      "url": "${public_url}/mydouyin-companion-${version}-linux-amd64.tar.gz",
+      "url": "${public_url}/foxplay-companion-${version}-linux-amd64.tar.gz",
       "sha256": "${amd64_sha}"
     },
     "linux-arm64": {
-      "url": "${public_url}/mydouyin-companion-${version}-linux-arm64.tar.gz",
+      "url": "${public_url}/foxplay-companion-${version}-linux-arm64.tar.gz",
       "sha256": "${arm64_sha}"
     }
   }
@@ -136,21 +136,21 @@ EOF
 
 cat > "$out/install-companion.sh" <<'INSTALLER'
 #!/bin/sh
-# One-line installer / upgrader for MyDouyin Companion Server on Linux.
+# One-line installer / upgrader for FoxPlay Companion Server on Linux.
 # Downloads the static binary from Cloudflare R2 (Mainland China friendly) with
 # automatic GitHub Releases fallback, verifies SHA-256, installs to
-# /usr/local/bin/mydouyin-companion, and configures systemd when available.
+# /usr/local/bin/foxplay-companion, and configures systemd when available.
 set -eu
 
-BASE_URL="${MYDOUYIN_BASE_URL:-__PUBLIC_URL__}"
-FALLBACK_BASE_URL="${MYDOUYIN_FALLBACK_URL:-https://github.com/__GH_REPO__/releases/latest/download}"
-INSTALL_BIN="${MYDOUYIN_INSTALL_BIN:-/usr/local/bin/mydouyin-companion}"
-DATA_DIR="${MYDOUYIN_DATA_DIR:-/var/lib/mydouyin-companion}"
-SERVICE_NAME="${MYDOUYIN_SERVICE_NAME:-mydouyin-companion}"
-SERVICE_USER="${MYDOUYIN_SERVICE_USER:-mydouyin}"
-COMPANION_PORT="${MYDOUYIN_COMPANION_PORT:-43220}"
-ADMIN_ADDR="${MYDOUYIN_ADMIN_ADDR:-0.0.0.0:43221}"
-NO_SYSTEMD="${MYDOUYIN_NO_SYSTEMD:-0}"
+BASE_URL="${FOXPLAY_BASE_URL:-__PUBLIC_URL__}"
+FALLBACK_BASE_URL="${FOXPLAY_FALLBACK_URL:-https://github.com/__GH_REPO__/releases/latest/download}"
+INSTALL_BIN="${FOXPLAY_INSTALL_BIN:-/usr/local/bin/foxplay-companion}"
+DATA_DIR="${FOXPLAY_DATA_DIR:-/var/lib/foxplay-companion}"
+SERVICE_NAME="${FOXPLAY_SERVICE_NAME:-foxplay-companion}"
+SERVICE_USER="${FOXPLAY_SERVICE_USER:-foxplay}"
+COMPANION_PORT="${FOXPLAY_COMPANION_PORT:-43220}"
+ADMIN_ADDR="${FOXPLAY_ADMIN_ADDR:-0.0.0.0:43221}"
+NO_SYSTEMD="${FOXPLAY_NO_SYSTEMD:-0}"
 
 log() {
   printf '%s\n' "$*"
@@ -169,7 +169,7 @@ fetch_file() {
   elif command -v wget >/dev/null 2>&1; then
     wget -q -T 15 -O "$dest" "$url"
   else
-    die "curl or wget is required to download mydouyin-companion"
+    die "curl or wget is required to download foxplay-companion"
   fi
 }
 
@@ -221,19 +221,19 @@ parse_manifest() {
   ' "$manifest"
 }
 
-OS_NAME="${MYDOUYIN_OS:-$(uname -s)}"
+OS_NAME="${FOXPLAY_OS:-$(uname -s)}"
 if [ "$OS_NAME" != "Linux" ]; then
   die "This installer only supports Linux (detected: $OS_NAME)"
 fi
 
-RAW_ARCH="${MYDOUYIN_ARCH:-$(uname -m)}"
+RAW_ARCH="${FOXPLAY_ARCH:-$(uname -m)}"
 case "$RAW_ARCH" in
   x86_64|amd64) ARCH="amd64" ;;
   aarch64|arm64) ARCH="arm64" ;;
   *) die "Unsupported Linux architecture: $RAW_ARCH (supported: x86_64/amd64, aarch64/arm64)" ;;
 esac
 
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-companion-install.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-companion-install.XXXXXX")
 trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
 
 MANIFEST="$TMP_DIR/companion-latest.json"
@@ -257,8 +257,8 @@ WANT_SHA=$(printf '%s\n' "$PARSED" | sed -n '3p' | tr 'A-F' 'a-f')
 [ -n "$PKG_URL" ] || die "Manifest missing download URL for linux-$ARCH"
 [ -n "$WANT_SHA" ] || die "Manifest missing SHA-256 checksum for linux-$ARCH"
 
-TARBALL="$TMP_DIR/mydouyin-companion.tar.gz"
-log "==> Downloading mydouyin-companion ${VERSION:-latest} (linux/$ARCH)..."
+TARBALL="$TMP_DIR/foxplay-companion.tar.gz"
+log "==> Downloading foxplay-companion ${VERSION:-latest} (linux/$ARCH)..."
 if ! fetch_file "$PKG_URL" "$TARBALL"; then
   if [ -n "$FALLBACK_BASE_URL" ]; then
     TAR_NAME=$(basename "$PKG_URL")
@@ -279,12 +279,12 @@ log "==> SHA-256 verified ($GOT_SHA)"
 UNPACK_DIR="$TMP_DIR/unpack"
 mkdir -p "$UNPACK_DIR"
 tar -xzf "$TARBALL" -C "$UNPACK_DIR"
-[ -f "$UNPACK_DIR/mydouyin-companion" ] || die "Archive did not contain mydouyin-companion binary"
+[ -f "$UNPACK_DIR/foxplay-companion" ] || die "Archive did not contain foxplay-companion binary"
 
 BIN_DIR=$(dirname "$INSTALL_BIN")
 mkdir -p "$BIN_DIR"
 STAGE_BIN="${INSTALL_BIN}.new.$$"
-cp "$UNPACK_DIR/mydouyin-companion" "$STAGE_BIN"
+cp "$UNPACK_DIR/foxplay-companion" "$STAGE_BIN"
 chmod 0755 "$STAGE_BIN"
 mv -f "$STAGE_BIN" "$INSTALL_BIN"
 log "==> Installed binary to $INSTALL_BIN"
@@ -315,7 +315,7 @@ if [ "$NO_SYSTEMD" != "1" ] && command -v systemctl >/dev/null 2>&1 && [ -d /run
     UNIT_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
     {
       printf '%s\n' "[Unit]"
-      printf '%s\n' "Description=MyDouyin Companion Server"
+      printf '%s\n' "Description=FoxPlay Companion Server"
       printf '%s\n' "After=network-online.target"
       printf '%s\n' "Wants=network-online.target"
       printf '\n'
@@ -323,9 +323,9 @@ if [ "$NO_SYSTEMD" != "1" ] && command -v systemctl >/dev/null 2>&1 && [ -d /run
       printf '%s\n' "Type=simple"
       [ -n "$RUN_USER_LINE" ] && printf '%s\n' "$RUN_USER_LINE"
       [ -n "$RUN_GROUP_LINE" ] && printf '%s\n' "$RUN_GROUP_LINE"
-      printf '%s\n' "Environment=MYDOUYIN_DATA_DIR=${DATA_DIR}"
-      printf '%s\n' "Environment=MYDOUYIN_COMPANION_PORT=${COMPANION_PORT}"
-      printf '%s\n' "Environment=MYDOUYIN_ADMIN_ADDR=${ADMIN_ADDR}"
+      printf '%s\n' "Environment=FOXPLAY_DATA_DIR=${DATA_DIR}"
+      printf '%s\n' "Environment=FOXPLAY_COMPANION_PORT=${COMPANION_PORT}"
+      printf '%s\n' "Environment=FOXPLAY_ADMIN_ADDR=${ADMIN_ADDR}"
       printf '%s\n' "Environment=TZ=Asia/Shanghai"
       printf '%s\n' "ExecStart=${INSTALL_BIN}"
       printf '%s\n' "Restart=on-failure"
@@ -352,14 +352,14 @@ fi
 ADMIN_PORT="${ADMIN_ADDR##*:}"
 
 log ""
-log "MyDouyin Companion ${VERSION:-} installation complete!"
+log "FoxPlay Companion ${VERSION:-} installation complete!"
 log "  WebUI URL:   http://${LAN_IP}:${ADMIN_PORT}"
 log "  TV Sync:     ${LAN_IP}:${COMPANION_PORT}"
 log "  Admin Token: cat ${DATA_DIR}/admin-token"
 if [ "$SYSTEMD_CONFIGURED" -eq 1 ]; then
   log "  Service Log: journalctl -u ${SERVICE_NAME} -n 30 --no-pager"
 else
-  log "  Run Manually: MYDOUYIN_DATA_DIR=${DATA_DIR} ${INSTALL_BIN}"
+  log "  Run Manually: FOXPLAY_DATA_DIR=${DATA_DIR} ${INSTALL_BIN}"
 fi
 if ! command -v java >/dev/null 2>&1; then
   log ""
@@ -430,8 +430,8 @@ if [[ $r2_only -eq 0 ]]; then
       gh release upload "$tag" -R "$gh_repo" --clobber \
         "$amd64_archive" "$arm64_archive" "$out/companion-latest.json" "$out/install-companion.sh"
     else
-      gh release create "$tag" -R "$gh_repo" --title "MyDouyin ${tag}" \
-        --notes "MyDouyin Companion Server ${tag} (Linux amd64/arm64), mirror of ${public_url}/companion-latest.json" \
+      gh release create "$tag" -R "$gh_repo" --title "FoxPlay ${tag}" \
+        --notes "FoxPlay Companion Server ${tag} (Linux amd64/arm64), mirror of ${public_url}/companion-latest.json" \
         "$amd64_archive" "$arm64_archive" "$out/companion-latest.json" "$out/install-companion.sh"
     fi
   fi

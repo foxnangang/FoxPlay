@@ -133,7 +133,7 @@ func (d *downloads) viewLocked(j *dlJob) DownloadItem {
 		}
 	}
 	it.FilePath, it.FileURL, it.DanmakuEndpoint = "", "", ""
-	if it.Title == "" { // some MyTV sites leave the name out of a film's detail
+	if it.Title == "" { // some FoxTV sites leave the name out of a film's detail
 		h, _ := d.c.env.hub.Get(hubSource(it.Source), it.ID)
 		it.Title = h.Title
 	}

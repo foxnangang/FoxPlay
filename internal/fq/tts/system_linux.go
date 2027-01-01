@@ -302,7 +302,7 @@ func (p *SystemProvider) Synthesize(ctx context.Context, text string, voice stri
 		return AudioClip{}, err
 	}
 
-	tmp, err := os.CreateTemp("", "mydouyin-tts-*.wav")
+	tmp, err := os.CreateTemp("", "foxplay-tts-*.wav")
 	if err != nil {
 		return AudioClip{}, fmt.Errorf("tts: create temp wav: %w", err)
 	}

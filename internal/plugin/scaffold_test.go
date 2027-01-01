@@ -53,10 +53,10 @@ func TestScaffoldTemplatesPassVerify(t *testing.T) {
 				t.Error(err)
 			}
 			script := string(read("plugin.ts"))
-			if !strings.HasPrefix(script, `/// <reference path="./mydouyin-plugin.d.ts" />`) || !strings.Contains(script, "host.env()") || !strings.Contains(script, "host.supports(") || strings.Contains(script, "__") {
+			if !strings.HasPrefix(script, `/// <reference path="./foxplay-plugin.d.ts" />`) || !strings.Contains(script, "host.env()") || !strings.Contains(script, "host.supports(") || strings.Contains(script, "__") {
 				t.Errorf("plugin.ts:\n%s", script)
 			}
-			read("mydouyin-plugin.d.ts")
+			read("foxplay-plugin.d.ts")
 			if svg := string(read("icon.svg")); !strings.Contains(svg, `viewBox="64 64 896 896"`) || !strings.Contains(svg, `rx="206"`) || strings.Contains(svg, "<text") {
 				t.Errorf("icon.svg:\n%s", svg)
 			}

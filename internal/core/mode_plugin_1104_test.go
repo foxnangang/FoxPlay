@@ -11,7 +11,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// tocReader is a reader plugin as MyWXRead answers (#1104): its chapters are
+// tocReader is a reader plugin as FoxWXRead answers (#1104): its chapters are
 // known by their chapterUid, and a picture stands in an empty paragraph.
 type tocReader struct {
 	fakeDongpianInstance

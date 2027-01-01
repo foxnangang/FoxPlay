@@ -85,14 +85,14 @@ func sum(s string) string {
 }
 
 const (
-	testRelease = "https://mydouyin.pages.dev/mydouyin/"
-	testPlugins = "https://raw.githubusercontent.com/margbug01/mydouyin-plugins/main/"
+	testRelease = "https://foxnangang.github.io/FoxPlay/"
+	testPlugins = "https://raw.githubusercontent.com/foxnangang/foxplay-plugins/main/"
 )
 
 // github.com answers in mainland China where the host it sends downloads to
 // does not: neither a check nor a download may stop there (#1200, #1317).
 func TestReleaseMirrorWhenOnlyTheDownloadHostIsBlocked(t *testing.T) {
-	for _, name := range []string{"mobile-latest.json", "mydouyin-tv-0.4.11-universal.apk"} {
+	for _, name := range []string{"mobile-latest.json", "foxplay-tv-0.4.11-universal.apk"} {
 		w := &web{pages: map[string]func(*http.Request) *http.Response{
 			"https://github.com/": redirect("https://release-assets.githubusercontent.com/file"),
 			"https://wget.la/":    text("the file"),
@@ -108,7 +108,7 @@ func TestReleaseMirrorWhenOnlyTheDownloadHostIsBlocked(t *testing.T) {
 func TestReleaseMirrorDoesNotWaitForTheIndex(t *testing.T) {
 	w := &web{pages: map[string]func(*http.Request) *http.Response{
 		"https://github.com/": text("direct"),
-		"https://mydouyin.pages.dev/": func(req *http.Request) *http.Response {
+		"https://foxnangang.github.io/FoxPlay/": func(req *http.Request) *http.Response {
 			<-req.Context().Done()
 			return &http.Response{StatusCode: 504, Body: http.NoBody}
 		},
@@ -150,7 +150,7 @@ func TestReleaseMirrorChecksWhatRunsCodeAgainstTheIndex(t *testing.T) {
 				"https://gh-proxy.org": text("genuine"),
 			}}
 			if tc.index != nil {
-				w.pages["https://margbug01.github.io/"] = tc.index
+				w.pages["https://foxnangang.github.io/FoxPlay/"] = tc.index
 			}
 			m := newReleaseMirror(w)
 			m.index = &indexCache{key: base64.StdEncoding.EncodeToString(pub)}
@@ -175,15 +175,15 @@ func TestReleaseMirrorFollowsTheNewestSignedIndex(t *testing.T) {
 	}
 	w := &web{pages: map[string]func(*http.Request) *http.Response{
 		"https://cdn.jsdelivr.net/":     index(key, 1, "https://old.example/"),
-		"https://margbug01.github.io/":  index(key, 2, "https://new.example/"),
-		"https://mydouyin.pages.dev/":   index(stranger, 3, "https://bad.example/"),
+		"https://foxnangang.github.io/FoxPlay/": index(key, 2, "https://new.example/"),
+		"https://gh-proxy.org/":         index(stranger, 3, "https://bad.example/"),
 		"https://old.example/":          text("old"),
 		"https://new.example/https://g": text("new"),
 		"https://bad.example/":          text("bad"),
 	}}
 	m := newReleaseMirror(w)
 	m.index = &indexCache{key: base64.StdEncoding.EncodeToString(pub)}
-	if got, err := fetch(t, m, testRelease+"mydouyin-0.3.33-windows-amd64.tar.gz"); got != "new" || err != nil {
+	if got, err := fetch(t, m, testRelease+"foxplay-0.3.33-windows-amd64.tar.gz"); got != "new" || err != nil {
 		t.Fatalf("download = %q, %v; want it from the mirror of the newest index", got, err)
 	}
 
@@ -252,7 +252,7 @@ func TestReleaseMirrorDownloadGoesOnFromTheNextMirror(t *testing.T) {
 			},
 			"https://gh-proxy.org/": text(file),
 		}}
-		if got, err := fetch(t, newReleaseMirror(w), testRelease+"mydouyin-tv-0.4.11-universal.apk"); got != file || err != nil {
+		if got, err := fetch(t, newReleaseMirror(w), testRelease+"foxplay-tv-0.4.11-universal.apk"); got != file || err != nil {
 			t.Errorf("hang=%v: download = %q, %v; want %q", hang, got, err, file)
 		}
 	}
@@ -292,7 +292,7 @@ func TestReleaseMirrorLeavesASlowMirror(t *testing.T) {
 		"https://wget.la/":      crawl(4*time.Millisecond, &wget),
 		"https://gh-proxy.org/": crawl(12*time.Millisecond, &org),
 	}}
-	const apk = testRelease + "mydouyin-tv-0.4.11-universal.apk"
+	const apk = testRelease + "foxplay-tv-0.4.11-universal.apk"
 	if got, err := fetch(t, newReleaseMirror(w), apk); got != file || err != nil {
 		t.Fatalf("download = %q, %v", got, err)
 	}
@@ -357,7 +357,7 @@ func TestResumingBodyStallTimerRace(t *testing.T) {
 		},
 		"https://wget.la/": text(file),
 	}}
-	if got, err := fetch(t, newReleaseMirror(w), testRelease+"mydouyin-tv-0.4.11-universal.apk"); got != file || err != nil {
+	if got, err := fetch(t, newReleaseMirror(w), testRelease+"foxplay-tv-0.4.11-universal.apk"); got != file || err != nil {
 		t.Fatalf("download = %q, %v; want %q", got, err, file)
 	}
 }
@@ -378,8 +378,8 @@ func TestReleaseMirrorRejectsStaleJSDelivrPluginsIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	w := &web{pages: map[string]func(*http.Request) *http.Response{
-		"https://margbug01.github.io/":                            text(string(raw)),
-		"https://cdn.jsdelivr.net/gh/margbug01/mydouyin-plugins@": text(staleIdx),
+		"https://foxnangang.github.io/FoxPlay/":                            text(string(raw)),
+		"https://cdn.jsdelivr.net/gh/foxnangang/foxplay-plugins@": text(staleIdx),
 		"https://wget.la/":                                        text(freshIdx),
 	}}
 	m := newReleaseMirror(w)
@@ -390,7 +390,7 @@ func TestReleaseMirrorRejectsStaleJSDelivrPluginsIndex(t *testing.T) {
 	}
 }
 
-// When direct Pages origins (mydouyin.pages.dev, github.io) cannot be reached,
+// When direct Pages origins (foxnangang.github.io/FoxPlay, github.io) cannot be reached,
 // a stale release-index.json from jsDelivr must not stop relayed mirrors from
 // supplying a newer signed serial.
 func TestReleaseIndexPrefersNewerRelayedOverStaleJSDelivr(t *testing.T) {
@@ -409,10 +409,10 @@ func TestReleaseIndexPrefersNewerRelayedOverStaleJSDelivr(t *testing.T) {
 		return string(raw)
 	}
 	w := &web{pages: map[string]func(*http.Request) *http.Response{
-		"https://cdn.jsdelivr.net/gh/margbug01/MyDouyin@":                 text(sign(1, oldIdx)),
-		"https://cdn.jsdelivr.net/gh/margbug01/mydouyin-plugins@":         text(oldIdx),
-		"https://gh-proxy.org/https://raw.githubusercontent.com/margbug01/MyDouyin/": text(sign(2, newIdx)),
-		"https://gh-proxy.org/https://raw.githubusercontent.com/margbug01/mydouyin-plugins/": text(newIdx),
+		"https://cdn.jsdelivr.net/gh/foxnangang/FoxPlay@":                 text(sign(1, oldIdx)),
+		"https://cdn.jsdelivr.net/gh/foxnangang/foxplay-plugins@":         text(oldIdx),
+		"https://gh-proxy.org/https://raw.githubusercontent.com/foxnangang/FoxPlay/": text(sign(2, newIdx)),
+		"https://gh-proxy.org/https://raw.githubusercontent.com/foxnangang/foxplay-plugins/": text(newIdx),
 	}}
 	m := newReleaseMirror(w)
 	m.index = &indexCache{key: base64.StdEncoding.EncodeToString(pub)}
@@ -443,7 +443,7 @@ func TestIndexCacheInvalidateForcesRefetch(t *testing.T) {
 	currentRel, currentPlugins = sign(1, v1), v1
 	var mu sync.Mutex
 	w := &web{pages: map[string]func(*http.Request) *http.Response{
-		"https://margbug01.github.io/": func(req *http.Request) *http.Response {
+		"https://foxnangang.github.io/FoxPlay/": func(req *http.Request) *http.Response {
 			mu.Lock()
 			s := currentRel
 			mu.Unlock()

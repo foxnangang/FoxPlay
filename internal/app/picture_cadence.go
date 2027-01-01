@@ -41,7 +41,7 @@ func (g *gapCounts) String() string {
 	return fmt.Sprintf("%s worst %d", b.String(), g.worst.Milliseconds())
 }
 
-// pictureCadence tells, for MYDOUYIN_VIDEO_DIAG, a decoder that gives its
+// pictureCadence tells, for FOXPLAY_VIDEO_DIAG, a decoder that gives its
 // pictures late from a window that draws late (#1441): the gaps between new
 // pictures beside those between the window's frames.
 type pictureCadence struct {

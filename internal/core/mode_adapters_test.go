@@ -76,7 +76,7 @@ type searchPage struct {
 	Sections []SearchSection `json:"sections"`
 }
 
-// --- MyBili ---
+// --- FoxBili ---
 
 type fakeBili struct {
 	bili.CollectionService // what the test does not reach panics
@@ -303,7 +303,7 @@ func TestBiliCommentsResolutionAndPagination(t *testing.T) {
 	}
 }
 
-// --- MyRenren ---
+// --- FoxRenren ---
 
 type fakeRR struct {
 	rr.Service
@@ -394,7 +394,7 @@ func TestRenrenFeedDetailPlayDanmakuSearch(t *testing.T) {
 	}
 }
 
-// --- MyHongguo ---
+// --- FoxHongguo ---
 
 type fakeHG struct {
 	hg.Service

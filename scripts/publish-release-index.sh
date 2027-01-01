@@ -1,12 +1,12 @@
 #!/bin/bash
-# Signs the index of the release files (docs/mydouyin/release-index.json) and
+# Signs the index of the release files (docs/foxplay/release-index.json) and
 # publishes it everywhere apps read it from, then checks every mirror against
 # it. Run after anything it lists changed: the release scripts do, and so must
-# a push to mydouyin-plugins.
+# a push to foxplay-plugins.
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
-file=docs/mydouyin/release-index.json
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+file=docs/foxplay/release-index.json
 dry_run=0
 mirrors=""
 
@@ -38,7 +38,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 cd "$repo"
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-relindex.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-relindex.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 go build -o "$work/relindex" ./cmd/relindex
 
@@ -57,7 +57,7 @@ if [[ $(git branch --show-current) == main ]]; then
   git add "$file"
   git commit -q -m "chore(release): sign the release index" --only -- "$file"
   git push -q origin main
-  curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/margbug01/MyDouyin@main/$file" >/dev/null ||
+  curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/foxnangang/FoxPlay@main/$file" >/dev/null ||
     printf 'publish-release-index: jsDelivr was not purged and may lag by hours\n' >&2
 else
   printf 'publish-release-index: not on main: commit %s there, or only the site has it\n' "$file" >&2

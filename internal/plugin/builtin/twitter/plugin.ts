@@ -1,5 +1,5 @@
-// plugin.ts — Twitter / X（MyTwitter）官方插件入口。
-// 实现 MyDouyin 瀑布流社交插件契约：channels / homeFeed / browseCatalog /
+// plugin.ts — Twitter / X（FoxTwitter）官方插件入口。
+// 实现 FoxPlay 瀑布流社交插件契约：channels / homeFeed / browseCatalog /
 // shortDramaFeed / detail / episodes / allEpisodes / resolveEpisode /
 // resolveLine / resolvePlayable / comments / postComment / interact /
 // userProfile / authStatus / importCookie / logout。

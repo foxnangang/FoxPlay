@@ -7,7 +7,7 @@ import (
 	livepkg "douyin/internal/live"
 )
 
-// liveTrayFixture is MyLive showing a 1x2 grid whose two rooms play, a
+// liveTrayFixture is FoxLive showing a 1x2 grid whose two rooms play, a
 // third room the user paused.
 func liveTrayFixture(t *testing.T) (*app, []*fakeHGVideoPlayer, *[]*fakeTray) {
 	t.Helper()
@@ -35,10 +35,10 @@ func livePlaying(players []*fakeHGVideoPlayer) []bool {
 	return out
 }
 
-// #1191: closing MyLive to the tray with 缩到托盘时继续播放 off silences
+// #1191: closing FoxLive to the tray with 缩到托盘时继续播放 off silences
 // every room of the grid, not one; it stays paused as the window comes back
 // (#785). With the option on the rooms play on.
-func TestCloseToTrayPausesMyLive1191(t *testing.T) {
+func TestCloseToTrayPausesFoxLive1191(t *testing.T) {
 	t.Parallel()
 	for _, keep := range []bool{false, true} {
 		a, players, _ := liveTrayFixture(t)
@@ -61,9 +61,9 @@ func TestCloseToTrayPausesMyLive1191(t *testing.T) {
 	}
 }
 
-// #1191: 最小化窗口时缩到托盘 with 自动暂停 pauses every MyLive room and plays
+// #1191: 最小化窗口时缩到托盘 with 自动暂停 pauses every FoxLive room and plays
 // on only those it paused as the window comes back.
-func TestMinimizeToTrayResumesMyLive1191(t *testing.T) {
+func TestMinimizeToTrayResumesFoxLive1191(t *testing.T) {
 	t.Parallel()
 	a, players, _ := liveTrayFixture(t)
 	a.minimizeToTray, a.blurAction = true, blurPause
@@ -81,7 +81,7 @@ func TestMinimizeToTrayResumesMyLive1191(t *testing.T) {
 	}
 }
 
-// #1191: MyLive in a background tab falls silent while the window is in the
+// #1191: FoxLive in a background tab falls silent while the window is in the
 // tray, and sounds again as it comes back; 缩到托盘时继续播放 keeps it.
 func TestTrayHushesBackgroundLiveTab1191(t *testing.T) {
 	t.Parallel()

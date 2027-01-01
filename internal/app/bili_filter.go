@@ -228,7 +228,7 @@ func (a *app) biliEnsurePrefsLoaded(b *biliApp) {
 	*b.filter = f // in place: browser tabs share it
 }
 
-// biliReloadFilter has every open MyBili read the rules another device or a
+// biliReloadFilter has every open FoxBili read the rules another device or a
 // backup changed.
 func (a *app) biliReloadFilter() {
 	open := []*biliApp{a.hostApp().browser.sharedBili}
@@ -707,7 +707,7 @@ func (a *app) biliFilterManageButton(c *ui.Context, b *biliApp, scope string) {
 	}
 }
 
-// biliSettingsSection renders MyBili's recommendation source switcher and
+// biliSettingsSection renders FoxBili's recommendation source switcher and
 // blocked-UP / muted-topic / disliked-video management controls.
 func (a *app) biliSettingsSection(c *ui.Context) {
 	b := a.ensureBili()

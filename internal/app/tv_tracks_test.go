@@ -137,7 +137,7 @@ func TestTVMKVMultiAudioAndEmbeddedSubtitlesUI(t *testing.T) {
 	if !tt.HasText("第一行\n第二行 & 字幕") {
 		t.Fatalf("expected embedded UTF-8 subtitle at 2s, got texts: %q", tt.Texts())
 	}
-	// 清屏, left on in another mode, has no switch on MyTV's bar: the subtitle
+	// 清屏, left on in another mode, has no switch on FoxTV's bar: the subtitle
 	// the menu shows as chosen stays (#1746).
 	a.setClear(true)
 	tt.Frame()

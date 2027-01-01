@@ -1,4 +1,4 @@
-import { parseJSON } from "mydouyin:kit/text";
+import { parseJSON } from "foxplay:kit/text";
 
 // Sister domains checked on 2026-12-31 to serve the same API. Other kanjuN.com
 // belong to strangers, so a line must be listed here and in the manifest's

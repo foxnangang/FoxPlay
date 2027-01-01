@@ -86,7 +86,7 @@ func (f *fakeEmbyDesktopPlugin) buildSchemaLocked() plugin.SettingsSchema {
 		badge = "已保存"
 	}
 	return plugin.SettingsSchema{
-		Title:      "MyEmby 设置",
+		Title:      "FoxEmby 设置",
 		Status:     status,
 		StatusTone: tone,
 		Sections: []plugin.SettingsSection{
@@ -365,7 +365,7 @@ func registerFakeEmbyDesktop(a *app, fake *fakeEmbyDesktopPlugin) plugin.Manifes
 	m := plugin.Manifest{
 		ID:          "emby_test",
 		Version:     "0.1.0",
-		Name:        "MyEmby",
+		Name:        "FoxEmby",
 		Label:       "Emby",
 		Group:       plugin.GroupVODDrama,
 		AccentColor: "#52B54B",
@@ -452,7 +452,7 @@ func TestPluginEmbySettingsPasswordFullDraftAndEmptyState(t *testing.T) {
 	}
 	env.wait(t, "settings drawer loaded with status banner", func() bool {
 		joined := strings.Join(env.tt.Texts(), "\n")
-		return strings.Contains(joined, "MyEmby 设置") &&
+		return strings.Contains(joined, "FoxEmby 设置") &&
 			strings.Contains(joined, "未配置 Emby 服务器，请填写后连接") &&
 			strings.Contains(joined, "测试并保存连接")
 	})

@@ -161,13 +161,13 @@ func TestTaskMgrIconLiveAndReset(t *testing.T) {
 // changes and left for the original as it goes.
 func TestTaskMgrAliasPlansForIcon(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "install")
-	src, alias := filepath.Join(dir, "MyDouyin.exe"), filepath.Join(dir, "MyDouyin_host.exe")
+	src, alias := filepath.Join(dir, "FoxPlay.exe"), filepath.Join(dir, "FoxPlay_host.exe")
 	in := taskMgrAliasPlanInput{iconID: "one", curExe: src, sourceExe: src, sourceExists: true, sourceSize: 1, sourceMtime: 1, aliasDir: dir}
 	if p := planTaskMgrAlias(in); p.action != aliasActionMaterializeAndLaunch || !sameAliasPath(p.targetExe, alias) {
 		t.Fatalf("icon set: %+v", p)
 	}
 	in.curExe = alias
-	in.meta = &taskMgrAliasMeta{SourceExe: src, SourceSize: 1, SourceMtime: 1, ExeName: "MyDouyin_host.exe", IconID: "one"}
+	in.meta = &taskMgrAliasMeta{SourceExe: src, SourceSize: 1, SourceMtime: 1, ExeName: "FoxPlay_host.exe", IconID: "one"}
 	if p := planTaskMgrAlias(in); p.action != aliasActionRun || p.runningIcon != "one" {
 		t.Fatalf("running with it: %+v", p)
 	}

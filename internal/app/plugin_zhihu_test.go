@@ -31,7 +31,7 @@ func TestZhihuReaderPluginMixedContentRouting(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_mix",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"entry":"plugin.ts",
@@ -158,7 +158,7 @@ func TestZhihuFeedLayoutWebUI(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_feed",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -468,7 +468,7 @@ func TestZhihuEgoFeedAlignmentsAndWebQRAuthTabs(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_ego",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -880,7 +880,7 @@ func TestZhihuUXPolishWordmarkEmojisReplyCollapseAnd125Scale(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_ux",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -977,7 +977,7 @@ func TestZhihuUXPolishWordmarkEmojisReplyCollapseAnd125Scale(t *testing.T) {
 	})
 	clearToasts(env.tt)
 
-	// 1. Top bar must NOT render a duplicate "知乎" wordmark button beside brandSwitcher ("MyZhihu").
+	// 1. Top bar must NOT render a duplicate "知乎" wordmark button beside brandSwitcher ("FoxZhihu").
 	if _, dup := env.tt.Find("知乎"); dup {
 		t.Fatalf("duplicate 知乎 wordmark button still present in top bar; texts=%q", env.tt.Texts())
 	}
@@ -1064,7 +1064,7 @@ func TestZhihuInlineTailAndWebAlignedComments(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_align",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -1493,7 +1493,7 @@ func TestZhihuClickToViewImagesAcrossAllCategories(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_pics",
 			"version":"0.1.2",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -1769,7 +1769,7 @@ func TestZhihuThreeColumnHeaderFooterAlignment(t *testing.T) {
 		ManifestJSON: []byte(`{
 			"id":"zhihu_3col",
 			"version":"0.1.0",
-			"name":"MyZhihu",
+			"name":"FoxZhihu",
 			"label":"知乎",
 			"group":"read_listen",
 			"accentColor":"#1772F6",
@@ -1956,7 +1956,7 @@ func TestZhihuAnswerRowsShowWriterAndAnswer(t *testing.T) {
 	if _, err := env.a.applyInstalledBundle(plugin.Bundle{
 		ID: "zhihu_rows",
 		ManifestJSON: []byte(`{
-			"id":"zhihu_rows","version":"0.1.0","name":"MyZhihu","label":"知乎","group":"read_listen",
+			"id":"zhihu_rows","version":"0.1.0","name":"FoxZhihu","label":"知乎","group":"read_listen",
 			"accentColor":"#1772F6","layout":"feed","entry":"plugin.ts",
 			"capabilities":["home","catalog","detail","reader"],
 			"channels":[{"id":"recommend","title":"推荐","kind":"grid"}]

@@ -538,7 +538,7 @@ func TestAdminWebDAVConfigTestPushAndPull(t *testing.T) {
 
 	// 1. PUT /admin/api/webdav saves webdav.json and masks password on GET.
 	davCfg := map[string]string{
-		"url":      davSrv.URL + "/dav/MyDouyin/",
+		"url":      davSrv.URL + "/dav/FoxPlay/",
 		"dir":      "nas-home",
 		"user":     "alice",
 		"password": "app-pass-123",
@@ -557,7 +557,7 @@ func TestAdminWebDAVConfigTestPushAndPull(t *testing.T) {
 
 	// Updating without password preserves saved password.
 	resp, raw = doAdminReq(t, nil, http.MethodPut, srvA.AdminURL()+"/admin/api/webdav", hdrA, map[string]string{
-		"url":  davSrv.URL + "/dav/MyDouyin/",
+		"url":  davSrv.URL + "/dav/FoxPlay/",
 		"dir":  "nas-home",
 		"user": "alice",
 	})
@@ -574,7 +574,7 @@ func TestAdminWebDAVConfigTestPushAndPull(t *testing.T) {
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("POST /admin/api/webdav/test status=%d body=%s", resp.StatusCode, raw)
 	}
-	if _, probeLeft := snap()["/dav/MyDouyin/nas-home/mydouyin-test.json"]; probeLeft {
+	if _, probeLeft := snap()["/dav/FoxPlay/nas-home/foxplay-test.json"]; probeLeft {
 		t.Fatal("webdav probe file was not deleted after test")
 	}
 
@@ -589,15 +589,15 @@ func TestAdminWebDAVConfigTestPushAndPull(t *testing.T) {
 	}
 	files := snap()
 	wantRemoteFiles := []string{
-		"/dav/MyDouyin/nas-home/mydouyin-settings.json",
-		"/dav/MyDouyin/nas-home/mydouyin-tvbox-state.json",
-		"/dav/MyDouyin/nas-home/mydouyin-fanqie-shelf.json",
-		"/dav/MyDouyin/nas-home/mydouyin-fanqie-sources.json",
-		"/dav/MyDouyin/nas-home/mydouyin-live-follows.json",
-		"/dav/MyDouyin/nas-home/mydouyin-ximalaya-subs.json",
-		"/dav/MyDouyin/nas-home/mydouyin-plugins-index.json",
-		"/dav/MyDouyin/nas-home/mydouyin-dongpian-history.json",
-		"/dav/MyDouyin/nas-home/mydouyin-dongpian-session.json",
+		"/dav/FoxPlay/nas-home/foxplay-settings.json",
+		"/dav/FoxPlay/nas-home/foxplay-tvbox-state.json",
+		"/dav/FoxPlay/nas-home/foxplay-fanqie-shelf.json",
+		"/dav/FoxPlay/nas-home/foxplay-fanqie-sources.json",
+		"/dav/FoxPlay/nas-home/foxplay-live-follows.json",
+		"/dav/FoxPlay/nas-home/foxplay-ximalaya-subs.json",
+		"/dav/FoxPlay/nas-home/foxplay-plugins-index.json",
+		"/dav/FoxPlay/nas-home/foxplay-dongpian-history.json",
+		"/dav/FoxPlay/nas-home/foxplay-dongpian-session.json",
 	}
 	for _, remotePath := range wantRemoteFiles {
 		if len(files[remotePath]) == 0 {
@@ -605,8 +605,8 @@ func TestAdminWebDAVConfigTestPushAndPull(t *testing.T) {
 		}
 	}
 	var env settingsBackupEnvelope
-	if err := json.Unmarshal(files["/dav/MyDouyin/nas-home/mydouyin-settings.json"], &env); err != nil || env.Format != "mydouyin-settings" {
-		t.Fatalf("mydouyin-settings.json not PC-compatible envelope: err=%v env=%+v", err, env)
+	if err := json.Unmarshal(files["/dav/FoxPlay/nas-home/foxplay-settings.json"], &env); err != nil || env.Format != "foxplay-settings" {
+		t.Fatalf("foxplay-settings.json not PC-compatible envelope: err=%v env=%+v", err, env)
 	}
 
 	// 4. POST /admin/api/webdav/pull on Server B merges everything without wiping local records.

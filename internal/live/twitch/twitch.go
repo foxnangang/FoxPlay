@@ -1,4 +1,4 @@
-// Package twitch plays Twitch channels in MyLive with optional sign-in. The
+// Package twitch plays Twitch channels in FoxLive with optional sign-in. The
 // channel and its playback token come from Twitch's public web GraphQL, the
 // HLS variants from Usher, the chat from the anonymous IRC web socket.
 package twitch

@@ -197,7 +197,7 @@ type Detail struct {
 	CanFollow          bool           `json:"canFollow"`
 	Followed           bool           `json:"followed"`
 	// Sources are the sites that have the title, when a card names a title
-	// several of MyTV's sites have (#1411); Notice says why none of them opened.
+	// several of FoxTV's sites have (#1411); Notice says why none of them opened.
 	Sources []MediaSource `json:"sources,omitempty"`
 	Notice  string        `json:"notice,omitempty"`
 }

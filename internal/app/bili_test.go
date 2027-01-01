@@ -948,10 +948,10 @@ func TestBiliModeSwitchLazyInitAndPersistence(t *testing.T) {
 		t.Fatalf("expected lazy bili init in Douyin mode, got initCalls=%d", initCalls)
 	}
 
-	// Cmd+3 enters MyBili mode (video community group primary).
+	// Cmd+3 enters FoxBili mode (video community group primary).
 	tt.Key(ui.Cmd, ui.Key3)
 	tt.Frame()
-	if a.mode != modeBili || a.windowTitle() != "MyBili" || a.brandLogo() != biliLogo {
+	if a.mode != modeBili || a.windowTitle() != "FoxBili" || a.brandLogo() != biliLogo {
 		t.Fatalf("mode=%v title=%q logo=%v", a.mode, a.windowTitle(), a.brandLogo())
 	}
 	if p := paletteFor(false, modeBili); p.accent != biliAccent {
@@ -2997,7 +2997,7 @@ func TestBiliUGCSeasonAutoNextAndStep(t *testing.T) {
 	})
 }
 
-// Entering OS window full screen (without player theater) in MyBili must stay
+// Entering OS window full screen (without player theater) in FoxBili must stay
 // full screen when opening videos/PGC/live or navigating away, while player
 // theater stays intact across video switches and still exits when leaving the
 // player (#281).
@@ -3022,7 +3022,7 @@ func TestBiliFullScreenPreservedAcrossNavigation(t *testing.T) {
 			t.Fatal("OS fullscreen without theater unexpectedly rendered bili-theater-row")
 		}
 		if _, ok := tt.Find("首页"); !ok {
-			t.Fatal("OS fullscreen without theater should keep normal MyBili dock visible")
+			t.Fatal("OS fullscreen without theater should keep normal FoxBili dock visible")
 		}
 
 		// Opening a PGC season keeps OS fullscreen.
@@ -3219,7 +3219,7 @@ func TestBiliFullScreenHidesTheSidePanel(t *testing.T) {
 	}
 }
 
-// F5 loads the MyBili list showing anew (#351); over a video it leaves the
+// F5 loads the FoxBili list showing anew (#351); over a video it leaves the
 // video playing.
 func TestBiliF5RefreshesList(t *testing.T) {
 	t.Parallel()

@@ -1,6 +1,6 @@
 package app
 
-// Register desktop MyLive overseas text after the domain maps are merged.
+// Register desktop FoxLive overseas text after the domain maps are merged.
 func init() {
 	enText["YouTube 订阅已达到本次读取上限，仅显示部分直播"] = "YouTube subscription limit reached for this refresh. Showing partial results."
 	enText["搜索直播或打开链接"] = "Search live streams or open a link"
@@ -55,7 +55,7 @@ func init() {
 	enText["YouTube 登录已过期，请重新登录后刷新"] = "Your YouTube sign-in has expired. Sign in again and refresh"
 	enText["账号隔离开关"] = "Toggle account isolation"
 	enText["账号隔离（匿名观看）"] = "Account isolation (watch as guest)"
-	enText["只显示本地关注，不使用平台登录信息，不记观看历史，弹幕只读。切换会停止所有 MyLive 播放"] = "Use only local follows, skip account sign-in and watch history, and read chat without posting. Switching stops all MyLive playback."
+	enText["只显示本地关注，不使用平台登录信息，不记观看历史，弹幕只读。切换会停止所有 FoxLive 播放"] = "Use only local follows, skip account sign-in and watch history, and read chat without posting. Switching stops all FoxLive playback."
 	enText["匿名观看"] = "Guest"
 	enText["匿名观看中，可搜索主播或粘贴直播间链接添加本地关注"] = "Watching as a guest. Search for a streamer or paste a room link to follow locally."
 	enText["匿名观看时弹幕只读"] = "Chat is read-only in guest mode"

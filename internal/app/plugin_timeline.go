@@ -18,7 +18,7 @@ import (
 )
 
 // plugin_timeline.go is the desktop for a plugin whose manifest says
-// "layout": "timeline" (MyTwitter): posts listed on the left as compact cards,
+// "layout": "timeline" (FoxTwitter): posts listed on the left as compact cards,
 // their pictures small in a row, and the post opened, with its replies, on the
 // right beside them, so that reading one keeps the place in the list. A
 // narrow window shows one at a time. Lists are the channels, a search and a

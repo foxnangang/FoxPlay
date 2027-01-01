@@ -46,7 +46,7 @@ var (
 	fqTTSCachePresetsMB = []int{0, 50, 100, 200, 500, 1024, 2048}
 )
 
-// fqTTSSettingsJSON is the persisted subset of MyFanqie TTS settings inside
+// fqTTSSettingsJSON is the persisted subset of FoxFanqie TTS settings inside
 // settings.json. The OpenAI-compatible API key is NEVER persisted here; it is
 // stored exclusively in fq.SecretStore (OS Keychain).
 type fqTTSSettingsJSON struct {
@@ -118,7 +118,7 @@ func eqFQTTSSettings(a, b *fqTTSSettingsJSON) bool {
 }
 
 // fqTTSSettings lives on app so zero-value app uses clean defaults without
-// eagerly initializing MyFanqie or touching OS Keychain.
+// eagerly initializing FoxFanqie or touching OS Keychain.
 type fqTTSSettings struct {
 	provider          string
 	fanqieToneID      int64
@@ -164,7 +164,7 @@ type fqTTSSettings struct {
 	newChapterPlayer tts.ChapterPlayerFactory
 }
 
-// fqTTSState holds active MyFanqie TTS playback resources inside fqApp.
+// fqTTSState holds active FoxFanqie TTS playback resources inside fqApp.
 type fqTTSState struct {
 	engine           *tts.Engine
 	cache            *tts.Cache
@@ -1394,10 +1394,10 @@ func (a *app) fqTTSDoubleClick(c *ui.Context, rd *fqReaderState, ev ui.InputEven
 	return true
 }
 
-// --- System media controls (#786): 番茄听书 read in MyFanqie ---
+// --- System media controls (#786): 番茄听书 read in FoxFanqie ---
 
 // fqTTSMediaSession is 番茄听书 as the system's media controls show it,
-// while MyFanqie shows or it plays on behind another mode without yielding
+// while FoxFanqie shows or it plays on behind another mode without yielding
 // to it: what it reads, or the next chapter it goes on to.
 // Next and previous go a paragraph on or back, then to the chapter beside.
 func (a *app) fqTTSMediaSession() (mediaSession, bool) {

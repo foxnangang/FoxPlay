@@ -22,12 +22,12 @@ func TestWebWaitsForTheDocumentItLoaded(t *testing.T) {
 		t.Skip("launches a native WKWebView")
 	}
 	t.Parallel()
-	if os.Getenv("MYDOUYIN_WEBKIT_TEST_DIR") == "" {
+	if os.Getenv("FOXPLAY_WEBKIT_TEST_DIR") == "" {
 		dir := t.TempDir()
 		ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 		defer cancel()
 		cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestWebWaitsForTheDocumentItLoaded$", "-test.v")
-		cmd.Env = append(os.Environ(), "HOME="+dir, "CFFIXED_USER_HOME="+dir, "MYDOUYIN_WEBKIT_TEST_DIR="+dir)
+		cmd.Env = append(os.Environ(), "HOME="+dir, "CFFIXED_USER_HOME="+dir, "FOXPLAY_WEBKIT_TEST_DIR="+dir)
 		out, err := cmd.CombinedOutput()
 		t.Logf("%s", out)
 		if err != nil {

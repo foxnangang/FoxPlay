@@ -101,7 +101,7 @@ func (f *fakeVideoLayoutPlugin) BrowseCatalog(_ context.Context, q plugin.Browse
 	return page, nil
 }
 
-func TestPluginVideoLayoutRendersMyBiliStyleGrid(t *testing.T) {
+func TestPluginVideoLayoutRendersFoxBiliStyleGrid(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 
 	var coverBuf bytes.Buffer
@@ -139,7 +139,7 @@ func TestPluginVideoLayoutRendersMyBiliStyleGrid(t *testing.T) {
 	env := newPluginTestEnv(t)
 	a := env.a
 	m := plugin.Manifest{
-		ID: "acfun_video_ui", Name: "MyAcFun", Label: "AcFun", Group: plugin.GroupVideoCommunity,
+		ID: "acfun_video_ui", Name: "FoxAcFun", Label: "AcFun", Group: plugin.GroupVideoCommunity,
 		Layout: plugin.LayoutVideo, CardAspect: "16:9",
 		Capabilities: []string{plugin.CapHome, plugin.CapCatalog, plugin.CapDetail, plugin.CapSearch},
 		Channels: []plugin.ChannelSpec{

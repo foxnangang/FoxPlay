@@ -24,7 +24,7 @@ func TestPluginGalleryImageDownloadAndSaveAs1271(t *testing.T) {
 
 	_, err := env.a.applyInstalledBundle(plugin.Bundle{
 		ID:           "xhsphoto",
-		ManifestJSON: []byte(`{"id":"xhsphoto","version":"1.0.0","name":"MyXHS","label":"小红书","layout":"waterfall","group":"video_community","entry":"plugin.ts","capabilities":["home","detail"],"channels":[{"id":"home","title":"发现","kind":"grid"}]}`),
+		ManifestJSON: []byte(`{"id":"xhsphoto","version":"1.0.0","name":"FoxXHS","label":"小红书","layout":"waterfall","group":"video_community","entry":"plugin.ts","capabilities":["home","detail"],"channels":[{"id":"home","title":"发现","kind":"grid"}]}`),
 		Files: map[string][]byte{"plugin.ts": []byte(`
             const card = {id:"note1", title:"海边日落", actors:["阿橘"], content_kind:"gallery"};
             export function homeFeed() {

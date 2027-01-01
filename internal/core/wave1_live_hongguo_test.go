@@ -17,7 +17,7 @@ import (
 	"douyin/internal/netproxy"
 )
 
-func TestWave1MyLiveStatusBadgesAndBackupGroupCleanup(t *testing.T) {
+func TestWave1FoxLiveStatusBadgesAndBackupGroupCleanup(t *testing.T) {
 	fb := &fakeLiveBili{
 		batchInfos: map[int64]bili.LiveRoomBaseInfo{
 			6: {RoomID: 6, Title: "B站轮播间", UName: "轮播主播", AreaName: "主机", LiveStatus: 2, Cover: "https://i0.hdslb.com/r6.jpg"},

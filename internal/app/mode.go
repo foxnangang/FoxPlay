@@ -90,7 +90,7 @@ func (m appMode) String() string {
 
 func parseBuiltinAppMode(s string) (appMode, bool) {
 	switch strings.ToLower(strings.TrimSpace(s)) {
-	case "douyin", "dy", "mydouyin":
+	case "douyin", "dy", "foxplay":
 		return modeDouyin, true
 	case "hongguo":
 		return modeHongguo, true
@@ -117,7 +117,7 @@ func parseBuiltinAppMode(s string) (appMode, bool) {
 // legacyModeNames maps names that settings saved for former built-in modes
 // to the plugin that replaced them.
 var legacyModeNames = map[string]string{
-	"myweread": "weread", // MyWXRead's desktop face, now only the weread plugin
+	"myweread": "weread", // FoxWXRead's desktop face, now only the weread plugin
 }
 
 func parseModeWith(s string, reg *plugin.Registry) appMode {
@@ -178,27 +178,27 @@ func modeTitle(m appMode) string {
 		if id != "" {
 			return id
 		}
-		return "MyDongpian"
+		return "FoxDongpian"
 	}
 	switch m {
 	case modeHongguo:
-		return "MyHongguo"
+		return "FoxHongguo"
 	case modeTikTok:
-		return "MyTikTok"
+		return "FoxTikTok"
 	case modeBili:
-		return "MyBili"
+		return "FoxBili"
 	case modeYouTube:
-		return "MyYouTube"
+		return "FoxYouTube"
 	case modeRenren:
-		return "MyRenren"
+		return "FoxRenren"
 	case modeTVBox:
-		return "MyTV"
+		return "FoxTV"
 	case modeFanqie:
-		return "MyFanqie"
+		return "FoxFanqie"
 	case modeLive:
-		return "MyLive"
+		return "FoxLive"
 	case modeXimalaya:
-		return "MyXimalaya"
+		return "FoxXimalaya"
 	}
 	return "FoxPlay"
 }
@@ -265,8 +265,8 @@ func (a *app) hgConfig() hg.Config {
 	}
 }
 
-// ensureHG lazily creates the MyHongguo service and its stores on first entry
-// into MyHongguo mode, or for a timed check of reservations still to come
+// ensureHG lazily creates the FoxHongguo service and its stores on first entry
+// into FoxHongguo mode, or for a timed check of reservations still to come
 // (hgReleaseTick). Staying in FoxPlay mode without them never calls this.
 func (a *app) ensureHG() *hgApp {
 	if a.hg != nil {
@@ -318,7 +318,7 @@ func (a *app) ensureHG() *hgApp {
 	h.res = res
 	h.producers = hg.NewProducerStore(a.hgDir())
 	a.hg = h
-	a.hgTakeSyncedHistory() // what a paired device synced before MyHongguo opened
+	a.hgTakeSyncedHistory() // what a paired device synced before FoxHongguo opened
 	// Split view can load Discover before the main window checks cloud data.
 	if api := a.hgAccount(); api == nil || !api.LoggedIn() {
 		for _, ch := range hgDiscoverChannels {
@@ -399,8 +399,8 @@ func (a *app) resetHGDevice() {
 }
 
 // hgSuspend checkpoints active Hongguo episode progress and releases media
-// playback when leaving MyHongguo mode, while keeping hgPagePlayer on the stack
-// so returning to MyHongguo resumes at the saved position.
+// playback when leaving FoxHongguo mode, while keeping hgPagePlayer on the stack
+// so returning to FoxHongguo resumes at the saved position.
 func (a *app) hgSuspend() {
 	if a.hg != nil {
 		a.hgCloseAuthDialogs()
@@ -451,8 +451,8 @@ func (a *app) biliConfig() bili.Config {
 	}
 }
 
-// ensureBili lazily creates the MyBili state and pure-Go Bilibili client on
-// first entry into MyBili mode.
+// ensureBili lazily creates the FoxBili state and pure-Go Bilibili client on
+// first entry into FoxBili mode.
 func (a *app) ensureBili() *biliApp {
 	if a.bili != nil {
 		return a.bili
@@ -476,7 +476,7 @@ func (a *app) ensureBili() *biliApp {
 	return b
 }
 
-// biliSuspend releases active Bilibili media playback when leaving MyBili mode,
+// biliSuspend releases active Bilibili media playback when leaving FoxBili mode,
 // keeping the player page on the stack so returning resumes cleanly.
 func (a *app) biliSuspend() {
 	if a.bili != nil {
@@ -550,8 +550,8 @@ func (a *app) ytSetLocale(language, region string) {
 	a.ytLocale.Store(&[2]string{language, region})
 }
 
-// ensureYT lazily creates the MyYouTube state and pure-Go YouTube client on
-// first entry into MyYouTube mode.
+// ensureYT lazily creates the FoxYouTube state and pure-Go YouTube client on
+// first entry into FoxYouTube mode.
 func (a *app) ensureYT() *ytApp {
 	if a.yt != nil {
 		return a.yt
@@ -588,7 +588,7 @@ func (a *app) ensureYT() *ytApp {
 	return y
 }
 
-// ytSuspend releases active YouTube media playback when leaving MyYouTube mode,
+// ytSuspend releases active YouTube media playback when leaving FoxYouTube mode,
 // keeping the player page on the stack so returning resumes cleanly.
 func (a *app) ytSuspend() {
 	if a.yt != nil {
@@ -641,8 +641,8 @@ func (a *app) rrConfig() rr.Config {
 	}
 }
 
-// ensureRR lazily creates the MyRenren state and pure-Go Renren Video client on
-// first entry into MyRenren mode.
+// ensureRR lazily creates the FoxRenren state and pure-Go Renren Video client on
+// first entry into FoxRenren mode.
 func (a *app) ensureRR() *rrApp {
 	if a.rr != nil {
 		return a.rr
@@ -667,7 +667,7 @@ func (a *app) ensureRR() *rrApp {
 }
 
 // rrSuspend checkpoints active Renren Video episode progress and releases media
-// playback when leaving MyRenren mode, keeping the player page on the stack so
+// playback when leaving FoxRenren mode, keeping the player page on the stack so
 // returning resumes cleanly.
 func (a *app) rrSuspend() {
 	if a.rr != nil {
@@ -706,8 +706,8 @@ func (a *app) tvConfig() tvbox.Config {
 	}
 }
 
-// ensureTV lazily creates the MyTV state, pure-Go TVBox client and local
-// subscription/history store on first entry into MyTV mode.
+// ensureTV lazily creates the FoxTV state, pure-Go TVBox client and local
+// subscription/history store on first entry into FoxTV mode.
 func (a *app) ensureTV() *tvApp {
 	if a.tv != nil {
 		return a.tv
@@ -729,7 +729,7 @@ func (a *app) ensureTV() *tvApp {
 }
 
 // tvSuspend checkpoints VOD progress and releases media playback when leaving
-// MyTV mode, keeping the player page on the stack so returning resumes.
+// FoxTV mode, keeping the player page on the stack so returning resumes.
 func (a *app) tvSuspend() {
 	if a.tv != nil {
 		a.tvClosePanLogin()
@@ -747,12 +747,12 @@ func (a *app) tvSuspend() {
 	a.dropPicture(modeTVBox)
 }
 
-// tvClose cleans up MyTV resources on window close.
+// tvClose cleans up FoxTV resources on window close.
 func (a *app) tvClose() {
 	a.tvSuspend()
 	if a.tv != nil {
 		if a.tv.compUICancel != nil {
-			a.tv.compUICancel() // the dialog poller, which would outlive this MyTV
+			a.tv.compUICancel() // the dialog poller, which would outlive this FoxTV
 		}
 		a.tv.releaseExtProxy()
 		if a.tv.store != nil {
@@ -785,8 +785,8 @@ func (a *app) fqConfig() fq.Config {
 	return cfg
 }
 
-// ensureFQ lazily creates the MyFanqie state and pure-Go Fanqie novel service
-// on first entry into MyFanqie mode.
+// ensureFQ lazily creates the FoxFanqie state and pure-Go Fanqie novel service
+// on first entry into FoxFanqie mode.
 func (a *app) ensureFQ() *fqApp {
 	if a.fq != nil {
 		return a.fq
@@ -821,7 +821,7 @@ func (a *app) ensureFQ() *fqApp {
 }
 
 // fqSuspend checkpoints reading progress and releases decoded cover bitmaps
-// when leaving MyFanqie mode, keeping the page stack intact to resume cleanly.
+// when leaving FoxFanqie mode, keeping the page stack intact to resume cleanly.
 func (a *app) fqSuspend() {
 	a.fqSuspendKeepTTS(false)
 }
@@ -843,7 +843,7 @@ func (a *app) fqSuspendKeepTTS(keep bool) {
 	a.dropPicture(modeFanqie)
 }
 
-// fqClose cleans up MyFanqie resources on window close.
+// fqClose cleans up FoxFanqie resources on window close.
 func (a *app) fqClose() {
 	a.fqSuspend()
 	if a.fq != nil {
@@ -1955,7 +1955,7 @@ var builtinModeAbout = [int(modePlugin)]modeAboutInfo{
 	modeBili:     {"B站", "B站首页 · 热门 · 弹幕"},
 	modeYouTube:  {"YouTube", "YouTube · 双语字幕 · 订阅"},
 	modeRenren:   {"人人", "人人视频 · 美剧韩剧 · 弹幕"},
-	modeTVBox:    {"MyTV", "TVBox 订阅 · T4 / CMS · 直播"},
+	modeTVBox:    {"FoxTV", "TVBox 订阅 · T4 / CMS · 直播"},
 	modeFanqie:   {"番茄", "番茄小说 · 书架 · 阅读"},
 	modeLive:     {"聚合直播", "聚合直播 · 虎牙 · 斗鱼 · B站 · 抖音 · Twitch · Kick · SOOP · PandaTV"},
 	modeXimalaya: {"喜马拉雅", "喜马拉雅 · 有声书 · 播客 · 榜单"},

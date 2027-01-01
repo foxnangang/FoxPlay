@@ -125,7 +125,7 @@ func TestSplitRotationBothPanesKeepTheirOwnDirection(t *testing.T) {
 
 func TestSplitRotationUsesFocusedLiveRoom(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout1x2)

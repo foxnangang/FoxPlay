@@ -134,7 +134,7 @@ type Settings struct {
 	DouyinFilter DouyinFilter `json:"douyinFilter"`
 	// HideDouyinHot leaves 热搜 out of 抖音's search (#753).
 	HideDouyinHot bool `json:"hideDouyinHot,omitempty"`
-	// HideTVBoxDisk leaves 网盘 out of MyTV's tabs for those who play no
+	// HideTVBoxDisk leaves 网盘 out of FoxTV's tabs for those who play no
 	// drives (#1152); drives stay in 片源.
 	HideTVBoxDisk bool `json:"hideTvboxDisk,omitempty"`
 	// TapToPause is the phone player's pause tap: double | single.

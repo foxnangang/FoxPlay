@@ -24,7 +24,7 @@ import (
 
 func main() {
 	if runtime.GOARCH != "amd64" {
-		fmt.Fprintln(os.Stderr, "mydouyin-hevc-diag requires Windows x64 (amd64).")
+		fmt.Fprintln(os.Stderr, "foxplay-hevc-diag requires Windows x64 (amd64).")
 		os.Exit(2)
 	}
 	if len(os.Args) == 2 && os.Args[1] == "-worker" {
@@ -33,7 +33,7 @@ func main() {
 	ep := flag.String("ep", defaultEpisode, "Hongguo episode ID (falls back to a guest Discover episode)")
 	file := flag.String("file", "", "also probe a local MP4")
 	noLive := flag.Bool("no-live", false, "skip Hongguo network requests")
-	out := flag.String("out", filepath.Join(os.TempDir(), "mydouyin-hevc-diag.txt"), "write a copy of the report here")
+	out := flag.String("out", filepath.Join(os.TempDir(), "foxplay-hevc-diag.txt"), "write a copy of the report here")
 	timeout := flag.Duration("timeout", 10*time.Second, "time budget per probe")
 	flag.Parse()
 	if *timeout <= 0 || *timeout > time.Hour || flag.NArg() != 0 || *out == "" {

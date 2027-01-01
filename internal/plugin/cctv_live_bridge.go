@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 )
 
-// CCTVLiveBridgeHost is the reserved HTTPS host the built-in MyCCTV plugin uses
+// CCTVLiveBridgeHost is the reserved HTTPS host the built-in FoxCCTV plugin uses
 // to reach desktop live helpers that need the official site scripts (央视频
 // stream auth / CMG WASM module, 荔枝网 TCDN-token pages). Requests to this host
 // never touch DNS, a proxy, or the network; they are dispatched in-process to

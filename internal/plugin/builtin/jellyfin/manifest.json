@@ -2,7 +2,7 @@
   "id": "jellyfin",
   "version": "0.1.4",
   "requires": ["kit.v1"],
-  "name": "MyJellyfin",
+  "name": "FoxJellyfin",
   "label": "Jellyfin",
   "aliases": ["jellyfin", "myjellyfin", "jf"],
   "group": "vod_drama",

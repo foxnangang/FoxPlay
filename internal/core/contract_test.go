@@ -122,7 +122,7 @@ func contractFixtures() map[string]any {
 		},
 		"modeInfo": ModeInfo{
 			ID:          ModeTVBox,
-			Name:        "MyTV",
+			Name:        "FoxTV",
 			Label:       "影视",
 			AccentColor: "#0EA5E9",
 			IsVertical:  false,
@@ -137,14 +137,14 @@ func contractFixtures() map[string]any {
 			"modes": []ModeInfo{
 				{
 					ID:          ModeTVBox,
-					Name:        "MyTV",
+					Name:        "FoxTV",
 					Label:       "影视",
 					AccentColor: "#0EA5E9",
 					Ready:       true,
 				},
 				{
 					ID:          ModeLive,
-					Name:        "MyLive",
+					Name:        "FoxLive",
 					Label:       "聚合直播",
 					AccentColor: "#10B981",
 					Ready:       true,
@@ -477,14 +477,14 @@ func contractFixtures() map[string]any {
 			Latest:  "0.2.91",
 			Newer:   true,
 			Notes:   "- 修复九宫格输入",
-			Asset:   "mydouyin-tv-0.2.91-arm64-v8a.apk",
+			Asset:   "foxplay-tv-0.2.91-arm64-v8a.apk",
 		},
 		"tvDownload": TVDownload{
 			State: "ready",
-			Asset: "mydouyin-tv-0.2.91-arm64-v8a.apk",
+			Asset: "foxplay-tv-0.2.91-arm64-v8a.apk",
 			Done:  18145861,
 			Total: 18145861,
-			Path:  "/data/user/0/dev.margbug.mydouyin.tv/cache/core/update/1/mydouyin-tv-0.2.91-arm64-v8a.apk",
+			Path:  "/data/user/0/com.foxnangang.foxplay.tv/cache/core/update/1/foxplay-tv-0.2.91-arm64-v8a.apk",
 			Error: "",
 		},
 		"pluginMarketResponse": map[string]any{
@@ -547,7 +547,7 @@ func contractFixtures() map[string]any {
 			Cover: "https://example.com/cover.jpg", Aspect: "16:9", EpisodeIndex: 0, EpisodeID: "ep1", Quality: "80",
 			MediaType: "video", StreamType: "progressive", Status: DownloadCompleted, Progress: 1,
 			BytesDone: 52428800, BytesTotal: 52428800,
-			FilePath:        "/data/user/0/dev.margbug.mydouyin.tv/files/core/downloads/dl-1.mp4",
+			FilePath:        "/data/user/0/com.foxnangang.foxplay.tv/files/core/downloads/dl-1.mp4",
 			FileURL:         "http://127.0.0.1:43210/api/v1/downloads/dl-1/file?token=abc",
 			DanmakuEndpoint: "/api/v1/downloads/dl-1/danmaku",
 			TotalEpisodes:   12, PositionSec: 145, DurationSec: 620, Watched: true, SkipIntroSec: 90, SkipOutroSec: 60, CanSetSkip: true,
@@ -797,7 +797,7 @@ func contractFixtures() map[string]any {
 			Version:   "0.3.12",
 			Platform:  "Android TV",
 			OSDetail:  "Dangbei B3，Android 9",
-			Mode:      "红果短剧（MyHongguo）",
+			Mode:      "红果短剧（FoxHongguo）",
 			UpdatedAt: 1797177600000,
 		},
 		"pluginSettings": PluginSettingsWire{
@@ -924,7 +924,7 @@ func TestCoreBridgeJNIExportsMatchKotlinAndBuildScript(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read cmd/tvcore/main.go: %v", err)
 	}
-	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "mydouyin", "tv", "core", "CoreBridge.kt"))
+	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "foxplay", "tv", "core", "CoreBridge.kt"))
 	if err != nil {
 		t.Fatalf("read CoreBridge.kt: %v", err)
 	}
@@ -933,7 +933,7 @@ func TestCoreBridgeJNIExportsMatchKotlinAndBuildScript(t *testing.T) {
 		t.Fatalf("read scripts/build-android-tv-core.sh: %v", err)
 	}
 
-	prefix := "Java_dev_margbug_mydouyin_tv_core_CoreBridge_"
+	prefix := "Java_com_foxnangang_foxplay_tv_core_CoreBridge_"
 	goSyms := extractMatches(string(goSrc), `//export\s+`+prefix+`(\w+)`)
 	ktSyms := extractMatches(string(ktSrc), `external\s+fun\s+(\w+)\s*\(`)
 	shSyms := extractMatches(string(shSrc), prefix+`(\w+)`)
@@ -957,7 +957,7 @@ func TestCoreRoutesCoverKotlinClientPaths(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read server.go: %v", err)
 	}
-	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "mydouyin", "tv", "core", "CoreClient.kt"))
+	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "foxplay", "tv", "core", "CoreClient.kt"))
 	if err != nil {
 		t.Fatalf("read CoreClient.kt: %v", err)
 	}
@@ -1036,15 +1036,15 @@ func TestCoreRoutesCoverKotlinClientPaths(t *testing.T) {
 // by ContractJsonTest.kt (preventing silent Go/Kotlin contract drift).
 func TestContractFixturesCoverCoreClientModels(t *testing.T) {
 	t.Parallel()
-	modelsSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "mydouyin", "tv", "core", "Models.kt"))
+	modelsSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "foxplay", "tv", "core", "Models.kt"))
 	if err != nil {
 		t.Fatalf("read Models.kt: %v", err)
 	}
-	clientSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "mydouyin", "tv", "core", "CoreClient.kt"))
+	clientSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "foxplay", "tv", "core", "CoreClient.kt"))
 	if err != nil {
 		t.Fatalf("read CoreClient.kt: %v", err)
 	}
-	testSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "test", "java", "dev", "margbug", "mydouyin", "tv", "core", "ContractJsonTest.kt"))
+	testSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "test", "java", "dev", "margbug", "foxplay", "tv", "core", "ContractJsonTest.kt"))
 	if err != nil {
 		t.Fatalf("read ContractJsonTest.kt: %v", err)
 	}
@@ -1076,7 +1076,7 @@ func TestCoreEventsMatchKotlinParser(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read events.go: %v", err)
 	}
-	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "mydouyin", "tv", "core", "Events.kt"))
+	ktSrc, err := os.ReadFile(filepath.Join("..", "..", "tv", "android", "app", "src", "main", "java", "dev", "margbug", "foxplay", "tv", "core", "Events.kt"))
 	if err != nil {
 		t.Fatalf("read Events.kt: %v", err)
 	}

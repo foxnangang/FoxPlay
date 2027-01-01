@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build libmydouyin_core.so, the Android TV app's Go core (cmd/tvcore), for
+# Build libfoxplay_core.so, the Android TV app's Go core (cmd/tvcore), for
 # arm64-v8a, armeabi-v7a and x86_64, check that each is an ELF shared library
 # exporting the three CoreBridge JNI functions, and copy them into
 # tv/android/app/src/main/jniLibs/<abi>/.
@@ -91,14 +91,14 @@ check_no_time64_syscalls() {
 }
 
 SYMBOLS=(
-	Java_dev_margbug_mydouyin_tv_core_CoreBridge_startCore
-	Java_dev_margbug_mydouyin_tv_core_CoreBridge_stopCore
-	Java_dev_margbug_mydouyin_tv_core_CoreBridge_trimMemory
+	Java_com_foxnangang_foxplay_tv_core_CoreBridge_startCore
+	Java_com_foxnangang_foxplay_tv_core_CoreBridge_stopCore
+	Java_com_foxnangang_foxplay_tv_core_CoreBridge_trimMemory
 )
 
 build() {
 	local abi="$1" goarch cc goarm="" overlay=()
-	local dir="$OUT/$abi" so="$OUT/$abi/libmydouyin_core.so"
+	local dir="$OUT/$abi" so="$OUT/$abi/libfoxplay_core.so"
 	case "$abi" in
 	arm64-v8a) goarch=arm64; cc="$TC/aarch64-linux-android${API}-clang" ;;
 	armeabi-v7a)
@@ -123,7 +123,7 @@ build() {
 		"$GO" build -trimpath -buildmode=c-shared ${overlay[@]+"${overlay[@]}"} \
 		-ldflags "-s -w -extldflags=$extld" \
 		-o "$so" ./cmd/tvcore
-	rm -f "$dir/libmydouyin_core.h"
+	rm -f "$dir/libfoxplay_core.h"
 
 	local header
 	header="$("$READELF" -h "$so")"
@@ -146,8 +146,8 @@ build() {
 	if [[ $COPY == 1 ]]; then
 		local dst="$ROOT/tv/android/app/src/main/jniLibs/$abi"
 		mkdir -p "$dst"
-		cp "$so" "$dst/libmydouyin_core.so"
-		echo "    -> ${dst#$ROOT/}/libmydouyin_core.so"
+		cp "$so" "$dst/libfoxplay_core.so"
+		echo "    -> ${dst#$ROOT/}/libfoxplay_core.so"
 	fi
 }
 
@@ -158,7 +158,7 @@ if [[ ${#ABIS[@]} -le 1 ]]; then
 	exit 0
 fi
 
-log_dir="$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-tvcore-logs.XXXXXX")"
+log_dir="$(mktemp -d "${TMPDIR:-/tmp}/foxplay-tvcore-logs.XXXXXX")"
 trap 'rm -rf "$log_dir"' EXIT
 pids=()
 for abi in "${ABIS[@]}"; do

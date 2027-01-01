@@ -15,8 +15,8 @@ import (
 )
 
 // liveChatFeed is one broadcast's chat as it comes in: the lines of the side
-// panel and the same lines flying over the picture. A MyLive cell has one, and
-// so has a broadcast playing in MyYouTube.
+// panel and the same lines flying over the picture. A FoxLive cell has one, and
+// so has a broadcast playing in FoxYouTube.
 type liveChatFeed struct {
 	startedAt   time.Time // what the bullets' times count from
 	dm          dmField

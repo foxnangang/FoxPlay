@@ -71,7 +71,7 @@ func TestHEVCWithoutDecoderSaysSo(t *testing.T) {
 	}
 	const (
 		hevcHint = "当前浏览器无法解码 HEVC（H.265）视频，只能听到声音、看不到画面。Edge 和 Chrome 只用显卡硬件解码 HEVC，装了「HEVC 视频扩展」仍无画面说明显卡或驱动不支持。"
-		turnOn   = hevcHint + "可在 NAS 部署时设置 MYDOUYIN_WEB_TRANSCODE_H264=auto 让服务器转成 H.264，或换用手机、电视端观看。"
+		turnOn   = hevcHint + "可在 NAS 部署时设置 FOXPLAY_WEB_TRANSCODE_H264=auto 让服务器转成 H.264，或换用手机、电视端观看。"
 		noFFmpeg = hevcHint + "NAS 已开启 H.264 转码，但容器里没有 ffmpeg，请改用官方 Web 镜像，或换用手机、电视端观看。"
 		still    = "服务器转成 H.264 后仍没有画面，请换用手机、电视端观看。"
 		h264     = "/transcode?src=%2Fmedia%2Fep.mp4"

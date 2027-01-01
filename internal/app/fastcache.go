@@ -123,7 +123,7 @@ func (a *app) saveOrbitCache() {
 	go writeJSONAtomic(path, snap)
 }
 
-// loadHGDiscoverCache seeds a MyHongguo discover channel from disk so the
+// loadHGDiscoverCache seeds a FoxHongguo discover channel from disk so the
 // first open shows cards immediately while refreshing live data in the background.
 func (a *app) loadHGDiscoverCache(h *hgApp, channel string) {
 	if channel == "" {

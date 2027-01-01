@@ -58,8 +58,8 @@ jobs:
           chmod +x scripts/inject-signed-windows-exe.sh
           go tool mygo build -platform windows/amd64,windows/arm64 -skip-installer -o build-stage1
           mkdir -p stage1-exe/windows-amd64 stage1-exe/windows-arm64
-          cp build-stage1/windows-amd64/MyDouyin.exe stage1-exe/windows-amd64/MyDouyin.exe
-          cp build-stage1/windows-arm64/MyDouyin.exe stage1-exe/windows-arm64/MyDouyin.exe
+          cp build-stage1/windows-amd64/FoxPlay.exe stage1-exe/windows-amd64/FoxPlay.exe
+          cp build-stage1/windows-arm64/FoxPlay.exe stage1-exe/windows-arm64/FoxPlay.exe
 
       - name: Upload unsigned Windows executables for SignPath
         id: upload-exe
@@ -76,7 +76,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: MyDouyin
+          project-slug: FoxPlay
           signing-policy-slug: ${{ inputs.signing_policy || 'test-signing' }}
           artifact-configuration-slug: windows-zip
           github-artifact-id: ${{ steps.upload-exe.outputs.artifact-id }}
@@ -87,11 +87,11 @@ jobs:
       - name: Verify signed executables
         run: |
           for arch in amd64 arm64; do
-            f="signed-exe/windows-$arch/MyDouyin.exe"
+            f="signed-exe/windows-$arch/FoxPlay.exe"
             test -f "$f"
             osslsigncode verify -in "$f" || true
           done
-          python3 - signed-exe/windows-amd64/MyDouyin.exe signed-exe/windows-arm64/MyDouyin.exe <<'PY'
+          python3 - signed-exe/windows-amd64/FoxPlay.exe signed-exe/windows-arm64/FoxPlay.exe <<'PY'
           import struct, sys
           for path in sys.argv[1:]:
               with open(path, "rb") as f:
@@ -127,12 +127,12 @@ jobs:
               f.write("\n")
           PY
           go tool mygo build -platform windows/amd64,windows/arm64 -o build-stage2
-          cmp -s signed-exe/windows-amd64/MyDouyin.exe build-stage2/windows-amd64/MyDouyin.exe
-          cmp -s signed-exe/windows-arm64/MyDouyin.exe build-stage2/windows-arm64/MyDouyin.exe
+          cmp -s signed-exe/windows-amd64/FoxPlay.exe build-stage2/windows-amd64/FoxPlay.exe
+          cmp -s signed-exe/windows-arm64/FoxPlay.exe build-stage2/windows-arm64/FoxPlay.exe
           ver="${{ steps.meta.outputs.version }}"
           mkdir -p stage2-setup/windows-amd64 stage2-setup/windows-arm64
-          cp "build-stage2/windows-amd64/mydouyin-setup-${ver}-amd64.exe" "stage2-setup/windows-amd64/mydouyin-setup-${ver}-amd64.exe"
-          cp "build-stage2/windows-arm64/mydouyin-setup-${ver}-arm64.exe" "stage2-setup/windows-arm64/mydouyin-setup-${ver}-arm64.exe"
+          cp "build-stage2/windows-amd64/foxplay-setup-${ver}-amd64.exe" "stage2-setup/windows-amd64/foxplay-setup-${ver}-amd64.exe"
+          cp "build-stage2/windows-arm64/foxplay-setup-${ver}-arm64.exe" "stage2-setup/windows-arm64/foxplay-setup-${ver}-arm64.exe"
 
       - name: Upload unsigned NSIS installers for SignPath
         id: upload-setup
@@ -149,7 +149,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: MyDouyin
+          project-slug: FoxPlay
           signing-policy-slug: ${{ inputs.signing_policy || 'test-signing' }}
           artifact-configuration-slug: windows-zip
           github-artifact-id: ${{ steps.upload-setup.outputs.artifact-id }}
@@ -161,16 +161,16 @@ jobs:
         run: |
           ver="${{ steps.meta.outputs.version }}"
           for arch in amd64 arm64; do
-            src="signed-setup/windows-$arch/mydouyin-setup-${ver}-${arch}.exe"
-            dst="build-stage2/windows-$arch/mydouyin-setup-${ver}-${arch}.exe"
+            src="signed-setup/windows-$arch/foxplay-setup-${ver}-${arch}.exe"
+            dst="build-stage2/windows-$arch/foxplay-setup-${ver}-${arch}.exe"
             test -f "$src"
             cp -f "$src" "$dst"
           done
           python3 - \
-            "build-stage2/windows-amd64/MyDouyin.exe" \
-            "build-stage2/windows-arm64/MyDouyin.exe" \
-            "build-stage2/windows-amd64/mydouyin-setup-${ver}-amd64.exe" \
-            "build-stage2/windows-arm64/mydouyin-setup-${ver}-arm64.exe" <<'PY'
+            "build-stage2/windows-amd64/FoxPlay.exe" \
+            "build-stage2/windows-arm64/FoxPlay.exe" \
+            "build-stage2/windows-amd64/foxplay-setup-${ver}-amd64.exe" \
+            "build-stage2/windows-arm64/foxplay-setup-${ver}-arm64.exe" <<'PY'
           import struct, sys
           for path in sys.argv[1:]:
               with open(path, "rb") as f:
@@ -197,7 +197,7 @@ jobs:
                   if not p.is_file():
                       continue
                   name = p.name
-                  if name == "MyDouyin.exe" or name.startswith(".") or name.startswith("update-"):
+                  if name == "FoxPlay.exe" or name.startswith(".") or name.startswith("update-"):
                       continue
                   if not (name == "install.ps1" or name.endswith((".exe", ".tar.gz", ".delta"))):
                       continue
@@ -228,14 +228,14 @@ jobs:
           tag="v${{ steps.meta.outputs.version }}"
           gh release view "$tag" -R "${{ github.repository }}" >/dev/null
           files=(
-            build-stage2/windows-amd64/MyDouyin.exe
+            build-stage2/windows-amd64/FoxPlay.exe
             build-stage2/windows-amd64/install.ps1
             build-stage2/windows-amd64/update-windows-amd64.json
-            build-stage2/windows-amd64/mydouyin-setup-${{ steps.meta.outputs.version }}-amd64.exe
-            build-stage2/windows-amd64/mydouyin-${{ steps.meta.outputs.version }}-windows-amd64.tar.gz
+            build-stage2/windows-amd64/foxplay-setup-${{ steps.meta.outputs.version }}-amd64.exe
+            build-stage2/windows-amd64/foxplay-${{ steps.meta.outputs.version }}-windows-amd64.tar.gz
             build-stage2/windows-arm64/update-windows-arm64.json
-            build-stage2/windows-arm64/mydouyin-setup-${{ steps.meta.outputs.version }}-arm64.exe
-            build-stage2/windows-arm64/mydouyin-${{ steps.meta.outputs.version }}-windows-arm64.tar.gz
+            build-stage2/windows-arm64/foxplay-setup-${{ steps.meta.outputs.version }}-arm64.exe
+            build-stage2/windows-arm64/foxplay-${{ steps.meta.outputs.version }}-windows-arm64.tar.gz
           )
           shopt -s nullglob
           for f in build-stage2/windows-amd64/*.delta build-stage2/windows-arm64/*.delta; do

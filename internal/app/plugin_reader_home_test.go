@@ -81,7 +81,7 @@ func (f *fakeShelfPlugin) QRSessionPoll(context.Context, string) (plugin.QRSessi
 	return plugin.QRSessionPoll{Status: "confirmed", Account: "读者"}, nil
 }
 
-// MyWXRead's desktop home reads like weread.qq.com (a centered search, hot
+// FoxWXRead's desktop home reads like weread.qq.com (a centered search, hot
 // searches, 大家都在看, rankings), and signing in is a QR code, not a paste.
 func TestReaderPluginHomeAndQRSignIn(t *testing.T) {
 	t.Parallel()
@@ -346,9 +346,9 @@ func TestReaderPluginBookOpensAfterSigningIn(t *testing.T) {
 	}
 }
 
-// A reader plugin's book opens in MyFanqie's reader on the plugin's page, at
+// A reader plugin's book opens in FoxFanqie's reader on the plugin's page, at
 // the plugin's record; leaving uploads the position to the plugin and keeps
-// it locally, without the book turning up on MyFanqie's own lists.
+// it locally, without the book turning up on FoxFanqie's own lists.
 func newBookPluginEnv(t *testing.T, fake *fakeBookPlugin) (*pluginTestEnv, *pluginApp) {
 	t.Helper()
 	env := newPluginTestEnv(t)
@@ -379,7 +379,7 @@ func TestReaderPluginBookOpensInFanqieReader(t *testing.T) {
 	// Watch history from before (chapter 1) does not decide where a book opens.
 	p.hist.Put(plugin.HistoryEntry{VariantID: "b1", Title: "一本书", EpisodeID: "c1", EpisodeNum: 1})
 	env.a.pluginOpenCardFor(p, plugin.CatalogCard{ID: "b1", Title: "一本书"})
-	env.wait(t, "the book in MyFanqie's reader", func() bool {
+	env.wait(t, "the book in FoxFanqie's reader", func() bool {
 		return env.a.fqHosted() && env.a.fq.reader.chapter != nil && env.a.fq.reader.pendingPara < 0
 	})
 	rd := &env.a.fq.reader
@@ -391,7 +391,7 @@ func TestReaderPluginBookOpensInFanqieReader(t *testing.T) {
 		t.Fatalf("chapter text not shown: %q", env.tt.Texts())
 	}
 	// The badge names the plugin; 评论 opens the plugin's reviews of the book,
-	// not MyFanqie's comments.
+	// not FoxFanqie's comments.
 	if !env.tt.HasText("微信读书") || env.tt.HasText("plugin-weread") {
 		t.Fatalf("reader chrome: %q", env.tt.Texts())
 	}
@@ -400,7 +400,7 @@ func TestReaderPluginBookOpensInFanqieReader(t *testing.T) {
 	}
 	env.wait(t, "the book's reviews", func() bool { return env.tt.HasText("b1 写得真好") })
 	if env.tt.HasText("仅内置番茄小说书源支持同步 App 评论") || env.tt.HasText("段评") {
-		t.Fatalf("MyFanqie's comments pane: %q", env.tt.Texts())
+		t.Fatalf("FoxFanqie's comments pane: %q", env.tt.Texts())
 	}
 	env.a.fqReaderToggleComments()
 
@@ -415,14 +415,14 @@ func TestReaderPluginBookOpensInFanqieReader(t *testing.T) {
 	}
 	for _, it := range env.a.fq.recent {
 		if fq.IsExternalSource(it.SourceID) {
-			t.Fatalf("MyFanqie's recents list the plugin's book: %+v", it)
+			t.Fatalf("FoxFanqie's recents list the plugin's book: %+v", it)
 		}
 	}
 }
 
 // Reading a plugin's book leaves a history entry of the plugin's own, named
 // and with its cover, and opening that entry from the history panel goes back
-// to the plugin's reader, not MyFanqie's.
+// to the plugin's reader, not FoxFanqie's.
 func TestReaderPluginBookHistoryOpensInPlugin(t *testing.T) {
 	t.Parallel()
 	env, p := newBookPluginEnv(t, &fakeBookPlugin{})
@@ -443,7 +443,7 @@ func TestReaderPluginBookHistoryOpensInPlugin(t *testing.T) {
 		t.Fatalf("history line %q", hubItemSub(it))
 	}
 	if _, ok := env.a.hub.Get(hub.Fanqie, "src:plugin-weread:b1"); ok {
-		t.Fatal("the book is also in MyFanqie's history")
+		t.Fatal("the book is also in FoxFanqie's history")
 	}
 	// The plugin's home: 继续阅读 has the book and the chapter it was left at.
 	env.tt.Frame()
@@ -574,7 +574,7 @@ func TestReaderPluginReadingFollowsThePhone(t *testing.T) {
 	})
 }
 
-// Reading uploads the place to the plugin when the page rests, as MyFanqie's
+// Reading uploads the place to the plugin when the page rests, as FoxFanqie's
 // books go up to Fanqie, not only on leaving the chapter.
 func TestReaderPluginUploadsWhileReading(t *testing.T) {
 	t.Parallel()
@@ -620,7 +620,7 @@ func TestReaderPluginReadingSection(t *testing.T) {
 }
 
 // 继续阅读 shows every book read here, each named and with its cover:
-// books read before the app kept that list (only MyFanqie's store has
+// books read before the app kept that list (only FoxFanqie's store has
 // them), records written without a cover, and a book opened from a card
 // without one.
 func TestReaderPluginReadingTilesComplete(t *testing.T) {

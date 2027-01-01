@@ -11,7 +11,7 @@ import (
 	"douyin/internal/tvbox"
 )
 
-// MyTV keeps its existing store. Renren and plugins use one file per title
+// FoxTV keeps its existing store. Renren and plugins use one file per title
 // so saving one player's rule can't overwrite another player's settings.
 type dramaSkip struct {
 	tvbox.SkipRule

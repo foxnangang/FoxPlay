@@ -1,7 +1,7 @@
 {
   "id": "weread",
   "version": "0.2.10",
-  "name": "MyWXRead",
+  "name": "FoxWXRead",
   "label": "微信读书",
   "aliases": ["mywxread", "weread", "wxread", "wr", "微信读书", "wechatread"],
   "group": "read_listen",

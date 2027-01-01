@@ -34,7 +34,7 @@ const (
 	rrPlayerTabRecommend = 3
 )
 
-// rrPlayerSpeeds are the playback speed choices for MyRenren (0.5x..2x).
+// rrPlayerSpeeds are the playback speed choices for FoxRenren (0.5x..2x).
 var rrPlayerSpeeds = []float64{2, 1.5, 1.25, 1, 0.75, 0.5}
 
 // rrReplyThread holds an expandable comment reply thread.
@@ -470,7 +470,7 @@ func (a *app) rrStopPlayer() {
 }
 
 // rrEnsurePlayerResumed restarts playback at the saved resume position when
-// returning to MyRenren after rrSuspend released the active player.
+// returning to FoxRenren after rrSuspend released the active player.
 func (a *app) rrEnsurePlayerResumed() {
 	r := a.rr
 	if r == nil || r.player == nil {

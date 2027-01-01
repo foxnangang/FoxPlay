@@ -14,7 +14,7 @@ import (
 // clicks, double clicks, the menu, the buttons and a zoomed picture's pan
 // stay what they were.
 func TestLiveWindowDragsByPicture1914(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "1914", "", "拖动窗口", "主播甲", "")

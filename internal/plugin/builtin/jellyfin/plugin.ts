@@ -1,4 +1,4 @@
-// MyJellyfin official pure-native Jellyfin client plugin for MyDouyin.
+// FoxJellyfin official pure-native Jellyfin client plugin for FoxPlay.
 
 import {
   ActiveConnection,
@@ -50,9 +50,9 @@ import {
 } from "./api.ts";
 import { fetchDanmakuForItem } from "./danmu.ts";
 import { enrichItemWithTmdb } from "./tmdb.ts";
-import { DanmakuItem } from "mydouyin:kit/danmu";
-import { normalizeBaseUrl } from "mydouyin:kit/http";
-import { htmlToText, parseJSON } from "mydouyin:kit/text";
+import { DanmakuItem } from "foxplay:kit/danmu";
+import { normalizeBaseUrl } from "foxplay:kit/http";
+import { htmlToText, parseJSON } from "foxplay:kit/text";
 
 declare const host: {
   secretGet(key: string): string | undefined;
@@ -815,7 +815,7 @@ export function settingsSchema() {
     : "未配置 Jellyfin 服务器，请填写服务器地址与凭证并点击「测试并保存连接」";
 
   return {
-    title: "MyJellyfin 设置",
+    title: "FoxJellyfin 设置",
     status,
     status_tone: conn ? "ok" : "warn",
     sections,
@@ -2092,7 +2092,7 @@ async function resolvePlaybackInternal(episodeToken: string, preferredProviderID
       MaxStreamingBitrate: requestMaxBitrate,
       AutoOpenLiveStream: true,
       DeviceProfile: {
-        Name: "MyDouyin Native",
+        Name: "FoxPlay Native",
         MaxStreamingBitrate: requestMaxBitrate,
         DirectPlayProfiles: [
           {

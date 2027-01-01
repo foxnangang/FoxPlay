@@ -37,7 +37,7 @@ Python 参考实现 `emu_gensig*.py` 已用 Unicorn 模拟 `libencrypt.so` 验�
 - `/guestLogin` 实测持续返回 HTTP 499 `{"errcode":-2041}` —— 签名字节级正确但仍被拒，判断为风控/验证码门槛 (`VerifyAccountInterceptor` 需 `wr_ticket`/`wr_randstr` 头) 或 server 端新增校验。建议用真实 App 抓包取得一次性 `wr_vid`/`wr_skey` 或 `accessToken` 后直接调 `/book/*` 端点。
 - Web 端 `/web/search/global` 免登录可用; `/web/book/info` 需登录。
 
-## MyDouyin 接入 (2026-12)
+## FoxPlay 接入 (2026-12)
 - 登录制 builtin mode `weread`（`internal/core/mode_weread.go` + `internal/weread` Go 包）：
   - `ImportAuth`：浏览器 `wr_vid`/`wr_skey` Cookie 导入（`POST /api/v1/auth/weread/import`）
   - Web 端点：`/web/shelf/sync`、`/web/book/info`、`/web/book/chapterInfos` (POST)、`/web/book/chapterContent` (POST)、`/web/book/read` (POST 进度)、`/web/user`

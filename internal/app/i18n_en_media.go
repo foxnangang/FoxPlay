@@ -254,7 +254,7 @@ var enTextMedia = map[string]string{
 	"放到副栏 · %s":                  "Put in side pane · %s",
 	// split_picker.go
 	"这个模式还没准备好":     "This mode isn't ready yet",
-	"先在 MyTV 里添加订阅": "Add a subscription in MyTV first",
+	"先在 FoxTV 里添加订阅": "Add a subscription in FoxTV first",
 	"在 %s 里搜索":      "Search %s",
 	"副栏搜索框":         "Side pane search box",
 	"返回播放":          "Back to playback",
@@ -453,7 +453,7 @@ var enTextMedia = map[string]string{
 	"全局静音在别的程序里也生效，要带 %s、%s 或 %s，或者用 F1～F24": "Global mute works in other apps too, so it needs %s, %s or %s, or use F1–F24",
 	"喜马拉雅": "Ximalaya",
 	"喜马拉雅 · 有声书 · 播客 · 榜单":           "Ximalaya · Audiobooks · Podcasts · Charts",
-	"切换喜马拉雅":                         "Switch to MyXimalaya",
+	"切换喜马拉雅":                         "Switch to FoxXimalaya",
 	"请使用喜马拉雅 App 扫码登录":               "Scan with the Ximalaya app to sign in",
 	"当前环境不支持内置网页登录，请使用扫码或 Cookie 导入": "Built-in web sign-in is unavailable here; use QR scan or Cookie import",
 	"需要桌面窗口才能打开内置网页视图":               "A desktop window is required to open the built-in web view",

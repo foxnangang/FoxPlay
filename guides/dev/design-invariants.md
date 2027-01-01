@@ -1,4 +1,4 @@
-# MyDouyin Design Invariants
+# FoxPlay Design Invariants
 
 Hard engineering rules for automated agents and PR reviewers. Violations block auto-merge or fail `go test -short . ./internal/...`.
 
@@ -44,7 +44,7 @@ Hard engineering rules for automated agents and PR reviewers. Violations block a
 
 ## 7. Automated Ops Workspace Isolation & Guardrails
 
-- Automated maintenance workers run exclusively in worktrees under `/Users/marg/A/MyDouyin.bot` cut from `origin/main` and **never** touch `/Users/marg/A/MyDouyin`.
+- Automated maintenance workers run exclusively in worktrees under `/Users/marg/A/FoxPlay.bot` cut from `origin/main` and **never** touch `/Users/marg/A/FoxPlay`.
 - Issue lifecycle labels:
   - Claim active work with `bot:working` (skipped by `scripts/ops/triage-candidates.sh`).
   - Mark fixes merged to `main` and awaiting release with `fixed-in-main`; close only after the matching track release ships via `scripts/ops/close-fixed.sh`.

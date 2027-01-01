@@ -12,13 +12,13 @@ import (
 	"douyin/internal/yt"
 )
 
-func TestMyLiveYouTubePlatformFilterVisibleAndSelectable(t *testing.T) {
+func TestFoxLiveYouTubePlatformFilterVisibleAndSelectable(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	if !env.tt.HasText("YouTube") {
-		t.Fatal("MyLive is missing its YouTube platform filter")
+		t.Fatal("FoxLive is missing its YouTube platform filter")
 	}
 	if err := env.tt.Click("YouTube"); err != nil {
 		t.Fatal(err)
@@ -35,9 +35,9 @@ func (s liveHubVideoService) ResolveInput(context.Context, string, livepkg.Platf
 	return livepkg.ParsedInput{OK: true, Platform: livepkg.PlatformYouTube, RoomID: "UC1234567890123456789012", VideoID: "AbC00000001"}, nil
 }
 
-func TestMyLiveHubVideoHistoryAndSnapshot(t *testing.T) {
+func TestFoxLiveHubVideoHistoryAndSnapshot(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	env.settle()
@@ -71,9 +71,9 @@ func TestMyLiveHubVideoHistoryAndSnapshot(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubePinnedBroadcastAndNetwork(t *testing.T) {
+func TestFoxLiveYouTubePinnedBroadcastAndNetwork(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	l := a.ml
@@ -119,9 +119,9 @@ func TestMyLiveYouTubePinnedBroadcastAndNetwork(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeSignedURLNotDisplayed(t *testing.T) {
+func TestFoxLiveYouTubeSignedURLNotDisplayed(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.openLiveStream = func(context.Context, string, media.StreamOptions, bool) (players, error) {
@@ -150,9 +150,9 @@ func (r restrictedYouTubeResolver) ResolveInput(_ context.Context, raw string, f
 	return livepkg.ParseInput(raw, fallback), livepkg.ErrExternalPlayback
 }
 
-func TestMyLiveRestrictedYouTubeInputHasBrowserFallback(t *testing.T) {
+func TestFoxLiveRestrictedYouTubeInputHasBrowserFallback(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	l := a.ml
@@ -175,7 +175,7 @@ func TestMyLiveRestrictedYouTubeInputHasBrowserFallback(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeInputUsesSharedAccountForPlaybackGuidance(t *testing.T) {
+func TestFoxLiveYouTubeInputUsesSharedAccountForPlaybackGuidance(t *testing.T) {
 	t.Parallel()
 	svc := &stubYTService{watchFn: func(_ context.Context, id string) (*yt.WatchSession, error) {
 		return &yt.WatchSession{VideoID: id, NeedSignIn: true}, nil
@@ -226,7 +226,7 @@ func TestLiveOverseasCoverDomains(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeDelayKeysPreserveChannelCase(t *testing.T) {
+func TestFoxLiveYouTubeDelayKeysPreserveChannelCase(t *testing.T) {
 	t.Parallel()
 	const upperID = "UCAbcdefghijklmnopqrstuv"
 	const lowerID = "UCabcdefghijklmnopqrstuv"
@@ -244,9 +244,9 @@ func TestMyLiveYouTubeDelayKeysPreserveChannelCase(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeIndependentBroadcastsShareChannelIdentity(t *testing.T) {
+func TestFoxLiveYouTubeIndependentBroadcastsShareChannelIdentity(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	r := liveChanDrag{Platform: livepkg.PlatformYouTube, RoomID: "UC1234567890123456789012", VideoID: "live0000001"}

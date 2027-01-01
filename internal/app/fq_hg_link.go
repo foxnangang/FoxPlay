@@ -18,7 +18,7 @@ import (
 // fqHGLinkState holds Hongguo short-drama adaptation lookup state inside fqApp.
 type fqHGLinkState struct{}
 
-// fqHubSource is the hub source of a reader source's books: MyFanqie's, or
+// fqHubSource is the hub source of a reader source's books: FoxFanqie's, or
 // the plugin's that serves them.
 func fqHubSource(sourceID string) hub.Source {
 	if id, ok := strings.CutPrefix(sourceID, fq.ExternalSourcePrefix); ok {
@@ -142,7 +142,7 @@ func (a *app) fqDetailAdaptationActions(c *ui.Context, d fq.BookDetail) {
 }
 
 // fqOpenVideoInHongguo jumps from a synced Fanqie motion-comic/drama favorite
-// into MyHongguo's detail page (or directly into playback when play is true).
+// into FoxHongguo's detail page (or directly into playback when play is true).
 func (a *app) fqOpenVideoInHongguo(vf fq.CloudVideoFavorite, play bool) {
 	id := strings.TrimSpace(vf.SeriesID)
 	if id == "" {
@@ -164,7 +164,7 @@ func (a *app) fqOpenVideoInHongguo(vf fq.CloudVideoFavorite, play bool) {
 	a.hgOpenDetail(series)
 }
 
-// fqOpenHongguoComics switches to MyHongguo and opens the 漫剧 discover channel.
+// fqOpenHongguoComics switches to FoxHongguo and opens the 漫剧 discover channel.
 func (a *app) fqOpenHongguoComics() {
 	a.switchMainMode(modeHongguo)
 	h := a.ensureHG()

@@ -15,7 +15,7 @@ import (
 
 func TestDesktopLiveFollowsHiddenFromIPTVAndXtreamWithoutDeletingStore(t *testing.T) {
 	t.Setenv("APPDATA", t.TempDir())
-	t.Setenv("MYDOUYIN_IPTV_BASE_URL", "")
+	t.Setenv("FOXPLAY_IPTV_BASE_URL", "")
 	v, err := newIPTV(t.TempDir())
 	if err != nil {
 		t.Fatal(err)

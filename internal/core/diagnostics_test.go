@@ -53,7 +53,7 @@ func TestRemoteDiagnosticsSnapshotAndHTML(t *testing.T) {
 		Version:  "0.3.12",
 		Platform: "Android TV",
 		OSDetail: "当贝 B3，Android 9",
-		Mode:     "红果短剧（MyHongguo）",
+		Mode:     "红果短剧（FoxHongguo）",
 	}, nil)
 	if st != http.StatusOK {
 		t.Fatalf("POST /api/v1/diagnostics/snapshot status = %d, want 200", st)
@@ -74,7 +74,7 @@ func TestRemoteDiagnosticsSnapshotAndHTML(t *testing.T) {
 	if err := json.NewDecoder(resp.Body).Decode(&got); err != nil {
 		t.Fatalf("decode diagnostics snapshot: %v", err)
 	}
-	if got.Version != "0.3.12" || got.Platform != "Android TV" || got.Mode != "红果短剧（MyHongguo）" || got.UpdatedAt == 0 {
+	if got.Version != "0.3.12" || got.Platform != "Android TV" || got.Mode != "红果短剧（FoxHongguo）" || got.UpdatedAt == 0 {
 		t.Fatalf("unexpected snapshot metadata: %+v", got)
 	}
 	if !strings.HasPrefix(got.Report, "FoxPlay 0.3.12-tv") || len(got.Report) > maxDiagnosticsBytes {

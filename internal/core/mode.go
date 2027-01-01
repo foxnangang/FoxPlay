@@ -210,16 +210,16 @@ func (base) Close()                                     {}
 
 // modeMeta is each built-in mode's static card; plugin modes build theirs from plugin.Manifest.
 var modeMeta = map[Mode]ModeInfo{
-	ModeTVBox:    {ID: ModeTVBox, Name: "MyTV", Label: "影视", Group: plugin.GroupVODDrama, AccentColor: "#0EA5E9"},
-	ModeBili:     {ID: ModeBili, Name: "MyBili", Label: "B站", Group: plugin.GroupVideoCommunity, AccentColor: "#FB7299"},
-	ModeHongguo:  {ID: ModeHongguo, Name: "MyHongguo", Label: "红果", Group: plugin.GroupHongguo, AccentColor: "#FF4D4F", IsVertical: true},
-	ModeRenren:   {ID: ModeRenren, Name: "MyRenren", Label: "人人视频", Group: plugin.GroupVODDrama, AccentColor: "#00B2FF"},
-	ModeYouTube:  {ID: ModeYouTube, Name: "MyYouTube", Label: "YouTube", Group: plugin.GroupVideoCommunity, AccentColor: "#FF0033"},
+	ModeTVBox:    {ID: ModeTVBox, Name: "FoxTV", Label: "影视", Group: plugin.GroupVODDrama, AccentColor: "#0EA5E9"},
+	ModeBili:     {ID: ModeBili, Name: "FoxBili", Label: "B站", Group: plugin.GroupVideoCommunity, AccentColor: "#FB7299"},
+	ModeHongguo:  {ID: ModeHongguo, Name: "FoxHongguo", Label: "红果", Group: plugin.GroupHongguo, AccentColor: "#FF4D4F", IsVertical: true},
+	ModeRenren:   {ID: ModeRenren, Name: "FoxRenren", Label: "人人视频", Group: plugin.GroupVODDrama, AccentColor: "#00B2FF"},
+	ModeYouTube:  {ID: ModeYouTube, Name: "FoxYouTube", Label: "YouTube", Group: plugin.GroupVideoCommunity, AccentColor: "#FF0033"},
 	ModeDouyin:   {ID: ModeDouyin, Name: "FoxPlay", Label: "抖音", Group: plugin.GroupShortVideo, AccentColor: "#FE2C55", IsVertical: true},
-	ModeTikTok:   {ID: ModeTikTok, Name: "MyTikTok", Label: "TikTok", Group: plugin.GroupShortVideo, AccentColor: "#25F4EE", IsVertical: true},
-	ModeLive:     {ID: ModeLive, Name: "MyLive", Label: "聚合直播", Group: plugin.GroupLiveHub, AccentColor: "#10B981"},
-	ModeFanqie:   {ID: ModeFanqie, Name: "MyFanqie", Label: "番茄小说", Group: plugin.GroupReadListen, AccentColor: "#FA541C"},
-	ModeXimalaya: {ID: ModeXimalaya, Name: "MyXimalaya", Label: "喜马拉雅", Group: plugin.GroupReadListen, AccentColor: "#F86442"},
+	ModeTikTok:   {ID: ModeTikTok, Name: "FoxTikTok", Label: "TikTok", Group: plugin.GroupShortVideo, AccentColor: "#25F4EE", IsVertical: true},
+	ModeLive:     {ID: ModeLive, Name: "FoxLive", Label: "聚合直播", Group: plugin.GroupLiveHub, AccentColor: "#10B981"},
+	ModeFanqie:   {ID: ModeFanqie, Name: "FoxFanqie", Label: "番茄小说", Group: plugin.GroupReadListen, AccentColor: "#FA541C"},
+	ModeXimalaya: {ID: ModeXimalaya, Name: "FoxXimalaya", Label: "喜马拉雅", Group: plugin.GroupReadListen, AccentColor: "#F86442"},
 }
 
 func pluginModeInfo(m plugin.Manifest) ModeInfo {

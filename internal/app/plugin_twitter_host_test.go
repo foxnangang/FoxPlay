@@ -117,7 +117,7 @@ func TestPluginGalleryZeroImageTextPostAndEmptyFallback(t *testing.T) {
 			{
 				ID:          "1869987654321098765",
 				Title:       "Pure text tweet",
-				Description: "Just shipped pure-text tweets in MyDouyin waterfall.",
+				Description: "Just shipped pure-text tweets in FoxPlay waterfall.",
 				Actors:      []string{"@elonmusk"},
 				ContentKind: plugin.ContentKindGallery,
 			},
@@ -130,7 +130,7 @@ func TestPluginGalleryZeroImageTextPostAndEmptyFallback(t *testing.T) {
 					ContentKind: plugin.ContentKindGallery,
 					Actors:      []string{"@elonmusk"},
 				},
-				Description: "Just shipped pure-text tweets in MyDouyin waterfall.",
+				Description: "Just shipped pure-text tweets in FoxPlay waterfall.",
 				Social: &plugin.NoteSocial{
 					AuthorID:   "44196397",
 					AuthorName: "Elon Musk",
@@ -152,7 +152,7 @@ func TestPluginGalleryZeroImageTextPostAndEmptyFallback(t *testing.T) {
 
 	// 1. Waterfall card with empty PosterURL renders the text excerpt instead of a blank box.
 	env.wait(t, "waterfall text card", func() bool {
-		return env.tt.HasText("Just shipped pure-text tweets in MyDouyin waterfall.")
+		return env.tt.HasText("Just shipped pure-text tweets in FoxPlay waterfall.")
 	})
 
 	// 2. Opening a 0-image gallery post with text loads cleanly without the missing-images error.
@@ -168,7 +168,7 @@ func TestPluginGalleryZeroImageTextPostAndEmptyFallback(t *testing.T) {
 	if env.tt.HasText("这个图文已经没有图片了") {
 		t.Fatalf("unexpected empty-image error on pure-text post: %q", env.tt.Texts())
 	}
-	if !env.tt.HasText("Just shipped pure-text tweets in MyDouyin waterfall.") || !env.tt.HasText("Elon Musk") {
+	if !env.tt.HasText("Just shipped pure-text tweets in FoxPlay waterfall.") || !env.tt.HasText("Elon Musk") {
 		t.Fatalf("pure-text gallery stage missing post body or author: %q", env.tt.Texts())
 	}
 	if env.tt.HasText("上一张") || env.tt.HasText("下一张") {

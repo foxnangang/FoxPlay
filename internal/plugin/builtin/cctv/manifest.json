@@ -1,7 +1,7 @@
 {
   "id": "cctv",
   "version": "0.2.1",
-  "name": "MyTVLive",
+  "name": "FoxTVLive",
   "label": "电视直播",
   "cardAspect": "16:9",
   "aliases": [

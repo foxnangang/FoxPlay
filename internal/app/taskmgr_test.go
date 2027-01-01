@@ -86,17 +86,17 @@ func TestTaskMgrDisguiseNormalizationAndNaming(t *testing.T) {
 	if d := normalizeTaskMgrDisguise("", ""); d.active() {
 		t.Fatal("empty disguise should not be active")
 	}
-	if d := normalizeTaskMgrDisguise("Windows 服务宿主", ""); d.windowTitle("MyDouyin") != "Windows 服务宿主" {
-		t.Fatalf("proc-only windowTitle = %q, want proc name", d.windowTitle("MyDouyin"))
+	if d := normalizeTaskMgrDisguise("Windows 服务宿主", ""); d.windowTitle("FoxPlay") != "Windows 服务宿主" {
+		t.Fatalf("proc-only windowTitle = %q, want proc name", d.windowTitle("FoxPlay"))
 	}
-	if d := normalizeTaskMgrDisguise("Windows 服务宿主", "系统设置"); d.windowTitle("MyDouyin") != "系统设置" {
-		t.Fatalf("branch windowTitle = %q, want branch name", d.windowTitle("MyDouyin"))
+	if d := normalizeTaskMgrDisguise("Windows 服务宿主", "系统设置"); d.windowTitle("FoxPlay") != "系统设置" {
+		t.Fatalf("branch windowTitle = %q, want branch name", d.windowTitle("FoxPlay"))
 	}
-	if d := normalizeTaskMgrDisguise("", ""); d.windowTitle("MyDouyin") != "MyDouyin" {
-		t.Fatalf("empty windowTitle = %q, want fallback", d.windowTitle("MyDouyin"))
+	if d := normalizeTaskMgrDisguise("", ""); d.windowTitle("FoxPlay") != "FoxPlay" {
+		t.Fatalf("empty windowTitle = %q, want fallback", d.windowTitle("FoxPlay"))
 	}
-	if d := normalizeTaskMgrDisguise("", ""); d.trayName() != "MyDouyin" {
-		t.Fatalf("empty trayName = %q, want MyDouyin", d.trayName())
+	if d := normalizeTaskMgrDisguise("", ""); d.trayName() != "FoxPlay" {
+		t.Fatalf("empty trayName = %q, want FoxPlay", d.trayName())
 	}
 	if d := normalizeTaskMgrDisguise("", "文档中心"); d.trayName() != "文档中心" {
 		t.Fatalf("branch-only trayName = %q, want 文档中心", d.trayName())
@@ -110,17 +110,17 @@ func TestTaskMgrDisguiseNormalizationAndNaming(t *testing.T) {
 		sourceBase string
 		want       string
 	}{
-		{"Windows 服务宿主", "MyDouyin.exe", "Windows 服务宿主.exe"},
-		{"RuntimeBroker.EXE", "MyDouyin.exe", "RuntimeBroker.exe"},
-		{"a<b>c:d\"e/f\\g|h?i*j...", "MyDouyin.exe", "a_b_c_d_e_f_g_h_i_j.exe"},
-		{"   ...   ", "MyDouyin.exe", "AppHost.exe"},
-		{"CON", "MyDouyin.exe", "CON_app.exe"},
-		{"nul", "MyDouyin.exe", "nul_app.exe"},
-		{"COM1", "MyDouyin.exe", "COM1_app.exe"},
-		{"lpt9.helper", "MyDouyin.exe", "lpt9.helper_app.exe"},
-		{"mydouyin", "MyDouyin.exe", "mydouyin_host.exe"},
-		{"MyDouyin.exe", "MyDouyin.exe", "MyDouyin_host.exe"},
-		{strings.Repeat("名", 60), "MyDouyin.exe", strings.Repeat("名", taskMgrExeStemMaxRunes) + ".exe"},
+		{"Windows 服务宿主", "FoxPlay.exe", "Windows 服务宿主.exe"},
+		{"RuntimeBroker.EXE", "FoxPlay.exe", "RuntimeBroker.exe"},
+		{"a<b>c:d\"e/f\\g|h?i*j...", "FoxPlay.exe", "a_b_c_d_e_f_g_h_i_j.exe"},
+		{"   ...   ", "FoxPlay.exe", "AppHost.exe"},
+		{"CON", "FoxPlay.exe", "CON_app.exe"},
+		{"nul", "FoxPlay.exe", "nul_app.exe"},
+		{"COM1", "FoxPlay.exe", "COM1_app.exe"},
+		{"lpt9.helper", "FoxPlay.exe", "lpt9.helper_app.exe"},
+		{"foxplay", "FoxPlay.exe", "foxplay_host.exe"},
+		{"FoxPlay.exe", "FoxPlay.exe", "FoxPlay_host.exe"},
+		{strings.Repeat("名", 60), "FoxPlay.exe", strings.Repeat("名", taskMgrExeStemMaxRunes) + ".exe"},
 	}
 	for _, tc := range cases {
 		got := taskMgrDisguise{ProcessName: tc.proc}.exeFilename(tc.sourceBase)
@@ -133,20 +133,20 @@ func TestTaskMgrDisguiseNormalizationAndNaming(t *testing.T) {
 func TestTaskMgrPatchVersionInfo(t *testing.T) {
 	orig := buildTestMygoVersionInfo(t, map[string][][2]string{
 		"040904b0": {
-			{"CompanyName", "MyDouyin"},
-			{"FileDescription", "MyDouyin"},
+			{"CompanyName", "FoxPlay"},
+			{"FileDescription", "FoxPlay"},
 			{"FileVersion", "1.2.3"},
-			{"InternalName", "MyDouyin.exe"},
+			{"InternalName", "FoxPlay.exe"},
 			{"LegalCopyright", "Copyright"},
-			{"OriginalFilename", "MyDouyin.exe"},
-			{"ProductName", "MyDouyin"},
+			{"OriginalFilename", "FoxPlay.exe"},
+			{"ProductName", "FoxPlay"},
 			{"ProductVersion", "1.2.3"},
-			{"MyGoIdentifier", "com.mydouyin.desktop"},
+			{"MyGoIdentifier", "com.foxplay.desktop"},
 		},
 		"080404b0": {
-			{"ProductName", "MyDouyin"},
+			{"ProductName", "FoxPlay"},
 			{"ProductVersion", "1.2.3"},
-			{"MyGoIdentifier", "com.mydouyin.desktop"},
+			{"MyGoIdentifier", "com.foxplay.desktop"},
 		},
 	})
 	origRoot, _, err := parseVerNode(orig)
@@ -195,7 +195,7 @@ func TestTaskMgrPatchVersionInfo(t *testing.T) {
 		if got["OriginalFilename"] != "Windows 服务宿主.exe" {
 			t.Errorf("%s OriginalFilename = %q", tbl.key, got["OriginalFilename"])
 		}
-		if got["ProductName"] != "MyDouyin" || got["ProductVersion"] != "1.2.3" || got["MyGoIdentifier"] != "com.mydouyin.desktop" {
+		if got["ProductName"] != "FoxPlay" || got["ProductVersion"] != "1.2.3" || got["MyGoIdentifier"] != "com.foxplay.desktop" {
 			t.Errorf("%s preserved identity fields damaged: %+v", tbl.key, got)
 		}
 	}
@@ -227,7 +227,7 @@ func TestTaskMgrPatchVersionInfo(t *testing.T) {
 
 func TestTaskMgrAliasPlanner(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "install")
-	srcExe := filepath.Join(dir, "MyDouyin.exe")
+	srcExe := filepath.Join(dir, "FoxPlay.exe")
 	aliasA := filepath.Join(dir, "ServiceHost.exe")
 	aliasB := filepath.Join(dir, "DocViewer.exe")
 	metaA := &taskMgrAliasMeta{
@@ -439,10 +439,10 @@ func TestTaskMgrWindowTitlesAndTray(t *testing.T) {
 
 	host.setAlwaysShowTray(true)
 	tr := (*created)[0]
-	if tr.tip != "MyDouyin" {
-		t.Fatalf("initial tray tip = %q, want MyDouyin", tr.tip)
+	if tr.tip != "FoxPlay" {
+		t.Fatalf("initial tray tip = %q, want FoxPlay", tr.tip)
 	}
-	if host.windowTitle() != "MyDouyin" || host.splitWindowTitle() != "MyDouyin 副屏窗口" {
+	if host.windowTitle() != "FoxPlay" || host.splitWindowTitle() != "FoxPlay 副屏窗口" {
 		t.Fatalf("brand titles changed unexpectedly: (%q, %q)", host.windowTitle(), host.splitWindowTitle())
 	}
 
@@ -451,7 +451,7 @@ func TestTaskMgrWindowTitlesAndTray(t *testing.T) {
 	host.syncAllWindows()
 
 	// Brand titles stay intact while OS titles follow disguise.
-	if host.windowTitle() != "MyDouyin" || host.splitWindowTitle() != "MyDouyin 副屏窗口" {
+	if host.windowTitle() != "FoxPlay" || host.splitWindowTitle() != "FoxPlay 副屏窗口" {
 		t.Fatalf("in-app brand titles should stay unchanged: (%q, %q)", host.windowTitle(), host.splitWindowTitle())
 	}
 	if got := host.osWindowTitle(tl(host.windowTitle())); got != "工作台" {
@@ -489,7 +489,7 @@ func TestTaskMgrWindowTitlesAndTray(t *testing.T) {
 	// Clearing both restores default tray tooltip and open menu label.
 	host.taskMgrName = ""
 	host.syncAllWindows()
-	if tr.tip != "MyDouyin" || !hasMenuLabel(host.trayMenuItems(), "打开 MyDouyin") || pip.title != "MyDouyin 小窗" {
+	if tr.tip != "FoxPlay" || !hasMenuLabel(host.trayMenuItems(), "打开 FoxPlay") || pip.title != "FoxPlay 小窗" {
 		t.Fatalf("restored state mismatch: tip=%q pip=%q", tr.tip, pip.title)
 	}
 }

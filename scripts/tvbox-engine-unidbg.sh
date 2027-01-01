@@ -33,7 +33,7 @@ commons-logging/commons-logging/1.2/commons-logging-1.2.jar daddea1ea0be0f56978a
 EOF
 fi
 
-tmp=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-unidbg-natives.XXXXXX")
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-unidbg-natives.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 broken=0
 for jar in "$dir"/*.jar; do

@@ -72,7 +72,7 @@ func (a *app) pluginFeedShownFile(p *pluginApp) string {
 	return filepath.Join(dir, p.id+"-feed-seen.json")
 }
 
-// pluginFeedShown is shownInFeed for a feed plugin (MyZhihu): of its pages
+// pluginFeedShown is shownInFeed for a feed plugin (FoxZhihu): of its pages
 // about one card in ten had been served before (2026-12-24, 152 cards).
 func (a *app) pluginFeedShown(p *pluginApp) []string {
 	if p.feed.shown == nil {

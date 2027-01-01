@@ -124,13 +124,13 @@ func TestCardsShowHowFarWatched1724(t *testing.T) {
 		{"人人 第 3 集，共 10 集", modeRenren, 2.0 / 3, 0.25, func(a *app, c *ui.Context) {
 			a.rrDramaCard(c, a.rr, rr.Drama{ID: "5", Title: "剧", EpisodeTotal: 10}, nil)
 		}},
-		{"MyTV", modeTVBox, 2.0 / 3, 0.4, func(a *app, c *ui.Context) {
+		{"FoxTV", modeTVBox, 2.0 / 3, 0.4, func(a *app, c *ui.Context) {
 			a.tvVodCard(c, a.tv, tvbox.Vod{SiteKey: "s", ID: "1", Title: "片"}, false)
 		}},
-		{"MyTV 同片归并", modeTVBox, 2.0 / 3, 0.4, func(a *app, c *ui.Context) {
+		{"FoxTV 同片归并", modeTVBox, 2.0 / 3, 0.4, func(a *app, c *ui.Context) {
 			a.tvMergedCard(c, a.tv, tvbox.MergedVod{Title: "片", Hits: []tvbox.Vod{{SiteKey: "z", ID: "7"}, {SiteKey: "s", ID: "1"}}})
 		}},
-		{"MyTV 继续观看", modeTVBox, 2.0 / 3, 0.7, func(a *app, c *ui.Context) {
+		{"FoxTV 继续观看", modeTVBox, 2.0 / 3, 0.7, func(a *app, c *ui.Context) {
 			a.tvHistoryCard(c, a.tv, tvbox.HistoryEntry{SiteKey: "s", VodID: "1", Title: "片", Position: 7 * m, Duration: 10 * m})
 		}},
 		{"红果 账号看到第 41 集，共 80 集", modeHongguo, 3.0 / 4, 40.5 / 80, func(a *app, c *ui.Context) {
@@ -162,7 +162,7 @@ func TestCardsShowHowFarWatched1724(t *testing.T) {
 				}
 				a.incognito = hidden
 				want := tc.want
-				if hidden && tc.name != "B站 观看历史" && tc.name != "B站 观看历史，已看完" && tc.name != "MyTV 继续观看" { // lists of their own, which say so themselves
+				if hidden && tc.name != "B站 观看历史" && tc.name != "B站 观看历史，已看完" && tc.name != "FoxTV 继续观看" { // lists of their own, which say so themselves
 					want = 0
 				}
 				const w = 300
@@ -209,7 +209,7 @@ func barWidth1724(tt *ui.Tester, accent ui.Color, y, w int) float32 {
 }
 
 func saveWatchBarShot(t *testing.T, tt *ui.Tester) {
-	dir := os.Getenv("MYDOUYIN_SHOTS")
+	dir := os.Getenv("FOXPLAY_SHOTS")
 	if dir == "" {
 		return
 	}

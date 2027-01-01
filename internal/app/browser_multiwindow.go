@@ -334,7 +334,7 @@ func (a *app) placeWindow(r mygo.Rectangle) {
 // --- Moving tabs between windows ---
 
 // movesAlive tells whether t goes to another window playing on. Its players
-// know no window, but MyLive's chats, a book read aloud and MyXimalaya's
+// know no window, but FoxLive's chats, a book read aloud and FoxXimalaya's
 // clock run by the window they started in: those stop, and start again where
 // they were. So does a video still loading when the window's next tab is of
 // the same mode, which would drop what comes.

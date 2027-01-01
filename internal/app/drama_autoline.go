@@ -6,7 +6,7 @@ import (
 )
 
 // 影视剧集自动换线路 (#1064): in the 影视 players (plugins such as 动片, 人人视频
-// and MyTV's 点播), a line that fails to resolve, fails to play, or plays
+// and FoxTV's 点播), a line that fails to resolve, fails to play, or plays
 // dramaLineWait with no picture gives way to the next line not tried since
 // the user last picked a line or an episode, in the lines' order after it,
 // until one plays or each was tried once. Settings turns it off.

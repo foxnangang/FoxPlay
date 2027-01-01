@@ -182,7 +182,7 @@ func (a *app) tvDanmakuMenu(c *ui.Context, tp *tvPlayer, inline bool) {
 				a.tvRequestDanmaku(tp, source, &tvbox.DanmakuEpisode{Title: tl("弹幕直链")})
 			}
 		} else {
-			ui.Text(c, tl("请在设置 → MyTV 中填写自定义弹幕源")).Padding(10).FontSize(12).TextColor(vid.muted)
+			ui.Text(c, tl("请在设置 → FoxTV 中填写自定义弹幕源")).Padding(10).FontSize(12).TextColor(vid.muted)
 		}
 		if tp.res != nil && tvbox.ValidDanmakuSource(tp.res.DanmakuURL) && choice(c, "加载片源弹幕", false).Clicked() {
 			a.tvRequestDanmaku(tp, tp.res.DanmakuURL, &tvbox.DanmakuEpisode{Title: tl("片源弹幕")})

@@ -22,7 +22,7 @@ const (
 	LoudnessPCMMaxCutDB     = 18.0
 	LoudnessLimiterCeiling  = 0.89125 // -1.0 dBFS: the limiter's knee
 	LoudnessSilenceGateDBFS = -50.0
-	MaxVolumeGain           = 3.0 // 300%: MyLive's own ceiling (#386, #778)
+	MaxVolumeGain           = 3.0 // 300%: FoxLive's own ceiling (#386, #778)
 	MaxVolumeBoost          = 5.0 // 500%: the most any player boosts, as 设置 allows (#922)
 
 	// maxSoundBoost is that on a room at the most its own loudness raises it.

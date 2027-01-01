@@ -29,7 +29,7 @@ type noPicturePlayer struct{ *fakeHGVideoPlayer }
 
 func (noPicturePlayer) PictureReady() bool { return false }
 
-// ytAV1App is a MyYouTube app at 固定 4K whose system says it decodes AV1
+// ytAV1App is a FoxYouTube app at 固定 4K whose system says it decodes AV1
 // when allowAV1, playing every video in ytFormats4K; open decides what
 // opening a stream gives.
 func ytAV1App(t *testing.T, allowAV1 bool, open func(*fakeHGVideoPlayer) (players, error)) (*app, *biliOpenedPlayers) {

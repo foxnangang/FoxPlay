@@ -22,9 +22,9 @@ func liveChannelIDs(chs []livepkg.Channel) (subscribed, followed []string) {
 // #767: with accounts signed in, the rooms they follow that are on air show
 // beside the subscriptions, once each, and syncing never rewrites the
 // subscriptions the user added or removed.
-func TestMyLiveListsSignedInAccountsFollowedRooms(t *testing.T) {
+func TestFoxLiveListsSignedInAccountsFollowedRooms(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml
@@ -87,9 +87,9 @@ func TestMyLiveListsSignedInAccountsFollowedRooms(t *testing.T) {
 
 // #767: an empty list says what the signed-in accounts answered instead of
 // "no followed streamers", which read as if the login did nothing.
-func TestMyLiveEmptyListExplainsAccountFollows(t *testing.T) {
+func TestFoxLiveEmptyListExplainsAccountFollows(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml

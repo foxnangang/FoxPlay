@@ -7,7 +7,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// MyWXRead's only channel is the shelf, served by the plugin's homeFeed.
+// FoxWXRead's only channel is the shelf, served by the plugin's homeFeed.
 // Declared as a grid it was routed to browseCatalog with an empty query and
 // TV showed an empty page both when opening the mode and on the 书架 tab.
 func TestWeReadShelfChannelServesHomeFeed(t *testing.T) {

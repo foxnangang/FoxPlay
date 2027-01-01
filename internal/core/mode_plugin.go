@@ -511,7 +511,7 @@ func (p *pluginMode) shortFeed(ctx context.Context, q FeedQuery) (FeedPage, erro
 }
 
 // waterfallVideoFeed is a note community's 视频 channel (#1100). The desktop's
-// waterfall loads every channel through browseCatalog, where MyXHS falls back
+// waterfall loads every channel through browseCatalog, where FoxXHS falls back
 // to the videos of 推荐 when the site hands a visitor an empty video feed; the
 // shortDramaFeed hook has no fallback and left the phone's tab empty. Photo
 // notes have no stream for the swipe player.
@@ -1254,7 +1254,7 @@ func (p *pluginMode) activeRouteID(asked plugin.RouteSpec, quality string, res p
 	return ""
 }
 
-// routesNameLines says whether specs go by the providers of lines. MyCCTV's go
+// routesNameLines says whether specs go by the providers of lines. FoxCCTV's go
 // by names of its own, which no line carries.
 func routesNameLines(specs []plugin.RouteSpec, lines []plugin.LineOption) bool {
 	return slices.ContainsFunc(specs, func(sp plugin.RouteSpec) bool {

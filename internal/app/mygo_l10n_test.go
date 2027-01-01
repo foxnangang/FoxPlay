@@ -34,7 +34,7 @@ func expectedTextInputContextMenu(english bool) []string {
 }
 
 // #501: MyGo's built-in text-input right-click menu and built-in controls must
-// follow MyDouyin's UI language: Simplified Chinese by default (even before
+// follow FoxPlay's UI language: Simplified Chinese by default (even before
 // loadSettings or with lang:"" on an English OS) and English when switched.
 func TestTextInputContextMenuLocalization(t *testing.T) {
 	t.Cleanup(func() { setUILang("") })

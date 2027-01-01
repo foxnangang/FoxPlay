@@ -13,7 +13,7 @@ import (
 	"douyin/internal/live"
 )
 
-// #888: MyLive picks Douyin's streams as MyDouyin does. Where HEVC decodes,
+// #888: FoxLive picks Douyin's streams as FoxPlay does. Where HEVC decodes,
 // 原画 of an anchor who pushes HEVC plays the push itself first, Douyin's
 // H.264 re-encode of it behind; where it does not, or a line is chosen,
 // nothing changes.

@@ -233,7 +233,7 @@ func biliReadACTimeValue(ctx context.Context, p *mygo.Page) string {
 
 // Settings shows all accounts before their modes have been visited. Only
 // open the local Bilibili profile here if a store exists. Verification waits
-// for entry into MyBili.
+// for entry into FoxBili.
 func (a *app) restoreBiliProfile() {
 	dir := a.biliDir()
 	if dir == "" {
@@ -342,7 +342,7 @@ func (tr biliNavTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 	return resp, nil
 }
 
-// biliCheckAuth validates any persisted Bilibili session on entry to MyBili
+// biliCheckAuth validates any persisted Bilibili session on entry to FoxBili
 // and triggers RSA-OAEP cookie rotation in the background if needed.
 func (a *app) biliCheckAuth() {
 	b := a.bili

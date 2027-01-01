@@ -26,13 +26,13 @@ var logo = func() *ui.Bitmap {
 	return b
 }()
 
-// hongguo_logo.png is the MyHongguo rounded-square badge at 128 pixels.
+// hongguo_logo.png is the FoxHongguo rounded-square badge at 128 pixels.
 //
 //go:embed hongguo_logo.png
 var hongguoLogoPNG []byte
 
-// hongguoLogo is the MyHongguo mode icon, shown in the top-left brand switcher
-// and MyHongguo views.
+// hongguoLogo is the FoxHongguo mode icon, shown in the top-left brand switcher
+// and FoxHongguo views.
 var hongguoLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(hongguoLogoPNG)
 	if err != nil {
@@ -41,13 +41,13 @@ var hongguoLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// tiktok_logo.png is the MyTikTok rounded-square badge at 128 pixels, drawn
+// tiktok_logo.png is the FoxTikTok rounded-square badge at 128 pixels, drawn
 // from resources/tiktok-icon.svg.
 //
 //go:embed tiktok_logo.png
 var tiktokLogoPNG []byte
 
-// tiktokLogo is the MyTikTok mode icon, shown in the top-left brand switcher
+// tiktokLogo is the FoxTikTok mode icon, shown in the top-left brand switcher
 // and brand menu.
 var tiktokLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(tiktokLogoPNG)
@@ -57,13 +57,13 @@ var tiktokLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// bili_logo.png is the MyBili rounded-square badge at 128 pixels, drawn from
+// bili_logo.png is the FoxBili rounded-square badge at 128 pixels, drawn from
 // resources/bilibili-icon.svg.
 //
 //go:embed bili_logo.png
 var biliLogoPNG []byte
 
-// biliLogo is the MyBili mode icon, shown in the top-left brand switcher and
+// biliLogo is the FoxBili mode icon, shown in the top-left brand switcher and
 // brand menu.
 var biliLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(biliLogoPNG)
@@ -73,13 +73,13 @@ var biliLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// youtube_logo.png is the MyYouTube rounded-square badge at 128 pixels, drawn
+// youtube_logo.png is the FoxYouTube rounded-square badge at 128 pixels, drawn
 // from resources/youtube-icon.svg.
 //
 //go:embed youtube_logo.png
 var youtubeLogoPNG []byte
 
-// youtubeLogo is the MyYouTube mode icon, shown in the top-left brand switcher
+// youtubeLogo is the FoxYouTube mode icon, shown in the top-left brand switcher
 // and brand menu.
 var youtubeLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(youtubeLogoPNG)
@@ -89,13 +89,13 @@ var youtubeLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// renren_logo.png is the MyRenren rounded-square badge at 128 pixels, drawn
+// renren_logo.png is the FoxRenren rounded-square badge at 128 pixels, drawn
 // from resources/renren-icon.svg.
 //
 //go:embed renren_logo.png
 var renrenLogoPNG []byte
 
-// renrenLogo is the MyRenren mode icon, shown in the top-left brand switcher
+// renrenLogo is the FoxRenren mode icon, shown in the top-left brand switcher
 // and brand menu.
 var renrenLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(renrenLogoPNG)
@@ -105,13 +105,13 @@ var renrenLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// tvbox_logo.png is the MyTV rounded-square badge at 128 pixels, drawn from
+// tvbox_logo.png is the FoxTV rounded-square badge at 128 pixels, drawn from
 // resources/tvbox-icon.svg.
 //
 //go:embed tvbox_logo.png
 var tvboxLogoPNG []byte
 
-// tvboxLogo is the MyTV mode icon, shown in the top-left brand switcher and
+// tvboxLogo is the FoxTV mode icon, shown in the top-left brand switcher and
 // brand menu.
 var tvboxLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(tvboxLogoPNG)
@@ -121,13 +121,13 @@ var tvboxLogo = func() *ui.Bitmap {
 	return b
 }()
 
-// fanqie_logo.png is the MyFanqie rounded-square badge at 128 pixels, drawn
+// fanqie_logo.png is the FoxFanqie rounded-square badge at 128 pixels, drawn
 // from resources/fanqie-icon.svg.
 //
 //go:embed fanqie_logo.png
 var fanqieLogoPNG []byte
 
-// fanqieLogo is the MyFanqie mode icon, shown in the top-left brand switcher
+// fanqieLogo is the FoxFanqie mode icon, shown in the top-left brand switcher
 // and brand menu.
 var fanqieLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(fanqieLogoPNG)
@@ -180,11 +180,11 @@ func mustDecodeBitmap(data []byte) *ui.Bitmap {
 	return b
 }
 
-// liveLogoPNG is the 128x128 rounded-square MyLive badge generated in Go so no
+// liveLogoPNG is the 128x128 rounded-square FoxLive badge generated in Go so no
 // extra asset needs to be added under resources/.
 var liveLogoPNG = buildLiveLogoPNG()
 
-// liveLogo is the MyLive mode icon, shown in the top-left brand switcher,
+// liveLogo is the FoxLive mode icon, shown in the top-left brand switcher,
 // edge dock, and brand menu.
 var liveLogo = func() *ui.Bitmap {
 	b, err := ui.DecodeBitmap(liveLogoPNG)
@@ -398,12 +398,12 @@ func buildLiveLogoPNG() []byte {
 	return buf.Bytes()
 }
 
-// ximalaya_logo.png is the MyXimalaya rounded-square badge at 128 pixels, drawn
+// ximalaya_logo.png is the FoxXimalaya rounded-square badge at 128 pixels, drawn
 // from resources/ximalaya-icon.svg.
 //
 //go:embed ximalaya_logo.png
 var ximalayaLogoPNG []byte
 
-// ximalayaLogo is the MyXimalaya mode icon, shown in the top-left brand
+// ximalayaLogo is the FoxXimalaya mode icon, shown in the top-left brand
 // switcher, edge dock, and brand menu.
 var ximalayaLogo = mustDecodeBitmap(ximalayaLogoPNG)

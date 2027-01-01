@@ -2,7 +2,7 @@
 
 [返回 README 总览](../README.md) · [English](en/android-tv-and-companion.md)
 
-MyDouyin 移动端与大屏端共享一套原生 Go 内核（`internal/core`），覆盖 **Android 手机与平板（触屏沉浸界面）** 和 **Android TV（遥控器 D-pad 界面）**，并可搭配桌面端或 **无头 Linux / Docker 客厅伴侣（`mydouyin-companion`）** 实现配置、账号会话、TVBox 订阅源、T3 源引擎与观看历史的局域网或跨网加密同步。
+FoxPlay 移动端与大屏端共享一套原生 Go 内核（`internal/core`），覆盖 **Android 手机与平板（触屏沉浸界面）** 和 **Android TV（遥控器 D-pad 界面）**，并可搭配桌面端或 **无头 Linux / Docker 客厅伴侣（`foxplay-companion`）** 实现配置、账号会话、TVBox 订阅源、T3 源引擎与观看历史的局域网或跨网加密同步。
 
 ---
 
@@ -35,20 +35,20 @@ Android TV 同步涵盖全部十种内置模式（六大分类组：短视频 / 
 
 ### 1. 选择对应的 APK
 
-从 [官网国内加速下载页](https://mydouyin.pages.dev/#install) 或 **[GitHub 移动端最新版（`mobile-latest`）](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** 下载：
+从 [官网国内加速下载页](https://foxnangang.github.io/FoxPlay/#install) 或 **[GitHub 移动端最新版（`mobile-latest`）](https://github.com/foxnangang/FoxPlay/releases/tag/mobile-latest)** 下载：
 
-- **通用标准版（Android 6.0+）**：不确定芯片架构直接选 `mydouyin-tv-<版本>-universal.apk`；确认电视/手机为 64 位系统可选更小的 `arm64-v8a`，32 位系统选 `armeabi-v7a`（很多电视芯片为 64 位但系统为 32 位，装错会提示无法安装）。`x86_64` 设备（例如装了 LineageOS 的电脑）只能选 `universal`；不支持 32 位 x86。
-- **Android 5.1（API 22）老电视专用版**：下载 `mydouyin-tv-api22-<版本>-<架构>.apk`（独立包名 `dev.margbug.mydouyin.tv.legacy`，可与标准版共存）。因老系统自带 WebView 过旧，网页登录和 YouTube 可能受限，请改用扫码或客厅伴侣登录。
+- **通用标准版（Android 6.0+）**：不确定芯片架构直接选 `foxplay-tv-<版本>-universal.apk`；确认电视/手机为 64 位系统可选更小的 `arm64-v8a`，32 位系统选 `armeabi-v7a`（很多电视芯片为 64 位但系统为 32 位，装错会提示无法安装）。`x86_64` 设备（例如装了 LineageOS 的电脑）只能选 `universal`；不支持 32 位 x86。
+- **Android 5.1（API 22）老电视专用版**：下载 `foxplay-tv-api22-<版本>-<架构>.apk`（独立包名 `com.foxnangang.foxplay.tv.legacy`，可与标准版共存）。因老系统自带 WebView 过旧，网页登录和 YouTube 可能受限，请改用扫码或客厅伴侣登录。
 
 ### 2. 安装方式与 TCL / 雷鸟国行电视说明
 
-常规电视与手机可通过 U 盘、局域网传输（开启允许未知来源安装）或 `adb install mydouyin-tv-<版本>-universal.apk` 安装。
+常规电视与手机可通过 U 盘、局域网传输（开启允许未知来源安装）或 `adb install foxplay-tv-<版本>-universal.apk` 安装。
 
 **TCL / 雷鸟国行电视（2023 年后的 Android 11 固件）**：系统安装器会拦截所有 `adb install` / `pm install` 并报 `INSTALL_FAILED_VERIFICATION_FAILURE`（日志见 `OverseasAppConfig: Verifying begin`），与包名或签名无关。请直接将 APK 拷到 U 盘，在电视界面通过「电视卫士 → 应用安装」（或文件管理器 / 当贝市场）安装。若此前停用过电视卫士，先运行 `adb shell pm enable com.tcl.guard`。如果只能通过 `adb` 安装，可按以下步骤临时停用系统安装器并在**装完后立刻恢复**：
 
 ```bash
 adb shell pm disable-user --user 0 com.android.packageinstaller
-adb install -r mydouyin-tv-<版本>-armeabi-v7a.apk
+adb install -r foxplay-tv-<版本>-armeabi-v7a.apk
 adb shell pm enable --user 0 com.android.packageinstaller
 ```
 
@@ -60,10 +60,10 @@ Android TV 可与两种伴侣配对同步配置、十平台账号登录态、TVB
 
 ### 方式 A：桌面端内置客厅伴侣
 
-1. 在 macOS / Windows 桌面端打开「设置 → 客厅电视」，开启 **客厅伴侣服务**（默认固定监听 `43220/tcp`，可用 `MYDOUYIN_COMPANION_PORT` 覆盖；支持多网卡 mDNS 与 `/24` 子网单播发现）。
+1. 在 macOS / Windows 桌面端打开「设置 → 客厅电视」，开启 **客厅伴侣服务**（默认固定监听 `43220/tcp`，可用 `FOXPLAY_COMPANION_PORT` 覆盖；支持多网卡 mDNS 与 `/24` 子网单播发现）。
 2. 在 Android TV 侧栏打开「桌面伴侣」，选择自动发现的电脑或点击「手动输入地址」填写 `IP:43220`，输入电脑上显示的 6 位配对码（5 分钟有效）即可完成绑定。
 
-### 方式 B：无头 Linux / Docker 伴侣服务端（`mydouyin-companion` + WebUI）
+### 方式 B：无头 Linux / Docker 伴侣服务端（`foxplay-companion` + WebUI）
 
 适合群晖、飞牛 fnOS、Unraid、极空间、绿联、树莓派与软路由 24 小时常驻运行，无需保持电脑开机。纯 Go 零 GUI 静态编译（`linux/amd64` 与 `linux/arm64`），镜像预装 Eclipse Temurin JRE 21 开箱支持 TVBox T3 Spider 引擎，并提供零外部依赖暗色响应式 WebUI 管理台（支持 10 平台 Cookie 导入，其中 B 站、喜马拉雅、虎牙、斗鱼支持网页直出二维码扫码登录）。
 

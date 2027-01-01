@@ -302,7 +302,7 @@ func companionExportWithPlugins(ctx context.Context, parts []string, extraPlugin
 	return companionExportParts(ctx, parts, extraPluginIDs, true)
 }
 
-// companionExportParts leaves out MyFanqie's login, in the system's keychain,
+// companionExportParts leaves out FoxFanqie's login, in the system's keychain,
 // without fanqie.
 func companionExportParts(_ context.Context, parts []string, extraPluginIDs []string, fanqie bool) (companion.Export, error) {
 	root, err := appUserConfigDir()
@@ -465,7 +465,7 @@ func (a *app) companionEngine(ctx context.Context) (string, error) {
 	return st.BaseURL, nil
 }
 
-// tvSendToLivingRoom sends what MyTV plays to the TV, at the point it is at, as
+// tvSendToLivingRoom sends what FoxTV plays to the TV, at the point it is at, as
 // the player records it on the hub's timeline.
 func (a *app) tvSendToLivingRoom(tp *tvPlayer, send func(companion.Handoff) int) {
 	if send == nil {
@@ -567,7 +567,7 @@ func (a *app) companionAddrNote(port int) string {
 }
 
 func companionPortOverride() int {
-	raw := strings.TrimSpace(os.Getenv("MYDOUYIN_COMPANION_PORT"))
+	raw := strings.TrimSpace(os.Getenv("FOXPLAY_COMPANION_PORT"))
 	if raw == "" {
 		return 0
 	}

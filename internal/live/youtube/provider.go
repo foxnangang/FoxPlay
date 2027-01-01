@@ -1,4 +1,4 @@
-// Package youtube adapts the existing YouTube client to MyLive. A follow
+// Package youtube adapts the existing YouTube client to FoxLive. A follow
 // identifies a channel, while a single broadcast has its own video ID.
 package youtube
 

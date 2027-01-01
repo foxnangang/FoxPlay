@@ -276,16 +276,16 @@ func (t ScaffoldTemplate) files(id string) (map[string][]byte, error) {
 	}, nil
 }
 
-const scaffoldHeadTS = `/// <reference path="./mydouyin-plugin.d.ts" />
+const scaffoldHeadTS = `/// <reference path="./foxplay-plugin.d.ts" />
 // __TITLE__
 //
 // 现在返回的是演示数据，挂载后就能看到效果。接入真实站点时，把 WORKS 和播放地址换成请求结果：
 //   const res = await fetch("https://example.com/api/list?page=1", { signal: AbortSignal.timeout(8000) });
 // 请求的域名要写进 manifest.json 的 network.allowedHosts。
-// 全部接口见 mydouyin-plugin.d.ts，它来自 FoxPlay 仓库的 sdk/mydouyin-plugin.d.ts。
+// 全部接口见 foxplay-plugin.d.ts，它来自 FoxPlay 仓库的 sdk/foxplay-plugin.d.ts。
 import type {
   __TYPES__,
-} from "./mydouyin-plugin";
+} from "./foxplay-plugin";
 `
 
 const scaffoldCatalogTS = `

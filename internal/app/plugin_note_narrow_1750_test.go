@@ -22,7 +22,7 @@ func TestNoteStacksInANarrowPane1750(t *testing.T) {
 	t.Cleanup(func() { hub.UnregisterSource("narrownotes") })
 	_, err := a.applyInstalledBundle(plugin.Bundle{
 		ID: "narrownotes",
-		ManifestJSON: []byte(`{"id":"narrownotes","version":"1.0.0","name":"MyXHS","label":"小红书","layout":"waterfall","group":"video_community","entry":"plugin.ts",
+		ManifestJSON: []byte(`{"id":"narrownotes","version":"1.0.0","name":"FoxXHS","label":"小红书","layout":"waterfall","group":"video_community","entry":"plugin.ts",
 			"capabilities":["home","detail","interact"],"channels":[{"id":"home","title":"发现","kind":"grid"}]}`),
 		Files: map[string][]byte{"plugin.ts": []byte(`
             const cards = [

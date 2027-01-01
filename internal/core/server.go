@@ -230,7 +230,7 @@ func (c *Core) auth(next http.Handler) http.Handler {
 // photosHeader, sent as "1", says that the client shows 图文 posts: lists then
 // carry them and a play gives their pictures. A TV, the web client and apps
 // older than this send none, and get neither (#1388).
-const photosHeader = "X-MyDouyin-Photos"
+const photosHeader = "X-FoxPlay-Photos"
 
 type photosKey struct{}
 

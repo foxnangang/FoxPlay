@@ -2,7 +2,7 @@
 
 [Back to README](../../README.en.md) · [简体中文](../plugins.md)
 
-Starting in `v0.3.1`, MyDouyin ships a pure-Go TypeScript plugin runtime powered by [`moejs`](https://github.com/MoeForge/moejs) alongside an on-demand **Plugin Market** across desktop, headless companion, and Android TV. Third-party site plugins that you do not install never execute locally and generate zero network traffic.
+Starting in `v0.3.1`, FoxPlay ships a pure-Go TypeScript plugin runtime powered by [`moejs`](https://github.com/MoeForge/moejs) alongside an on-demand **Plugin Market** across desktop, headless companion, and Android TV. Third-party site plugins that you do not install never execute locally and generate zero network traffic.
 
 ---
 
@@ -10,7 +10,7 @@ Starting in `v0.3.1`, MyDouyin ships a pure-Go TypeScript plugin runtime powered
 
 A plugin is plain TypeScript or JavaScript with a `manifest.json`, run by each device's own core, so the package that works on your computer installs on Android and iOS unchanged.
 
-- **Companion sync**: install the plugin on the computer (`mydouyin plugin install <dir>`), pair the phone or TV with it and tap **立即同步**. A higher version already on the device stays. A plugin you uninstall on the computer leaves the device at the next sync, unless you installed it there yourself. Directories mounted with `--plugin-dev` are not installed, so they do not sync.
+- **Companion sync**: install the plugin on the computer (`foxplay plugin install <dir>`), pair the phone or TV with it and tap **立即同步**. A higher version already on the device stays. A plugin you uninstall on the computer leaves the device at the next sync, unless you installed it there yourself. Directories mounted with `--plugin-dev` are not installed, so they do not sync.
 - **Local file**: zip `manifest.json` and the scripts (`.zip` or `.mdp`, up to 24 MB) and pick it under **设置 → 插件市场**: **从本地文件安装** on Android, **从文件安装** at the top right on iPhone and iPad. Uninstall on the same page (swipe the plugin left on iOS).
 
 Both paths run the Plugin Market's checks: a package that does not compile is refused with the reason. Executables and native libraries in a package never run, and desktop layouts such as `layout` show as the phone's own screens.
@@ -42,7 +42,7 @@ return { card, related: [{ id: "v2", title: "Next", poster_url }] }
 
 Users can change the `↑/↓` keys, the wheel and the picture per plugin under **Settings → Shortcuts** or on the plugin's Plugin Market entry. A scale picked in a phone's player is kept for that plugin alone.
 
-**Interface version**: `apiVersion` is the interface the plugin was written for, 1 when left out. This host speaks up to 2, which added `player` and `related`. Newer hosts go on taking older plugins. A plugin that asks for a newer interface is refused with a message to update MyDouyin, and the version installed before stays. An unknown value in `player` is refused too, naming the field and the values it takes. Desktop 0.3.39, mobile 0.4.18 and earlier do not check `apiVersion`: they ignore these fields and play works the usual way.
+**Interface version**: `apiVersion` is the interface the plugin was written for, 1 when left out. This host speaks up to 2, which added `player` and `related`. Newer hosts go on taking older plugins. A plugin that asks for a newer interface is refused with a message to update FoxPlay, and the version installed before stays. An unknown value in `player` is refused too, naming the field and the values it takes. Desktop 0.3.39, mobile 0.4.18 and earlier do not check `apiVersion`: they ignore these fields and play works the usual way.
 
 Swipe-feed channels (`"kind": "short_feed"`), card shapes (`cardAspect`), channel views (`view`) and site layouts (`layout`) need no `apiVersion: 2`. Custom UI code, gestures and player controls are not open to plugins.
 
@@ -109,7 +109,7 @@ Return `has_more` and `next_cursor` for pagination. To extend a section, reuse i
 
 ---
 
-## Zhihu (`MyZhihu`) plugin
+## Zhihu (`FoxZhihu`) plugin
 
 **Zhihu** (`知乎`, plugin ID `zhihu`, CLI aliases `zhihu` / `myzhihu` / `zh` / `zhuanlan`) brings Zhihu Q&A, Hot List, Zhuanlan articles, Pin photo galleries, and ZVideos into a single `moejs` plugin with automatic per-card routing across reader, gallery, and video player:
 
@@ -120,9 +120,9 @@ Return `has_more` and `next_cursor` for pagination. To extend a section, reuse i
 
 ---
 
-## Twitter / X (MyTwitter) plugin
+## Twitter / X (FoxTwitter) plugin
 
-**MyTwitter** (`推特`, plugin ID `twitter`, CLI aliases `twitter` / `x` / `mytwitter` / `myx`) speaks the `x-web` Relay GraphQL and REST 1.1 endpoints in pure TypeScript and renders an `x.com`-aligned 3-column timeline (`layout: "timeline"`) on desktop:
+**FoxTwitter** (`推特`, plugin ID `twitter`, CLI aliases `twitter` / `x` / `mytwitter` / `myx`) speaks the `x-web` Relay GraphQL and REST 1.1 endpoints in pure TypeScript and renders an `x.com`-aligned 3-column timeline (`layout: "timeline"`) on desktop:
 
 - **Guest browsing without sign-in**: Activates a guest token automatically for trending feeds, Explore topics (AI, Technology, News, Gaming, Sports, Music), video feeds, threaded tweet detail with connector rails, and banner user profiles (`Posts` / `Media` tabs).
 - **Built-in WebView auto-login (with Google / Apple OAuth popups)**: Desktop, iOS, Android Phone, and Android TV open an in-app `x.com` login view by default (supporting direct username/email/phone sign-in and in-app Google / Apple OAuth popups without leaving the app) and capture `auth_token` and `ct0` automatically once sign-in finishes, unlocking composing posts, For You, Following, Bookmarks, full search (Top/Latest/Media), replies, reposts, likes, bookmarks, and follow actions.
@@ -132,7 +132,7 @@ Return `has_more` and `next_cursor` for pagination. To extend a section, reuse i
 
 ---
 
-## Instagram (MyIns) plugin
+## Instagram (FoxIns) plugin
 
 **Instagram** (plugin ID `ins`, CLI aliases `ins` / `instagram` / `ig` / `myins`) aligns its desktop layout and interactions with Instagram Web:
 
@@ -149,21 +149,21 @@ Manage plugins from the terminal using the desktop CLI:
 
 ```sh
 # List available Plugin Market entries and install status
-mydouyin plugin market
+foxplay plugin market
 
 # List currently installed plugins
-mydouyin plugin list
+foxplay plugin list
 
 # Install from Plugin Market, direct URL / GitHub, or local directory
-mydouyin plugin install dongpian
-mydouyin plugin install <URL-or-local-dir>
+foxplay plugin install dongpian
+foxplay plugin install <URL-or-local-dir>
 
 # Uninstall a plugin
-mydouyin plugin remove dongpian
+foxplay plugin remove dongpian
 
 # Verify manifest, channels, and lifecycle (add --probe to test home feed)
-mydouyin plugin verify dongpian --probe
+foxplay plugin verify dongpian --probe
 
 # Jump straight into Dongpian search from CLI
-mydouyin dp 凡人修仙传
+foxplay dp 凡人修仙传
 ```

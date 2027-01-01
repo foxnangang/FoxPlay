@@ -24,7 +24,7 @@ import (
 
 // splitAudioSupported tells whether StreamOptions.SplitAudio does anything:
 // on Windows, Media Foundation stalls the picture 150–400 ms each time a
-// video with sound changes speed, and not one without (#26), so a MyTV
+// video with sound changes speed, and not one without (#26), so a FoxTV
 // video plays its picture from segments the proxy took the sound out of,
 // and its sound from audio.ts, through mygo/audio (split_windows.go).
 var splitAudioSupported = runtime.GOOS == "windows"

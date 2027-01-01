@@ -15,7 +15,7 @@ import (
 )
 
 func shotMusic1481(t *testing.T, tt *ui.Tester, name string) {
-	dir := os.Getenv("MYDOUYIN_SHOTS")
+	dir := os.Getenv("FOXPLAY_SHOTS")
 	if dir == "" {
 		return
 	}

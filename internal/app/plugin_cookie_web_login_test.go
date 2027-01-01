@@ -40,7 +40,7 @@ type fakeCookieWebPlugin struct {
 func newTwitterCookieWebManifest() plugin.Manifest {
 	return plugin.Manifest{
 		ID:      "twitter",
-		Name:    "MyTwitter",
+		Name:    "FoxTwitter",
 		Label:   "推特",
 		Version: "0.1.0",
 		Layout:  plugin.LayoutWaterfall,

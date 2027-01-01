@@ -23,7 +23,7 @@ import (
 
 func init() { constructors[ModeBili] = newBiliMode }
 
-// newBiliService builds MyBili's client; tests swap in a fake.
+// newBiliService builds FoxBili's client; tests swap in a fake.
 var newBiliService = func(c bili.Config) tvBiliService { return bili.New(c) }
 
 type tvBiliService interface {
@@ -31,7 +31,7 @@ type tvBiliService interface {
 	DanmakuSegment(context.Context, int64, int) ([]bili.Danmaku, error)
 }
 
-// biliMode is MyBili: B站's feeds, videos, Bangumi and live rooms through
+// biliMode is FoxBili: B站's feeds, videos, Bangumi and live rooms through
 // internal/bili, as the desktop's ensureBili configures it.
 type biliMode struct {
 	base
@@ -2392,7 +2392,7 @@ func biliSessionOK(s bili.Session) error {
 }
 
 // biliRecentPages is how far back Recent reads B站's history, 20 records a
-// page. What MyBili plays is reported to B站 too, so the first page alone was
+// page. What FoxBili plays is reported to B站 too, so the first page alone was
 // often nothing but records this device had, and none from B站's own app (#1515).
 const biliRecentPages = 5
 

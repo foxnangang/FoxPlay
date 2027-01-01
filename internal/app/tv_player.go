@@ -47,7 +47,7 @@ type tvTrackProvider interface {
 	MKVSubtitlePicture(trackNum uint64, at time.Duration) (pic *media.SubtitlePicture, next time.Duration, reading bool)
 }
 
-// tvPlayer is MyTV's active player: a VOD episode on one route, or a live
+// tvPlayer is FoxTV's active player: a VOD episode on one route, or a live
 // channel on one of its lines. Both share the stage, controls and drawer.
 type tvPlayer struct {
 	live bool
@@ -512,7 +512,7 @@ func (a *app) tvStopPlayer() {
 }
 
 // tvEnsurePlayerResumed reopens the stream at its saved position when
-// returning to MyTV after tvSuspend released it.
+// returning to FoxTV after tvSuspend released it.
 func (a *app) tvEnsurePlayerResumed() {
 	t := a.tv
 	if t == nil || t.player == nil {
@@ -532,7 +532,7 @@ func (a *app) tvEnsurePlayerResumed() {
 	}
 }
 
-// tvCheckpoint saves the VOD episode and position to MyTV's history and the
+// tvCheckpoint saves the VOD episode and position to FoxTV's history and the
 // cross-mode timeline, at most every tvSaveEvery unless forced.
 func (a *app) tvCheckpoint(force bool) {
 	t := a.tv
@@ -2061,7 +2061,7 @@ func (a *app) tvHandoff(tp *tvPlayer, auto bool) {
 				tp.pauseMedia()
 			}
 			a.toast = "已用 " + player.Name + " 打开"
-			// Leaving MyTV mid-launch bumps loadGen, but the player did open this
+			// Leaving FoxTV mid-launch bumps loadGen, but the player did open this
 			// address, so the episode is still marked handed and not relaunched.
 			if auto && t.player == tp && tp.res == res && tp.ext != tvExtBuiltIn {
 				if current {
@@ -2719,7 +2719,7 @@ func (tp *tvPlayer) menuOpen() bool {
 
 // --- DLNA 投屏 ---
 
-// tvCastBackend is how MyTV reaches LAN renderers; tests swap it.
+// tvCastBackend is how FoxTV reaches LAN renderers; tests swap it.
 type tvCastBackend struct {
 	discover func(context.Context) ([]tvbox.CastDevice, error)
 	play     func(ctx context.Context, dev tvbox.CastDevice, mediaURL, title string) error

@@ -147,7 +147,7 @@ func mdnsAnswer(id uint16, p Peer) ([]byte, error) {
 		return nil, err
 	}
 	svc := dnsmessage.MustNewName(serviceDomain)
-	host := dnsmessage.MustNewName("mydouyin-" + p.ID + ".local.")
+	host := dnsmessage.MustNewName("foxplay-" + p.ID + ".local.")
 	ip := net.ParseIP(p.Host).To4()
 	if ip == nil {
 		ip = net.IPv4zero.To4()

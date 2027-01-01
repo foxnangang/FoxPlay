@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// mediaServerPlugins are MyEmby and MyJellyfin, each signed in to its mock server as alice.
+// mediaServerPlugins are FoxEmby and FoxJellyfin, each signed in to its mock server as alice.
 var mediaServerPlugins = []struct {
 	id, password string
 	open         func(t *testing.T) (Instance, string)

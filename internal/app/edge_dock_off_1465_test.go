@@ -11,10 +11,10 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// saveShot writes what tt shows to $MYDOUYIN_SHOTS/name.png, to look at.
+// saveShot writes what tt shows to $FOXPLAY_SHOTS/name.png, to look at.
 func saveShot(t *testing.T, tt *ui.Tester, name string) {
 	t.Helper()
-	dir := os.Getenv("MYDOUYIN_SHOTS")
+	dir := os.Getenv("FOXPLAY_SHOTS")
 	if dir == "" {
 		return
 	}

@@ -45,7 +45,7 @@ func splitFQServer(t *testing.T) *httptest.Server {
 	return srv
 }
 
-// #341: MyFanqie dragged beside 抖音 reads in the side pane, with its own
+// #341: FoxFanqie dragged beside 抖音 reads in the side pane, with its own
 // chips and search box and no picture; its reader leaves the main pane's
 // player its keys; it swaps, goes full and vertical, and closes.
 func TestSplitReadsFanqieBesideDouyin(t *testing.T) {
@@ -57,19 +57,19 @@ func TestSplitReadsFanqieBesideDouyin(t *testing.T) {
 	a.dropMode(modeFanqie) // dragged from the mode menu onto the window's right
 	tt.Frame()
 	if !a.split.on || a.split.side != modeFanqie || a.mode != modeDouyin {
-		t.Fatalf("drop MyFanqie: on %v, side %v, main %v", a.split.on, a.split.side, a.mode)
+		t.Fatalf("drop FoxFanqie: on %v, side %v, main %v", a.split.on, a.split.side, a.mode)
 	}
 	if !a.splitVideo.off {
-		t.Fatal("the side pane shows a picture hole over MyFanqie")
+		t.Fatal("the side pane shows a picture hole over FoxFanqie")
 	}
-	for _, want := range []string{"我的书架", "书架", "书城", "榜单", "历史", "MyFanqie"} {
+	for _, want := range []string{"我的书架", "书架", "书城", "榜单", "历史", "FoxFanqie"} {
 		if !tt.HasText(want) {
-			t.Fatalf("side MyFanqie misses %q: %q", want, tt.Texts())
+			t.Fatalf("side FoxFanqie misses %q: %q", want, tt.Texts())
 		}
 	}
 	for _, gone := range []string{"副栏搜索", "副栏画面"} {
 		if _, ok := tt.Find(gone); ok {
-			t.Fatalf("side MyFanqie shows the video side's %q", gone)
+			t.Fatalf("side FoxFanqie shows the video side's %q", gone)
 		}
 	}
 	// Its pages start at the side pane's left, with no dock's room before them.
@@ -132,7 +132,7 @@ func TestSplitReadsFanqieBesideDouyin(t *testing.T) {
 	}
 	click(t, tt, "改为左右分屏")
 
-	// 交换主副栏: MyFanqie reads on in the main pane; 抖音 cannot go beside.
+	// 交换主副栏: FoxFanqie reads on in the main pane; 抖音 cannot go beside.
 	click(t, tt, "交换主副栏")
 	if a.mode != modeFanqie || a.split.side != modeNone || a.fq.reader.itemID != splitFQCh1 {
 		t.Fatalf("swap: main %v, side %v, chapter %s", a.mode, a.split.side, a.fq.reader.itemID)
@@ -141,7 +141,7 @@ func TestSplitReadsFanqieBesideDouyin(t *testing.T) {
 	a.dropMode(modeFanqie)
 	tt.Frame()
 	if a.mode != modeDouyin || a.split.side != modeFanqie || !tt.HasText(firstPara) {
-		t.Fatalf("drop MyFanqie from the main pane: main %v, side %v", a.mode, a.split.side)
+		t.Fatalf("drop FoxFanqie from the main pane: main %v, side %v", a.mode, a.split.side)
 	}
 
 	click(t, tt, "关闭分屏")
@@ -150,7 +150,7 @@ func TestSplitReadsFanqieBesideDouyin(t *testing.T) {
 	}
 }
 
-// A side pane 320 wide fits MyFanqie's shelf, chips and book detail.
+// A side pane 320 wide fits FoxFanqie's shelf, chips and book detail.
 func TestSplitFanqieFitsANarrowSide(t *testing.T) {
 	t.Parallel()
 	a, tt := newFQTestApp(t, nil)

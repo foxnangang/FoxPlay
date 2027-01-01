@@ -62,8 +62,8 @@ func runKitPlugin(t *testing.T, inst Instance, out any) {
 
 func TestKitText(t *testing.T) {
 	t.Parallel()
-	inst := openKitPlugin(t, `import { decodeEntities, htmlToText, parseJSON } from "mydouyin:kit/text";
-import { baseUrlOr, normalizeBaseUrl } from "mydouyin:kit/http";`, `
+	inst := openKitPlugin(t, `import { decodeEntities, htmlToText, parseJSON } from "foxplay:kit/text";
+import { baseUrlOr, normalizeBaseUrl } from "foxplay:kit/http";`, `
 		const refused = ["", "ftp://a.com", "http://u:p@a.com"].filter((s) => { try { normalizeBaseUrl(s); } catch { return true; } });
 		return [
 			decodeEntities("A&amp;lt;B &#x4F60;&#22909; &quot;&bogus; &#9999999;"),
@@ -106,7 +106,7 @@ func TestKitFetchWithRetry(t *testing.T) {
 	}))
 	defer srv.Close()
 	var got []string
-	runKitPlugin(t, openKitPlugin(t, `import { fetchWithRetry } from "mydouyin:kit/http";`, fmt.Sprintf(`
+	runKitPlugin(t, openKitPlugin(t, `import { fetchWithRetry } from "foxplay:kit/http";`, fmt.Sprintf(`
 		const base = %q, quick = { delayMs: 1 };
 		const status = async (path: string, init?: RequestInit) => {
 			try { return String((await fetchWithRetry(base + path, init, quick)).status); } catch (e) { return (e as Error).name; }
@@ -145,7 +145,7 @@ func TestKitDanmu(t *testing.T) {
 	}))
 	defer srv.Close()
 	var got [][]DanmakuItem
-	runKitPlugin(t, openKitPlugin(t, `import { fetchDanmaku, fetchMediaItemDanmaku } from "mydouyin:kit/danmu";`, fmt.Sprintf(`
+	runKitPlugin(t, openKitPlugin(t, `import { fetchDanmaku, fetchMediaItemDanmaku } from "foxplay:kit/danmu";`, fmt.Sprintf(`
 		const base = %q;
 		return [
 			await fetchDanmaku(base, { title: "剧", episode: { season: 2, number: 3 }, seasonInTitle: true }),
@@ -185,7 +185,7 @@ func TestKitTmdb(t *testing.T) {
 		CommunityRating   float64
 		Directors, Actors []string
 	}
-	runKitPlugin(t, openKitPlugin(t, `import { enrichMediaItem } from "mydouyin:kit/tmdb";`, fmt.Sprintf(`
+	runKitPlugin(t, openKitPlugin(t, `import { enrichMediaItem } from "foxplay:kit/tmdb";`, fmt.Sprintf(`
 		const key = { apiKey: "k3", apiBase: %[1]q }, token = { apiKey: "eyJ.x.y", apiBase: %[1]q };
 		const full = { Overview: "有", CommunityRating: 8, People: [{}], BackdropImageTags: ["t"], ProviderIds: { Tmdb: "7" } };
 		const episode = { Type: "Episode", ProviderIds: { tmdb: "7" } };
@@ -211,7 +211,7 @@ func TestKitRefusesOtherModules(t *testing.T) {
 	t.Parallel()
 	for _, name := range []string{"../secret", "../kit/text", "text.ts", "TEXT", "", "nope"} {
 		b := apiBundle("")
-		b.Files["plugin.js"] = []byte(`import "mydouyin:kit/` + name + `"; export function homeFeed() { return { sections: [] } }`)
+		b.Files["plugin.js"] = []byte(`import "foxplay:kit/` + name + `"; export function homeFeed() { return { sections: [] } }`)
 		b.Files["secret.ts"] = []byte(`export {}`)
 		inst, err := LoadBundle(b, RuntimeConfig{})
 		if err == nil {

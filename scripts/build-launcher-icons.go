@@ -31,7 +31,7 @@ import (
 )
 
 const (
-	assets  = "ios/MyDouyin/Resources/Assets.xcassets"
+	assets  = "ios/FoxPlay/Resources/Assets.xcassets"
 	android = "tv/android/app/src/main/res"
 
 	tileClip = `<rect x="64" y="64" width="896" height="896" rx="206" />`

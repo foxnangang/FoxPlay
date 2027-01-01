@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
-key_file=${MYGO_UPDATER_KEY_FILE:-$HOME/Library/Application Support/mygo/update-keys/MyDouyin/mygo-update.key}
+key_file=${MYGO_UPDATER_KEY_FILE:-$HOME/Library/Application Support/mygo/update-keys/FoxPlay/mygo-update.key}
 
 use_default=0
 dry_run=0
@@ -16,9 +16,9 @@ usage() {
   cat <<'EOF'
 Usage: scripts/publish-hg-config.sh [options] (--default | <config.json>)
 
-Signs a Hongguo PlaybackConfig JSON with the MyDouyin Ed25519 updater key,
+Signs a Hongguo PlaybackConfig JSON with the FoxPlay Ed25519 updater key,
 verifies it locally against the embedded public key, writes it to
-docs/mydouyin/hg-playback.json, deploys the site, and verifies the live file.
+docs/foxplay/hg-playback.json, deploys the site, and verifies the live file.
 
 Options:
   --default      Sign and publish the built-in hg.DefaultPlaybackConfig()
@@ -56,7 +56,7 @@ if [[ $use_default -eq 0 && -z $config_file ]]; then
   die "pass --default or a PlaybackConfig JSON file"
 fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-hg-config.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-hg-config.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 input_json="$work/input.json"
@@ -80,7 +80,7 @@ fi
 
 (cd "$repo" && go run ./cmd/hgdiag --sign-config "$input_json" ${key_args[@]+"${key_args[@]}"} --out "$signed_json")
 
-target="$repo/docs/mydouyin/hg-playback.json"
+target="$repo/docs/foxplay/hg-playback.json"
 live_url="${public_url%/}/hg-playback.json"
 
 if [[ $dry_run -eq 1 ]]; then
@@ -96,4 +96,4 @@ cp "$signed_json" "$target"
 
 printf 'Verifying live config: %s\n' "$live_url"
 (cd "$repo" && go run ./cmd/hgdiag --verify-r2 --config-url "$live_url")
-printf 'Done publishing %s (commit %s)\n' "$live_url" "docs/mydouyin/hg-playback.json"
+printf 'Done publishing %s (commit %s)\n' "$live_url" "docs/foxplay/hg-playback.json"

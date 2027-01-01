@@ -345,7 +345,7 @@ func (a *app) biliLoadPGCIndex(seasonType int, reset bool) {
 }
 
 // biliOpenPGC opens a Bangumi / Guochuang / Documentary / Movie season inside
-// the unified 16:9 MyBili player with full episode list, DASH playback, danmaku,
+// the unified 16:9 FoxBili player with full episode list, DASH playback, danmaku,
 // subtitles, and comments. A season named without an episode picks up where
 // it was last left (#302); an episode named plays as asked.
 func (a *app) biliOpenPGC(seasonID, epID int64, title, cover string) {

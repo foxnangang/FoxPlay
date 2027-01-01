@@ -64,7 +64,7 @@ func TestMirrorCacheAndRefresh(t *testing.T) {
 				return nil, r.Context().Err()
 			}
 			switch r.URL.String() {
-			case "https://github.com/margbug01/MyDouyin/releases/latest/download/companion-latest.json":
+			case "https://github.com/foxnangang/FoxPlay/releases/latest/download/companion-latest.json":
 				return response(200, `{"version":"1.2.3","packages":{}}`), nil
 			default:
 				t.Errorf("unexpected URL %s", r.URL)

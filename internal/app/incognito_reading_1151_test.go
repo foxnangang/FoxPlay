@@ -106,7 +106,7 @@ func TestIncognitoReadingKeepsNoRecord(t *testing.T) {
 	}
 }
 
-// A reader plugin's book (MyWXRead) keeps to 无痕模式 too: neither its own
+// A reader plugin's book (FoxWXRead) keeps to 无痕模式 too: neither its own
 // 继续阅读 nor the site hears of the reading.
 func TestIncognitoReaderPluginKeepsNoRecord(t *testing.T) {
 	t.Parallel()

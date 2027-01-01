@@ -13,8 +13,8 @@ import (
 	"douyin/internal/plugin"
 )
 
-// plugin_scale.go is the 显示大小 of a timeline (MyTwitter) or feed
-// (MyZhihu) plugin: the content lays out at one of pluginScalePresets,
+// plugin_scale.go is the 显示大小 of a timeline (FoxTwitter) or feed
+// (FoxZhihu) plugin: the content lays out at one of pluginScalePresets,
 // saved per plugin in <profile>/<id>-<layout>-ui.json. Lengths are written
 // at 100% and pass through tlPx/tlFont.
 
@@ -37,8 +37,8 @@ func tlFont(base, scale float32) float32 {
 	return float32(math.Round(float64(base*scale)*2)) / 2
 }
 
-// defaultScalePct is 100% for the split-pane feed reader (MyZhihu) and 120%
-// for timeline plugins (MyTwitter).
+// defaultScalePct is 100% for the split-pane feed reader (FoxZhihu) and 120%
+// for timeline plugins (FoxTwitter).
 func (p *pluginApp) defaultScalePct() int {
 	if p != nil && p.manifest.Layout == plugin.LayoutFeed {
 		return 100

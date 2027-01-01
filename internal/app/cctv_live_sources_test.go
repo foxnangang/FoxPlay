@@ -278,8 +278,8 @@ func TestTVLiveManifestAspectAndHomeHead(t *testing.T) {
 	if m.CardAspect != "16:9" {
 		t.Fatalf("cctv CardAspect = %q, want 16:9", m.CardAspect)
 	}
-	if m.Name != "MyTVLive" || m.Label != "电视直播" {
-		t.Fatalf("cctv identity = (%q, %q), want (MyTVLive, 电视直播)", m.Name, m.Label)
+	if m.Name != "FoxTVLive" || m.Label != "电视直播" {
+		t.Fatalf("cctv identity = (%q, %q), want (FoxTVLive, 电视直播)", m.Name, m.Label)
 	}
 
 	env := newPluginTestEnv(t)
@@ -292,10 +292,10 @@ func TestTVLiveManifestAspectAndHomeHead(t *testing.T) {
 	env.a.switchMode(pluginMode("cctv"))
 	env.wait(t, "tvlive home", func() bool { return env.tt.HasText("天津卫视") })
 	if env.tt.HasText("热播影视精选与你的续看片单") {
-		t.Fatal("MyTVLive home still shows VOD subtitle")
+		t.Fatal("FoxTVLive home still shows VOD subtitle")
 	}
 	if !env.tt.HasText("央视、全国卫视、地方台与广播直播") {
-		t.Fatalf("MyTVLive home missing live TV subtitle; texts=%q", env.tt.Texts())
+		t.Fatalf("FoxTVLive home missing live TV subtitle; texts=%q", env.tt.Texts())
 	}
 }
 

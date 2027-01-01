@@ -29,7 +29,7 @@ import (
 // retried on GitHub (netproxy.WithReleaseMirror).
 
 // releaseBase is where the release files are; tests point it elsewhere.
-var releaseBase = "https://mydouyin.pages.dev/mydouyin/"
+var releaseBase = "https://foxnangang.github.io/FoxPlay/"
 
 var updateProxy netproxy.Resolver
 
@@ -84,9 +84,9 @@ func legacyBuild(appVersion string) bool { return strings.HasSuffix(appVersion, 
 
 func tvPrefix(legacy bool) string {
 	if legacy {
-		return "mydouyin-tv-api22-"
+		return "foxplay-tv-api22-"
 	}
-	return "mydouyin-tv-"
+	return "foxplay-tv-"
 }
 
 // parseVersion reads 0.2.91 from 0.2.91, v0.2.91, 0.2.91-tv or 0.2.91-tv-api22.
@@ -123,7 +123,7 @@ func compareVersions(a, b string) int {
 }
 
 // latestTVVersion is the newest version among the variant's APK names, as
-// mydouyin-tv-0.2.91-arm64-v8a.apk gives 0.2.91.
+// foxplay-tv-0.2.91-arm64-v8a.apk gives 0.2.91.
 func latestTVVersion(sums map[string]string, legacy bool) string {
 	prefix, latest := tvPrefix(legacy), ""
 	for name := range sums {
@@ -330,7 +330,7 @@ func (c *Core) startDownload(r *http.Request) (any, error) {
 		return u.dl, nil
 	}
 	sum := u.sums[body.Asset]
-	if sum == "" || !strings.HasPrefix(body.Asset, "mydouyin-tv-") {
+	if sum == "" || !strings.HasPrefix(body.Asset, "foxplay-tv-") {
 		return nil, errBadRequest("先检查更新")
 	}
 	ctx, cancel := context.WithCancel(context.Background())

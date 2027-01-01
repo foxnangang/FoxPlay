@@ -10,7 +10,7 @@ import (
 	"douyin/internal/bili"
 )
 
-// biliTwoWindowsPlaying opens two MyBili video windows, both playing, with
+// biliTwoWindowsPlaying opens two FoxBili video windows, both playing, with
 // 切走窗口时 set to action.
 func biliTwoWindowsPlaying(t *testing.T, action string) (a *app, w1, w2 *biliWindow, testers []*ui.Tester) {
 	t.Helper()
@@ -60,7 +60,7 @@ func wantPlaying(t *testing.T, step string, want map[*biliWindow]bool) {
 	}
 }
 
-// #1165: with 自动暂停, going to another app from a MyBili video window
+// #1165: with 自动暂停, going to another app from a FoxBili video window
 // pauses every playing window, and coming back plays them on.
 func TestBiliWindowsPauseAsTheAppIsLeft(t *testing.T) {
 	t.Parallel()

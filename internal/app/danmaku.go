@@ -2189,7 +2189,7 @@ func (a *app) danmakuSettingsPanel(c *ui.Context, key string, open *bool) {
 			st.Weight = v
 			a.setDanmakuStyle(st)
 		})
-		var overBars func() // where danmakuBand places the comments: B站's, 人人's and MyTV's wide pictures
+		var overBars func() // where danmakuBand places the comments: B站's, 人人's and FoxTV's wide pictures
 		if a.mode == modeBili || a.mode == modeRenren || a.mode == modeTVBox || a.mode.isPlugin() {
 			overBars = func() {
 				if dmToggle(c, key+"-over-bars", "占上方黑边", "弹幕占用画面上方黑边", a.dmOverBars).Clicked() {

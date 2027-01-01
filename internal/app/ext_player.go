@@ -779,11 +779,11 @@ func (a *app) extPlayerButton(c *ui.Context, key string, handoff func()) {
 }
 
 // extPlayerRow is the unified 外部播放器 row in 设置 → 通用, shared by 抖音, TikTok,
-// 红果, B 站, YouTube, 人人 and MyTV. 清空 drops a program picked by hand (#332),
+// 红果, B 站, YouTube, 人人 and FoxTV. 清空 drops a program picked by hand (#332),
 // back to the first player found.
 func (a *app) extPlayerRow(c *ui.Context, row func(string, string, func())) {
 	ps := a.extPlayers()
-	note := "抖音、TikTok、红果、B 站、YouTube、人人与 MyTV 的「外部播放」共用"
+	note := "抖音、TikTok、红果、B 站、YouTube、人人与 FoxTV 的「外部播放」共用"
 	if len(ps) == 0 {
 		note = "没找到 mpv、PotPlayer、IINA 或 VLC，点「选择程序」手动指定"
 	}
@@ -872,12 +872,12 @@ func extChoiceID(choices []extEnhanceChoice, label string) string {
 }
 
 // extPlayerAdvRows renders the collapsible 外部播放器高级选项 rows in 设置 → 播放与弹幕:
-// MyTV default-external toggle, composable mpv TV enhancements (super
+// FoxTV default-external toggle, composable mpv TV enhancements (super
 // resolution, picture enhancement, 60/90/120fps / SVP 4 interpolation),
 // launch arguments, and quick-fill mpv presets.
 func (a *app) extPlayerAdvRows(c *ui.Context, row func(string, string, func()), seg func(key, label, cur string, opts []string, set func(string))) {
 	if a.tv != nil {
-		row("MyTV 默认使用外部播放器打开", "点播影片选集后直接交给外部播放器，直播频道不受影响", func() {
+		row("FoxTV 默认使用外部播放器打开", "点播影片选集后直接交给外部播放器，直播频道不受影响", func() {
 			on := a.tv.state.DefaultExternalPlayer
 			if ui.Switch(c.Key("tv-set-ext-default"), &on).Label(tl("默认使用外部播放器打开开关")).Changed() {
 				a.tvToggleDefaultExternal()

@@ -17,7 +17,7 @@ import (
 // opened, and say the volume over its picture for a moment.
 func TestArrowsTurnLiveGridVolume1953(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a, tt := env.a, env.tt
 	a.switchMode(modeLive)
 	a.liveSetLayout(liveLayout2x2)

@@ -35,7 +35,7 @@ func (a *app) liveSubtitleCell(l *liveApp) *liveCell {
 	return cell
 }
 
-// liveSettleAISub ends a MyLive subtitle session no cell shows any more.
+// liveSettleAISub ends a FoxLive subtitle session no cell shows any more.
 func (a *app) liveSettleAISub(l *liveApp) {
 	if a.liveSubtitleCell(l) == nil && strings.HasPrefix(a.aiSub.activeKey, liveAISubKeyPrefix) {
 		a.closeAISubSession()

@@ -12,7 +12,7 @@ import (
 	"douyin/internal/yt"
 )
 
-// ytView renders MyYouTube with the app's floating glass left Dock, clean top
+// ytView renders FoxYouTube with the app's floating glass left Dock, clean top
 // bar, responsive 16:9 video feeds, channel pages, and native 16:9 watch page.
 func (a *app) ytView(c *ui.Context) {
 	y := a.ensureYT()

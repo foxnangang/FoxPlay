@@ -581,7 +581,7 @@ func TestCLIPluginModeFlagListAndVerify(t *testing.T) {
 		return a.mode == pluginMode("novavod") && a.activePluginID == "novavod" && p != nil && p.top() != nil && p.top().search.loaded
 	})
 
-	// mydouyin plugin list lists both dongpian and novavod.
+	// foxplay plugin list lists both dongpian and novavod.
 	var stdout, stderr bytes.Buffer
 	code, handled := RunCLIWithRegistry([]string{"plugin", "list"}, reg, &stdout, &stderr)
 	if !handled || code != 0 {
@@ -591,7 +591,7 @@ func TestCLIPluginModeFlagListAndVerify(t *testing.T) {
 		t.Fatalf("plugin list output missing plugins:\n%s", stdout.String())
 	}
 
-	// mydouyin plugin verify novavod passes against registered plugin.
+	// foxplay plugin verify novavod passes against registered plugin.
 	stdout.Reset()
 	stderr.Reset()
 	code, handled = RunCLIWithRegistry([]string{"plugin", "verify", "novavod"}, reg, &stdout, &stderr)
@@ -599,12 +599,12 @@ func TestCLIPluginModeFlagListAndVerify(t *testing.T) {
 		t.Fatalf("plugin verify novavod: code=%d handled=%v out=%q err=%q", code, handled, stdout.String(), stderr.String())
 	}
 
-	// mydouyin plugin verify <dir> loads and verifies an external plugin directory on disk.
+	// foxplay plugin verify <dir> loads and verifies an external plugin directory on disk.
 	extDir := filepath.Join(t.TempDir(), "novavod")
 	if err := os.MkdirAll(extDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	manifestRaw := `{"id":"novavod","name":"MyNova","label":"新影视","group":"vod_drama","accentColor":"#14B8A6","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`
+	manifestRaw := `{"id":"novavod","name":"FoxNova","label":"新影视","group":"vod_drama","accentColor":"#14B8A6","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`
 	if err := os.WriteFile(filepath.Join(extDir, "manifest.json"), []byte(manifestRaw), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -620,7 +620,7 @@ export async function browseCatalog(_q: { query?: string }) { return { cards: []
 		t.Fatalf("plugin verify dir: code=%d handled=%v out=%q err=%q", code, handled, stdout.String(), stderr.String())
 	}
 
-	// mydouyin plugin install <dir> and remove <id> work against a persistent registry.
+	// foxplay plugin install <dir> and remove <id> work against a persistent registry.
 	installRoot := t.TempDir()
 	persistedReg, err := plugin.NewRegistry(plugin.RegistryOptions{
 		PluginsDir: filepath.Join(installRoot, "plugins"),
@@ -635,7 +635,7 @@ export async function browseCatalog(_q: { query?: string }) { return { cards: []
 	if err := os.MkdirAll(ext2Dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(ext2Dir, "manifest.json"), []byte(`{"id":"cinehub","name":"MyCine","label":"星幕影院","group":"vod_drama","accentColor":"#10B981","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(ext2Dir, "manifest.json"), []byte(`{"id":"cinehub","name":"FoxCine","label":"星幕影院","group":"vod_drama","accentColor":"#10B981","entry":"plugin.ts","capabilities":["home","catalog","detail","search"],"channels":[{"id":"home","title":"推荐","kind":"shelves"}]}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(ext2Dir, "plugin.ts"), []byte(pluginTS), 0o644); err != nil {
@@ -669,8 +669,8 @@ func TestCLISecondInstanceNewWindowForwardsToDetachedSplitWindow(t *testing.T) {
 	var inbox cliInbox
 	inbox.attach(a)
 
-	// Simulate launching MyDouyin.exe a second time with --new-window live (including Windows argv[0]).
-	inbox.push([]string{`C:\Program Files\MyDouyin\MyDouyin.exe`, "--new-window", "live"})
+	// Simulate launching FoxPlay.exe a second time with --new-window live (including Windows argv[0]).
+	inbox.push([]string{`C:\Program Files\FoxPlay\FoxPlay.exe`, "--new-window", "live"})
 	waitCLI(t, a, func() bool {
 		return a.split.on && a.split.detached && a.split.side == modeLive
 	})
@@ -678,7 +678,7 @@ func TestCLISecondInstanceNewWindowForwardsToDetachedSplitWindow(t *testing.T) {
 		t.Fatalf("main window mode = %v, want modeDouyin untouched on Monitor 1", a.mode)
 	}
 
-	// Forwarding --secondary bili switches the detached secondary window to MyBili while Monitor 1 stays on MyDouyin.
+	// Forwarding --secondary bili switches the detached secondary window to FoxBili while Monitor 1 stays on FoxPlay.
 	inbox.push([]string{"--secondary", "bili"})
 	waitCLI(t, a, func() bool {
 		return a.split.on && a.split.detached && a.split.side == modeBili

@@ -1,16 +1,16 @@
-# 在 NAS 或 Linux 上部署 MyDouyin Web
+# 在 NAS 或 Linux 上部署 FoxPlay Web
 
 | 使用场景 | 服务与模板 | 默认端口 |
 | --- | --- | --- |
-| 手机、平板、电脑浏览器直接看片和阅读 | `mydouyin-web` · [docker-compose.web.yml](../docker-compose.web.yml) | `8080/tcp` |
-| 为 Android TV 等设备提供配对、同步与 T3 引擎 | [mydouyin-companion](README.md) · [docker-compose.yml](../docker-compose.yml) | `43220/tcp` 配对，`43221/tcp` 管理，`43219/udp` 发现 |
+| 手机、平板、电脑浏览器直接看片和阅读 | `foxplay-web` · [docker-compose.web.yml](../docker-compose.web.yml) | `8080/tcp` |
+| 为 Android TV 等设备提供配对、同步与 T3 引擎 | [foxplay-companion](README.md) · [docker-compose.yml](../docker-compose.yml) | `43220/tcp` 配对，`43221/tcp` 管理，`43219/udp` 发现 |
 
 Web 版独立运行。所有连接到同一实例的浏览器共用平台账号、配置和观看历史，手机暂停视频后可在电脑上打开「历史」续播。多人独立使用时，请为每个实例分配不同的端口和数据卷。
 
 ## 启动
 
 1. 安装 Docker 与 Compose v2，将 [docker-compose.web.yml](../docker-compose.web.yml) 保存到一个独立目录，在该目录运行以下命令。镜像支持 `linux/amd64` 与 `linux/arm64`。国内拉取困难时可按模板注释改用南大镜像。首次发布前可按下文从源码构建。
-2. 先在部署环境中设置强口令 `MYDOUYIN_WEB_PASSWORD`，例如在 NAS 的容器管理界面填写。也可在 Compose 文件同目录使用权限为 `0600` 的私有 `.env` 文件，勿将它提交到仓库。**监听地址不是本机回环（如容器内的 `0.0.0.0:8080`）而口令为空时，服务拒绝启动。** 已由反向代理统一鉴权时，可设 `MYDOUYIN_WEB_ALLOW_NO_PASSWORD=1` 放行；此时所有能访问端口的人都能使用平台账号、读取历史、添加片源及修改网络设置，且 Web 中的伴侣配对与同步保持关闭。
+2. 先在部署环境中设置强口令 `FOXPLAY_WEB_PASSWORD`，例如在 NAS 的容器管理界面填写。也可在 Compose 文件同目录使用权限为 `0600` 的私有 `.env` 文件，勿将它提交到仓库。**监听地址不是本机回环（如容器内的 `0.0.0.0:8080`）而口令为空时，服务拒绝启动。** 已由反向代理统一鉴权时，可设 `FOXPLAY_WEB_ALLOW_NO_PASSWORD=1` 放行；此时所有能访问端口的人都能使用平台账号、读取历史、添加片源及修改网络设置，且 Web 中的伴侣配对与同步保持关闭。
 
 ```sh
 docker compose -f docker-compose.web.yml up -d
@@ -26,13 +26,13 @@ curl -fsS http://127.0.0.1:8080/healthz
 
 | 环境变量 | 默认值 | 用途 |
 | --- | --- | --- |
-| `MYDOUYIN_WEB_ADDR` | `0.0.0.0:8080` | 容器监听地址。只需调整对外端口时，改 Compose 映射左侧，例如 `8090:8080/tcp` |
-| `MYDOUYIN_WEB_PASSWORD` | 空 | Web 访问口令，监听非回环地址时必填。会话 Cookie 设有 HttpOnly 和 SameSite=Lax，最长 30 天，退出或服务重启后失效 |
-| `MYDOUYIN_WEB_ALLOW_NO_PASSWORD` | 空 | 设为 `1` 时允许在非回环地址无口令运行，仅用于已有反代鉴权的部署。无口令时 Web 不能配对或同步伴侣 |
-| `MYDOUYIN_DATA_DIR` | `/data` | 平台登录、历史、配置与缓存。修改路径时同步调整卷挂载 |
-| `MYDOUYIN_SECRET_KEY_FILE` | 空 | 加密保存登录信息的密钥文件，见 [伴侣部署指南](README.md#加密保存登录信息可选) |
-| `MYDOUYIN_PROXY` | 空 | 服务器默认代理，可用 HTTP、HTTPS、SOCKS5 或 SOCKS5H。网页「设置」的自定义代理优先。容器中的 `127.0.0.1` 指容器自身 |
-| `MYDOUYIN_WEB_TRANSCODE_H264` | `auto` | 浏览器解不了 HEVC（H.265）时由 NAS 用 ffmpeg 转成 H.264。`auto` 只在浏览器不支持 HEVC 或播放 1 秒仍无画面时转，`force` 转所有 HEVC 视频，`off` 关闭（也接受 `1`/`true`、`0`/`false`） |
+| `FOXPLAY_WEB_ADDR` | `0.0.0.0:8080` | 容器监听地址。只需调整对外端口时，改 Compose 映射左侧，例如 `8090:8080/tcp` |
+| `FOXPLAY_WEB_PASSWORD` | 空 | Web 访问口令，监听非回环地址时必填。会话 Cookie 设有 HttpOnly 和 SameSite=Lax，最长 30 天，退出或服务重启后失效 |
+| `FOXPLAY_WEB_ALLOW_NO_PASSWORD` | 空 | 设为 `1` 时允许在非回环地址无口令运行，仅用于已有反代鉴权的部署。无口令时 Web 不能配对或同步伴侣 |
+| `FOXPLAY_DATA_DIR` | `/data` | 平台登录、历史、配置与缓存。修改路径时同步调整卷挂载 |
+| `FOXPLAY_SECRET_KEY_FILE` | 空 | 加密保存登录信息的密钥文件，见 [伴侣部署指南](README.md#加密保存登录信息可选) |
+| `FOXPLAY_PROXY` | 空 | 服务器默认代理，可用 HTTP、HTTPS、SOCKS5 或 SOCKS5H。网页「设置」的自定义代理优先。容器中的 `127.0.0.1` 指容器自身 |
+| `FOXPLAY_WEB_TRANSCODE_H264` | `auto` | 浏览器解不了 HEVC（H.265）时由 NAS 用 ffmpeg 转成 H.264。`auto` 只在浏览器不支持 HEVC 或播放 1 秒仍无画面时转，`force` 转所有 HEVC 视频，`off` 关闭（也接受 `1`/`true`、`0`/`false`） |
 | `TZ` | `Asia/Shanghai` | 容器时区 |
 
 默认使用命名卷 `web-data`。绑定宿主机目录时，先为服务创建一个空目录并赋予 `10001:10001` 读写权限，再将模板中的 `web-data:/data` 改为该目录对应的挂载。**请勿与伴侣或其他实例共用同一个数据目录**。备份前先停止服务，并妥善保管备份内的平台登录信息。升级时保留数据卷。
@@ -49,7 +49,7 @@ docker compose -f docker-compose.web.yml up -d
 - Web 镜像不包含 JRE。需要 TVBox T3 的站点可在[伴侣管理台](README.md)安装并启动引擎后配对使用。请核实来源再导入订阅或执行第三方扩展。
 - 无头环境缺少桌面浏览器和 Android WebView 的签名能力。抖音、TikTok、YouTube 等部分内容可能受限。遇到登录、签名或伴侣提示时可更新 Cookie、检查代理或配对具备对应能力的桌面伴侣。Docker 伴侣本身也不提供 `WebEval` 或 `YTPrepare`。
 - 静态资源、图标和 [hls.js 1.7.5](../internal/webclient/static/hls.LICENSE.txt) 随二进制分发，启动页面不依赖外部 CDN。平台内容仍需服务器能访问上游。Safari 优先使用原生 HLS，其余支持 MSE 的浏览器使用内嵌 hls.js。视频解码由浏览器负责，遇到设备不支持的编码时请切换画质或线路。播放被浏览器拦截时点击播放按钮。
-- 红果短剧只提供 HEVC。Edge 和 Chrome 只用显卡硬件解码 HEVC，显卡或驱动不支持时，即使装了微软「HEVC 视频扩展」也只有声音、没有画面。官方镜像自带 ffmpeg，默认 `MYDOUYIN_WEB_TRANSCODE_H264=auto` 会在这种情况下自动改播 NAS 实时转出的 H.264（最高 720p）。转码占用较多 CPU，同时最多 2 路；转码后的视频从本集开头播放，不能拖动进度。自行构建时可用构建参数 `INSTALL_FFMPEG=0` 省去 ffmpeg，此时页面会提示缺少 ffmpeg。
+- 红果短剧只提供 HEVC。Edge 和 Chrome 只用显卡硬件解码 HEVC，显卡或驱动不支持时，即使装了微软「HEVC 视频扩展」也只有声音、没有画面。官方镜像自带 ffmpeg，默认 `FOXPLAY_WEB_TRANSCODE_H264=auto` 会在这种情况下自动改播 NAS 实时转出的 H.264（最高 720p）。转码占用较多 CPU，同时最多 2 路；转码后的视频从本集开头播放，不能拖动进度。自行构建时可用构建参数 `INSTALL_FFMPEG=0` 省去 ffmpeg，此时页面会提示缺少 ffmpeg。
 - 同一实例共享核心播放会话，适合跨设备接续观看。并发打开多路播放时，较早的会话可能被核心回收。
 
 ## 从源码构建
@@ -60,8 +60,8 @@ docker compose -f docker-compose.web.yml up -d
 docker compose -f docker-compose.web.yml up -d --build
 ```
 
-[Dockerfile.web](../Dockerfile.web) 只构建 Web 命令。Go 1.27 将网页资源直接嵌入程序，无需 Node.js。若只需 Linux 静态二进制，可按目标机器修改 `GOARCH`。`mydouyin_web` 标签仅供构建 Linux Web 入口，排除桌面 GStreamer 和系统音频解码器依赖。仓库桌面测试使用默认标签。
+[Dockerfile.web](../Dockerfile.web) 只构建 Web 命令。Go 1.27 将网页资源直接嵌入程序，无需 Node.js。若只需 Linux 静态二进制，可按目标机器修改 `GOARCH`。`foxplay_web` 标签仅供构建 Linux Web 入口，排除桌面 GStreamer 和系统音频解码器依赖。仓库桌面测试使用默认标签。
 
 ```sh
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags mydouyin_web -trimpath -ldflags='-s -w' -o mydouyin-web ./cmd/mydouyin-web
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags foxplay_web -trimpath -ldflags='-s -w' -o foxplay-web ./cmd/foxplay-web
 ```

@@ -26,7 +26,7 @@ const (
 // that takes an AAC encoder.
 var liveLevelInPlaylist = runtime.GOOS == "android"
 
-const liveLevelTag = "#EXT-X-MYDOUYIN-GAIN:"
+const liveLevelTag = "#EXT-X-FOXPLAY-GAIN:"
 
 // liveLevelGain is how much louder a room of lufs plays.
 func liveLevelGain(lufs float64) float64 {

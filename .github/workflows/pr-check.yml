@@ -61,7 +61,7 @@ jobs:
                   headers={
                       "Accept": "application/vnd.github+json",
                       "Authorization": f"Bearer {token}",
-                      "User-Agent": "mydouyin-pr-gate",
+                      "User-Agent": "foxplay-pr-gate",
                   },
               )
               with urllib.request.urlopen(req, timeout=15) as resp:

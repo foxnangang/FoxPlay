@@ -4,7 +4,7 @@
 
 这里收录项目里真实踩过的坑，以及从源码限制里能直接推出的坑。每条都按「现象、根因、正确写法、检查与依据」来写。
 
-「检查」一栏说明 `mydouyin plugin verify` 能不能发现：
+「检查」一栏说明 `foxplay plugin verify` 能不能发现：
 
 - **verify 拦截**：对应步骤 `FAIL`，退出码为 1。
 - **verify 告警**：出现 `WARN`，不影响退出码。
@@ -58,7 +58,7 @@
 - **正确写法**：
   - 不要随便写一个别家浏览器的 `userAgent`。确实要写时，选与内核一致的 UA，并在 Windows 和 macOS 上各走一遍登录。
   - 始终声明 `cookie_auth` 并实现 `importCookie`，网页登录走不通时用户还能导入 Cookie。
-- **检查与依据**：无自动检查。见 [`plugin_cookie_web_login.go`](../../internal/app/plugin_cookie_web_login.go) 的 `pluginCookieWebPageOptions`、[`yt_auth.go`](../../internal/app/yt_auth.go) 的 `ytVerifyPageOptions`。进展看 [#1842](https://github.com/margbug01/MyDouyin/issues/1842)。
+- **检查与依据**：无自动检查。见 [`plugin_cookie_web_login.go`](../../internal/app/plugin_cookie_web_login.go) 的 `pluginCookieWebPageOptions`、[`yt_auth.go`](../../internal/app/yt_auth.go) 的 `ytVerifyPageOptions`。进展看 [#1842](https://github.com/foxnangang/FoxPlay/issues/1842)。
 
 ### 1.4 访客 Cookie 被当成登录态
 
@@ -112,7 +112,7 @@
 ### 1.9 自建媒体服务器按客户端名拦截（#1641）
 
 - **现象**：部分 Emby 服务器连接失败或首页空白，接口返回 `403 CLIENT_BLOCKED`。
-- **根因**：服主限制了可接入的客户端名，`MyDouyin` 不在名单里。
+- **根因**：服主限制了可接入的客户端名，`FoxPlay` 不在名单里。
 - **正确写法**：
   - 识别这个错误并原样告诉用户，不要统一显示成“无法连接”，也不要自动换名重试。
   - 在 `settingsSchema` 里提供默认关闭的兼容开关，说明会以什么名义访问，由用户决定。
@@ -290,10 +290,10 @@
 ### 4.3 `import` 找不到模块
 
 - **现象**：报 `unsupported non-relative module import` 或 `escapes plugin directory`。
-- **根因**：没有 npm 解析，脚本只能导入包内的相对路径，或宿主内置的共享工具模块 `mydouyin:kit/*`（`danmu`、`tmdb`、`http`、`text`，对应能力 `kit.v1`）。
+- **根因**：没有 npm 解析，脚本只能导入包内的相对路径，或宿主内置的共享工具模块 `foxplay:kit/*`（`danmu`、`tmdb`、`http`、`text`，对应能力 `kit.v1`）。
 - **正确写法**：
   - 导入包内文件：`import { sign } from "./sign"`。会依次尝试原路径、`.ts`、`.js`、`/index.ts`、`/index.js`。写 `./sign.js` 时也会找 `./sign.ts`。
-  - 导入宿主共享工具：`import { fetchDanmaku } from "mydouyin:kit/danmu"`（无需随包分发，记得在 `manifest.json` 写 `"requires": ["kit.v1"]`）。
+  - 导入宿主共享工具：`import { fetchDanmaku } from "foxplay:kit/danmu"`（无需随包分发，记得在 `manifest.json` 写 `"requires": ["kit.v1"]`）。
   - 需要第三方库时，先用打包工具打成一个文件，并确认它不依赖 Node.js 或 DOM。
   - 多文件插件不要用 `manifest.json` 直链分发，这种方式只下载入口脚本和图标。
 - **检查与依据**：静态 `import` 加载时拒绝。见 `compile.go` 的 `resolveModule`、[`market.go`](../../internal/plugin/market.go) 的 `PullBundleFromURL`。
@@ -432,8 +432,8 @@
 
 ## 发布前清单
 
-- [ ] `mydouyin plugin verify <dir>` 没有 `FAIL`，每条 `WARN` 都看过。
-- [ ] `mydouyin plugin verify <dir> --probe` 通过。
+- [ ] `foxplay plugin verify <dir>` 没有 `FAIL`，每条 `WARN` 都看过。
+- [ ] `foxplay plugin verify <dir> --probe` 通过。
 - [ ] 打好的 `.mdp` 单独再 `verify` 一次。
 - [ ] 用 `--plugin-dev` 实际走过：首页翻页、搜索、详情、选集、播放、切线路。
 - [ ] 有登录的：走过登录、重启后仍登录、退出、换账号、导入 Cookie。

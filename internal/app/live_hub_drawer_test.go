@@ -12,9 +12,9 @@ import (
 // followed rooms, on air first; a click switches the room on screen without
 // leaving full screen, and the list slides back once the pointer leaves it.
 // A pointer only crossing the edge leaves it be.
-func TestMyLiveFullscreenQuickSwitchDrawer(t *testing.T) {
+func TestFoxLiveFullscreenQuickSwitchDrawer(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a, tt := env.a, env.tt
 	a.switchMode(modeLive)
 	a.liveSetAllDanmaku(false)

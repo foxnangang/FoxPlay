@@ -321,7 +321,7 @@ type myLiveTestEnv struct {
 	failURL map[string]error
 }
 
-func newMyLiveTestEnv(t *testing.T) *myLiveTestEnv {
+func newFoxLiveTestEnv(t *testing.T) *myLiveTestEnv {
 	t.Helper()
 	dir := t.TempDir()
 	settingsPath := filepath.Join(dir, "settings.json")
@@ -414,7 +414,7 @@ func (e *myLiveTestEnv) lastPlayer() *fakeLiveVideoPlayer {
 	return e.opened[len(e.opened)-1]
 }
 
-func TestMyLiveEightModeSettingsMigrationAndShortcut(t *testing.T) {
+func TestFoxLiveEightModeSettingsMigrationAndShortcut(t *testing.T) {
 	t.Parallel()
 	// 1. Backward-compatible upgrade from an 8-mode settings.json (without "live").
 	legacyJSON := `{
@@ -437,7 +437,7 @@ func TestMyLiveEightModeSettingsMigrationAndShortcut(t *testing.T) {
 			t.Fatalf("parseAppMode(%q) = %v, want modeLive", raw, got)
 		}
 	}
-	if modeLive.String() != "live" || modeTitle(modeLive) != "MyLive" || modeLogo(modeLive) != liveLogo {
+	if modeLive.String() != "live" || modeTitle(modeLive) != "FoxLive" || modeLogo(modeLive) != liveLogo {
 		t.Fatalf("modeLive identity mismatch: str=%q title=%q", modeLive.String(), modeTitle(modeLive))
 	}
 	if !strings.HasSuffix(modeKeyName(modeLive), "5") {
@@ -450,9 +450,9 @@ func TestMyLiveEightModeSettingsMigrationAndShortcut(t *testing.T) {
 		t.Fatal("paletteFor(modeLive) did not apply liveAccent")
 	}
 
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	if env.a.ml != nil {
-		t.Fatal("MyLive must stay lazily nil before entering modeLive")
+		t.Fatal("FoxLive must stay lazily nil before entering modeLive")
 	}
 	env.tt.Key(ui.Cmd, ui.Key5)
 	env.settle()
@@ -461,9 +461,9 @@ func TestMyLiveEightModeSettingsMigrationAndShortcut(t *testing.T) {
 	}
 }
 
-func TestMyLivePasteToWatchAutoGroupAndShelfActions(t *testing.T) {
+func TestFoxLivePasteToWatchAutoGroupAndShelfActions(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.statuses["huya:660000"] = livepkg.RoomStatus{
 		Platform:  livepkg.PlatformHuya,
 		RoomID:    "660000",
@@ -561,7 +561,7 @@ func TestMyLivePasteToWatchAutoGroupAndShelfActions(t *testing.T) {
 
 func TestLiveHubDanmakuIgnoresVideoClear(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.now = nil
 	a.clear, a.dmOff = true, true
@@ -608,11 +608,11 @@ func TestLiveHubDanmakuIgnoresVideoClear(t *testing.T) {
 	}
 }
 
-func TestMyLiveDanmakuSwitchesKeepChat(t *testing.T) {
+func TestFoxLiveDanmakuSwitchesKeepChat(t *testing.T) {
 	t.Parallel()
 	for _, toggle := range []string{"本窗弹幕", "全部弹幕"} {
 		t.Run(toggle, func(t *testing.T) {
-			env := newMyLiveTestEnv(t)
+			env := newFoxLiveTestEnv(t)
 			a, tt := env.a, env.tt
 			env.backend.dmFeeds["douyu:550"] = []livepkg.DanmakuMsg{{Text: "开场"}}
 			a.switchMode(modeLive)
@@ -659,9 +659,9 @@ func TestMyLiveDanmakuSwitchesKeepChat(t *testing.T) {
 	}
 }
 
-func TestMyLiveSuperChatOverlay(t *testing.T) {
+func TestFoxLiveSuperChatOverlay(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.now = nil
 	a.switchMode(modeLive)
@@ -691,8 +691,8 @@ func TestMyLiveSuperChatOverlay(t *testing.T) {
 	shot(t, env.tt, "live-sc.png")
 }
 
-func TestMyLiveTopDanmakuSettings(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+func TestFoxLiveTopDanmakuSettings(t *testing.T) {
+	env := newFoxLiveTestEnv(t)
 	env.tt.SetSize(minWinW, minWinH)
 	env.a.switchMode(modeLive)
 	env.a.liveSetLayout(liveLayout1x2)
@@ -727,7 +727,7 @@ func TestMyLiveTopDanmakuSettings(t *testing.T) {
 
 func TestLiveHubCloseCellCompactsPlayingGrid(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.dmFeeds["huya:104"] = []livepkg.DanmakuMsg{{Text: "第四路"}}
 	a := env.a
 	a.switchMode(modeLive)
@@ -795,7 +795,7 @@ func TestLiveHubCloseCellCompactsPlayingGrid(t *testing.T) {
 // next room takes the pane left empty.
 func TestLiveHubPickedGridKeepsShape(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	env.settle()
@@ -822,7 +822,7 @@ func TestLiveHubPickedGridKeepsShape(t *testing.T) {
 // #1872: nine rooms play side by side, and closing one leaves its pane
 // empty.
 func TestLiveHubNineGrid(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	env.settle()
@@ -884,7 +884,7 @@ func TestLiveHubNineGrid(t *testing.T) {
 
 func TestLiveHubCloseWhileNextRoomConnects(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.dmFeeds["huya:102"] = []livepkg.DanmakuMsg{{Text: "第二路"}}
 	a := env.a
 	a.switchMode(modeLive)
@@ -902,9 +902,9 @@ func TestLiveHubCloseWhileNextRoomConnects(t *testing.T) {
 	}
 }
 
-func TestMyLiveQuadGridSoloAudioFocusMaximizeAndChat(t *testing.T) {
+func TestFoxLiveQuadGridSoloAudioFocusMaximizeAndChat(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.canSend[livepkg.PlatformBili] = true
 	env.backend.dmFeeds["bilibili:6"] = []livepkg.DanmakuMsg{
 		{Platform: livepkg.PlatformBili, User: "观众A", Text: "高能预警", Color: 0x00ff88, Mode: 1},
@@ -1022,26 +1022,26 @@ func TestMyLiveQuadGridSoloAudioFocusMaximizeAndChat(t *testing.T) {
 	env.a.ml.chatOpen = true
 	biliCell.wsOnline = true
 	beforeSend := len(biliCell.messages)
-	biliCell.chatDraft = "干杯 MyLive!"
+	biliCell.chatDraft = "干杯 FoxLive!"
 	env.tt.Frame()
 	if err := env.tt.Click("发送"); err != nil {
 		t.Fatalf("click 发送 in live chat drawer: %v", err)
 	}
 	env.settle()
 	for _, user := range []string{"我", "观众"} {
-		env.a.liveHandleDanmakuForCell(biliCell, livepkg.DanmakuMsg{Platform: livepkg.PlatformBili, User: user, Text: "干杯 MyLive!"})
+		env.a.liveHandleDanmakuForCell(biliCell, livepkg.DanmakuMsg{Platform: livepkg.PlatformBili, User: user, Text: "干杯 FoxLive!"})
 	}
 	if len(biliCell.messages) != beforeSend+2 || biliCell.chatDraft != "" {
 		t.Fatalf("push after receipt: %v", biliCell.messages[beforeSend:])
 	}
-	if len(env.backend.sentDanmaku) != 1 || env.backend.sentDanmaku[0] != "6:干杯 MyLive!" {
-		t.Fatalf("sentDanmaku = %v, want [6:干杯 MyLive!]", env.backend.sentDanmaku)
+	if len(env.backend.sentDanmaku) != 1 || env.backend.sentDanmaku[0] != "6:干杯 FoxLive!" {
+		t.Fatalf("sentDanmaku = %v, want [6:干杯 FoxLive!]", env.backend.sentDanmaku)
 	}
 }
 
-func TestMyLiveDouyinChatSendsAndDropsItsPushEcho(t *testing.T) {
+func TestFoxLiveDouyinChatSendsAndDropsItsPushEcho(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformDouyin, "656", "", "", "", "")
 	env.settle()
@@ -1084,9 +1084,9 @@ func TestMyLiveDouyinChatSendsAndDropsItsPushEcho(t *testing.T) {
 	}
 }
 
-func TestMyLiveReconnectAfterHealthyPlayback(t *testing.T) {
+func TestFoxLiveReconnectAfterHealthyPlayback(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	const platform, room = livepkg.PlatformDouyin, "656"
 	env.a.liveOpenRoomInSlot(0, platform, room, "", "", "", "")
@@ -1120,9 +1120,9 @@ func TestMyLiveReconnectAfterHealthyPlayback(t *testing.T) {
 	}
 }
 
-func TestMyLiveBiliSelectedLineAndFailover(t *testing.T) {
+func TestFoxLiveBiliSelectedLineAndFailover(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	const hls, flv, backup = "https://a/live.m3u8", "https://b/live.flv", "https://c/live.m3u8"
 	env.backend.plans["bilibili:6"] = livepkg.StreamPlan{
 		Platform: livepkg.PlatformBili, RoomID: "6", State: livepkg.StateLive, HlsURL: hls, FlvURL: flv,
@@ -1144,9 +1144,9 @@ func TestMyLiveBiliSelectedLineAndFailover(t *testing.T) {
 	}
 }
 
-func TestMyLiveCodecRequest(t *testing.T) {
+func TestFoxLiveCodecRequest(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "666", "", "", "", "")
@@ -1167,8 +1167,8 @@ func TestMyLiveCodecRequest(t *testing.T) {
 	check(false)
 }
 
-func TestMyLiveWaitingPictureKeepsCover(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+func TestFoxLiveWaitingPictureKeepsCover(t *testing.T) {
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	l := a.ml
@@ -1205,10 +1205,10 @@ func TestMyLiveWaitingPictureKeepsCover(t *testing.T) {
 	}
 }
 
-func TestMyLiveHEVCToH264AndHLSStreamFallback(t *testing.T) {
+func TestFoxLiveHEVCToH264AndHLSStreamFallback(t *testing.T) {
 	t.Parallel()
 	t.Run("open_failure_fallback", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		hevcURL := "https://tx.flv.huya.com/src/660000-codec265.flv"
 		h264URL := "https://tx.flv.huya.com/src/660000-codec264.flv"
 		hlsURL := "https://tx.hls.huya.com/src/660000.m3u8"
@@ -1246,7 +1246,7 @@ func TestMyLiveHEVCToH264AndHLSStreamFallback(t *testing.T) {
 	})
 
 	t.Run("runtime_decoder_error_fallback", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		hevcURL := "https://al.flv.huya.com/src/770000-hevc.flv"
 		h264URL := "https://al.flv.huya.com/src/770000-h264.flv"
 		env.backend.plans["huya:770000"] = livepkg.StreamPlan{
@@ -1280,9 +1280,9 @@ func TestMyLiveHEVCToH264AndHLSStreamFallback(t *testing.T) {
 	})
 }
 
-func TestMyLiveChatWhileOtherRoomMaximized(t *testing.T) {
+func TestFoxLiveChatWhileOtherRoomMaximized(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a, tt := env.a, env.tt
 	a.switchMode(modeLive)
 	a.liveSetAllDanmaku(false)
@@ -1315,9 +1315,9 @@ func TestMyLiveChatWhileOtherRoomMaximized(t *testing.T) {
 	}
 }
 
-func TestMyLivePauseAndOcclusionBandwidthSuspend(t *testing.T) {
+func TestFoxLivePauseAndOcclusionBandwidthSuspend(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.a.liveSetLayout(liveLayout1x2)
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "1001", "", "", "", "")
@@ -1388,7 +1388,7 @@ func TestMyLivePauseAndOcclusionBandwidthSuspend(t *testing.T) {
 	}
 }
 
-func TestMyLiveCrossModeSplitCookieAuthAndCompanion(t *testing.T) {
+func TestFoxLiveCrossModeSplitCookieAuthAndCompanion(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_CONFIG_HOME", home)
@@ -1401,7 +1401,7 @@ func TestMyLiveCrossModeSplitCookieAuthAndCompanion(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.settingsFile = filepath.Join(profileDir, "settings.json")
 	env.a.switchMode(modeLive)
 	env.settle()
@@ -1450,7 +1450,7 @@ func TestMyLiveCrossModeSplitCookieAuthAndCompanion(t *testing.T) {
 		t.Fatal("Huya cookie logout did not clear state and file")
 	}
 
-	// 3. Cross-mode split.go: pin playing MyLive to side pane while MyFanqie runs in main pane!
+	// 3. Cross-mode split.go: pin playing FoxLive to side pane while FoxFanqie runs in main pane!
 	env.backend.plans["douyu:9999"] = livepkg.StreamPlan{
 		Platform: livepkg.PlatformDouyu,
 		RoomID:   "9999",
@@ -1474,7 +1474,7 @@ func TestMyLiveCrossModeSplitCookieAuthAndCompanion(t *testing.T) {
 	}
 }
 
-func TestMyLiveWebDAVFollowsRoundTrip(t *testing.T) {
+func TestFoxLiveWebDAVFollowsRoundTrip(t *testing.T) {
 	t.Parallel()
 	dav := &fakeDAV{dirs: map[string]bool{"/dav/": true}, files: map[string][]byte{}}
 	srv := httptest.NewServer(dav)
@@ -1483,7 +1483,7 @@ func TestMyLiveWebDAVFollowsRoundTrip(t *testing.T) {
 
 	// Source machine writes live-follows.json and uploads WebDAV bundle.
 	src := settingsApp(t, `{"autoNext":true}`)
-	src.backup.dav = webdavConfig{URL: srv.URL + "/dav/MyDouyin", User: "me", Password: "dav-pass"}
+	src.backup.dav = webdavConfig{URL: srv.URL + "/dav/FoxPlay", User: "me", Password: "dav-pass"}
 	srcStore, err := livepkg.NewFollowStore(src.liveFollowsPath())
 	if err != nil {
 		t.Fatal(err)
@@ -1510,7 +1510,7 @@ func TestMyLiveWebDAVFollowsRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	dav.mu.Lock()
-	_, uploaded := dav.files["/dav/MyDouyin/"+webdavLiveFollowsName]
+	_, uploaded := dav.files["/dav/FoxPlay/"+webdavLiveFollowsName]
 	dav.mu.Unlock()
 	if !uploaded {
 		t.Fatalf("WebDAV server missing %s", webdavLiveFollowsName)
@@ -1550,7 +1550,7 @@ func TestMyLiveWebDAVFollowsRoundTrip(t *testing.T) {
 	}
 }
 
-func TestMyLivePorcelainLogoAndMediaClientNoBodyTimeout(t *testing.T) {
+func TestFoxLivePorcelainLogoAndMediaClientNoBodyTimeout(t *testing.T) {
 	t.Parallel()
 	img, err := png.Decode(bytes.NewReader(liveLogoPNG))
 	if err != nil {
@@ -1564,7 +1564,7 @@ func TestMyLivePorcelainLogoAndMediaClientNoBodyTimeout(t *testing.T) {
 		}
 	}
 
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml
@@ -1586,9 +1586,9 @@ func TestMyLivePorcelainLogoAndMediaClientNoBodyTimeout(t *testing.T) {
 	}
 }
 
-func TestMyLiveCrossPlatformSearchAndSubscribe(t *testing.T) {
+func TestFoxLiveCrossPlatformSearchAndSubscribe(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.searchResults = []livepkg.SearchRoom{
 		{Platform: livepkg.PlatformHuya, RoomID: "660000", Anchor: "英雄联盟赛事", Title: "LPL 总决赛", Category: "英雄联盟", State: livepkg.StateLive, OnlineText: "180万"},
 		{Platform: livepkg.PlatformDouyu, RoomID: "288016", Anchor: "英雄联盟官方赛事", Title: "LPL 二路解说", Category: "英雄联盟", State: livepkg.StateLive, OnlineText: "96万"},
@@ -1634,9 +1634,9 @@ func TestMyLiveCrossPlatformSearchAndSubscribe(t *testing.T) {
 	}
 }
 
-func TestMyLiveDragToZoneAutoPartitioning(t *testing.T) {
+func TestFoxLiveDragToZoneAutoPartitioning(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 
@@ -1716,9 +1716,9 @@ func TestMyLiveDragToZoneAutoPartitioning(t *testing.T) {
 	}
 }
 
-func TestMyLiveTwoColumnQRFirstAuthDialog(t *testing.T) {
+func TestFoxLiveTwoColumnQRFirstAuthDialog(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 
@@ -1756,9 +1756,9 @@ func TestMyLiveTwoColumnQRFirstAuthDialog(t *testing.T) {
 	}
 }
 
-func TestMyLiveInlineEditBoundsUnifiedFilterAndBrandMenuKeepsVideo(t *testing.T) {
+func TestFoxLiveInlineEditBoundsUnifiedFilterAndBrandMenuKeepsVideo(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.settle()
 	l := env.a.ml
@@ -1817,9 +1817,9 @@ func TestMyLiveInlineEditBoundsUnifiedFilterAndBrandMenuKeepsVideo(t *testing.T)
 	}
 }
 
-func TestMyLiveEnglishKeywordSearchesDouyinAndSurfacesVerifyNotice(t *testing.T) {
+func TestFoxLiveEnglishKeywordSearchesDouyinAndSurfacesVerifyNotice(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.backend.searchResults = []livepkg.SearchRoom{
 		{Platform: livepkg.PlatformHuya, RoomID: "31203728", Anchor: "IShowSpeed", Title: "IShowSpeed", State: livepkg.StateOffline},
 	}
@@ -1891,14 +1891,14 @@ func makeLiveStagePoster(hexBg1, hexBg2 string) ([]byte, error) {
 	return buf.Bytes(), err
 }
 
-func TestMyLiveQuadScreenshot(t *testing.T) {
+func TestFoxLiveQuadScreenshot(t *testing.T) {
 	t.Parallel()
 	outPath := os.Getenv("MYLIVE_SHOT")
 	if outPath == "" {
 		t.Skip("MYLIVE_SHOT not set")
 	}
 
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.now = nil // use real ui.Tester clock so danmakuLayer's frame-late compensation aligns seamlessly
 	env.a.orbit.theme = "dark"
 	env.a.switchMode(modeLive)
@@ -2171,10 +2171,10 @@ func TestMyLiveQuadScreenshot(t *testing.T) {
 	}
 }
 
-func TestMyLiveVolumeBoost300AndNoHeadroomCut(t *testing.T) {
+func TestFoxLiveVolumeBoost300AndNoHeadroomCut(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
-	// Ensure global loudness norm is ON (the default) to prove MyLive streams
+	env := newFoxLiveTestEnv(t)
+	// Ensure global loudness norm is ON (the default) to prove FoxLive streams
 	// are never attenuated by ScalarLeveler's -6 dB metadata-less headroom cut.
 	prevNorm := loudnessNormNow.Swap(true)
 	t.Cleanup(func() { loudnessNormNow.Store(prevNorm) })
@@ -2195,7 +2195,7 @@ func TestMyLiveVolumeBoost300AndNoHeadroomCut(t *testing.T) {
 		t.Fatal("expected stream open call")
 	}
 	if capturedOpts[0].LoudnessNorm {
-		t.Fatalf("MyLive stream opened with LoudnessNorm=true; want false to avoid -6 dB cut")
+		t.Fatalf("FoxLive stream opened with LoudnessNorm=true; want false to avoid -6 dB cut")
 	}
 
 	fp := env.opened[len(env.opened)-1]
@@ -2238,7 +2238,7 @@ func TestMyLiveVolumeBoost300AndNoHeadroomCut(t *testing.T) {
 		t.Fatal("expected 300% on hover")
 	}
 
-	// Lower main app volume to 40% (0.4): MyLive cell volume is decoupled from
+	// Lower main app volume to 40% (0.4): FoxLive cell volume is decoupled from
 	// main app volume (#1276), so 250% cell boost stays at 2.5 effective gain.
 	env.a.setVolume(0.4, false)
 	env.a.ml.cells[0].volume = 2.5
@@ -2298,10 +2298,10 @@ func TestMyLiveVolumeBoost300AndNoHeadroomCut(t *testing.T) {
 	}
 }
 
-func TestMyLiveFullscreenSingleAndMultiRoom(t *testing.T) {
+func TestFoxLiveFullscreenSingleAndMultiRoom(t *testing.T) {
 	t.Parallel()
 	t.Run("single_huya_room_1x1", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		env.a.switchMode(modeLive)
 		env.a.liveSetLayout(liveLayout1x1)
 		env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660000", "", "虎牙单屏全屏测试", "虎牙主播", "")
@@ -2405,7 +2405,7 @@ func TestMyLiveFullscreenSingleAndMultiRoom(t *testing.T) {
 	})
 
 	t.Run("multi_room_2x2_grid_and_pip", func(t *testing.T) {
-		env := newMyLiveTestEnv(t)
+		env := newFoxLiveTestEnv(t)
 		env.a.switchMode(modeLive)
 		env.a.liveSetLayout(liveLayout2x2)
 		env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660000", "", "虎牙主屏", "虎牙主播", "")
@@ -2486,12 +2486,12 @@ func TestMyLiveFullscreenSingleAndMultiRoom(t *testing.T) {
 	})
 }
 
-// #1092: the stream MyLive opens can ask for a fresh address of the same
+// #1092: the stream FoxLive opens can ask for a fresh address of the same
 // kind, on the line and quality it plays, once its CDN refuses the one it
 // served.
-func TestMyLiveStreamRefreshesRefusedAddress(t *testing.T) {
+func TestFoxLiveStreamRefreshesRefusedAddress(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	var mu sync.Mutex
 	var refresh func(context.Context) (string, error)
 	var opened string
@@ -2531,7 +2531,7 @@ func TestMyLiveStreamRefreshesRefusedAddress(t *testing.T) {
 // pane in focus and leaves the rest playing.
 func TestLiveHubListReplacesTheFocusedPane(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	for i, room := range []string{"101", "102", "103"} {

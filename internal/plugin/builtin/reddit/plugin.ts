@@ -1,5 +1,5 @@
-// plugin.ts — Reddit (MyReddit) 官方插件入口。
-// 实现 MyDouyin 时间线社区插件契约：channels / homeFeed / browseCatalog / suggest /
+// plugin.ts — Reddit (FoxReddit) 官方插件入口。
+// 实现 FoxPlay 时间线社区插件契约：channels / homeFeed / browseCatalog / suggest /
 // shortDramaFeed / detail / episodes / allEpisodes / resolveEpisode / resolveLine /
 // resolvePlayable / comments / postComment / interact / userProfile / authStatus /
 // importCookie / logout / settingsSchema / callAction。
@@ -1523,7 +1523,7 @@ export function settingsSchema() {
   }
 
   return {
-    title: "MyReddit 设置",
+    title: "FoxReddit 设置",
     status: statusParts.join(" · "),
     status_tone: session.signedIn ? "ok" : "muted",
     sections: [

@@ -1,6 +1,6 @@
 package app
 
-// Register English translations for MyTV T3 netdisk auth & FishConfig dialog
+// Register English translations for FoxTV T3 netdisk auth & FishConfig dialog
 // strings without touching i18n_en.go.
 func init() {
 	entries := map[string]string{

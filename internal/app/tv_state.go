@@ -52,7 +52,7 @@ func tvSiteTimeout(site tvbox.Site, home bool) time.Duration {
 	return tvRequestTimeout
 }
 
-// tvRootKind selects which top-level MyTV tab is active in the dock.
+// tvRootKind selects which top-level FoxTV tab is active in the dock.
 type tvRootKind uint8
 
 const (
@@ -66,7 +66,7 @@ const (
 // needsConfig reports whether the root shows the subscription's content.
 func (r tvRootKind) needsConfig() bool { return r == tvRootVod || r == tvRootLive }
 
-// tvPageKind discriminates pushed sub-pages over a MyTV root.
+// tvPageKind discriminates pushed sub-pages over a FoxTV root.
 type tvPageKind uint8
 
 const (
@@ -177,7 +177,7 @@ func (s *tvSearchState) merged() []tvbox.MergedVod {
 }
 
 // tvOpenReq is a VOD to open once the subscription has loaded, as a hub
-// history entry clicked before MyTV has its sites.
+// history entry clicked before FoxTV has its sites.
 type tvOpenReq struct {
 	siteKey  string
 	vod      tvbox.Vod
@@ -186,7 +186,7 @@ type tvOpenReq struct {
 	progress time.Duration
 }
 
-// tvApp holds lazily initialized MyTV state: subscription, sites, browsing,
+// tvApp holds lazily initialized FoxTV state: subscription, sites, browsing,
 // search, live channels, dialogs and the active player.
 type tvApp struct {
 	cfg   tvbox.Config
@@ -602,7 +602,7 @@ func (a *app) tvModalOpen() bool {
 	return a.tv.subDialogOpen || a.tv.siteMenuOpen || a.tv.remoteDialogOpen
 }
 
-// tvEscape closes the topmost MyTV layer: a dialog, a menu, 网页全屏, then a page.
+// tvEscape closes the topmost FoxTV layer: a dialog, a menu, 网页全屏, then a page.
 func (a *app) tvEscape() bool {
 	t := a.tv
 	if t == nil {
@@ -630,7 +630,7 @@ func (a *app) tvEscape() bool {
 }
 
 // tvEnsureSubLoaded makes sure the active subscription's config is loading or
-// loaded even when MyTV is shown in the secondary split pane rather than a.mode.
+// loaded even when FoxTV is shown in the secondary split pane rather than a.mode.
 func (a *app) tvEnsureSubLoaded() bool {
 	t := a.ensureTV()
 	if t.svc == nil {
@@ -647,7 +647,7 @@ func (a *app) tvEnsureSubLoaded() bool {
 	return false
 }
 
-// tvEnsureActiveLoaded loads whatever the visible MyTV surface still lacks:
+// tvEnsureActiveLoaded loads whatever the visible FoxTV surface still lacks:
 // the subscription's config, the site's home, a category page or live groups.
 func (a *app) tvEnsureActiveLoaded() {
 	if a.mode != modeTVBox {
@@ -657,7 +657,7 @@ func (a *app) tvEnsureActiveLoaded() {
 	if t.svc == nil {
 		return
 	}
-	// MyTV kept a 外部播放器 of its own before 设置 → 通用 held the one
+	// FoxTV kept a 外部播放器 of its own before 设置 → 通用 held the one
 	// choice (#319): one chosen there carries over once, unless 设置 has one.
 	if t.state.ExternalPlayerID != "" || t.state.CustomPlayerPath != "" {
 		if a.ext.id == "" {
@@ -884,7 +884,7 @@ func tvLooksInline(raw string) bool {
 }
 
 // tvAddSubscriptionOrText adds what the subscription field holds: a URL or
-// path as is, or pasted text validated by the client and saved in MyTV's
+// path as is, or pasted text validated by the client and saved in FoxTV's
 // folder, so it reloads like any subscription.
 func (a *app) tvAddSubscriptionOrText(name, rawInput string) {
 	a.tvAddSubscriptionOrTextWithUA(name, rawInput, "")
@@ -2925,7 +2925,7 @@ func tvErrorText(err error) string {
 	case errors.Is(err, tvbox.ErrEmptySubscription):
 		return "订阅为空或无法解析"
 	case errors.Is(err, tvbox.ErrUnsupportedType3):
-		return "该站点是安卓 JAR / 脚本爬虫（type 3），在「设置 → MyTV」一键安装安卓源引擎后就能用"
+		return "该站点是安卓 JAR / 脚本爬虫（type 3），在「设置 → FoxTV」一键安装安卓源引擎后就能用"
 	case errors.Is(err, tvbox.ErrNoPlayableURL):
 		if detail, ok := strings.CutPrefix(err.Error(), tvbox.ErrNoPlayableURL.Error()+": "); ok && strings.TrimSpace(detail) != "" {
 			return strings.TrimSpace(detail)
@@ -3103,7 +3103,7 @@ func (t *tvApp) lookupLiveChannel(it hub.Item) (tvbox.LiveChannel, bool) {
 	return ch, ok
 }
 
-// tvHubProvider serves MyTV: its local watch history, live channels, and a
+// tvHubProvider serves FoxTV: its local watch history, live channels, and a
 // search over the subscription's first searchable sites. The hub calls it off
 // the main goroutine, so it holds snapshots taken when it was made.
 type tvHubProvider struct {
@@ -3241,7 +3241,7 @@ func (p tvHubProvider) Search(ctx context.Context, q string) ([]hub.Item, error)
 	return out, nil
 }
 
-// tvHubOpen resumes a timeline or search entry in MyTV.
+// tvHubOpen resumes a timeline or search entry in FoxTV.
 func (a *app) tvHubOpen(it hub.Item) {
 	t := a.ensureTV()
 	if ch, ok := t.lookupLiveChannel(it); ok {

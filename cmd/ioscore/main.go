@@ -4,10 +4,10 @@
 // verify against the bundled roots when the system ones fail.
 //go:debug x509usefallbackroots=1
 
-// Command ioscore is libmydouyin_core.a, the iOS app's Go core: six C
+// Command ioscore is libfoxplay_core.a, the iOS app's Go core: six C
 // functions start, stop, suspend, resume and trim internal/core in the app's
 // process. Build it with scripts/build-ios-core.sh (-buildmode=c-archive),
-// which wraps it in MyDouyinCore.xcframework with the header mydouyin_core.h.
+// which wraps it in FoxPlayCore.xcframework with the header foxplay_core.h.
 package main
 
 /*
@@ -40,11 +40,11 @@ func infoJSON(info core.Info) string {
 	return string(b)
 }
 
-// MyDouyinCoreStart starts the core once and returns its core.Info as JSON,
-// in a C string the caller frees with MyDouyinCoreFreeString.
+// FoxPlayCoreStart starts the core once and returns its core.Info as JSON,
+// in a C string the caller frees with FoxPlayCoreFreeString.
 //
-//export MyDouyinCoreStart
-func MyDouyinCoreStart(dataDir, cacheDir, configJSON *C.char) *C.char {
+//export FoxPlayCoreStart
+func FoxPlayCoreStart(dataDir, cacheDir, configJSON *C.char) *C.char {
 	return C.CString(startCore(C.GoString(dataDir), C.GoString(cacheDir), C.GoString(configJSON)))
 }
 
@@ -86,8 +86,8 @@ func startCore(dataDir, cacheDir, configJSON string) (out string) {
 	return infoJSON(c.Info())
 }
 
-//export MyDouyinCoreStop
-func MyDouyinCoreStop() {
+//export FoxPlayCoreStop
+func FoxPlayCoreStop() {
 	mu.Lock()
 	defer mu.Unlock()
 	if running != nil {
@@ -96,8 +96,8 @@ func MyDouyinCoreStop() {
 	}
 }
 
-//export MyDouyinCoreTrim
-func MyDouyinCoreTrim(level C.int) {
+//export FoxPlayCoreTrim
+func FoxPlayCoreTrim(level C.int) {
 	mu.Lock()
 	c := running
 	mu.Unlock()
@@ -108,8 +108,8 @@ func MyDouyinCoreTrim(level C.int) {
 	}
 }
 
-//export MyDouyinCoreSuspend
-func MyDouyinCoreSuspend() {
+//export FoxPlayCoreSuspend
+func FoxPlayCoreSuspend() {
 	mu.Lock()
 	c := running
 	mu.Unlock()
@@ -118,12 +118,12 @@ func MyDouyinCoreSuspend() {
 	}
 }
 
-// MyDouyinCoreResume recovers the running core after iOS background suspension
+// FoxPlayCoreResume recovers the running core after iOS background suspension
 // and returns its updated core.Info as JSON, in a C string the caller frees
-// with MyDouyinCoreFreeString.
+// with FoxPlayCoreFreeString.
 //
-//export MyDouyinCoreResume
-func MyDouyinCoreResume() *C.char {
+//export FoxPlayCoreResume
+func FoxPlayCoreResume() *C.char {
 	return C.CString(resumeCore())
 }
 
@@ -142,8 +142,8 @@ func resumeCore() (out string) {
 	return infoJSON(c.Resume())
 }
 
-//export MyDouyinCoreFreeString
-func MyDouyinCoreFreeString(s *C.char) {
+//export FoxPlayCoreFreeString
+func FoxPlayCoreFreeString(s *C.char) {
 	C.free(unsafe.Pointer(s))
 }
 

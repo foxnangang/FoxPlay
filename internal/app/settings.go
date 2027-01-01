@@ -181,7 +181,7 @@ type settings struct {
 	LiveAnonymous         bool          `json:"liveAnonymous,omitempty"`
 	LiveRecordDir         string             `json:"liveRecordDir,omitempty"`
 	LiveRecordFollow      bool               `json:"liveRecordFollow,omitempty"`
-	LiveDanmakuOff        bool          `json:"liveDanmakuOff,omitempty"`        // MyLive's 全部弹幕 off (#1193); absent, as in older files, it is on
+	LiveDanmakuOff        bool          `json:"liveDanmakuOff,omitempty"`        // FoxLive's 全部弹幕 off (#1193); absent, as in older files, it is on
 	LiveHideGifts         bool          `json:"liveHideGifts,omitempty"`         // 屏蔽直播礼物消息: live chats leave out gifts (#1137)
 	TurnToastsOff         bool          `json:"turnToastsOff,omitempty"`         // 点赞 / 收藏操作提示 off (#976)
 	WorksStepOff          bool          `json:"worksStepOff,omitempty"`          // 打开「TA的作品」时优先切换作者作品 off (#1003)
@@ -196,7 +196,7 @@ type settings struct {
 	CommentsFullWidth     float32       `json:"commentsFullWidth,omitempty"`     // the same in full screen (#1608): -1 for the default; absent, as in older files, commentsWidth
 	ThreeCol              bool          `json:"threeCol,omitempty"`              // 竖屏宽屏三栏布局 (#982)
 	ThreeColLeftWidth     float32       `json:"threeColLeftWidth,omitempty"`     // its left column's width, as its divider left it; 0 for the default
-	BiliDrawerWidth       float32       `json:"biliDrawerWidth,omitempty"`       // MyBili video's side panel's, as its edge left it; 0 for the default (#349)
+	BiliDrawerWidth       float32       `json:"biliDrawerWidth,omitempty"`       // FoxBili video's side panel's, as its edge left it; 0 for the default (#349)
 	DockLabels            bool          `json:"dockLabels,omitempty"`            // 侧栏显示文字: each dock entry's name under its icon (#151)
 	DockAway              bool          `json:"dockAway,omitempty"`              // compatibility with the playback-only toggle
 	DockAwayMode          string        `json:"dockAwayMode,omitempty"`          // "" (off), "playing", or "always"
@@ -233,12 +233,12 @@ type settings struct {
 	WheelZoomMax          int           `json:"wheelZoomMax,omitempty"`          // the most, 0 for 150
 	UIFont                string        `json:"uiFont,omitempty"`                // 界面字体, "" for default, preset value, or custom family list (#498)
 	UIBoldMax             int           `json:"uiBoldMax,omitempty"`             // 界面粗体字重: the heaviest text gets, 600 or 500; 0 for as designed (#1545)
-	YTQuality             int           `json:"ytQuality,omitempty"`             // MyYouTube's 固定画质, a height of ytQualities; 0 for 自动 (#128)
-	YTTheater             bool          `json:"ytTheater,omitempty"`             // MyYouTube opens videos in 剧场 (#130)
+	YTQuality             int           `json:"ytQuality,omitempty"`             // FoxYouTube's 固定画质, a height of ytQualities; 0 for 自动 (#128)
+	YTTheater             bool          `json:"ytTheater,omitempty"`             // FoxYouTube opens videos in 剧场 (#130)
 	YTTheaterPanel        bool          `json:"ytTheaterPanel,omitempty"`        // with its comments open (#1843)
-	YTSubtitles           *bool         `json:"ytSubtitles,omitempty"`           // Subtitles for MyYouTube; nil, from before it had its own, follows that (#758)
-	YTSubTranslate        *bool         `json:"ytSubTranslate,omitempty"`        // SubTranslate for MyYouTube, nil as YTSubtitles
-	YTSubTransOnly        bool          `json:"ytSubTransOnly,omitempty"`        // MyYouTube's 仅显示译文 (#758)
+	YTSubtitles           *bool         `json:"ytSubtitles,omitempty"`           // Subtitles for FoxYouTube; nil, from before it had its own, follows that (#758)
+	YTSubTranslate        *bool         `json:"ytSubTranslate,omitempty"`        // SubTranslate for FoxYouTube, nil as YTSubtitles
+	YTSubTransOnly        bool          `json:"ytSubTransOnly,omitempty"`        // FoxYouTube's 仅显示译文 (#758)
 	YTAnonymousPlay       bool          `json:"ytAnonymousPlay,omitempty"`       // 播放时携带 YouTube 登录态 is off (#1349)
 	YTLanguage            string        `json:"youtubeLanguage,omitempty"`       // YouTube 内容语言, of yt.Languages; the core's name for it (#1863)
 	YTRegion              string        `json:"youtubeRegion,omitempty"`         // YouTube 内容地区, of yt.Regions
@@ -253,7 +253,7 @@ type settings struct {
 	// CommentFind is 评论区查找's 加载更多 and 自动加载更多评论 (#1048).
 	CommentFind commentFindPrefs `json:"commentFind,omitzero"`
 
-	LiveVolumes map[int]float64 `json:"liveVolumes,omitempty"` // MyLive slots 0–3 and detached windows (-1)
+	LiveVolumes map[int]float64 `json:"liveVolumes,omitempty"` // FoxLive slots 0–3 and detached windows (-1)
 
 	// DanmakuByMode is each mode's own 弹 by appMode.String; a mode left out
 	// keeps Danmaku, the one 弹 all modes shared before (#771).
@@ -262,9 +262,9 @@ type settings struct {
 	BiliGridDensity        string `json:"biliGridDensity,omitempty"`        // default large
 	BiliDynamicGridDensity string `json:"biliDynamicGridDensity,omitempty"` // default medium
 
-	BiliWatchLayout       string         `json:"biliWatchLayout,omitempty"` // MyBili watch page layout: "" (classic wide) or "immersive"
+	BiliWatchLayout       string         `json:"biliWatchLayout,omitempty"` // FoxBili watch page layout: "" (classic wide) or "immersive"
 	BiliImmersivePanel    string         `json:"biliImmersivePanel,omitempty"` // its sidebar as last left: "open", "closed" or "" (#1732)
-	BiliWindowMode        string         `json:"biliWindowMode,omitempty"`  // MyBili window mode: "" (single window) or "multi" (independent video windows, #541)
+	BiliWindowMode        string         `json:"biliWindowMode,omitempty"`  // FoxBili window mode: "" (single window) or "multi" (independent video windows, #541)
 	BiliWheelVolumeOff    bool           `json:"biliWheelVolumeOff,omitempty"`
 	BiliPauseOnSwitch     bool           `json:"biliPauseOnSwitch,omitempty"`
 	BiliFocusMainOnReturn bool           `json:"biliFocusMainOnReturn,omitempty"`
@@ -273,7 +273,7 @@ type settings struct {
 	BiliWatchLaterDrop    bool           `json:"biliWatchLaterDrop,omitempty"`    // a video of 稍后再看 played through leaves it (#1567)
 	ReplyAutoLoad         bool           `json:"biliReplyAutoLoad,omitempty"` // 楼中楼回复自动加载, B站's alone at first (#1164), then every mode's (#1505)
 	LiveWindowSize        [2]int         `json:"liveWindowSize,omitzero"`
-	LiveRoomDelays        map[string]int `json:"liveRoomDelays,omitempty"`  // MyLive per-room playback delay in seconds (1..30)
+	LiveRoomDelays        map[string]int `json:"liveRoomDelays,omitempty"`  // FoxLive per-room playback delay in seconds (1..30)
 	BiliWindowSize        [2]int         `json:"biliWindowSize,omitzero"`   // last normal video window size in DIPs
 	BiliRightClick        string         `json:"biliRightClick,omitempty"`  // a right click on the picture: a biliRightAction, "" for none (#361)
 	BiliRightDouble       string         `json:"biliRightDouble,omitempty"` // a right double click on it
@@ -968,7 +968,7 @@ func (a *app) applySettings(s settings, load bool, file string) {
 	a.pluginAutoUpdate = s.PluginAutoUpdate
 	a.pluginInputPrefs = normalizePluginInputPrefs(s.PluginInputPrefs)
 	a.pluginThemes = normalizePluginThemes(s.PluginThemes)
-	// Restoring tabs can create MyLive players.
+	// Restoring tabs can create FoxLive players.
 	a.startupVolPct = max(0, min(100, s.StartupVolumePct))
 	a.platformVolumeMemory = s.PlatformVolumeMemory
 	a.platformVolumes = maps.Clone(s.PlatformVolumes)
@@ -2154,7 +2154,7 @@ func (a *app) openAISubSettings() {
 	a.openSettings(settingsWatch)
 }
 
-// openTVEngineSettings opens 各模式专属 → 影视剧集 with MyTV's TMDB & Android engine panel expanded.
+// openTVEngineSettings opens 各模式专属 → 影视剧集 with FoxTV's TMDB & Android engine panel expanded.
 func (a *app) openTVEngineSettings() {
 	a.settingsTVAdvOpen = true
 	a.openModeSettings(modeTVBox)
@@ -2955,7 +2955,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		}
 
 	case modeTikTok:
-		a.settingsModeCard(s, modeTikTok, "TikTok（MyTikTok）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeTikTok, "TikTok（FoxTikTok）", isCurrent, collapsible, func() {
 			a.tiktokAccountRow(c, s.row)
 			a.startPageRow(c, s.row, modeTikTok)
 			curRegion, ok := normalizeTikTokRegion(a.ttRegion)
@@ -3109,7 +3109,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		})
 
 	case modeBili:
-		a.settingsModeCard(s, modeBili, "哔哩哔哩（MyBili）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeBili, "哔哩哔哩（FoxBili）", isCurrent, collapsible, func() {
 			a.biliAccountRow(c, s.row)
 			a.startPageRow(c, s.row, modeBili)
 			s.row("窗口模式", "多窗口模式下，点击 B 站视频会独立弹出播放窗口，可同时观看多个视频", func() {
@@ -3225,7 +3225,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		}
 
 	case modeYouTube:
-		a.settingsModeCard(s, modeYouTube, "YouTube（MyYouTube）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeYouTube, "YouTube（FoxYouTube）", isCurrent, collapsible, func() {
 			a.ytAccountRow(c, s.row)
 			a.startPageRow(c, s.row, modeYouTube)
 			s.row("YouTube 默认画质", "视频没有所选画质时，优先选用最接近的较低画质，没有更低的则选用最接近的较高画质", func() {
@@ -3317,19 +3317,19 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		})
 
 	case modeRenren:
-		a.settingsModeCard(s, modeRenren, "人人视频（MyRenren）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeRenren, "人人视频（FoxRenren）", isCurrent, collapsible, func() {
 			a.rrAccountRow(c, s.row)
 			a.startPageRow(c, s.row, modeRenren)
 		})
 
 	case modeTVBox:
-		a.settingsModeCard(s, modeTVBox, "MyTV 影视（TVBox 订阅与网盘）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeTVBox, "FoxTV 影视（TVBox 订阅与网盘）", isCurrent, collapsible, func() {
 			a.tvChannelRows(c, s.row)
 			a.startPageRow(c, s.row, modeTVBox)
-			s.disclosure("tv-adv", "MyTV 高级 · TMDB 与安卓源引擎", "TMDB 密钥与本地安卓源引擎（T3 / Jar）", "", false, &a.settingsTVAdvOpen, func() {
+			s.disclosure("tv-adv", "FoxTV 高级 · TMDB 与安卓源引擎", "TMDB 密钥与本地安卓源引擎（T3 / Jar）", "", false, &a.settingsTVAdvOpen, func() {
 				if a.tv == nil && a.mode != modeTVBox {
-					s.row("MyTV 尚未启动", "切换到 MyTV 后可配置 TMDB 密钥与安卓源引擎", func() {
-						if ui.Button(c.Key("tv-adv-enter"), tl("进入 MyTV")).Clicked() {
+					s.row("FoxTV 尚未启动", "切换到 FoxTV 后可配置 TMDB 密钥与安卓源引擎", func() {
+						if ui.Button(c.Key("tv-adv-enter"), tl("进入 FoxTV")).Clicked() {
 							a.switchMode(modeTVBox)
 							a.openTVEngineSettings()
 						}
@@ -3341,8 +3341,8 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		})
 
 	case modeLive:
-		a.settingsModeCard(s, modeLive, "聚合直播（MyLive）", isCurrent, false, func() {
-			s.row("账号隔离（匿名观看）", "只显示本地关注，不使用平台登录信息，不记观看历史，弹幕只读。切换会停止所有 MyLive 播放", func() {
+		a.settingsModeCard(s, modeLive, "聚合直播（FoxLive）", isCurrent, false, func() {
+			s.row("账号隔离（匿名观看）", "只显示本地关注，不使用平台登录信息，不记观看历史，弹幕只读。切换会停止所有 FoxLive 播放", func() {
 				on := a.liveAnonymous
 				if ui.Switch(c.Key("live-anonymous"), &on).Label(tl("账号隔离开关")).Changed() {
 					a.setLiveAnonymous(on)
@@ -3370,7 +3370,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 			s.row("录制画质", "开始录制时选用的画质", func() {
 				s.seg("liveRecordQuality", "录制画质选择", onOff(a.liveRecordFollow, "跟随播放", "最高画质"), []string{"最高画质", "跟随播放"}, func(v string) { a.liveRecordFollow = v == "跟随播放" })
 			})
-			s.row("录制保存路径", onOff(a.liveRecordDir == "", "默认保存到下载目录下的 MyLive 文件夹", a.liveRecordDir), func() {
+			s.row("录制保存路径", onOff(a.liveRecordDir == "", "默认保存到下载目录下的 FoxLive 文件夹", a.liveRecordDir), func() {
 				ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
 					if ui.Button(c.Key("live-record-dir"), tl("更改目录")).Disabled(a.dls().pickingDir).Clicked() {
 						a.pickDirectory("选择录制保存路径", browserFirstNonEmpty(a.liveRecordDir, customDownloadDir()), func(path string) { a.liveRecordDir = path })
@@ -3388,7 +3388,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 			a.fqSettingsSection(c, s.group, s.row, s.seg, s.disclosure)
 			return
 		}
-		if a.settingsModeHeader(s, modeFanqie, "番茄小说（MyFanqie）", isCurrent, collapsible) {
+		if a.settingsModeHeader(s, modeFanqie, "番茄小说（FoxFanqie）", isCurrent, collapsible) {
 			s.groupIdx++
 			return
 		}
@@ -3404,7 +3404,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 		}, s.row, s.seg, s.disclosure)
 
 	case modeXimalaya:
-		a.settingsModeCard(s, modeXimalaya, "喜马拉雅（MyXimalaya）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeXimalaya, "喜马拉雅（FoxXimalaya）", isCurrent, collapsible, func() {
 			a.xmAccountRow(c, s.row)
 			a.startPageRow(c, s.row, modeXimalaya)
 			a.bookOverlapRow(c, s.row)
@@ -3501,7 +3501,7 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 				ui.Switch(c.Key("biliAutoNext"), &a.biliAutoNext).Label(tl("B 站连播开关"))
 			})
 		})
-		s.row("影视剧集自动换线路", "动片等影视插件、人人视频与 MyTV 点播：当前线路解析失败、播放出错，或播放 5 秒仍无画面时，自动按顺序换到下一条线路，每条只试一次；暂停时不计时，手动选线路或选集后重新开始。关闭后线路不通时停在原线路，由你手动切换", func() {
+		s.row("影视剧集自动换线路", "动片等影视插件、人人视频与 FoxTV 点播：当前线路解析失败、播放出错，或播放 5 秒仍无画面时，自动按顺序换到下一条线路，每条只试一次；暂停时不计时，手动选线路或选集后重新开始。关闭后线路不通时停在原线路，由你手动切换", func() {
 			on := a.dramaAutoLine()
 			if ui.Switch(c.Key("dramaAutoLine"), &on).Label(tl("影视剧集自动换线路开关")).Changed() {
 				a.dramaAutoLineOff = !on
@@ -3515,13 +3515,13 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 				}
 			})
 		}
-		s.row("启动音量", "默认记住上次音量，MyLive 各格单独记忆。指定后，下次启动和新建直播画面使用固定音量", func() {
+		s.row("启动音量", "默认记住上次音量，FoxLive 各格单独记忆。指定后，下次启动和新建直播画面使用固定音量", func() {
 			cur := onOff(a.startupVolPct > 0, "固定音量", "记住上次")
 			s.seg("startupVolume", "启动音量选择", cur, []string{"记住上次", "固定音量"}, func(v string) {
 				a.startupVolPct = onOff(v == "固定音量", 50, 0)
 			})
 		})
-		s.row("分平台记忆音量", "开启后分别记住抖音、B 站、红果、YouTube、TikTok 及 MyLive 各直播平台最后一次手动调节的音量，临时静音不会覆盖它", func() {
+		s.row("分平台记忆音量", "开启后分别记住抖音、B 站、红果、YouTube、TikTok 及 FoxLive 各直播平台最后一次手动调节的音量，临时静音不会覆盖它", func() {
 			if ui.Switch(c.Key("platformVolumeMemory"), &a.platformVolumeMemory).Label(tl("分平台记忆音量开关")).Changed() {
 				a.saveSettings()
 			}
@@ -3564,7 +3564,7 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 				ui.Text(c, fmt.Sprintf("%d%%", a.wheelVolumeStep())).FontSize(13).TextColor(pal.muted).Width(36)
 			})
 		})
-		s.row("悬停封面预览", "在红果、影视插件、人人视频和 MyTV 悬停预览，播放片段会使用流量", func() {
+		s.row("悬停封面预览", "在红果、影视插件、人人视频和 FoxTV 悬停预览，播放片段会使用流量", func() {
 			on := !a.dramaPreviewOff
 			if ui.Switch(c.Key("dramaPreview"), &on).Label(tl("悬停封面预览开关")).Changed() {
 				a.dramaPreviewOff = !on
@@ -3618,7 +3618,7 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 			})
 		})
 		a.extPlayerRow(c, s.row)
-		s.disclosure("ext-adv", "外部播放器高级选项（4K 超分 / 插帧）", "本地视频与 MyTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数", "", false, &a.settingsExtAdvOpen, func() {
+		s.disclosure("ext-adv", "外部播放器高级选项（4K 超分 / 插帧）", "本地视频与 FoxTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数", "", false, &a.settingsExtAdvOpen, func() {
 			a.extPlayerAdvRows(c, s.row, s.seg)
 		})
 		s.row("超 100% 音量增益", "所有播放器的音量可调到上限，超出 100% 的部分经软限幅防爆音；部分音源受系统播放器限制仍为 100%", func() {
@@ -3689,7 +3689,7 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 			s.seg("defaultVideoPanel", "打开视频后默认展开右侧面板选择", cur, labels, func(v string) {
 				if i := slices.Index(labels, v); i >= 0 {
 					a.defaultVideoPanel = values[i]
-					a.biliImmersivePanel = "" // the choice just made goes for MyBili's immersive layout too
+					a.biliImmersivePanel = "" // the choice just made goes for FoxBili's immersive layout too
 				}
 			})
 		})
@@ -4002,7 +4002,7 @@ func (a *app) settingsLookBody(s *settingsUI) {
 		s.row("侧栏显示文字", "左侧栏图标下方常驻名称，宽度不变", func() {
 			ui.Switch(c.Key("dockLabels"), &a.dockLabels).Label(tl("侧栏显示文字开关"))
 		})
-		s.row("侧栏显示本地收藏", "用于红果、人人、YouTube、MyTV 和插件的左侧栏。抖音和 B 站在各自的侧栏设置里单独显示或隐藏。隐藏后仍可从「历史」里打开本地收藏", func() {
+		s.row("侧栏显示本地收藏", "用于红果、人人、YouTube、FoxTV 和插件的左侧栏。抖音和 B 站在各自的侧栏设置里单独显示或隐藏。隐藏后仍可从「历史」里打开本地收藏", func() {
 			on := !a.localFavDockOff
 			if ui.Switch(c.Key("localFavDock"), &on).Label(tl("侧栏显示本地收藏开关")).Changed() {
 				a.localFavDockOff = !on
@@ -4189,7 +4189,7 @@ func (a *app) settingsLookBody(s *settingsUI) {
 func (a *app) settingsNetworkBody(s *settingsUI) {
 	c := s.c
 	s.group("海外网络分流", func() {
-		s.row("海外网络代理", "TikTok、YouTube 与 MyTV 共用，留空自动检测系统代理，支持 http:// 与 socks5://", func() {
+		s.row("海外网络代理", "TikTok、YouTube 与 FoxTV 共用，留空自动检测系统代理，支持 http:// 与 socks5://", func() {
 			ui.Row(c).Gap(6).AlignItems(ui.Center).Children(func() {
 				ui.TextInput(c.Key("proxyUrl"), &a.proxyDraft).Width(172).Height(28).
 					Placeholder(tl("自动（系统代理）")).Label(tl("海外网络代理"))
@@ -4210,7 +4210,7 @@ func (a *app) settingsNetworkBody(s *settingsUI) {
 				}
 			})
 		})
-		s.row("代理生效范围", "在 TikTok、YouTube 和 MyTV 浏览和播放海外内容时使用代理", func() {
+		s.row("代理生效范围", "在 TikTok、YouTube 和 FoxTV 浏览和播放海外内容时使用代理", func() {
 			ui.Row(c).Height(22).PaddingX(8).Radius(6).AlignItems(ui.Center).Background(pal.accent.Alpha(0.14)).Children(func() {
 				ui.Text(c, tl("走代理")).FontSize(11.5).FontWeight(500).TextColor(pal.accent).SingleLine()
 			})
@@ -4874,16 +4874,6 @@ func (a *app) updateRows(c *ui.Context, row func(string, string, func())) {
 					a.openInBrowser(githubRepoURL)
 				}
 			})
-		})
-		row("赞助开发", "FoxPlay 基于 MyDouyin（margbug01）修改，欢迎前往爱发电支持原作者", func() {
-			b := ui.Button(c.Key("sponsor"), "").Label(tl("爱发电"))
-			b.Children(func() {
-				ui.Image(c, iconAfdian).Size(16, 16)
-				ui.Text(c, tl("爱发电"))
-			})
-			if b.Clicked() {
-				a.openInBrowser(sponsorURL)
-			}
 		})
 	}
 	u := &a.upd

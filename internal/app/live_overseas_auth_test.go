@@ -16,7 +16,7 @@ import (
 
 func newLiveAccountEnv(t *testing.T, svc *stubYTService) *myLiveTestEnv {
 	t.Helper()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.newYTService = func(yt.Config) yt.Service { return svc }
 	env.a.switchMode(modeLive)
 	env.settle()
@@ -24,7 +24,7 @@ func newLiveAccountEnv(t *testing.T, svc *stubYTService) *myLiveTestEnv {
 	return env
 }
 
-func TestMyLiveNarrowToolbarAccounts(t *testing.T) {
+func TestFoxLiveNarrowToolbarAccounts(t *testing.T) {
 	defer setUILang(langChinese)
 	for _, signedIn := range []bool{false, true} {
 		env := newLiveAccountEnv(t, &stubYTService{hasSession: signedIn})
@@ -44,7 +44,7 @@ func TestMyLiveNarrowToolbarAccounts(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeAccountRailAndFocusedEntry(t *testing.T) {
+func TestFoxLiveYouTubeAccountRailAndFocusedEntry(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{})
 	a, l := env.a, env.a.ml
@@ -68,7 +68,7 @@ func TestMyLiveYouTubeAccountRailAndFocusedEntry(t *testing.T) {
 	}
 }
 
-func TestMyLivePandaTVAccount(t *testing.T) {
+func TestFoxLivePandaTVAccount(t *testing.T) {
 	env := newLiveAccountEnv(t, &stubYTService{})
 	a, l := env.a, env.a.ml
 	l.svc = l.hub
@@ -117,7 +117,7 @@ func TestMyLivePandaTVAccount(t *testing.T) {
 	}
 }
 
-func TestMyLiveOverseasLogin1771(t *testing.T) {
+func TestFoxLiveOverseasLogin1771(t *testing.T) {
 	env := newLiveAccountEnv(t, &stubYTService{})
 	a, l := env.a, env.a.ml
 	a.liveOpenAuthDialog(livepkg.PlatformTwitch)
@@ -142,7 +142,7 @@ func TestMyLiveOverseasLogin1771(t *testing.T) {
 	shotTo(t, env.tt, "1771-signed-in")
 
 	// Reopen the profile and inspect what the real clients send, including after logout.
-	reopened := newMyLiveTestEnv(t)
+	reopened := newFoxLiveTestEnv(t)
 	a = reopened.a
 	a.settingsFile = env.a.settingsFile
 	l = a.ensureLive()
@@ -180,13 +180,13 @@ func isolateLiveLogoutCookies(t *testing.T) {
 	t.Cleanup(func() { overseasCookies = read })
 }
 
-func TestMyLiveYouTubeSharedAccountNameCountAndLogout(t *testing.T) {
+func TestFoxLiveYouTubeSharedAccountNameCountAndLogout(t *testing.T) {
 	isolateLiveLogoutCookies(t)
 	svc := &stubYTService{hasSession: true, account: yt.Account{Name: "Shared YouTube Account", Handle: "@shared"}}
 	env := newLiveAccountEnv(t, svc)
 	a, l := env.a, env.a.ml
 	if !a.livePlatformLoggedIn(l, livepkg.PlatformYouTube) || a.liveLoggedInCount(l) != 1 {
-		t.Fatal("MyLive did not count the existing YouTube service session")
+		t.Fatal("FoxLive did not count the existing YouTube service session")
 	}
 	a.liveOpenAuthDialog(livepkg.PlatformYouTube)
 	env.settle()
@@ -198,11 +198,11 @@ func TestMyLiveYouTubeSharedAccountNameCountAndLogout(t *testing.T) {
 		return !a.yt.logoutBusy && !svc.HasSession() && !a.livePlatformLoggedIn(l, livepkg.PlatformYouTube)
 	})
 	if a.mode != modeLive || a.liveLoggedInCount(l) != 0 {
-		t.Fatal("YouTube logout did not update MyLive shared state")
+		t.Fatal("YouTube logout did not update FoxLive shared state")
 	}
 }
 
-func TestMyLiveYouTubeLogoutReflectsService(t *testing.T) {
+func TestFoxLiveYouTubeLogoutReflectsService(t *testing.T) {
 	isolateLiveLogoutCookies(t)
 	for _, tc := range []struct {
 		name, remaining, toast string
@@ -243,9 +243,9 @@ func TestMyLiveYouTubeLogoutReflectsService(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeSessionExpired(t *testing.T) {
+func TestFoxLiveYouTubeSessionExpired(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	var expire func()
 	a.newYTService = func(cfg yt.Config) yt.Service {
@@ -268,7 +268,7 @@ func TestMyLiveYouTubeSessionExpired(t *testing.T) {
 	}
 }
 
-func TestMyLiveYouTubeLoginStaysInLiveMode(t *testing.T) {
+func TestFoxLiveYouTubeLoginStaysInLiveMode(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{})
 	a := env.a
@@ -279,27 +279,27 @@ func TestMyLiveYouTubeLoginStaysInLiveMode(t *testing.T) {
 	}
 	env.settle()
 	if a.mode != modeLive || a.ml.auth.open || !a.yt.loginOpen || !env.tt.HasText(tl("Google 网页登录")) {
-		t.Fatal("YouTube login modal is not visible over MyLive or parent modal remained open")
+		t.Fatal("YouTube login modal is not visible over FoxLive or parent modal remained open")
 	}
 	if !a.liveModalOpen() {
-		t.Fatal("YouTube login did not block MyLive shortcuts as a modal")
+		t.Fatal("YouTube login did not block FoxLive shortcuts as a modal")
 	}
 	a.submitYTWebCookie("SAPISID=abc")
 	waitYTPost(t, a, env.tt, func() bool { return !a.yt.loginOpen && a.livePlatformLoggedIn(a.ml, livepkg.PlatformYouTube) })
 	if a.liveModalOpen() {
-		t.Fatal("completed YouTube login retained a MyLive modal")
+		t.Fatal("completed YouTube login retained a FoxLive modal")
 	}
 	if a.mode != modeLive || a.liveLoggedInCount(a.ml) != 1 {
-		t.Fatal("YouTube login success left MyLive or did not update its shared account")
+		t.Fatal("YouTube login success left FoxLive or did not update its shared account")
 	}
 	a.liveOpenAuthDialog(livepkg.PlatformYouTube)
 	env.settle()
 	if !env.tt.HasText("YouTube Tester") {
-		t.Fatal("MyLive did not display the newly authorized YouTube identity")
+		t.Fatal("FoxLive did not display the newly authorized YouTube identity")
 	}
 }
 
-func TestMyLiveYouTubeAccountChangeInvalidatesPausedPlan(t *testing.T) {
+func TestFoxLiveYouTubeAccountChangeInvalidatesPausedPlan(t *testing.T) {
 	t.Parallel()
 	env := newLiveAccountEnv(t, &stubYTService{})
 	a, l := env.a, env.a.ml

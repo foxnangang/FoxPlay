@@ -140,7 +140,7 @@ const (
 	hgWebFailed
 )
 
-// hgAccountAPI is what MyHongguo needs from the signed-in account side;
+// hgAccountAPI is what FoxHongguo needs from the signed-in account side;
 // *hg.AccountService implements it.
 type hgAccountAPI interface {
 	Reconfigure(cfg hg.Config)
@@ -466,7 +466,7 @@ func (a *app) hgLogout() {
 }
 
 // hgAutoSyncTick performs debounced periodic and window-refocus cloud refresh
-// while MyHongguo is active and signed in (#506 C-D1 / C-D2).
+// while FoxHongguo is active and signed in (#506 C-D1 / C-D2).
 func (a *app) hgAutoSyncTick(c *ui.Context) {
 	h := a.hg
 	if h == nil || h.auth.api == nil || !h.auth.signedIn {
@@ -884,7 +884,7 @@ func (h *hgApp) rollupFavorites(rows []hgTrackEntry, at map[string]int, history 
 }
 
 // hgFanqieVideoFavorites lazily surfaces synced Fanqie cloud video favorites
-// for MyHongguo's 我的追剧 without initializing Fanqie (or touching Keychain)
+// for FoxHongguo's 我的追剧 without initializing Fanqie (or touching Keychain)
 // for pure-Hongguo users whose Fanqie directory does not exist on disk.
 func (a *app) hgFanqieVideoFavorites() []fq.CloudVideoFavorite {
 	if a.fq == nil {

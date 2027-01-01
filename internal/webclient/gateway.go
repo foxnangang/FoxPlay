@@ -27,7 +27,7 @@ var Version = "dev"
 var assets embed.FS
 
 const (
-	cookieName = "mydouyin_web"
+	cookieName = "foxplay_web"
 	lifetime   = 30 * 24 * time.Hour
 )
 
@@ -55,7 +55,7 @@ func New(info core.Info, password string) http.Handler {
 	private.Handle("/api/v1/", up.proxy(api))
 	if password == "" {
 		private.HandleFunc("/api/v1/companion/", func(w http.ResponseWriter, r *http.Request) {
-			http.Error(w, "未设置 MYDOUYIN_WEB_PASSWORD 时不能通过 Web 配对或同步伴侣", http.StatusForbidden)
+			http.Error(w, "未设置 FOXPLAY_WEB_PASSWORD 时不能通过 Web 配对或同步伴侣", http.StatusForbidden)
 		})
 	}
 	private.Handle("/media/", http.StripPrefix("/media", keepAhead(up.proxy(media))))

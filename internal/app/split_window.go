@@ -207,7 +207,7 @@ func (a *app) fallbackMainMode(leaving appMode) appMode {
 
 // openSplitWindow opens or focuses the detached secondary window (#431) for
 // mode m (or chooses a sensible mode when m == modeNone). When m is currently
-// active in the main window (e.g. popping MyLive or MyBili out to Monitor 2),
+// active in the main window (e.g. popping FoxLive or FoxBili out to Monitor 2),
 // m moves into the secondary window with its playback preserved while the main
 // window switches back to the previous mode (or FoxPlay) at 100% full width.
 func (a *app) openSplitWindow(m appMode) {

@@ -32,7 +32,7 @@ import (
 // file as it is.
 
 const (
-	syncFormat   = "mydouyin-sync"
+	syncFormat   = "foxplay-sync"
 	syncVersion  = 1
 	syncMaxBytes = 32 << 20
 	// tombstoneLife is how long a deletion is kept for the devices that have
@@ -46,7 +46,7 @@ var ErrSyncPassphrase = errors.New("账号口令和云端的不一致，请填�
 // ErrLater is Apply finding this a bad moment, as with a video playing.
 var ErrLater = errors.New("davsync: not now")
 
-func syncName(set string) string { return "mydouyin-sync-" + set + ".json" }
+func syncName(set string) string { return "foxplay-sync-" + set + ".json" }
 
 // Row is one row in the folder: V as of T, in Unix milliseconds. An empty V
 // is a deletion.

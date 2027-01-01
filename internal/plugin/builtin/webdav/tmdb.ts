@@ -1,7 +1,7 @@
 // Posters and synopses from TMDB, for a user who set a key. Every answer is
 // kept, a miss too, so a page asks for each title once.
 
-import { parseJSON } from "mydouyin:kit/text";
+import { parseJSON } from "foxplay:kit/text";
 import {
   TmdbConfig,
   tmdbDetail,
@@ -11,7 +11,7 @@ import {
   tmdbNames,
   tmdbPeople,
   tmdbScore,
-} from "mydouyin:kit/tmdb";
+} from "foxplay:kit/tmdb";
 import { Prefs, SEC_TMDB_KEY } from "./api.ts";
 import { titleKey, Work } from "./library.ts";
 

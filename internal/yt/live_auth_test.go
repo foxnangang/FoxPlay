@@ -49,7 +49,7 @@ func TestLiveSessionRequestsDoNotFollowRedirects(t *testing.T) {
 	}
 }
 
-// A broadcast the page refuses plays as MyYouTube plays it, on MWEB with the
+// A broadcast the page refuses plays as FoxYouTube plays it, on MWEB with the
 // web sign-in; the TV login is never used.
 func TestLiveWatchWebSignIn(t *testing.T) {
 	const members = `<script>var ytInitialPlayerResponse = {"playabilityStatus":{"status":"UNPLAYABLE","reason":"Members only"}};</script>`

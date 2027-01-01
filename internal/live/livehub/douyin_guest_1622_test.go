@@ -16,7 +16,7 @@ import (
 	"douyin/internal/live"
 )
 
-// Signed in, MyLive reads a Douyin room's chat with the login, and as a guest
+// Signed in, FoxLive reads a Douyin room's chat with the login, and as a guest
 // in 无痕模式 (#1622).
 func TestDouyinDanmakuGuestInIncognito1622(t *testing.T) {
 	seen := make(chan string, 16) // "<what>" with " signed-in" when it carried the login

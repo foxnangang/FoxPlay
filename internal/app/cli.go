@@ -139,7 +139,7 @@ func CLIUsage() string {
   foxplay bili [关键词|BV号|链接]    切到 B 站搜索或直开视频/链接（支持别名 bilibili、/bili）
   foxplay yt [关键词|链接|视频ID]    切到 YouTube 搜索或直开视频（支持别名 youtube、/yt）
   foxplay rr [关键词...]            切到人人视频并搜索（支持别名 renren、/rr）
-  foxplay tv [关键词...]            切到 MyTV 并搜索（支持别名 mytv、tvbox、/tv）
+  foxplay tv [关键词...]            切到 FoxTV 并搜索（支持别名 mytv、tvbox、/tv）
   foxplay fq [关键词...]            切到番茄小说并搜索（支持别名 fanqie、/fq）
   foxplay live [关键词|直播间链接]   切到直播搜索或直开直播间（支持别名 mylive、/live）
   foxplay xm [关键词...]            切到喜马拉雅并搜索（支持别名 ximalaya、xmly、/xm）
@@ -158,7 +158,7 @@ func CLIUsage() string {
   foxplay plugin init <插件ID>       生成可以直接运行的插件工程
     --template <模板>                默认 `+plugin.DefaultScaffoldTemplate+`，可用的模板：`+templates.String()+`
     --dir <目录>                     输出目录，默认 ./<插件ID>；目录里已有文件时不写入
-  foxplay --plugin-dev <目录>        挂载本地开发插件并监听文件改动热重载（可重复，或设 MYDOUYIN_PLUGIN_DEV）
+  foxplay --plugin-dev <目录>        挂载本地开发插件并监听文件改动热重载（可重复，或设 FOXPLAY_PLUGIN_DEV）
 
 后台播放控制（不抢窗口焦点）:
   foxplay toggle                    播放 / 暂停切换
@@ -764,7 +764,7 @@ func parseCLIModeWithRegistry(token string, reg *plugin.Registry) (appMode, bool
 	switch key {
 	case "hg", "hongguo", "红果":
 		return modeHongguo, true
-	case "dy", "douyin", "mydouyin", "抖音":
+	case "dy", "douyin", "foxplay", "抖音":
 		return modeDouyin, true
 	case "tt", "tiktok":
 		return modeTikTok, true
@@ -976,7 +976,7 @@ func stripSecondInstanceProgramArg(args []string) []string {
 		name = first[idx+1:]
 	}
 	base := strings.ToLower(strings.TrimSuffix(name, ".exe"))
-	if base == "mydouyin" || base == "douyin" {
+	if base == "foxplay" || base == "douyin" {
 		return args[1:]
 	}
 	return args

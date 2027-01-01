@@ -14,7 +14,7 @@ import (
 	"douyin/internal/hub"
 )
 
-// hgView renders the full MyHongguo experience: left floating glass dock,
+// hgView renders the full FoxHongguo experience: left floating glass dock,
 // top bar with brand switcher / back button + search pill, shared top-right
 // controls, and the active root or pushed sub-page.
 func (a *app) hgView(c *ui.Context) {

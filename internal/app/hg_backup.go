@@ -36,7 +36,7 @@ func (a *app) hgExportBackupDialog(h *hgApp) {
 		dest, err := mygo.Dialog.Save(mygo.SaveDialogOptions{
 			Parent:      win,
 			Title:       tl("导出追剧"),
-			DefaultPath: "MyHongguo-track-" + now.Format("20060102-1504") + ".json",
+			DefaultPath: "FoxHongguo-track-" + now.Format("20060102-1504") + ".json",
 			Filters:     hgBackupFilters,
 		})
 		if err == nil && dest != "" {

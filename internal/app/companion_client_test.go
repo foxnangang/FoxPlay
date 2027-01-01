@@ -219,7 +219,7 @@ func TestCompanionClientEndToEndSyncOfflineSwitchAndEngineRelay(t *testing.T) {
 	}
 	defer srvB.Close()
 
-	// Initialize PC app with distinct local settings, local additive data, local hub item, and local MyTV engine.
+	// Initialize PC app with distinct local settings, local additive data, local hub item, and local FoxTV engine.
 	pcLocalJSON := `{
 		"theme": "light",
 		"volume": 0.75,
@@ -334,7 +334,7 @@ func TestCompanionClientEndToEndSyncOfflineSwitchAndEngineRelay(t *testing.T) {
 	}
 
 	// Verify TVBox subscriptions reloaded immediately, PC local engine paths preserved on disk,
-	// AND live MyTV service pointed to remote companion EngineURL!
+	// AND live FoxTV service pointed to remote companion EngineURL!
 	if a.tv == nil || a.tv.state.ActiveSubID != "sub-nas-a" {
 		t.Fatalf("live a.tv did not reload NAS-A subscriptions: %+v", a.tv)
 	}
@@ -343,7 +343,7 @@ func TestCompanionClientEndToEndSyncOfflineSwitchAndEngineRelay(t *testing.T) {
 	}
 	wantEngineURL := a.comp.cli.client.EngineURL()
 	if wantEngineURL == "" || spyTV.lastURL != wantEngineURL || spyTV.lastDir != "" {
-		t.Fatalf("MyTV remote engine relay mismatch: got (dir=%q url=%q), want url=%q", spyTV.lastDir, spyTV.lastURL, wantEngineURL)
+		t.Fatalf("FoxTV remote engine relay mismatch: got (dir=%q url=%q), want url=%q", spyTV.lastDir, spyTV.lastURL, wantEngineURL)
 	}
 
 	// Verify additive stores merged both PC-local and NAS-A items.

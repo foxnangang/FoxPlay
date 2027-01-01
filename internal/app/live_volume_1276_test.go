@@ -12,7 +12,7 @@ func almostEq1276(a, b float64) bool { return math.Abs(a-b) < 1e-6 }
 
 func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660000", "", "", "", "")
@@ -25,7 +25,7 @@ func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 		return fp.volume
 	}
 
-	// Changing main app volume across 2%, 15%, 100% must leave MyLive cell gain invariant.
+	// Changing main app volume across 2%, 15%, 100% must leave FoxLive cell gain invariant.
 	a.liveSetVolumeForCell(a.ml.cells[0], 1.0)
 	for _, appVol := range []float64{0.02, 0.15, 1.0} {
 		a.setVolume(appVol, false)
@@ -34,7 +34,7 @@ func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 		}
 	}
 
-	// At low short-video volume (2%), raising MyLive cell slider to 300% reaches full 3.0 gain
+	// At low short-video volume (2%), raising FoxLive cell slider to 300% reaches full 3.0 gain
 	// without mutating a.volume.
 	a.setVolume(0.02, false)
 	a.liveSetVolumeForCell(a.ml.cells[0], 3.0)
@@ -45,7 +45,7 @@ func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 		t.Fatalf("adjusting live cell volume mutated app volume: got %v, want 0.02", a.volume)
 	}
 
-	// App mute (a.muted) still silences MyLive and unmuting restores cell gain.
+	// App mute (a.muted) still silences FoxLive and unmuting restores cell gain.
 	a.setVolume(0.02, true)
 	if !almostEq1276(getVol(), 0) {
 		t.Fatalf("app mute did not silence live cell: gain = %v", getVol())
@@ -55,7 +55,7 @@ func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 		t.Fatalf("app unmute did not restore live cell gain: got %v, want 3.0", getVol())
 	}
 
-	// Global mute hotkey (a.globalMute) silences MyLive and restores cell gain on unmute.
+	// Global mute hotkey (a.globalMute) silences FoxLive and restores cell gain on unmute.
 	a.setGlobalMute(true)
 	if !almostEq1276(getVol(), 0) {
 		t.Fatalf("global mute did not silence live cell: gain = %v", getVol())
@@ -78,7 +78,7 @@ func TestLiveVolumeDecoupledFromAppVolume_1276(t *testing.T) {
 
 func TestLiveVolumeSoloAndDetachedWindow_1276(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	a := env.a
 	a.switchMode(modeLive)
 	a.setVolume(0.05, false)

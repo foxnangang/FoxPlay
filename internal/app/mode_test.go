@@ -141,7 +141,7 @@ func TestModeSwitchLazyHGAndDouyinRelease(t *testing.T) {
 		t.Fatalf("expected lazy HG init to stay idle in Douyin mode: hg=%v calls=%d", a.hg, initCalls)
 	}
 
-	// Open popover via brand switcher and switch to MyHongguo.
+	// Open popover via brand switcher and switch to FoxHongguo.
 	if err := tt.Click("切换模式"); err != nil {
 		t.Fatal(err)
 	}
@@ -149,7 +149,7 @@ func TestModeSwitchLazyHGAndDouyinRelease(t *testing.T) {
 	if !a.brandMenuOpen || !tt.HasText("免费短剧 · 漫剧 · 榜单") {
 		t.Fatalf("brand popover did not open: open=%v texts=%q", a.brandMenuOpen, tt.Texts())
 	}
-	if err := tt.Click("切换到 MyHongguo"); err != nil {
+	if err := tt.Click("切换到 FoxHongguo"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -282,12 +282,12 @@ func TestHongguoShellViewAndAccentIsolation(t *testing.T) {
 	tt := newTester(a)
 	tt.Frame()
 
-	for _, want := range []string{"MyHongguo", "双星", "真人剧", "漫剧", "追剧"} {
+	for _, want := range []string{"FoxHongguo", "双星", "真人剧", "漫剧", "追剧"} {
 		if !tt.HasText(want) {
 			t.Fatalf("Hongguo view missing %q: %q", want, tt.Texts())
 		}
 	}
-	// Douyin-only top-right controls must be hidden in MyHongguo mode.
+	// Douyin-only top-right controls must be hidden in FoxHongguo mode.
 	texts := tt.Texts()
 	for _, forbidden := range []string{"登录", "私信", "通知"} {
 		if slices.Contains(texts, forbidden) {
@@ -591,7 +591,7 @@ func TestModeLayoutSettings(t *testing.T) {
 		t.Fatalf("order %v, want %v", got, want)
 	}
 	if got := a.modes.shown(); !slices.Equal(got, []appMode{modeYouTube}) {
-		t.Fatalf("with every mode hidden (MyWXRead under its former built-in name) the lists show %v, want the first", got)
+		t.Fatalf("with every mode hidden (FoxWXRead under its former built-in name) the lists show %v, want the first", got)
 	}
 	s := a.current()
 	if !slices.Equal(s.ModeOrder, []string{"youtube", "douyin", "hongguo", "tiktok", "bilibili", "renren", "tvbox", "fanqie", "live", "ximalaya", "dongpian", "weread"}) ||
@@ -634,9 +634,9 @@ func TestModeListsFollowLayout(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	hgItem, okHG := tt.Find("切换到 MyHongguo")
-	dyItem, okDY := tt.Find("切换到 MyDouyin")
-	if _, bili := tt.Find("切换到 MyBili"); !okHG || !okDY || bili || hgItem.Y >= dyItem.Y {
+	hgItem, okHG := tt.Find("切换到 FoxHongguo")
+	dyItem, okDY := tt.Find("切换到 FoxPlay")
+	if _, bili := tt.Find("切换到 FoxBili"); !okHG || !okDY || bili || hgItem.Y >= dyItem.Y {
 		t.Fatalf("menu: 红果 %v at %v, 抖音 %v at %v, B站 listed %v", okHG, hgItem.Y, okDY, dyItem.Y, bili)
 	}
 	tt.Key(0, ui.KeyEscape)
@@ -663,7 +663,7 @@ func TestModeSettingsPage(t *testing.T) {
 	}
 	a.openSettings(settingsChannels)
 	tt.Frame()
-	for _, label := range []string{"MyHongguo 上移", "显示 MyHongguo", "显示 MyDouyin"} {
+	for _, label := range []string{"FoxHongguo 上移", "显示 FoxHongguo", "显示 FoxPlay"} {
 		tvClickScrolled(t, a, tt, label)
 		tt.Frame()
 	}
@@ -675,7 +675,7 @@ func TestModeSettingsPage(t *testing.T) {
 	}
 }
 
-// The brand menu ends with 退出 MyDouyin (#261), under 分屏 or 退出分屏: the
+// The brand menu ends with 退出 FoxPlay (#261), under 分屏 or 退出分屏: the
 // frameless window has no close button, and it quits as the tray's 退出 does.
 func TestBrandMenuQuits(t *testing.T) {
 	t.Parallel()
@@ -690,11 +690,11 @@ func TestBrandMenuQuits(t *testing.T) {
 		}
 		tt.Frame()
 		above, _ := tt.Find(onOff(split, "退出分屏", "分屏"))
-		quit, ok := tt.Find("退出 MyDouyin")
+		quit, ok := tt.Find("退出 FoxPlay")
 		if !ok || quit.Y <= above.Y {
-			t.Fatalf("split %v: 退出 MyDouyin at %+v, under %+v? texts %q", split, quit, above, tt.Texts())
+			t.Fatalf("split %v: 退出 FoxPlay at %+v, under %+v? texts %q", split, quit, above, tt.Texts())
 		}
-		if err := tt.Click("退出 MyDouyin"); err != nil {
+		if err := tt.Click("退出 FoxPlay"); err != nil {
 			t.Fatal(err)
 		}
 		tt.Frame()
@@ -724,16 +724,16 @@ func TestSingleVisibleModeShowsBrandActionsDirectly(t *testing.T) {
 	}
 	split, hasSplit := tt.Find("分屏")
 	window, hasWindow := tt.Find("副屏独立窗口")
-	quit, hasQuit := tt.Find("退出 MyDouyin")
+	quit, hasQuit := tt.Find("退出 FoxPlay")
 	if !hasSplit || !hasWindow || !hasQuit || split.Y != window.Y || window.Y != quit.Y || split.X >= window.X || window.X >= quit.X {
 		t.Fatalf("expected three inline actions in order, got split=%+v window=%+v quit=%+v", split, window, quit)
 	}
 	assertSingleModeSearchFits(t, tt, quit)
-	if err := tt.Click("退出 MyDouyin"); err != nil {
+	if err := tt.Click("退出 FoxPlay"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if quits != 0 || !tt.HasText("确定退出 MyDouyin？") {
+	if quits != 0 || !tt.HasText("确定退出 FoxPlay？") {
 		t.Fatalf("expected confirmation before quitting, got %d quits and texts %q", quits, tt.Texts())
 	}
 	if err := tt.Click("取消"); err != nil {
@@ -743,7 +743,7 @@ func TestSingleVisibleModeShowsBrandActionsDirectly(t *testing.T) {
 	if quits != 0 || a.quitConfirmOpen {
 		t.Fatalf("cancel: quit %d times, confirmation open %v", quits, a.quitConfirmOpen)
 	}
-	if err := tt.Click("退出 MyDouyin"); err != nil {
+	if err := tt.Click("退出 FoxPlay"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -760,7 +760,7 @@ func TestSingleVisibleModeShowsBrandActionsDirectly(t *testing.T) {
 	if _, found := tt.Find("切换模式"); !found {
 		t.Fatalf("switcher missing with two visible modes in the same group: %q", tt.Texts())
 	}
-	if _, found := tt.Find("退出 MyDouyin"); found {
+	if _, found := tt.Find("退出 FoxPlay"); found {
 		t.Fatalf("quit action shown outside the multi-mode menu: %q", tt.Texts())
 	}
 }
@@ -841,7 +841,7 @@ func TestModeGroupsBrandMenuTabsAndMemory(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	for _, want := range []string{"短视频", "MyHongguo", "视频社区", "影视剧集", "MyLive", "阅读听书", "插件"} {
+	for _, want := range []string{"短视频", "FoxHongguo", "视频社区", "影视剧集", "FoxLive", "阅读听书", "插件"} {
 		if !tt.HasText(want) {
 			t.Fatalf("brandMenu missing group %q: %q", want, tt.Texts())
 		}
@@ -853,24 +853,24 @@ func TestModeGroupsBrandMenuTabsAndMemory(t *testing.T) {
 	if !dpOK || !wrOK || dp.Y != wr.Y || dp.X == wr.X {
 		t.Fatalf("插件 tiles: %s %+v %v, %s %+v %v", dpTitle, dp, dpOK, wrTitle, wr, wrOK)
 	}
-	hgBefore, ok := tt.Find("切换到 MyHongguo")
+	hgBefore, ok := tt.Find("切换到 FoxHongguo")
 	if !ok {
-		t.Fatalf("MyHongguo row missing: %q", tt.Texts())
+		t.Fatalf("FoxHongguo row missing: %q", tt.Texts())
 	}
-	dyRow, ok := tt.Find("切换到 MyDouyin")
+	dyRow, ok := tt.Find("切换到 FoxPlay")
 	if !ok {
-		t.Fatalf("MyDouyin row missing: %q", tt.Texts())
+		t.Fatalf("FoxPlay row missing: %q", tt.Texts())
 	}
 	tt.Move(dyRow.X+dyRow.W/2, dyRow.Y+dyRow.H/2)
 	tt.Frame()
-	hgAfter, _ := tt.Find("切换到 MyHongguo")
+	hgAfter, _ := tt.Find("切换到 FoxHongguo")
 	if hgAfter.Y != hgBefore.Y {
-		t.Fatalf("hovering Short Video row shifted MyHongguo Y from %v to %v", hgBefore.Y, hgAfter.Y)
+		t.Fatalf("hovering Short Video row shifted FoxHongguo Y from %v to %v", hgBefore.Y, hgAfter.Y)
 	}
 	if !tt.HasText("抖音") || !tt.HasText("TikTok") {
 		t.Fatalf("hovering Short Video row did not reveal inline segmented tabs: %q", tt.Texts())
 	}
-	if err := tt.Click("切换到 MyTikTok"); err != nil {
+	if err := tt.Click("切换到 FoxTikTok"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -895,7 +895,7 @@ func TestModeGroupsBrandMenuTabsAndMemory(t *testing.T) {
 	tt.Frame()
 	a.brandMenuOpen = true
 	tt.Frame()
-	if err := tt.Click("切换到 MyTikTok"); err != nil {
+	if err := tt.Click("切换到 FoxTikTok"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -906,16 +906,16 @@ func TestModeGroupsBrandMenuTabsAndMemory(t *testing.T) {
 	// Inline segmented tab switching for Bili <-> YouTube.
 	a.brandMenuOpen = true
 	tt.Frame()
-	biliRow, ok := tt.Find("切换到 MyBili")
+	biliRow, ok := tt.Find("切换到 FoxBili")
 	if !ok {
-		t.Fatalf("MyBili row missing: %q", tt.Texts())
+		t.Fatalf("FoxBili row missing: %q", tt.Texts())
 	}
 	tt.Move(biliRow.X+biliRow.W/2, biliRow.Y+biliRow.H/2)
 	tt.Frame()
 	if !tt.HasText("B站") || !tt.HasText("YouTube") {
 		t.Fatalf("hovering Video row did not reveal B站/YouTube tabs: %q", tt.Texts())
 	}
-	if err := tt.Click("切换到 MyYouTube"); err != nil {
+	if err := tt.Click("切换到 FoxYouTube"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -924,13 +924,13 @@ func TestModeGroupsBrandMenuTabsAndMemory(t *testing.T) {
 	}
 	a.brandMenuOpen = true
 	tt.Frame()
-	ytRow, ok := tt.Find("切换到 MyYouTube")
+	ytRow, ok := tt.Find("切换到 FoxYouTube")
 	if !ok {
-		t.Fatalf("MyYouTube row missing: %q", tt.Texts())
+		t.Fatalf("FoxYouTube row missing: %q", tt.Texts())
 	}
 	tt.Move(ytRow.X+ytRow.W/2, ytRow.Y+ytRow.H/2)
 	tt.Frame()
-	if err := tt.Click("切换到 MyBili"); err != nil {
+	if err := tt.Click("切换到 FoxBili"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -952,7 +952,7 @@ func TestModeGroupShortcutRepeatTogglesSiblings(t *testing.T) {
 		{ui.Key3, modeYouTube},            // flip to YouTube
 		{ui.Key3, modeBili},               // flip back to Bili
 		{ui.Key4, modeRenren},             // enter VOD primary (Renren)
-		{ui.Key4, modeTVBox},              // flip to MyTV
+		{ui.Key4, modeTVBox},              // flip to FoxTV
 		{ui.Key4, modeRenren},             // cycle back to Renren: plugins are 插件's
 		{ui.Key5, modeLive},               // enter Live (single-mode)
 		{ui.Key5, modeLive},               // repeat stays on Live
@@ -1005,7 +1005,7 @@ func TestBrandSwitcherWrapsBelowNarrowBar(t *testing.T) {
 	tt.Frame()
 	tt.Advance(time.Second)
 	tt.Frame()
-	if _, found := tt.Find("切换到 MyTikTok"); found {
+	if _, found := tt.Find("切换到 FoxTikTok"); found {
 		t.Fatal("quick switcher remained after leaving")
 	}
 }
@@ -1020,7 +1020,7 @@ func TestBrandSwitcherHoverSiblingQuickTabAndAlignment(t *testing.T) {
 	if btn.X != a.brandMenuLeft() {
 		t.Fatalf("unhovered brand switcher X=%v != brandMenuLeft=%v", btn.X, a.brandMenuLeft())
 	}
-	if _, found := tt.Find("切换到 MyTikTok"); found {
+	if _, found := tt.Find("切换到 FoxTikTok"); found {
 		t.Fatal("sibling quick-tab shown before hovering brand switcher")
 	}
 
@@ -1031,7 +1031,7 @@ func TestBrandSwitcherHoverSiblingQuickTabAndAlignment(t *testing.T) {
 	if btnHover.X != a.brandMenuLeft() || btnHover.Y != btn.Y {
 		t.Fatalf("hovered brand switcher moved to (%v,%v), want (%v,%v)", btnHover.X, btnHover.Y, a.brandMenuLeft(), btn.Y)
 	}
-	sibBtn, ok := tt.Find("切换到 MyTikTok")
+	sibBtn, ok := tt.Find("切换到 FoxTikTok")
 	if !ok || sibBtn.Y < btnHover.Y+btnHover.H || sibBtn.X < btnHover.X {
 		t.Fatalf("sibling quick-tab missing or misplaced: sib=%+v ok=%v brand=%+v", sibBtn, ok, btnHover)
 	}
@@ -1044,7 +1044,7 @@ func TestBrandSwitcherHoverSiblingQuickTabAndAlignment(t *testing.T) {
 	tt.Frame()
 	tt.Advance(time.Second)
 	tt.Frame()
-	if err := tt.Click("切换到 MyTikTok"); err != nil {
+	if err := tt.Click("切换到 FoxTikTok"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -1058,7 +1058,7 @@ func TestBrandSwitcherHoverSiblingQuickTabAndAlignment(t *testing.T) {
 	hgBtn, _ := tt.Find("切换模式")
 	tt.Move(hgBtn.X+hgBtn.W/2, hgBtn.Y+hgBtn.H/2)
 	tt.Frame()
-	if _, found := tt.Find("切换到 MyDouyin"); found {
+	if _, found := tt.Find("切换到 FoxPlay"); found {
 		t.Fatal("single-mode Hongguo unexpectedly showed sibling quick-tab")
 	}
 }
@@ -1078,20 +1078,20 @@ func TestEdgeDockGroupedTilesAndHoverFlyoutTab(t *testing.T) {
 			t.Fatalf("edgeDock missing grouped tile %q: %q", want, tt.Texts())
 		}
 	}
-	if _, found := tt.Find("切换到 MyYouTube"); found {
-		t.Fatal("MyYouTube flyout tab shown before hovering Video tile")
+	if _, found := tt.Find("切换到 FoxYouTube"); found {
+		t.Fatal("FoxYouTube flyout tab shown before hovering Video tile")
 	}
 
 	// Hover the Video tile to open its right flyout pill.
-	biliTile, ok := tt.Find("切换到 MyBili")
+	biliTile, ok := tt.Find("切换到 FoxBili")
 	if !ok {
 		t.Fatalf("Video dock tile missing: %q", tt.Texts())
 	}
 	tt.Move(biliTile.X+biliTile.W/2, biliTile.Y+biliTile.H/2)
 	tt.Frame()
-	ytTab, ok := tt.Find("切换到 MyYouTube")
+	ytTab, ok := tt.Find("切换到 FoxYouTube")
 	if !ok || ytTab.X <= biliTile.X+biliTile.W {
-		t.Fatalf("flyout tab for MyYouTube missing or not right of tile: tab=%+v ok=%v tile=%+v", ytTab, ok, biliTile)
+		t.Fatalf("flyout tab for FoxYouTube missing or not right of tile: tab=%+v ok=%v tile=%+v", ytTab, ok, biliTile)
 	}
 
 	// Moving right onto the flyout pill (past base dockReach=96) keeps the dock open past dockLinger.
@@ -1102,7 +1102,7 @@ func TestEdgeDockGroupedTilesAndHoverFlyoutTab(t *testing.T) {
 	if !a.edge.open {
 		t.Fatal("edgeDock closed while pointer rested on sibling flyout pill")
 	}
-	if err := tt.Click("切换到 MyYouTube"); err != nil {
+	if err := tt.Click("切换到 FoxYouTube"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -1119,7 +1119,7 @@ func TestEdgeDockGroupedTilesAndHoverFlyoutTab(t *testing.T) {
 	tt.Frame()
 	tt.Advance(200 * time.Millisecond)
 	tt.Frame()
-	dpTile, ok := tt.Find("切换到 MyDongpian")
+	dpTile, ok := tt.Find("切换到 FoxDongpian")
 	if !ok {
 		t.Fatalf("插件 dock tile missing: %q", tt.Texts())
 	}
@@ -1168,14 +1168,14 @@ func TestHideSiblingDegradesGroupToSingleMode(t *testing.T) {
 	btn, _ := tt.Find("切换模式")
 	tt.Move(btn.X+btn.W/2, btn.Y+btn.H/2)
 	tt.Frame()
-	if _, found := tt.Find("切换到 MyTikTok"); found {
+	if _, found := tt.Find("切换到 FoxTikTok"); found {
 		t.Fatal("hidden TikTok appeared as brandSwitcher sibling pill")
 	}
 
 	// brandMenu renders Douyin as a single-mode row (no TikTok button, no multi-mode tag).
 	a.brandMenuOpen = true
 	tt.Frame()
-	if _, found := tt.Find("切换到 MyTikTok"); found {
+	if _, found := tt.Find("切换到 FoxTikTok"); found {
 		t.Fatal("hidden TikTok appeared in brandMenu")
 	}
 	if tt.HasText("短视频") {
@@ -1191,10 +1191,10 @@ func TestHideSiblingDegradesGroupToSingleMode(t *testing.T) {
 	if !tt.HasText("抖音") || tt.HasText("短视频") {
 		t.Fatalf("edgeDock did not degrade Short Video tile to 抖音: %q", tt.Texts())
 	}
-	dyTile, _ := tt.Find("切换到 MyDouyin")
+	dyTile, _ := tt.Find("切换到 FoxPlay")
 	tt.Move(dyTile.X+dyTile.W/2, dyTile.Y+dyTile.H/2)
 	tt.Frame()
-	if _, found := tt.Find("切换到 MyTikTok"); found {
+	if _, found := tt.Find("切换到 FoxTikTok"); found {
 		t.Fatal("hidden TikTok appeared in edgeDock flyout")
 	}
 }
@@ -1205,11 +1205,11 @@ func TestSideModeSwitcherGroupsSideableModes(t *testing.T) {
 	a.split.menu = sideMenuMode
 	tt.Frame()
 
-	biliBox, okBili := tt.Find("副栏看 MyBili")
-	ytBox, okYT := tt.Find("副栏看 MyYouTube")
-	rrBox, okRR := tt.Find("副栏看 MyRenren")
-	tvBox, okTV := tt.Find("副栏看 MyTV")
-	dpBox, okDP := tt.Find("副栏看 MyDongpian")
+	biliBox, okBili := tt.Find("副栏看 FoxBili")
+	ytBox, okYT := tt.Find("副栏看 FoxYouTube")
+	rrBox, okRR := tt.Find("副栏看 FoxRenren")
+	tvBox, okTV := tt.Find("副栏看 FoxTV")
+	dpBox, okDP := tt.Find("副栏看 FoxDongpian")
 	if !okBili || !okYT || !okRR || !okTV || !okDP {
 		t.Fatalf("side mode menu missing grouped modes: bili=%v yt=%v rr=%v tv=%v dp=%v texts=%q", okBili, okYT, okRR, okTV, okDP, tt.Texts())
 	}
@@ -1217,7 +1217,7 @@ func TestSideModeSwitcherGroupsSideableModes(t *testing.T) {
 		t.Fatalf("expected [B站 | YouTube] side-by-side on one row: bili=%+v yt=%+v", biliBox, ytBox)
 	}
 	if rrBox.Y != tvBox.Y || tvBox.X <= rrBox.X || dpBox.Y <= tvBox.Y {
-		t.Fatalf("expected [人人 | MyTV] on one row and 懂片帝 under them, in 插件: rr=%+v tv=%+v dp=%+v", rrBox, tvBox, dpBox)
+		t.Fatalf("expected [人人 | FoxTV] on one row and 懂片帝 under them, in 插件: rr=%+v tv=%+v dp=%+v", rrBox, tvBox, dpBox)
 	}
 }
 
@@ -1363,7 +1363,7 @@ func TestEdgeDockAcrossModes(t *testing.T) {
 				t.Fatal("hovering the sidebar opened the mode dock")
 			}
 			dwell(2, 380, 200*time.Millisecond)
-			if _, ok := tt.Find("切换到 MyHongguo"); !ok {
+			if _, ok := tt.Find("切换到 FoxHongguo"); !ok {
 				t.Fatal("root page did not show the mode dock on left-edge dwell")
 			}
 			resetPointer()
@@ -1389,7 +1389,7 @@ func TestEdgeDockAcrossModes(t *testing.T) {
 			if !a.edge.open {
 				t.Fatalf("%s search page did not open edgeDock on left-edge dwell", tc.name)
 			}
-			if _, ok := tt.Find("切换到 MyHongguo"); !ok {
+			if _, ok := tt.Find("切换到 FoxHongguo"); !ok {
 				t.Fatalf("%s search edgeDock missing mode tile: %q", tc.name, tt.Texts())
 			}
 			resetPointer()
@@ -1488,7 +1488,7 @@ func TestEdgeDockAcrossModes(t *testing.T) {
 
 		// Clicking a tile in search-page edgeDock switches mode and closes the dock.
 		dwell(2, 380, 200*time.Millisecond)
-		if err := tt.Click("切换到 MyHongguo"); err != nil {
+		if err := tt.Click("切换到 FoxHongguo"); err != nil {
 			t.Fatalf("click mode from search edgeDock: %v", err)
 		}
 		tt.Frame()

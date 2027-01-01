@@ -90,7 +90,7 @@ func TestCoreProxyResumesUpstreamBodyThatBreaksOff(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.noHeadCache {
-				t.Setenv("MYDOUYIN_NO_HEAD_CACHE", "1")
+				t.Setenv("FOXPLAY_NO_HEAD_CACHE", "1")
 			}
 			srv, broken := brokenRangeServer(t, payload, 2, 100<<10)
 			pu, release, err := ExposeCoreProxy(context.Background(), srv.URL+"/movie.mkv", StreamOptions{}, true)

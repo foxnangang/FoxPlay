@@ -454,7 +454,7 @@ type app struct {
 	liveAnonymous             bool
 	liveRecordDir             string
 	liveRecordFollow          bool
-	liveDanmakuOff            bool // MyLive's 全部弹幕 off, as last chosen (#1193)
+	liveDanmakuOff            bool // FoxLive's 全部弹幕 off, as last chosen (#1193)
 	liveHideGifts             bool // 屏蔽礼物: live chats leave out gift messages (#1137)
 
 	searchBox      ui.Handle
@@ -599,7 +599,7 @@ type app struct {
 	blurKeepLive   bool               // exempt live streams from blurPause (#1448)
 	bookOverlap    bool               // 听书时允许其他平台同时出声 (#1469)
 	blurAction     string             // 切走窗口时, one of blurActions (#220)
-	biliRight      [2]biliRightAction // a right click and a right double click on MyBili's picture (#361)
+	biliRight      [2]biliRightAction // a right click and a right double click on FoxBili's picture (#361)
 	biliRightGen   int                // a right click waiting to see whether a second follows
 	blurAutoPause  bool               // streams opening while away must also start paused
 	blurResume     func()             // plays on what leaving the app paused, as it comes back
@@ -631,9 +631,9 @@ type app struct {
 
 	quality         string  // the definition chosen, "" or "智能" for Douyin's pick
 	liveQuality     string  // the live room definition chosen, "" or "智能" for live default
-	ytQuality       int     // MyYouTube's 固定画质: the height each video starts at, 0 for 自动 (#128)
-	ytTheaterPanel  bool    // a video MyYouTube opens in 剧场 shows its comments too (#1843)
-	ytTheater       bool    // MyYouTube opens videos in 剧场, as its 剧场 button last left it (#130)
+	ytQuality       int     // FoxYouTube's 固定画质: the height each video starts at, 0 for 自动 (#128)
+	ytTheaterPanel  bool    // a video FoxYouTube opens in 剧场 shows its comments too (#1843)
+	ytTheater       bool    // FoxYouTube opens videos in 剧场, as its 剧场 button last left it (#130)
 	volume                float64 // 0 to maxVolume()
 	muted                 bool
 	muteOnStartup         bool
@@ -798,7 +798,7 @@ type app struct {
 	commentsH      float32 // their height there; 0 until first laid out
 	commentsW      float32 // 抖音's comments' width beside the video, as the divider left it; 0 for sideW's (#226)
 	commentsFullW  float32 // the same while the window fills the screen (#1608)
-	biliDrawerW    float32 // MyBili video's side panel's, as its edge left it; 0 for sideW's (#349)
+	biliDrawerW    float32 // FoxBili video's side panel's, as its edge left it; 0 for sideW's (#349)
 	commentsDrag   sideDrag
 	biliDrawerDrag sideDrag
 
@@ -943,7 +943,7 @@ type app struct {
 	settingsKeyBox           ui.Handle       // focus handle for 快捷键 search input
 	settingsKeyScope         string          // active scope filter pill on 快捷键 ("", "all", "window", "player", "short", "hongguo", "bili", "fanqie")
 	settingsAISubOpen        bool            // collapsible AI 实时字幕接口 panel
-	settingsTVAdvOpen        bool            // collapsible MyTV 高级 · TMDB 与安卓源引擎 panel
+	settingsTVAdvOpen        bool            // collapsible FoxTV 高级 · TMDB 与安卓源引擎 panel
 	settingsExtAdvOpen       bool            // collapsible 外部播放器高级选项 panel
 	settingsCompOpen         bool            // collapsible 客厅电视伴侣 panel
 	settingsDAVOpen          bool            // collapsible WebDAV 云同步 panel
@@ -1051,7 +1051,7 @@ type app struct {
 	pluginVerifying       map[string]bool
 	guestSigner           guestLiveSigner
 
-	// MyTikTok's state (platform.go, tt_web.go).
+	// FoxTikTok's state (platform.go, tt_web.go).
 	tt                   *tiktok.Client
 	ttWeb                ttWeb
 	overseas             overseasWeb
@@ -1070,9 +1070,9 @@ type app struct {
 	subtitlesOff         bool
 	subSize              float32 // 字幕大小, a scale of subSizes; 0 for 标准
 	subTranslateOff      bool
-	ytSubtitlesOff       bool // MyYouTube's own, apart from TikTok's above (#758)
+	ytSubtitlesOff       bool // FoxYouTube's own, apart from TikTok's above (#758)
 	ytSubTranslateOff    bool
-	ytSubTransOnly       bool         // 仅显示译文: MyYouTube's subtitles without the original under them
+	ytSubTransOnly       bool         // 仅显示译文: FoxYouTube's subtitles without the original under them
 	ttAutoTranslate      bool         // TikTok 标题与评论自动翻译 (#1190)
 	ttAutoTransSet       bool         // whether settings supplied tiktokAutoTranslate
 	ttTrans              ttTransState // TikTok auto-translation cache & batch queue (#1190)
@@ -1117,7 +1117,7 @@ type app struct {
 	biliWatchLayout        string // "" (classic wide) or "immersive" (full-height player + integrated sidebar)
 	biliImmersivePanel     string // the immersive sidebar as the user last left it: "open", "closed", "" never touched (#1732)
 
-	// ytAnonymous has MyYouTube play without its logins until YouTube wants
+	// ytAnonymous has FoxYouTube play without its logins until YouTube wants
 	// one: 播放时携带 YouTube 登录态 off (#1349). Watch reads it off the UI thread.
 	ytAnonymous atomic.Bool
 	// ytLocale is the content language and region YouTube is asked for, read
@@ -7453,7 +7453,7 @@ func (a *app) windowOptions() mygo.WindowOptions {
 		Height:    launchWinH,
 		MinWidth:  minWinW,
 		MinHeight: minWinH,
-		// As MySpotify's: no title bar, the window buttons inset at the top left.
+		// As FoxSpotify's: no title bar, the window buttons inset at the top left.
 		TitleBarStyle:        mygo.TitleBarHidden,
 		TitleBarHeight:       topBarHeight,
 		TrafficLightPosition: &mygo.Point{X: 18, Y: 18},

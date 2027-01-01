@@ -23,8 +23,8 @@ import (
 // only redirects them to GitHub Releases (docs/_redirects), so GET requests for
 // them skip it and go to whichever of these answers (#87, #446, #1317, #1200):
 //
-//  1. MYDOUYIN_RELEASE_BASE, when set
-//  2. Optional extra mirrors from MYDOUYIN_RELEASE_MIRRORS (comma-separated base URLs)
+//  1. FOXPLAY_RELEASE_BASE, when set
+//  2. Optional extra mirrors from FOXPLAY_RELEASE_MIRRORS (comma-separated base URLs)
 //  3. GitHub itself
 //  4. The mirrors in front of GitHub that the signed ReleaseIndex lists, or
 //     defaultGitHubProxyMirrors while it cannot be read
@@ -33,13 +33,14 @@ import (
 // redirect: github.com may be reachable where the host it sends downloads to
 // is not.
 const (
-	releaseHost        = "mydouyin.pages.dev"
+	releaseHost        = "foxnangang.github.io"
 	legacyReleaseHost  = "dl.imclawd.tech"
-	releasePath        = "/mydouyin/"
+	legacyReleasePath  = "/foxplay/"
+	releasePath        = "/FoxPlay/"
 	pluginsHost        = "raw.githubusercontent.com"
-	pluginsPath        = "/margbug01/mydouyin-plugins/main/"
-	envReleaseBase     = "MYDOUYIN_RELEASE_BASE"
-	envReleaseMirrors  = "MYDOUYIN_RELEASE_MIRRORS"
+	pluginsPath        = "/foxnangang/foxplay-plugins/main/"
+	envReleaseBase     = "FOXPLAY_RELEASE_BASE"
+	envReleaseMirrors  = "FOXPLAY_RELEASE_MIRRORS"
 	smallStagger       = 2 * time.Second  // before the next mirror is asked too
 	smallTimeout       = 20 * time.Second // for all of them, when the caller sets no deadline
 	smallMaxBytes      = 4 << 20
@@ -63,6 +64,25 @@ func isReleaseHost(host string) bool {
 	return host == releaseHost || host == legacyReleaseHost
 }
 
+// releaseNameOf returns the release file name a URL on the release host or the
+// legacy host asks for.
+func releaseNameOf(u *url.URL) (string, bool) {
+	if u == nil {
+		return "", false
+	}
+	if u.Host == releaseHost {
+		if name, ok := strings.CutPrefix(u.Path, releasePath); ok && name != "" {
+			return name, true
+		}
+	}
+	if u.Host == legacyReleaseHost {
+		if name, ok := strings.CutPrefix(u.Path, legacyReleasePath); ok && name != "" {
+			return name, true
+		}
+	}
+	return "", false
+}
+
 // defaultGitHubProxyMirrors are mainland-China reachable reverse proxies for
 // GitHub, for a client that has read no ReleaseIndex yet. They are not trusted:
 // callers check the files they download, and releaseFile.runsCode tells the
@@ -78,21 +98,21 @@ var defaultGitHubProxyMirrors = []string{
 
 // releaseMirrors maps a file name prefix to the GitHub repository and release
 // tag (empty means releases/latest) that carries the same file. Specific
-// mobile prefixes must appear before the generic "mydouyin-" desktop prefix so
+// mobile prefixes must appear before the generic "foxplay-" desktop prefix so
 // mobile releases (--latest=false) never collide with desktop's releases/latest.
 var releaseMirrors = []struct {
 	prefix, repo, tag string
 	exact             bool
 }{
-	{"mobile-latest.json", "margbug01/MyDouyin", "mobile-latest", true},
-	{"sidestore-source.json", "margbug01/MyDouyin", "mobile-latest", true},
-	{"mydouyin-tv-", "margbug01/MyDouyin", "mobile-latest", false},
-	{"mydouyin-ios-", "margbug01/MyDouyin", "mobile-latest", false},
-	{"companion-latest.json", "margbug01/MyDouyin", "", true},
-	{"update-", "margbug01/MyDouyin", "", false},
-	{"mydouyin-", "margbug01/MyDouyin", "", false},
-	{"mydouyin_", "margbug01/MyDouyin", "", false},  // .deb
-	{"SHA256SUMS", "margbug01/MyDouyin", "", false}, // the TV's legacy update check (#304)
+	{"mobile-latest.json", "foxnangang/FoxPlay", "mobile-latest", true},
+	{"sidestore-source.json", "foxnangang/FoxPlay", "mobile-latest", true},
+	{"foxplay-tv-", "foxnangang/FoxPlay", "mobile-latest", false},
+	{"foxplay-ios-", "foxnangang/FoxPlay", "mobile-latest", false},
+	{"companion-latest.json", "foxnangang/FoxPlay", "", true},
+	{"update-", "foxnangang/FoxPlay", "", false},
+	{"foxplay-", "foxnangang/FoxPlay", "", false},
+	{"foxplay_", "foxnangang/FoxPlay", "", false},  // .deb
+	{"SHA256SUMS", "foxnangang/FoxPlay", "", false}, // the TV's legacy update check (#304)
 	{"tvbox-engine", "margbug01/xiugou-tv", "", false},
 }
 
@@ -213,18 +233,18 @@ func FormatReleaseError(err error) string {
 }
 
 // ReleaseBaseURLs returns the places that serve a signed file of the site, such
-// as hg-playback.json at defaultURL: those of MYDOUYIN_RELEASE_BASE and
-// MYDOUYIN_RELEASE_MIRRORS, then siteFileURLs. Another URL is returned alone.
+// as hg-playback.json at defaultURL: those of FOXPLAY_RELEASE_BASE and
+// FOXPLAY_RELEASE_MIRRORS, then siteFileURLs. Another URL is returned alone.
 func ReleaseBaseURLs(defaultURL string) []string {
 	defaultURL = strings.TrimSpace(defaultURL)
 	if defaultURL == "" {
 		return nil
 	}
 	u, err := url.Parse(defaultURL)
-	if err != nil || !isReleaseHost(u.Host) || !strings.HasPrefix(u.Path, releasePath) || u.Path == releasePath {
+	name, okName := releaseNameOf(u)
+	if err != nil || !okName {
 		return []string{defaultURL}
 	}
-	name := strings.TrimPrefix(u.Path, releasePath)
 	var out []string
 	if base, ok := parseReleaseBase(os.Getenv(envReleaseBase)); ok {
 		out = append(out, joinReleaseBase(base, name, u.RawQuery).String())
@@ -275,12 +295,12 @@ func ExpectSHA256(ctx context.Context, sum string) context.Context {
 
 func releaseFileOf(u *url.URL) (releaseFile, bool) {
 	if gh := githubMirror(u); gh != nil {
-		name := strings.TrimPrefix(u.Path, releasePath)
+		name, _ := releaseNameOf(u)
 		engine := name == "tvbox-engine.json"
 		return releaseFile{name: name, github: gh, small: engine || isMutableReleaseManifest(u), runsCode: engine}, true
 	}
 	if rel, ok := strings.CutPrefix(u.Path, pluginsPath); ok && u.Scheme == "https" && u.Host == pluginsHost {
-		cdn := &url.URL{Scheme: "https", Host: "cdn.jsdelivr.net", Path: "/gh/margbug01/mydouyin-plugins@main/" + rel}
+		cdn := &url.URL{Scheme: "https", Host: "cdn.jsdelivr.net", Path: "/gh/foxnangang/foxplay-plugins@main/" + rel}
 		return releaseFile{name: "plugins/" + rel, github: u, cdn: cdn, small: true, runsCode: true}, true
 	}
 	return releaseFile{}, false
@@ -819,7 +839,7 @@ func MirrorURL(name string) string {
 // ReleaseURL is raw, with the release host of versions up to 0.3.32, which is
 // gone, replaced.
 func ReleaseURL(raw string) string {
-	if rest, ok := strings.CutPrefix(raw, "https://"+legacyReleaseHost+releasePath); ok {
+	if rest, ok := strings.CutPrefix(raw, "https://"+legacyReleaseHost+legacyReleasePath); ok {
 		return "https://" + releaseHost + releasePath + rest
 	}
 	return raw
@@ -882,10 +902,10 @@ func setNoCacheHeaders(req *http.Request) {
 }
 
 func isMutableReleaseManifest(u *url.URL) bool {
-	if !isReleaseHost(u.Host) || !strings.HasPrefix(u.Path, releasePath) {
+	name, ok := releaseNameOf(u)
+	if !ok {
 		return false
 	}
-	name := strings.TrimPrefix(u.Path, releasePath)
 	return name == "SHA256SUMS" ||
 		name == "mobile-latest.json" || name == "companion-latest.json" ||
 		(strings.HasPrefix(name, "update-") && strings.HasSuffix(name, ".json"))
@@ -903,11 +923,8 @@ func (b *cancelOnCloseBody) Close() error {
 }
 
 func githubMirror(u *url.URL) *url.URL {
-	if !isReleaseHost(u.Host) || !strings.HasPrefix(u.Path, releasePath) {
-		return nil
-	}
-	name := strings.TrimPrefix(u.Path, releasePath)
-	if name == "" || strings.Contains(name, "/") {
+	name, ok := releaseNameOf(u)
+	if !ok || strings.Contains(name, "/") {
 		return nil
 	}
 	for _, m := range releaseMirrors {

@@ -209,13 +209,13 @@ func assertSubtitleKeepsUserPick(t *testing.T, id string) {
 	e.shows(t, "关闭字幕, opened again", "")
 }
 
-// MyEmby plays the track its 默认字幕语言 marks, the embedded one of that
+// FoxEmby plays the track its 默认字幕语言 marks, the embedded one of that
 // language where the server's is empty, and none where it marks none.
 func TestPluginEmbySubtitleFollowsItsDefaultLanguage(t *testing.T) {
 	assertSubtitleFollowsPluginDefault(t, "emby")
 }
 
-// MyJellyfin follows its own 默认字幕语言 identically to MyEmby.
+// FoxJellyfin follows its own 默认字幕语言 identically to FoxEmby.
 func TestPluginJellyfinSubtitleFollowsItsDefaultLanguage(t *testing.T) {
 	assertSubtitleFollowsPluginDefault(t, "jellyfin")
 }

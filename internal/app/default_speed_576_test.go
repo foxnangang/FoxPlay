@@ -32,7 +32,7 @@ func TestGlobalDefaultSpeedDouyinAndPersistence(t *testing.T) {
 	tt := newTester(a)
 	tt.Frame()
 
-	// Verify 抖音（MyDouyin）settings card displays 全局倍速 defaulting to 记住上次.
+	// Verify 抖音（FoxPlay）settings card displays 全局倍速 defaulting to 记住上次.
 	a.openSettings(settingsModes)
 	tt.Frame()
 	if !tt.HasText("全局倍速") || !tt.HasText("记住上次") {
@@ -144,7 +144,7 @@ func TestGlobalDefaultSpeedBiliMainMultiWindowPartsAndPGC(t *testing.T) {
 	tt := newTester(a)
 	tt.Frame()
 
-	// Verify 哔哩哔哩（MyBili）settings card displays 全局倍速 independently.
+	// Verify 哔哩哔哩（FoxBili）settings card displays 全局倍速 independently.
 	a.openSettings(settingsModes)
 	tt.Frame()
 	if !tt.HasText("全局倍速") || !tt.HasText("记住上次") {

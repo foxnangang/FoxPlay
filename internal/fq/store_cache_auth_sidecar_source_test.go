@@ -1274,7 +1274,7 @@ func TestSourceImportFromURL(t *testing.T) {
 		t.Fatalf("metadata URL must stay blocked: %v", err)
 	}
 
-	// Valid MyFanqie declarative JSON imports cleanly.
+	// Valid FoxFanqie declarative JSON imports cleanly.
 	n, err := svc.ImportSourcesFromURL(ctx, srv.URL+"/valid.json")
 	if err != nil || n != 1 {
 		t.Fatalf("valid URL import = (%d, %v), want (1, nil)", n, err)

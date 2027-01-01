@@ -822,7 +822,7 @@ func biliOrderedMediaURLs(primary string, backups []string) []string {
 	return append(official, other...)
 }
 
-// biliOpenVideo pushes or replaces the MyBili player page for v, loads its
+// biliOpenVideo pushes or replaces the FoxBili player page for v, loads its
 // full detail (pages, UGC season, stats), starts playback, and preloads
 // danmaku, comments, and related recommendations.
 func (a *app) biliOpenVideo(v bili.Video) {
@@ -4263,7 +4263,7 @@ func (a *app) biliRelatedDrawerBody(c *ui.Context, b *biliApp, bp *biliPlayer) {
 	}).Grow(1).Padding(4, 8, 12, 8)
 }
 
-// biliRightAction is what a right click on MyBili's picture does (#361).
+// biliRightAction is what a right click on FoxBili's picture does (#361).
 type biliRightAction string
 
 const (

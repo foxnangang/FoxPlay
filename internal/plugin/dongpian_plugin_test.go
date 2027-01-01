@@ -1062,7 +1062,7 @@ func TestDongpianGuestBootstrapFastQuotaFallbackMillisecondDanmakuAndStaleDiskUp
 	if err := os.MkdirAll(staleDir, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(staleDir, "manifest.json"), []byte(`{"id":"dongpian","version":"0.1.0","name":"MyDongpian","label":"旧版懂片帝","entry":"plugin.ts"}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(staleDir, "manifest.json"), []byte(`{"id":"dongpian","version":"0.1.0","name":"FoxDongpian","label":"旧版懂片帝","entry":"plugin.ts"}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(staleDir, "plugin.ts"), []byte(`export async function homeFeed() { return { sections: [] }; }`), 0o600); err != nil {

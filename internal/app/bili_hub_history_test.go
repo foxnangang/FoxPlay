@@ -105,6 +105,6 @@ func TestHubHistorySearch(t *testing.T) {
 	tt.Type("进阶")
 	click("Go 进阶")
 	if a.hubUI.open || a.mode != modeBili || a.bili.player == nil || a.bili.player.resume != 30*time.Second {
-		t.Fatal("filtered hub item did not resume in MyBili")
+		t.Fatal("filtered hub item did not resume in FoxBili")
 	}
 }

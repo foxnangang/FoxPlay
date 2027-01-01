@@ -18,7 +18,7 @@ import (
 
 func init() { constructors[ModeTikTok] = newTTMode }
 
-// ttMode is MyTikTok: tiktok's client, every API call signed in the
+// ttMode is FoxTikTok: tiktok's client, every API call signed in the
 // broker's page (companion, else the TV's WebView, else ErrNeedCompanion),
 // through the overseas proxy.
 type ttMode struct {

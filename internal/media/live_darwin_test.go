@@ -391,7 +391,7 @@ func (w countingWriter) Write(b []byte) (int, error) {
 	return w.ResponseWriter.Write(b)
 }
 
-// MyBili's DASH starts as HLS, reading its tracks from their heads, not to
+// FoxBili's DASH starts as HLS, reading its tracks from their heads, not to
 // their ends as a composition must before it plays: 9 s for a 31-minute
 // video (#303).
 func TestLiveDASHStartsWithoutReadingTracksWhole(t *testing.T) {
@@ -413,7 +413,7 @@ func TestLiveDASHStartsWithoutReadingTracksWhole(t *testing.T) {
 	}
 }
 
-// With FastRates, MyBili's DASH plays at 3× every picture, not the one or
+// With FastRates, FoxBili's DASH plays at 3× every picture, not the one or
 // so a second it shows as HLS, which AVPlayer plays no faster than 2× (#284).
 func TestLiveDASHPlaysEveryPictureAt3x(t *testing.T) {
 	if testing.Short() {
@@ -453,7 +453,7 @@ func TestLiveDASHPlaysEveryPictureAt3x(t *testing.T) {
 }
 
 // #437: OpenNative + WaitReady on an audio-only VOD stream (such as a song in
-// MyTV) must return (0, 0, nil) once ready rather than waiting 20 s and failing
+// FoxTV) must return (0, 0, nil) once ready rather than waiting 20 s and failing
 // with errLiveNoPicture, while a video stream still returns its picture size.
 func TestWaitReadyAudioOnlyVOD(t *testing.T) {
 	t.Parallel()

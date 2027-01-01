@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
-repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+repo=${FOXPLAY_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 build_root="$repo/build.noindex"
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
 public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
-gh_repo=${GH_REPO:-margbug01/MyDouyin}
+gh_repo=${GH_REPO:-foxnangang/FoxPlay}
 
 release_dir=""
 r2_only=0
@@ -24,8 +24,8 @@ usage() {
   cat <<'EOF'
 Usage: scripts/publish-release.sh [options] [release-dir]
 
-Dual-publishes a MyDouyin release built by scripts/build-release.sh:
-  1. Uploads artifacts to Cloudflare R2 (foxplay-releases/mydouyin) via wrangler
+Dual-publishes a FoxPlay release built by scripts/build-release.sh:
+  1. Uploads artifacts to Cloudflare R2 (foxplay-releases/foxplay) via wrangler
      (immutable installers/archives/deltas first, then no-cache manifests/scripts).
   2. Creates or updates the corresponding GitHub Release v<version> so older
      clients and GitHub visitors stay seamlessly bridged.
@@ -84,7 +84,7 @@ fi
 # Collect publishable files from the release output directory (both root and platform subdirs).
 immutable_files=()
 mutable_files=()
-github_files=() # unversioned build output (MyDouyin.exe): GitHub Release only
+github_files=() # unversioned build output (FoxPlay.exe): GitHub Release only
 all_files=()
 
 collect_file() {
@@ -94,10 +94,10 @@ collect_file() {
   case "$base" in
     SOURCE_COMMIT|.DS_Store|*.app|*.exe.sig) return 0 ;;
   esac
-  # Only windows-amd64 publishes its unversioned bare stage MyDouyin.exe to
+  # Only windows-amd64 publishes its unversioned bare stage FoxPlay.exe to
   # GitHub Releases. Other Windows arches (e.g. windows-arm64) ship their
   # versioned installer/archive and would collide on the bare basename or
-  # serve an ARM64 binary under the legacy x64 MyDouyin.exe name.
+  # serve an ARM64 binary under the legacy x64 FoxPlay.exe name.
   if [[ $base == *.exe && $base != *[0-9].[0-9]* ]]; then
     parent=$(basename "$(dirname "$f")")
     if [[ $parent == windows-* && $parent != windows-amd64 ]]; then
@@ -119,7 +119,7 @@ collect_file() {
       ;;
     *.dmg|*.exe|*.tar.gz|*.delta|*.zip|*.deb|*.rpm|*.apk)
       # R2 caches these for a year as immutable, which only a name that
-      # changes every release can bear. The bare build, as MyDouyin.exe,
+      # changes every release can bear. The bare build, as FoxPlay.exe,
       # keeps its name: on R2 it would stay the version first cached, and
       # nothing (updater, install scripts, README) fetches it from there.
       case "$base" in
@@ -231,7 +231,7 @@ publish_r2() {
   local f
   for f in ${mutable_files[@]+"${mutable_files[@]}"}; do
     if [[ $dry_run -eq 0 && $(basename "$f") == "SHA256SUMS" && -f "$script_dir/merge-sha256sums.py" ]]; then
-      merge_tmp=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-pub-sums.XXXXXX")
+      merge_tmp=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-pub-sums.XXXXXX")
       local existing_sums="$merge_tmp/existing.SHA256SUMS"
       local merged_sums="$merge_tmp/SHA256SUMS"
       if [[ -n ${EXISTING_SHA256SUMS_FILE+x} ]]; then
@@ -287,36 +287,36 @@ publish_github() {
     gh release upload "$tag" -R "$gh_repo" --clobber "${all_files[@]}"
   else
     local notes_file
-    notes_file=$(mktemp "${TMPDIR:-/tmp}/mydouyin-notes.XXXXXX")
+    notes_file=$(mktemp "${TMPDIR:-/tmp}/foxplay-notes.XXXXXX")
     python3 - "$repo/CHANGELOG.md" "$version" "$public_url" "$gh_repo" > "$notes_file" <<'PY'
 import re, sys, pathlib
 changelog = pathlib.Path(sys.argv[1]).read_text() if pathlib.Path(sys.argv[1]).exists() else ""
 ver, url, gh_repo = sys.argv[2], sys.argv[3], sys.argv[4]
 mobile_url = f"https://github.com/{gh_repo}/releases/tag/mobile-latest"
 m = re.search(rf'^##\s+\[?v?{re.escape(ver)}\]?.*?\n(.*?)(?=^##\s+|\Z)', changelog, re.M | re.S)
-body = m.group(1).strip() if m else f"MyDouyin v{ver}"
+body = m.group(1).strip() if m else f"FoxPlay v{ver}"
 print("> [!TIP]")
 print("> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**")
 print(f"> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。")
-print(f"> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA]({mobile_url})** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)")
+print(f"> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA]({mobile_url})** · [官网全平台加速下载](https://foxnangang.github.io/FoxPlay/#install)")
 print(">")
 print(f"> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`]({mobile_url})**.")
 print()
 print(body)
 print("\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。")
 print("macOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).")
-print(f"\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/{gh_repo}/releases/latest/download/`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 亦支持一键切换线路）")
-print("\n喜欢 MyDouyin 的话，可以在 [爱发电](https://afdian.com/a/margbug01) 支持开发。Like MyDouyin? Sponsor it on [Afdian](https://afdian.com/a/margbug01).")
+print(f"\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/{gh_repo}/releases/latest/download/`（官网 [多线路下载](https://foxnangang.github.io/FoxPlay/#install) 亦支持一键切换线路）")
+print("")
 PY
     printf 'Creating GitHub Release %s...\n' "$tag"
     local gh_rc=0
-    gh release create "$tag" -R "$gh_repo" --title "MyDouyin ${tag}" --notes-file "$notes_file" "${all_files[@]}" || gh_rc=$?
+    gh release create "$tag" -R "$gh_repo" --title "FoxPlay ${tag}" --notes-file "$notes_file" "${all_files[@]}" || gh_rc=$?
     rm -f "$notes_file"
     [[ $gh_rc -eq 0 ]] || return "$gh_rc"
   fi
 }
 
-printf 'Publishing MyDouyin %s from %s\n' "$tag" "$release_dir"
+printf 'Publishing FoxPlay %s from %s\n' "$tag" "$release_dir"
 printf '  Immutable files: %d\n' "${#immutable_files[@]}"
 printf '  Mutable files:   %d\n' "${#mutable_files[@]}"
 printf '  GitHub only:     %d\n' "${#github_files[@]}"

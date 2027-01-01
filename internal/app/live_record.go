@@ -146,7 +146,7 @@ func saveLiveStream(ctx context.Context, client *http.Client, headers map[string
 		if err != nil {
 			return err
 		}
-		dir = filepath.Join(root, "MyLive")
+		dir = filepath.Join(root, "FoxLive")
 	}
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err

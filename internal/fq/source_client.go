@@ -96,7 +96,7 @@ func (sc *SourceClient) CloseIdleConnections() {
 	}
 }
 
-// FetchSourceJSON downloads a declarative MyFanqie book source JSON document
+// FetchSourceJSON downloads a declarative FoxFanqie book source JSON document
 // from rawURL using the SSRF-guarded public HTTP client (loopback/LAN/metadata
 // blocked at validation and DNS+dial time, HTTPS downgrades refused, redirects
 // capped, per-host rate limited, response bounded to 4 MiB).

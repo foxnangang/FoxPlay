@@ -27,7 +27,7 @@ func TestInstalledPluginVisibilitySurvivesRestart(t *testing.T) {
 	bundle := plugin.Bundle{
 		ID: id,
 		ManifestJSON: []byte(`{
-			"id": "` + id + `", "version": "0.1.0", "name": "MyCCTV", "label": "央视直播",
+			"id": "` + id + `", "version": "0.1.0", "name": "FoxCCTV", "label": "央视直播",
 			"group": "live_hub", "entry": "plugin.ts", "capabilities": ["home"],
 			"channels": [{"id": "home", "title": "频道", "kind": "shelves"}],
 			"network": {"baseUrl": "https://api.example", "proxyPolicy": "direct", "allowedHosts": ["*"]}

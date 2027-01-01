@@ -1,15 +1,15 @@
-# Douyin (MyDouyin) and TikTok (MyTikTok) guide
+# Douyin (FoxPlay) and TikTok (FoxTikTok) guide
 
 [Back to README](../../README.en.md) · [简体中文](../douyin-tiktok.md)
 
-MyDouyin and MyTikTok share the Short Video mode group. Press `Cmd+1` (macOS) or `Ctrl+1` (Windows / Linux) to enter the group, and press it again to toggle between Douyin and TikTok. Both modes share the native short-video player while keeping page stacks, login sessions, watch history, and network routes separate.
+FoxPlay and FoxTikTok share the Short Video mode group. Press `Cmd+1` (macOS) or `Ctrl+1` (Windows / Linux) to enter the group, and press it again to toggle between Douyin and TikTok. Both modes share the native short-video player while keeping page stacks, login sessions, watch history, and network routes separate.
 
 ---
 
-## MyDouyin mode
+## FoxPlay mode
 
 <div align="center">
-<img src="../../docs/screenshots/player.webp" width="880" alt="MyDouyin native Douyin video player screenshot showing 1080p playback, side engagement rail, and live danmaku controls">
+<img src="../../docs/screenshots/player.webp" width="880" alt="FoxPlay native Douyin video player screenshot showing 1080p playback, side engagement rail, and live danmaku controls">
 </div>
 
 ### Capabilities
@@ -47,15 +47,15 @@ All shortcuts below can be rebound under **Settings > Shortcuts**:
 
 ---
 
-## MyTikTok mode
+## FoxTikTok mode
 
-MyTikTok shares the native short-video surface, Orbit home, and 7-level video zoom while adding multilingual subtitle translation, overseas proxy isolation, and OS-encrypted session storage on Windows.
+FoxTikTok shares the native short-video surface, Orbit home, and 7-level video zoom while adding multilingual subtitle translation, overseas proxy isolation, and OS-encrypted session storage on Windows.
 
 ### Capabilities
 
 | Module | Details |
 | --- | --- |
-| **For You and channels** | Browse For You, Following, Search, Creator Profiles, and TikTok Live with Skip Live and expandable long descriptions, keeping page stacks and accounts completely separate from MyDouyin. |
+| **For You and channels** | Browse For You, Following, Search, Creator Profiles, and TikTok Live with Skip Live and expandable long descriptions, keeping page stacks and accounts completely separate from FoxPlay. |
 | **WebVTT subtitles and caption translation** | Renders native WebVTT subtitles over video and translates non-Chinese subtitles to Chinese by default, plus inline **Show translation / Show original** toggles for foreign captions (configurable under **Settings > Playback > Subtitles**). |
 | **Comments and interactions** | Browse comment threads and nested replies (with Author badges), like, favorite, follow creators, and post comments with built-in X-Bogus signing. |
 | **Sign-in options and encrypted cookies** | Supports in-app web, QR, and email sign-in, plus clipboard cURL or Cookie-Editor JSON import for external browser passkey logins. On Windows, sessions are encrypted via native DPAPI (`TikTok/cookies.dpapi`, bound to the current Windows user, migrating and removing legacy plaintext `cookies.json` automatically). On macOS and Linux, cookies persist locally with `0600` permissions. |
@@ -64,8 +64,8 @@ MyTikTok shares the native short-video surface, Orbit home, and 7-level video zo
 
 ## Overseas proxy isolation and routing rules
 
-1. **System proxy detection or manual proxy**: In MyTikTok and MyYouTube, API calls, media streaming, and subtitle translation follow your OS system proxy automatically when left blank (macOS network proxy via `scutil`, Windows Internet Options, reacting within 5 seconds). You can also enter a manual `http://` or `socks5://` overseas proxy (shared by TikTok, YouTube, and MyTV) and set a TikTok region under **Settings > Network & Proxy**.
-2. **Domestic modes stay direct**: The overseas proxy never affects Douyin, Hongguo, bilibili, Renren Video, Fanqie Novel, MyLive, or Ximalaya.
+1. **System proxy detection or manual proxy**: In FoxTikTok and FoxYouTube, API calls, media streaming, and subtitle translation follow your OS system proxy automatically when left blank (macOS network proxy via `scutil`, Windows Internet Options, reacting within 5 seconds). You can also enter a manual `http://` or `socks5://` overseas proxy (shared by TikTok, YouTube, and FoxTV) and set a TikTok region under **Settings > Network & Proxy**.
+2. **Domestic modes stay direct**: The overseas proxy never affects Douyin, Hongguo, bilibili, Renren Video, Fanqie Novel, FoxLive, or Ximalaya.
 3. **Rule-based proxy tools (such as Clash)**: Route all ByteDance domains directly, not just `GEOSITE,douyin`. Douyin login and captcha flows call shared domains including `zijieapi.com`, `bytedance.com`, and `byteimg.com`. Routing those through an overseas node mixes domestic and overseas IPs in one session and triggers error `[5014]`. Place the TikTok rule ahead of `bytedance` because `bytedance` includes `tiktok.com`:
 
 ```text

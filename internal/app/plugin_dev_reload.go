@@ -16,7 +16,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-const envPluginDevVar = "MYDOUYIN_PLUGIN_DEV"
+const envPluginDevVar = "FOXPLAY_PLUGIN_DEV"
 
 func envPluginDevDirs() []string {
 	raw := strings.TrimSpace(os.Getenv(envPluginDevVar))

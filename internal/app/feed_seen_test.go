@@ -132,7 +132,7 @@ func TestRecommendForgetsTheOldestShown(t *testing.T) {
 	}
 }
 
-// A feed plugin's 推荐 (MyZhihu) leaves out what it showed before too, after
+// A feed plugin's 推荐 (FoxZhihu) leaves out what it showed before too, after
 // a refresh and a restart, turning over pages with nothing new; when all it
 // is served was shown, it shows that rather than nothing.
 func TestPluginFeedRecommendLeavesOutWhatItShowed(t *testing.T) {

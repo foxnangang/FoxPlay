@@ -17,7 +17,7 @@ type BackupImportResult struct {
 	Skipped int `json:"skipped"`
 }
 
-// liveExportFollows is the desktop's MyLive subscription backup file, every
+// liveExportFollows is the desktop's FoxLive subscription backup file, every
 // followed room and custom group (#1110).
 func (c *Core) liveExportFollows(*http.Request) (any, error) {
 	lm, err := c.liveHub()
@@ -57,7 +57,7 @@ func (c *Core) liveImportFollows(r *http.Request) (any, error) {
 	return BackupImportResult{Added: res.Added, Skipped: res.Skipped}, nil
 }
 
-// hgExportBackup is MyHongguo's 追剧 and watch progress as a backup file the
+// hgExportBackup is FoxHongguo's 追剧 and watch progress as a backup file the
 // desktop reads too (#1110).
 func (c *Core) hgExportBackup(*http.Request) (any, error) {
 	h, err := c.hongguo()

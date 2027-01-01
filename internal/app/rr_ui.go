@@ -33,7 +33,7 @@ func (a *app) rrWideCols(winW, inset float32) int {
 	return 1
 }
 
-// rrView renders MyRenren with the app's floating glass left Dock, clean top
+// rrView renders FoxRenren with the app's floating glass left Dock, clean top
 // bar, responsive 2:3 movie/drama poster shelves and grids, leaderboards, and
 // native watch page.
 func (a *app) rrView(c *ui.Context) {

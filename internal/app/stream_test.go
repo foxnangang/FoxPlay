@@ -560,7 +560,7 @@ func TestReloadStalledVideoRespectsActiveByteProgress(t *testing.T) {
 	}
 }
 
-// #437: an audio-only VOD stream (e.g. music played in MyTV) never produces a
+// #437: an audio-only VOD stream (e.g. music played in FoxTV) never produces a
 // video frame, so ready stays false while position advances continuously. It
 // must not trigger errNoPicture at 20 s or vodStallReload at 10 s, yet a
 // stalled audio-only stream or stalled VOD/live stream must still fail.

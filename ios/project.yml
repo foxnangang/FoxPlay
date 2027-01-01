@@ -1,6 +1,6 @@
-name: MyDouyin
+name: FoxPlay
 options:
-  bundleIdPrefix: dev.margbug
+  bundleIdPrefix: com.foxnangang
   deploymentTarget:
     iOS: "15.0"
   xcodeVersion: "16.0"
@@ -11,7 +11,7 @@ settings:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    PRODUCT_NAME: MyDouyin
+    PRODUCT_NAME: FoxPlay
     INFOPLIST_KEY_CFBundleDisplayName: FoxPlay
     INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
     INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -25,45 +25,45 @@ settings:
     ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-bili AppIcon-fanqie AppIcon-hongguo AppIcon-live AppIcon-renren AppIcon-tiktok AppIcon-tvbox AppIcon-ximalaya AppIcon-youtube"
 
 targets:
-  MyDouyin:
+  FoxPlay:
     type: application
     platform: iOS
     sources:
-      - path: MyDouyin
+      - path: FoxPlay
         excludes:
           - "**/.DS_Store"
     dependencies:
-      - framework: Frameworks/MyDouyinCore.xcframework
+      - framework: Frameworks/FoxPlayCore.xcframework
         embed: false
         implicit: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.margbug.mydouyin.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.foxnangang.foxplay.ios
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: NO
-        INFOPLIST_FILE: MyDouyin/Resources/Info.plist
+        INFOPLIST_FILE: FoxPlay/Resources/Info.plist
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         DEVELOPMENT_TEAM: ""
     scheme:
       testTargets:
-        - MyDouyinTests
+        - FoxPlayTests
 
-  MyDouyinTests:
+  FoxPlayTests:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - path: MyDouyinTests
+      - path: FoxPlayTests
       # The Go core's wire fixtures, decoded by CoreContractTests: a renamed Go field fails here.
       - path: ../internal/core/testdata/contract_fixtures.json
         buildPhase: resources
     dependencies:
-      - target: MyDouyin
+      - target: FoxPlay
     settings:
       base:
-        PRODUCT_NAME: MyDouyinTests
-        PRODUCT_BUNDLE_IDENTIFIER: dev.margbug.mydouyin.ios.tests
+        PRODUCT_NAME: FoxPlayTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.foxnangang.foxplay.ios.tests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "6.0"
         CODE_SIGNING_ALLOWED: NO

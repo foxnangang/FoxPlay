@@ -1,6 +1,6 @@
 package app
 
-// enTextCCTVLive: English strings for the extended MyCCTV live sources
+// enTextCCTVLive: English strings for the extended FoxCCTV live sources
 // (央视频 / 卫视 / 荔枝网广东台), including bridge error messages surfaced by the plugin.
 var enTextCCTVLive = map[string]string{
 	"荔枝网广播暂未获取到播放地址":       "GDTv radio stream address unavailable",

@@ -1,4 +1,4 @@
-# MyDouyin
+# FoxPlay
 
 Go desktop + Android TV client (`internal/core`, `tv/android`).
 

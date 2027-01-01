@@ -45,13 +45,13 @@ func answeredBy(t *testing.T, c *http.Client, rawURL string) string {
 // #940: Twitch's API, media and images go through the overseas proxy the
 // settings name, as TikTok's and YouTube's do, and follow a change of it;
 // the domestic platforms keep connecting directly.
-func TestMyLiveTwitchUsesOverseasProxyDomesticStaysDirect(t *testing.T) {
+func TestFoxLiveTwitchUsesOverseasProxyDomesticStaysDirect(t *testing.T) {
 	t.Parallel()
 	origin := newNamedServer(t, "origin")
 	proxy1 := newNamedServer(t, "proxy-1")
 	proxy2 := newNamedServer(t, "proxy-2")
 
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.proxyURL = proxy1.URL
 	var mu sync.Mutex
 	streamClients := map[livepkg.Platform]*http.Client{}

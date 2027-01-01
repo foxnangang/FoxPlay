@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build an unsigned MyDouyin iOS .ipa suitable for sideloading via TrollStore,
+# Build an unsigned FoxPlay iOS .ipa suitable for sideloading via TrollStore,
 # SideStore, AltStore, or Sideloadly.
 #
 # Usage:
@@ -8,14 +8,14 @@
 # Options:
 #   --version <ver>     Override MARKETING_VERSION / output version
 #                       (default: mobile-version.txt, fallback ios/project.yml)
-#   --skip-core         Reuse existing ios/Frameworks/MyDouyinCore.xcframework
-#   --out <dir>         Directory to write mydouyin-ios-<ver>-unsigned.ipa
+#   --skip-core         Reuse existing ios/Frameworks/FoxPlayCore.xcframework
+#   --out <dir>         Directory to write foxplay-ios-<ver>-unsigned.ipa
 #                       (default: build.noindex/ios-ipa)
 #   --release-dir <dir> Also copy .ipa into <dir>/ios/ and update <dir>/SHA256SUMS
 #   -h, --help          Show this help
 set -euo pipefail
 
-ROOT=${MYDOUYIN_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+ROOT=${FOXPLAY_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 VERSION=""
@@ -89,17 +89,17 @@ if [[ $SKIP_CORE -eq 0 ]]; then
   "$SCRIPT_DIR/build-ios-core.sh" --slice device --copy-to "$ROOT/ios/Frameworks"
 fi
 
-xcf="$ROOT/ios/Frameworks/MyDouyinCore.xcframework"
+xcf="$ROOT/ios/Frameworks/FoxPlayCore.xcframework"
 [[ -d $xcf ]] || die "missing $xcf (run without --skip-core or run scripts/build-ios-core.sh --slice device --copy-to ios/Frameworks)"
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/mydouyin-ios-ipa.XXXXXX")
+work=$(mktemp -d "${TMPDIR:-/tmp}/foxplay-ios-ipa.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 derived="$work/DerivedData"
-echo "==> Building MyDouyin.app (iphoneos Release, version $VERSION)"
+echo "==> Building FoxPlay.app (iphoneos Release, version $VERSION)"
 xcodebuild \
-  -project "$ROOT/ios/MyDouyin.xcodeproj" \
-  -scheme MyDouyin \
+  -project "$ROOT/ios/FoxPlay.xcodeproj" \
+  -scheme FoxPlay \
   -sdk iphoneos \
   -configuration Release \
   -derivedDataPath "$derived" \
@@ -109,16 +109,16 @@ xcodebuild \
   CODE_SIGN_IDENTITY="" \
   build
 
-app="$derived/Build/Products/Release-iphoneos/MyDouyin.app"
-[[ -d $app ]] || die "expected MyDouyin.app not found at $app"
+app="$derived/Build/Products/Release-iphoneos/FoxPlay.app"
+[[ -d $app ]] || die "expected FoxPlay.app not found at $app"
 
 stage="$work/stage"
 mkdir -p "$stage/Payload"
-ditto "$app" "$stage/Payload/MyDouyin.app"
+ditto "$app" "$stage/Payload/FoxPlay.app"
 find "$stage/Payload" -name '.DS_Store' -delete
 
 mkdir -p "$OUT"
-ipa_name="mydouyin-ios-${VERSION}-unsigned.ipa"
+ipa_name="foxplay-ios-${VERSION}-unsigned.ipa"
 ipa_path="$OUT/$ipa_name"
 rm -f "$ipa_path"
 
@@ -130,12 +130,12 @@ echo "==> Packaging $ipa_name"
 
 verify_dir="$work/verify"
 mkdir -p "$verify_dir"
-unzip -qq "$ipa_path" "Payload/MyDouyin.app/MyDouyin" "Payload/MyDouyin.app/Info.plist" -d "$verify_dir" \
-  || die "IPA verification failed: missing Payload/MyDouyin.app/MyDouyin or Info.plist"
-[[ -f "$verify_dir/Payload/MyDouyin.app/MyDouyin" ]] || die "missing Payload/MyDouyin.app/MyDouyin inside $ipa_path"
-[[ -f "$verify_dir/Payload/MyDouyin.app/Info.plist" ]] || die "missing Payload/MyDouyin.app/Info.plist inside $ipa_path"
+unzip -qq "$ipa_path" "Payload/FoxPlay.app/FoxPlay" "Payload/FoxPlay.app/Info.plist" -d "$verify_dir" \
+  || die "IPA verification failed: missing Payload/FoxPlay.app/FoxPlay or Info.plist"
+[[ -f "$verify_dir/Payload/FoxPlay.app/FoxPlay" ]] || die "missing Payload/FoxPlay.app/FoxPlay inside $ipa_path"
+[[ -f "$verify_dir/Payload/FoxPlay.app/Info.plist" ]] || die "missing Payload/FoxPlay.app/Info.plist inside $ipa_path"
 
-got_ver=$(plutil -extract CFBundleShortVersionString raw -o - "$verify_dir/Payload/MyDouyin.app/Info.plist")
+got_ver=$(plutil -extract CFBundleShortVersionString raw -o - "$verify_dir/Payload/FoxPlay.app/Info.plist")
 if [[ $got_ver != "$VERSION" ]]; then
   die "Info.plist CFBundleShortVersionString=$got_ver, want $VERSION"
 fi

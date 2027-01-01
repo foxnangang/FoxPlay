@@ -1,4 +1,4 @@
-//go:build mydouyin_web && !android
+//go:build foxplay_web && !android
 
 package media
 

@@ -57,7 +57,7 @@ func TestBiliSummaryTabOfficialAIAndTimestampSeek1297(t *testing.T) {
 				CID:        cid,
 				Source:     bili.VideoSummarySourceAI,
 				ResultType: 2,
-				Summary:    "本视频系统讲解了 MyBili 桌面端视频总结功能的架构设计。",
+				Summary:    "本视频系统讲解了 FoxBili 桌面端视频总结功能的架构设计。",
 				Outline: []bili.VideoSummarySection{
 					{
 						Title: "架构总览",

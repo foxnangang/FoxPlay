@@ -36,7 +36,7 @@ const (
 )
 
 var (
-	sessionVaultFilters = []mygo.FileFilter{{Name: "FoxPlay 加密登录会话", Extensions: []string{"mydouyin-sessions", "json"}}}
+	sessionVaultFilters = []mygo.FileFilter{{Name: "FoxPlay 加密登录会话", Extensions: []string{"foxplay-sessions", "json"}}}
 )
 
 type sessionVaultEnvelope = davsync.SessionVaultEnvelope
@@ -284,7 +284,7 @@ func (a *app) runSessionVaultExport() {
 		if err == nil {
 			dest, err = mygo.Dialog.Save(mygo.SaveDialogOptions{
 				Parent: win, Title: tl("导出加密登录会话"), Filters: sessionVaultFilters,
-				DefaultPath: "FoxPlay-加密会话-" + now.Format("20060102-1504") + ".mydouyin-sessions",
+				DefaultPath: "FoxPlay-加密会话-" + now.Format("20060102-1504") + ".foxplay-sessions",
 			})
 			if err == nil && dest != "" {
 				err = os.WriteFile(dest, sealed, 0o600)

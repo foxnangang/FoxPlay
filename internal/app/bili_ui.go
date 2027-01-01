@@ -32,7 +32,7 @@ func pageMargin(avail float32) float32 {
 	return 16
 }
 
-// biliFeedInset lets MyBili browse feeds and the classic watch page breathe
+// biliFeedInset lets FoxBili browse feeds and the classic watch page breathe
 // across wide desktop monitors (inspired by BewlyCat's full-width grid),
 // capping only on super-ultrawide screens.
 func biliFeedInset(winW float32) float32 {
@@ -175,7 +175,7 @@ func (a *app) biliGridDensityBar(c *ui.Context, scope string) {
 	})
 }
 
-// biliView renders MyBili with the app's floating glass left Dock + clean top
+// biliView renders FoxBili with the app's floating glass left Dock + clean top
 // bar, paired with authentic bilibili.com Web content layouts inside the main
 // canvas (2-row channel grid homepage, classic two-column watch page, and
 // live.bilibili.com live room).
@@ -415,7 +415,7 @@ func (a *app) biliDock(c *ui.Context, b *biliApp, winH float32) {
 	})
 }
 
-// biliTopBar matches FoxPlay / MyHongguo's clean top bar geometry: brand
+// biliTopBar matches FoxPlay / FoxHongguo's clean top bar geometry: brand
 // switcher or back+title on the left, centered Bilibili search bar in the
 // middle, DragWindow on empty space, and shared topRight controls on the right.
 func (a *app) biliTopBar(c *ui.Context, b *biliApp) {
@@ -1116,7 +1116,7 @@ func (a *app) biliHistoryView(c *ui.Context, b *biliApp) {
 	inset := biliFeedMargin(winW - a.pageLeft())
 	s := &b.historySearch
 	ui.Row(c.Key("bili-history-search")).Padding(8, inset+barGutter, 0, inset).Gap(12).AlignItems(ui.Center).Children(func() {
-		// The short-video input is absent in MyBili. Its shared focus handle
+		// The short-video input is absent in FoxBili. Its shared focus handle
 		// blocks plain keys without opening the Bilibili suggestions dropdown.
 		historySearchField(c, &s.query, &a.searchBox)
 	})

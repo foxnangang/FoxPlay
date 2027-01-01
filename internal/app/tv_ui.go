@@ -15,7 +15,7 @@ import (
 
 const tvFilterRowsFolded = 2
 
-// tvView renders MyTV: the floating glass dock, the top bar with the brand,
+// tvView renders FoxTV: the floating glass dock, the top bar with the brand,
 // site selector and search, and the active root or pushed page.
 func (a *app) tvView(c *ui.Context) {
 	t := a.ensureTV()
@@ -28,7 +28,7 @@ func (a *app) tvView(c *ui.Context) {
 	playing := a.tvPlaying() || a.tvLivePlaying()
 	root := ui.Box(c.Key("tv-root")).Fill()
 	if tp := t.player; tp != nil && a.tvPlaying() {
-		a.coverMenu(root, t.img, tp.vod.CoverURL, "MyTV", tp.vod.Title, tp.vod.ID)
+		a.coverMenu(root, t.img, tp.vod.CoverURL, "FoxTV", tp.vod.Title, tp.vod.ID)
 	}
 	root.Children(func() {
 		a.mainVideo.background(c, pal.bg)
@@ -636,7 +636,7 @@ func (a *app) tvFormats(c *ui.Context, t *tvApp, key string) {
 			}
 		})
 		for _, s := range []string{
-			"安卓 JAR / 脚本站点（type 3）要先在「设置 → MyTV」装好安卓源引擎",
+			"安卓 JAR / 脚本站点（type 3）要先在「设置 → FoxTV」装好安卓源引擎",
 			"PG 订阅（/sub/pg）大多是安卓站点，装好安卓源引擎就能用；alist-tvbox 用户也可以用后台「系统配置 → T4 接口」里的 /t4/{token} 地址，不用装引擎",
 		} {
 			ui.Text(c, tl("· "+s)).FontSize(11.5).LineHeight(1.5).TextColor(pal.faint)
@@ -660,7 +660,7 @@ func (a *app) tvOnboarding(c *ui.Context, t *tvApp) {
 			ui.Image(c, tvboxLogo).Size(44, 44).Radius(11)
 			ui.Column(c).Gap(4).Grow(1).Shrink(1).MinWidth(0).Children(func() {
 				ui.Text(c, tl("先添加一个片源")).FontSize(18).FontWeight(boldWeight(700)).TextColor(pal.strong)
-				ui.Text(c, tl("MyTV 自己不带影片，添加片源后就能看片、搜索和看直播")).FontSize(12.5).TextColor(pal.muted)
+				ui.Text(c, tl("FoxTV 自己不带影片，添加片源后就能看片、搜索和看直播")).FontSize(12.5).TextColor(pal.muted)
 			})
 		})
 		ui.Column(c.Key("tv-onboard-builtin")).Gap(10).Padding(16, 18).Radius(14).AlignItems(ui.Stretch).
@@ -1221,7 +1221,7 @@ func (a *app) tvPosterButton(c *ui.Context, t *tvApp, p tvPoster, onClick func()
 				a.tvSearch(p.title)
 			}
 			if hasCover && m.Item(tl("下载封面")).Chosen() {
-				a.downloadCover(p.cover, "MyTV", p.title, "", t.img.fetch)
+				a.downloadCover(p.cover, "FoxTV", p.title, "", t.img.fetch)
 			}
 		})
 	} else if strings.TrimSpace(p.cover) != "" {
@@ -1230,7 +1230,7 @@ func (a *app) tvPosterButton(c *ui.Context, t *tvApp, p tvPoster, onClick func()
 				a.tvSearch(p.title)
 			}
 			if m.Item(tl("下载封面")).Chosen() {
-				a.downloadCover(p.cover, "MyTV", p.title, "", t.img.fetch)
+				a.downloadCover(p.cover, "FoxTV", p.title, "", t.img.fetch)
 			}
 		})
 	} else if btn.RightClicked() && !a.gesture.took {
@@ -1638,15 +1638,15 @@ func (a *app) tvRemoteDialog(c *ui.Context, t *tvApp) {
 // tvTMDBKeyURL is where TMDB hands out API keys.
 const tvTMDBKeyURL = "https://www.themoviedb.org/settings/api"
 
-// tvSettings is MyTV's page of 设置, in the cards of rows the other pages
-// tvChannelRows renders MyTV's source management & ad-filter rows in 设置 → 频道与账号.
+// tvSettings is FoxTV's page of 设置, in the cards of rows the other pages
+// tvChannelRows renders FoxTV's source management & ad-filter rows in 设置 → 频道与账号.
 func (a *app) tvChannelRows(c *ui.Context, row func(string, string, func())) {
 	t := a.tv
 	if t == nil && a.mode == modeTVBox {
 		t = a.ensureTV()
 	}
 	if t == nil {
-		row("MyTV 片源", "管理订阅源与网盘片库", func() {
+		row("FoxTV 片源", "管理订阅源与网盘片库", func() {
 			if ui.Button(c.Key("tv-set-subs"), tl("管理片源")).Clicked() {
 				a.settingsOpen = false
 				a.ensureTV()
@@ -1655,7 +1655,7 @@ func (a *app) tvChannelRows(c *ui.Context, row func(string, string, func())) {
 		})
 		return
 	}
-	row("MyTV 片源", fmt.Sprintf("已添加 %d 个订阅 · %d 个网盘", len(t.state.Subscriptions), len(t.state.Libraries)), func() {
+	row("FoxTV 片源", fmt.Sprintf("已添加 %d 个订阅 · %d 个网盘", len(t.state.Subscriptions), len(t.state.Libraries)), func() {
 		if ui.Button(c.Key("tv-set-subs"), tl("管理片源")).Clicked() {
 			a.settingsOpen = false
 			a.tvOpenSubDialog()
@@ -1676,7 +1676,7 @@ func (a *app) tvChannelRows(c *ui.Context, row func(string, string, func())) {
 			}
 		})
 	})
-	row("MyTV 去除插播广告", "跳过点播视频里插入的几秒广告，下一集起生效", func() {
+	row("FoxTV 去除插播广告", "跳过点播视频里插入的几秒广告，下一集起生效", func() {
 		on := t.state.AdsFiltered()
 		if ui.Switch(c.Key("tv-set-ads"), &on).Label(tl("去除插播广告开关")).Changed() {
 			a.tvToggleFilterAds()
@@ -1684,8 +1684,8 @@ func (a *app) tvChannelRows(c *ui.Context, row func(string, string, func())) {
 	})
 }
 
-// tvAdvancedSettings renders MyTV's TMDB key & Android engine inside the
-// collapsible 高级 · 红果签名与 MyTV 引擎 panel.
+// tvAdvancedSettings renders FoxTV's TMDB key & Android engine inside the
+// collapsible 高级 · 红果签名与 FoxTV 引擎 panel.
 func (a *app) tvAdvancedSettings(c *ui.Context, rows *int) {
 	t := a.tv
 	if t == nil && a.mode == modeTVBox {
@@ -2152,7 +2152,7 @@ func (a *app) tvHistoryCard(c *ui.Context, t *tvApp, h tvbox.HistoryEntry) ui.El
 			a.browserOpenTVVodAtTab(h.SiteKey, v, h.EpisodeIdx, h.RouteFlag, h.Position, bg)
 		}
 		btn := ui.ButtonBase(c.Key("open")).Column().AlignItems(ui.Stretch).Gap(8).FocusRing(false).Label(tl("继续观看 " + h.Title))
-		a.browserCardWithCoverMenu(btn, t.img, h.CoverURL, "MyTV", h.Title, "", openInTab)
+		a.browserCardWithCoverMenu(btn, t.img, h.CoverURL, "FoxTV", h.Title, "", openInTab)
 		hovered := btn.Hovered()
 		btn.Children(func() {
 			ui.Box(c).AspectRatio(2.0/3.0).Radius(10).Clip().Background(pal.well).
@@ -2196,7 +2196,7 @@ func (a *app) tvHistoryCard(c *ui.Context, t *tvApp, h tvbox.HistoryEntry) ui.El
 
 // --- 片源管理 dialog ---
 
-// tvSubDialog draws MyTV's dialogs: 片源管理 and, over it, 添加网盘.
+// tvSubDialog draws FoxTV's dialogs: 片源管理 and, over it, 添加网盘.
 func (a *app) tvSubDialog(c *ui.Context) {
 	t := a.tv
 	if a.mode != modeTVBox || t == nil {

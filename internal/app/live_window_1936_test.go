@@ -12,7 +12,7 @@ import (
 // A live window's top row is as small as the category tag under it, which it
 // leaves right below itself, and its controls stay clear of Windows' own (#1936).
 func TestLiveWindow1936CompactTopRow(t *testing.T) {
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	lw := env.a.liveOpenRoomInWindow(livepkg.PlatformSOOP, "669", "최가네 나츄x미키 단체합방", "최군형", "", "")
 	env.settle()

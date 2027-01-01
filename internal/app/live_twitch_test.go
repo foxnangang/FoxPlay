@@ -7,9 +7,9 @@ import (
 )
 
 // #797: Twitch playback and read-only chat still work without an account.
-func TestMyLiveTwitchRoomPlaysHLSWithoutAccount(t *testing.T) {
+func TestFoxLiveTwitchRoomPlaysHLSWithoutAccount(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	const hls = "https://edge.example/v1/playlist/720.m3u8"
 	env.backend.mu.Lock()

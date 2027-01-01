@@ -28,7 +28,7 @@ func init() { constructors[ModeYouTube] = newYTMode }
 // newYTService builds the YouTube client; tests swap in a fake.
 var newYTService = func(cfg yt.Config) yt.Service { return yt.New(cfg) }
 
-// ytAccounts and ytWatchLater are what MyYouTube uses of *yt.Client beyond
+// ytAccounts and ytWatchLater are what FoxYouTube uses of *yt.Client beyond
 // yt.Service, whose other implementations (the desktop's fakes) lack them.
 type ytAccounts interface {
 	Accounts() []yt.SavedAccount
@@ -60,7 +60,7 @@ type ytPlaylists interface {
 
 const ytTimeout = 25 * time.Second
 
-// ytMode is MyYouTube: yt's InnerTube client, signing through ytSigner.
+// ytMode is FoxYouTube: yt's InnerTube client, signing through ytSigner.
 type ytMode struct {
 	base
 	e      *env

@@ -782,7 +782,7 @@ func (h *hgApp) savedPosition(seriesID string, ep hg.Episode) time.Duration {
 	return entry.ResumePosition(ep)
 }
 
-// hgPlaying reports whether MyHongguo currently shows the episode player page.
+// hgPlaying reports whether FoxHongguo currently shows the episode player page.
 func (a *app) hgPlaying() bool {
 	if a.mode != modeHongguo || a.hg == nil {
 		return false

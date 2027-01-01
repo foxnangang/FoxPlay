@@ -18,7 +18,7 @@ func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { retu
 // after a push. An index signed right after one must list the new file.
 func TestManifestSumsRightAfterAPluginPush(t *testing.T) {
 	root := t.TempDir()
-	repo := filepath.Join(root, "margbug01", "mydouyin-plugins.git")
+	repo := filepath.Join(root, "foxnangang", "foxplay-plugins.git")
 	git := func(args ...string) string {
 		t.Helper()
 		out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com"}, args...)...).CombinedOutput()

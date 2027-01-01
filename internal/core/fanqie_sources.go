@@ -122,7 +122,7 @@ func fqSourceError(err error) string {
 		}
 		switch se.Kind {
 		case fq.SourceErrLegado:
-			return "暂不支持 Legado（阅读）书源，只支持 MyFanqie 的 JSON / 正则书源"
+			return "暂不支持 Legado（阅读）书源，只支持 FoxFanqie 的 JSON / 正则书源"
 		case fq.SourceErrSyntax:
 			return fmt.Sprintf("JSON 语法错误：第 %d 行第 %d 列", se.Line, se.Col)
 		case fq.SourceErrVersion:

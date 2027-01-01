@@ -110,10 +110,10 @@ func (v tvSourcesView) activeURL() string {
 	return ""
 }
 
-// MyTV's subscriptions and the one in use ride along with the logins in the
+// FoxTV's subscriptions and the one in use ride along with the logins in the
 // desktop's own file (#1143): the phone adds its own to what the desktop put
 // there, keeps its TMDB key, drive cookies and local paths to itself, and a
-// restore takes effect in MyTV at once.
+// restore takes effect in FoxTV at once.
 func TestWebDAVCarriesTVBoxSubscriptions(t *testing.T) {
 	dav := davtest.New("/dav/")
 	srv := httptest.NewServer(dav)
@@ -135,7 +135,7 @@ func TestWebDAVCarriesTVBoxSubscriptions(t *testing.T) {
 		"activeSubId":"p2","tmdbKey":"tmdb-secret","panCookies":{"quark":"pan-secret"},"companionDir":"/data/local/engine"}`)
 	call(t, phone, "PUT", "/api/v1/webdav", cfg, nil)
 	var res WebDAVResult
-	// No logins on this phone: its MyTV sources alone are worth uploading.
+	// No logins on this phone: its FoxTV sources alone are worth uploading.
 	if code := call(t, phone, "POST", "/api/v1/webdav/upload", map[string]string{}, &res); code != http.StatusOK || res.Logins != 0 || res.TVBoxSubscriptions != 3 {
 		t.Fatalf("upload: %d %+v", code, res)
 	}
@@ -164,12 +164,12 @@ func TestWebDAVCarriesTVBoxSubscriptions(t *testing.T) {
 	call(t, tv, "GET", "/api/v1/tvbox/sources", nil, &after)
 	want := []string{"http://127.0.0.1:1/tv.json", "http://127.0.0.1:1/desk.json", "http://127.0.0.1:1/a.json", "http://127.0.0.1:1/b.json"}
 	if !slices.Equal(after.urls(), want) || after.activeURL() != "http://127.0.0.1:1/b.json" || after.TMDBKey != "tv-own-key" {
-		t.Fatalf("MyTV after restore, without a restart: %+v", after)
+		t.Fatalf("FoxTV after restore, without a restart: %+v", after)
 	}
 }
 
 // A folder from before #1143 holds logins only: they restore as ever, and
-// MyTV keeps what it has.
+// FoxTV keeps what it has.
 func TestWebDAVRestoreWithoutTVBoxBackup(t *testing.T) {
 	srv := httptest.NewServer(davtest.New("/dav/"))
 	defer srv.Close()
@@ -191,7 +191,7 @@ func TestWebDAVRestoreWithoutTVBoxBackup(t *testing.T) {
 		t.Fatalf("restore: %d %+v", code, res)
 	}
 	if b, _ := os.ReadFile(filepath.Join(filepath.Dir(tv.env.profileDir), "Douyin", "tvbox", "tvbox-state.json")); string(b) != own {
-		t.Fatalf("MyTV state changed: %s", b)
+		t.Fatalf("FoxTV state changed: %s", b)
 	}
 }
 

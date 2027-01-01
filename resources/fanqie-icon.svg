@@ -53,13 +53,13 @@
   <g clip-path="url(#sqClip)">
     <rect x="64" y="64" width="896" height="896" fill="url(#bgGrad)" />
 
-    <!-- Sculpted obsidian twin leaves echoing MyHongguo & MyBili -->
+    <!-- Sculpted obsidian twin leaves echoing FoxHongguo & FoxBili -->
     <g filter="url(#leafShadow)">
       <path d="M 510 342 C 484 268 426 228 358 228 C 376 282 432 324 504 346 Z" fill="url(#leafLeft)" />
       <path d="M 506 346 C 518 258 588 200 680 198 C 664 276 598 334 514 350 Z" fill="url(#leafRight)" />
     </g>
 
-    <!-- Pure sculptural porcelain-white tomato body (sister to MyHongguo) -->
+    <!-- Pure sculptural porcelain-white tomato body (sister to FoxHongguo) -->
     <g filter="url(#bodyShadow)">
       <path
         d="M 512 328 C 684 328 796 430 796 578 C 796 728 680 830 512 830 C 344 830 228 728 228 578 C 228 430 340 328 512 328 Z"

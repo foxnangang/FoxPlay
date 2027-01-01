@@ -6,9 +6,9 @@ import (
 	livepkg "douyin/internal/live"
 )
 
-func TestMyLiveKickRoomPlaysHLSAndKeepsChatReadOnly(t *testing.T) {
+func TestFoxLiveKickRoomPlaysHLSAndKeepsChatReadOnly(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	const hls = "https://edge.example/kick/720.m3u8"
 	env.backend.mu.Lock()

@@ -6,8 +6,8 @@ import (
 )
 
 // ExternalSourcePrefix marks a source the app plugs in from outside the
-// package (a reader plugin such as MyWXRead, as "plugin-weread"), so the
-// MyFanqie reader serves its books like any custom source. Source IDs are
+// package (a reader plugin such as FoxWXRead, as "plugin-weread"), so the
+// FoxFanqie reader serves its books like any custom source. Source IDs are
 // cache path tokens ([A-Za-z0-9_-]); imported rule sources may not take it.
 const ExternalSourcePrefix = "plugin-"
 

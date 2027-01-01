@@ -15,14 +15,14 @@
       <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.55" />
     </linearGradient>
 
-    <!-- Sculpted porcelain-white cushion matching MyBili & MyYouTube -->
+    <!-- Sculpted porcelain-white cushion matching FoxBili & FoxYouTube -->
     <linearGradient id="porcelainCushion" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="74%" stop-color="#FCFDFE" />
       <stop offset="100%" stop-color="#F1F5FB" />
     </linearGradient>
 
-    <!-- Obsidian headphone headband echoing MyHongguo leaves & MyBili antennas -->
+    <!-- Obsidian headphone headband echoing FoxHongguo leaves & FoxBili antennas -->
     <linearGradient id="obsidianBand" x1="0.2" y1="0" x2="0.8" y2="1">
       <stop offset="0%" stop-color="#354361" />
       <stop offset="54%" stop-color="#161D2E" />

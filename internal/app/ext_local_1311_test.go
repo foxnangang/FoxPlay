@@ -24,7 +24,7 @@ func TestExtLocal1311SettingsRoundTripAndSwitchUI(t *testing.T) {
 	a.openSettings(settingsWatch)
 	tt.Frame()
 
-	if !tt.HasText("本地视频与 MyTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数") {
+	if !tt.HasText("本地视频与 FoxTV 默认外部打开、mpv 超分 / 画面增强 / 60·90·120 补帧与启动参数") {
 		t.Fatalf("updated disclosure subtitle missing from settings: %q", tt.Texts())
 	}
 	clickScrolled(t, tt, "外部播放器高级选项（4K 超分 / 插帧）")

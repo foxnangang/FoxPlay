@@ -103,7 +103,7 @@ func TestRightClickFullScreenDouyin(t *testing.T) {
 	}
 }
 
-// #963: MyBili's own right-click action (#361) wins over the global one;
+// #963: FoxBili's own right-click action (#361) wins over the global one;
 // with it at 无, the global right click goes full screen.
 func TestRightClickFullScreenYieldsToBiliAction(t *testing.T) {
 	t.Parallel()
@@ -167,7 +167,7 @@ func TestRightClickFullScreenSettingPersists(t *testing.T) {
 // back instead of opening the cell's menu; turned off, the menu opens.
 func TestRightClickFullScreenLiveCell(t *testing.T) {
 	t.Parallel()
-	env := newMyLiveTestEnv(t)
+	env := newFoxLiveTestEnv(t)
 	env.a.switchMode(modeLive)
 	env.a.liveSetLayout(liveLayout1x1)
 	env.a.liveOpenRoomInSlot(0, livepkg.PlatformHuya, "660963", "", "右键全屏直播", "虎牙主播", "")

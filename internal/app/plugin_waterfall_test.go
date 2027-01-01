@@ -16,7 +16,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// fakeNotesPlugin is MyXHS's manifest over canned notes: 发现 and 视频, and 我
+// fakeNotesPlugin is FoxXHS's manifest over canned notes: 发现 and 视频, and 我
 // once signed in; a guest's second page is refused, as the site's captcha does.
 type fakeNotesPlugin struct {
 	emptyPluginInstance

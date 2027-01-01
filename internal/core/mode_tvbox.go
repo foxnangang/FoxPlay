@@ -17,7 +17,7 @@ import (
 	"douyin/internal/tvbox"
 )
 
-// MyTV (影视): the desktop's pure-Go TVBox client and store behind the
+// FoxTV (影视): the desktop's pure-Go TVBox client and store behind the
 // core's API. Its data lives where the desktop keeps it (profileDir/tvbox),
 // so what a paired desktop exports reads as the desktop wrote it.
 
@@ -149,8 +149,8 @@ func (t *tvboxMode) applyLocalT3() {
 
 func (t *tvboxMode) Info(context.Context) ModeInfo { return ModeInfo{Ready: true} }
 
-// applyProxySettings updates MyTV's independent proxy toggle and URL live.
-// MyTV inherits base.SetProxy (no-op) so global overseas proxy updates for
+// applyProxySettings updates FoxTV's independent proxy toggle and URL live.
+// FoxTV inherits base.SetProxy (no-op) so global overseas proxy updates for
 // YouTube/TikTok never route domestic TVBox sources unless TVBoxUseProxy is on.
 func (t *tvboxMode) applyProxySettings(s Settings) error {
 	mode, proxyURL := tvboxProxyConfig(s)
@@ -545,7 +545,7 @@ func tvboxErr(err error) error {
 	case unscanned(err):
 		return &Error{Status: http.StatusBadGateway, Code: "upstream", Action: ActionRetry,
 			Message: "片源要先扫码登录网盘或完成网页验证。重试时留意屏幕上弹出的二维码，在 30 秒内用对应的网盘 App 扫码；" +
-				"没有弹出二维码时，请在电脑端 FoxPlay 打开 MyTV 完成后再回来重试"}
+				"没有弹出二维码时，请在电脑端 FoxPlay 打开 FoxTV 完成后再回来重试"}
 	case errors.Is(err, context.DeadlineExceeded), errors.Is(err, context.Canceled):
 		return err
 	case errors.Is(err, tvbox.ErrUnsupportedType3):
@@ -578,7 +578,7 @@ func splitTVBoxID(id, siteKey string) (string, string, error) {
 	if siteKey != "" && id != "" {
 		return siteKey, id, nil
 	}
-	return "", "", errBadRequest("MyTV 的 id 应为「站点::影片」")
+	return "", "", errBadRequest("FoxTV 的 id 应为「站点::影片」")
 }
 
 func tvFirst(vals ...string) string {
@@ -667,7 +667,7 @@ var tvboxChannels = []ChannelTab{
 	{ID: "sources", Title: "片源", Kind: "sources"},
 }
 
-// Channels are MyTV's tabs; 网盘 only while Settings.HideTVBoxDisk is off.
+// Channels are FoxTV's tabs; 网盘 only while Settings.HideTVBoxDisk is off.
 func (t *tvboxMode) Channels(context.Context) ([]ChannelTab, error) {
 	tabs := slices.Clone(tvboxChannels)
 	if t.e.settings.Get().HideTVBoxDisk {
@@ -701,7 +701,7 @@ func (t *tvboxMode) Feed(ctx context.Context, q FeedQuery) (FeedPage, error) {
 		p, err = t.liveFeed(ctx, q.Filter.Get("group"))
 	case "sources":
 	default:
-		return FeedPage{}, errNotFound("MyTV 没有频道「" + q.Channel + "」")
+		return FeedPage{}, errNotFound("FoxTV 没有频道「" + q.Channel + "」")
 	}
 	if err != nil {
 		return FeedPage{}, err
@@ -1020,7 +1020,7 @@ func (t *tvboxMode) isPaired() bool {
 
 func (t *tvboxMode) needSearchEngineErr() *Error {
 	if t.isPaired() {
-		return ErrNeedCompanion("这个订阅的站点需要安卓源引擎：请确认已配对的电脑在线且已在 MyTV 安装安卓源引擎")
+		return ErrNeedCompanion("这个订阅的站点需要安卓源引擎：请确认已配对的电脑在线且已在 FoxTV 安装安卓源引擎")
 	}
 	return ErrNeedCompanion("这个订阅的站点需要安卓源引擎：请在左侧「桌面伴侣」配对开着客厅伴侣服务的电脑，或换用 CMS / T4 订阅")
 }
@@ -1237,7 +1237,7 @@ func (t *tvboxMode) Image(ctx context.Context, raw string) ([]byte, string, bool
 	return data, hgImageType(data), true, nil
 }
 
-// Recent is MyTV's own history, the desktop's when a companion synced it.
+// Recent is FoxTV's own history, the desktop's when a companion synced it.
 func (t *tvboxMode) Recent(context.Context) ([]hub.Item, error) {
 	hist := t.store.History()
 	out := make([]hub.Item, 0, len(hist))

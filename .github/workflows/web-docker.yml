@@ -12,7 +12,7 @@ on:
       - mygo.json
       - go.mod
       - go.sum
-      - cmd/mydouyin-web/**
+      - cmd/foxplay-web/**
       - internal/**
   workflow_dispatch:
 
@@ -55,7 +55,7 @@ jobs:
           WEB_VERSION: ${{ steps.ver.outputs.version }}
         run: |
           docker compose -f docker-compose.web.yml config --quiet
-          container=$(docker run --rm -d -e MYDOUYIN_WEB_ADDR=127.0.0.1:8080 foxplay-web:smoke)
+          container=$(docker run --rm -d -e FOXPLAY_WEB_ADDR=127.0.0.1:8080 foxplay-web:smoke)
           trap 'docker stop "$container"' EXIT
           docker exec "$container" curl -fsS --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz | jq -e --arg version "$WEB_VERSION" '.ok and .version == $version'
           docker exec "$container" curl -fsS http://127.0.0.1:8080/ | grep -F '/app.js'

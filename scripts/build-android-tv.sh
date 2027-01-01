@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build the Android TV APKs (tv/android): split arm64-v8a and armeabi-v7a APKs
 # plus a universal one, which also runs on x86_64. Unless --skip-core is given,
-# first build the Go core (libmydouyin_core.so) with
-# scripts/build-android-tv-core.sh and the sound decoders (libmydouyin_audio.so)
+# first build the Go core (libfoxplay_core.so) with
+# scripts/build-android-tv-core.sh and the sound decoders (libfoxplay_audio.so)
 # with scripts/build-android-tv-audio.sh, which copy them into
 # tv/android/app/src/main/jniLibs/.
 #
@@ -10,14 +10,14 @@
 #   ./scripts/build-android-tv.sh [--api22] [--skip-core] [--test] [--release-dir DIR] [--version VER] [debug|release]
 #
 #   --api22        build the Android 5.1 (API 22) APKs instead: package
-#                  dev.margbug.mydouyin.tv.legacy, its own Go core built for
+#                  com.foxnangang.foxplay.tv.legacy, its own Go core built for
 #                  API 22, output under tv/android/app/build/api22, released
-#                  as mydouyin-tv-api22-<version>-<abi>.apk (#144)
+#                  as foxplay-tv-api22-<version>-<abi>.apk (#144)
 #   --skip-core    keep whatever .so is already in jniLibs (an APK without one
 #                  starts, then shows "内核缺失" instead of the app)
 #   --test         run the JVM unit tests (testDebugUnitTest) before assembling
 #   --release-dir  copy the signed release APKs into DIR/android-tv as
-#                  mydouyin-tv-<version>-<abi>.apk for release publishing
+#                  foxplay-tv-<version>-<abi>.apk for release publishing
 #   --version VER  override mobile version (default: mobile-version.txt,
 #                  falling back to mygo.json only if mobile-version.txt is absent)
 #
@@ -84,12 +84,12 @@ elif [[ ! -f "$ROOT/mobile-version.txt" ]]; then
 	gradle+=(-PmobileVersion="$VERSION")
 fi
 app_build="$APP/app/build"
-asset_prefix=mydouyin-tv
+asset_prefix=foxplay-tv
 if [[ $API22 -eq 1 ]]; then
 	gradle+=(-Papi22=true)
 	app_build="$APP/app/build/api22"
 	core_libs="$APP/app/build/api22-jni"
-	asset_prefix=mydouyin-tv-api22
+	asset_prefix=foxplay-tv-api22
 fi
 
 if [[ $SKIP_CORE -eq 0 ]]; then
@@ -103,7 +103,7 @@ if [[ $SKIP_CORE -eq 0 ]]; then
 	if [[ $API22 -eq 1 ]]; then
 		ANDROID_API=22 "$ROOT/scripts/build-android-tv-audio.sh" --no-copy
 		for abi in arm64-v8a armeabi-v7a x86_64; do
-			cp "$ROOT/build.noindex/android-tv-audio/$abi/libmydouyin_audio.so" "$core_libs/$abi/"
+			cp "$ROOT/build.noindex/android-tv-audio/$abi/libfoxplay_audio.so" "$core_libs/$abi/"
 		done
 	else
 		"$ROOT/scripts/build-android-tv-audio.sh"
@@ -127,11 +127,11 @@ for apk in "$out"/*.apk; do
 	printf '  %6s MB  %s\n' "$(du -m "$apk" | cut -f1)" "${apk#"$ROOT"/}"
 	# A device runs the app as any ABI with a lib/ directory, core or not (#1424).
 	missing=$(unzip -Z1 "$apk" 'lib/*' | awk -F/ '
-		{ abis[$2] } $3 == "libmydouyin_core.so" { core[$2] }
+		{ abis[$2] } $3 == "libfoxplay_core.so" { core[$2] }
 		END { for (abi in abis) if (!(abi in core)) printf " %s", abi }')
 	if [[ -n $missing ]]; then
 		coreless=1
-		echo "warning: ${apk##*/} has no libmydouyin_core.so for:$missing — the app will show the missing-core screen there" >&2
+		echo "warning: ${apk##*/} has no libfoxplay_core.so for:$missing — the app will show the missing-core screen there" >&2
 	fi
 done
 [[ $found -eq 1 ]] || { echo "no APK produced in $out" >&2; exit 1; }

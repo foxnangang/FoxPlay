@@ -18,7 +18,7 @@ import type {
   ShortDramaFeed,
   Suggestion,
   WorkDetail,
-} from "../../../../sdk/mydouyin-plugin";
+} from "../../../../sdk/foxplay-plugin";
 import { siteDanmaku } from "./danmu.ts";
 import { api, SiteError, trimStr } from "./site.ts";
 

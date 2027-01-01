@@ -9,7 +9,7 @@ import (
 )
 
 // appHarness opens the real static/app.js on a minimal DOM straight at a
-// MyTV 片库 URL whose site fails, as a refresh or a bookmark would, presses
+// FoxTV 片库 URL whose site fails, as a refresh or a bookmark would, presses
 // what the error offers to go back, and prints what each page showed.
 const appHarness = `
 const flat = c => c.flatMap(x => x == null || x === false ? [] : [typeof x === 'object' ? x : { text: String(x) }])

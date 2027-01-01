@@ -1,4 +1,4 @@
-// Package kick connects MyLive to Kick's public web endpoints.
+// Package kick connects FoxLive to Kick's public web endpoints.
 package kick
 
 import (

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build libmydouyin_audio.so, the Android app's own decoder for the sound many
+# Build libfoxplay_audio.so, the Android app's own decoder for the sound many
 # boxes have none for (#1703): AC-3, E-AC-3, DTS, TrueHD and FLAC. It is
-# tv/android/audio/mydouyin_audio.c over FFmpeg's libavcodec, configured without
+# tv/android/audio/foxplay_audio.c over FFmpeg's libavcodec, configured without
 # any GPL or nonfree part (LGPL 2.1 or later), and goes to
 # tv/android/app/src/main/jniLibs/<abi>/ beside the Go core.
 #
@@ -68,7 +68,7 @@ build() {
 	x86_64) arch=x86_64; triple=x86_64-linux-android; flags=(--disable-x86asm) ;;
 	*) echo "unsupported ABI $abi" >&2; exit 2 ;;
 	esac
-	local cc="$TC/$triple$API-clang" dir="$OUT/$abi" so="$OUT/$abi/libmydouyin_audio.so"
+	local cc="$TC/$triple$API-clang" dir="$OUT/$abi" so="$OUT/$abi/libfoxplay_audio.so"
 	[[ -x "$cc" ]] || { echo "missing $cc" >&2; exit 1; }
 	echo "==> $abi (FFmpeg $VERSION, API $API)"
 	mkdir -p "$dir/ffmpeg"
@@ -86,7 +86,7 @@ build() {
 	# 16 KB pages: Android 15+ devices load only 16 KB-aligned libraries.
 	"$cc" -shared -fPIC -Os -Wall -Werror -fvisibility=hidden -I"$SRC" -I"$dir/ffmpeg" \
 		-Wl,--gc-sections -Wl,--exclude-libs,ALL -Wl,-Bsymbolic -Wl,-z,max-page-size=16384 -Wl,--no-undefined -s \
-		-o "$so" "$ROOT/tv/android/audio/mydouyin_audio.c" \
+		-o "$so" "$ROOT/tv/android/audio/foxplay_audio.c" \
 		"$dir/ffmpeg/libavcodec/libavcodec.a" "$dir/ffmpeg/libavutil/libavutil.a" -lm
 	local align
 	align="$("$TC/llvm-readelf" -lW "$so" | awk '$1=="LOAD" {print $NF}' | sort -u)"

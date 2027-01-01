@@ -1,6 +1,6 @@
 package app
 
-// English for MyBili's 加速 (#453), kept apart from i18n_en.go.
+// English for FoxBili's 加速 (#453), kept apart from i18n_en.go.
 func init() {
 	for zh, en := range map[string]string{
 		"加速":    "Boost",

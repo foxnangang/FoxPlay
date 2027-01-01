@@ -495,7 +495,7 @@ func waitRRPost(t *testing.T, a *app, tt *ui.Tester, cond func() bool) {
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	t.Fatal("timed out waiting for MyRenren async state")
+	t.Fatal("timed out waiting for FoxRenren async state")
 }
 
 func TestRRModeSwitchPersistenceAndSuspend(t *testing.T) {
@@ -540,19 +540,19 @@ func TestRRModeSwitchPersistenceAndSuspend(t *testing.T) {
 	tt := newTester(a)
 	t.Cleanup(func() { a.rrClose() })
 
-	// Lazy initialization: staying in Douyin mode must not touch MyRenren.
+	// Lazy initialization: staying in Douyin mode must not touch FoxRenren.
 	tt.Frame()
 	if a.rr != nil || initCalls != 0 {
 		t.Fatalf("expected lazy RR init in Douyin mode, got rr=%v calls=%d", a.rr, initCalls)
 	}
 
-	// Switch to MyRenren and verify branding, palette, and persisted settings.
+	// Switch to FoxRenren and verify branding, palette, and persisted settings.
 	a.switchMode(modeRenren)
 	if a.mode != modeRenren {
 		t.Fatalf("mode = %v, want modeRenren", a.mode)
 	}
-	if got := a.windowTitle(); got != "MyRenren" {
-		t.Fatalf("windowTitle = %q, want MyRenren", got)
+	if got := a.windowTitle(); got != "FoxRenren" {
+		t.Fatalf("windowTitle = %q, want FoxRenren", got)
 	}
 	if got := a.brandLogo(); got != renrenLogo {
 		t.Fatalf("brandLogo = %v, want renrenLogo", got)
@@ -603,7 +603,7 @@ func TestRRModeSwitchPersistenceAndSuspend(t *testing.T) {
 		t.Fatalf("hub checkpoint on suspend = %+v", recent)
 	}
 
-	// Returning to MyRenren resumes playback from the saved position.
+	// Returning to FoxRenren resumes playback from the saved position.
 	a.switchMode(modeRenren)
 	waitRRPost(t, a, tt, func() bool {
 		return opened.len() == 2 && a.rr.player != nil && a.rr.player.pl.vp != nil
