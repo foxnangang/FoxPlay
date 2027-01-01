@@ -16,6 +16,13 @@
 > [!IMPORTANT]
 > FoxPlay is an independent personal open-source project, not affiliated with Douyin, Hongguo, Fanqie, TikTok, ByteDance, Bilibili, YouTube / Google, Renren, Huya, Douyu, Ximalaya or any other platform. Use personal accounts only and follow each platform's terms.
 
+## Preview
+
+<div align="center">
+  <img src="docs/screenshots/hero.webp" alt="FoxPlay desktop app: Gravity feed (light theme)" width="100%">
+</div>
+
+
 ## What is FoxPlay
 
 A native desktop client built with Go and MyGo as a single executable — no Electron, Android emulator, Node or ffmpeg required.

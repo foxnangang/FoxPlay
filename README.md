@@ -19,6 +19,13 @@
 > [!IMPORTANT]
 > FoxPlay 是个人独立开源项目，与抖音、红果短剧、番茄小说、TikTok、字节跳动、哔哩哔哩、YouTube / Google、人人视频、虎牙、斗鱼、喜马拉雅等平台均无任何官方关联。请仅使用个人账号并遵守各平台条款；本项目不绕过付费鉴权，自定义插件与订阅源请自行确认合法性。
 
+## 界面预览
+
+<div align="center">
+  <img src="docs/screenshots/hero.webp" alt="FoxPlay 桌面端主界面：引力场推荐流（浅色主题）" width="100%">
+</div>
+
+
 ## FoxPlay 是什么
 
 FoxPlay 是一个原生桌面客户端：用 Go 与 MyGo 编译为单一可执行文件，不依赖 Electron / 安卓模拟器 / Node / ffmpeg。
