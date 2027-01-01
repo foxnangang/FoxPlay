@@ -966,5 +966,13 @@ var enTextSettings = map[string]string{
 	// 赞助开发 (About page Star entry)
 	"赞助开发": "Support development",
 	"FoxPlay 由安卿辰基于 Apache License 2.0 开发，喜欢的朋友去 GitHub 上点个 Star 支持": "FoxPlay is developed by An Qingchen under the Apache License 2.0; if you like it, give it a Star on GitHub",
+	"FoxPlay 由": "FoxPlay by ",
+	"安卿辰": "An Qingchen",
+	"免费开源。喜欢的话去 GitHub 点个 Star 支持。": " — free and open source. If you like it, give it a Star on GitHub.",
+	"FoxPlay 由安卿辰免费开源。喜欢的话去 GitHub 点个 Star 支持。": "FoxPlay is free and open source by An Qingchen. If you like it, give it a Star on GitHub.",
+	"FoxMusic": "FoxMusic",
+	"AI快讯": "AI news",
+	"FoxKit · 创作者工具箱": "FoxKit · Creator toolbox",
+	"前往安卿辰的博客": "Open An Qingchen's blog",
 
 }
