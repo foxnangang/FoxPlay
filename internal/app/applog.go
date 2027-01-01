@@ -364,7 +364,7 @@ func (a *app) copyDiagnostics() {
 }
 
 const (
-	feedbackIssueBaseURL   = "https://github.com/foxgang/FoxPlay/issues/new"
+	feedbackIssueBaseURL   = "https://github.com/foxnangang/FoxPlay/issues/new"
 	feedbackDiagMaxEncoded = 3200
 	feedbackDiagTrimNotice = "\n…（日志较长已精简，完整诊断信息已复制到剪贴板，可直接粘贴替换）…\n"
 )

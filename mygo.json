@@ -1,6 +1,6 @@
 {
   "name": "FoxPlay",
-  "identifier": "com.foxgang.foxplay",
+  "identifier": "com.foxnangang.foxplay",
   "version": "0.3.47",
   "out": "build.noindex",
   "macos": {
@@ -12,7 +12,7 @@
   ],
   "updates": {
     "publicKey": "B7L0fiMl3NgA3GUVbRP8BQpLcQ2dQRgQYgwPjEd2164=",
-    "url": "https://updates.foxplay.example/foxplay",
+    "url": "https://foxnangang.github.io/FoxPlay/",
     "s3": {
       "bucket": "foxplay-releases",
       "prefix": "foxplay",

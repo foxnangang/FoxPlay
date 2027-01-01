@@ -12,7 +12,7 @@ func TestSettingsGitHubHome(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if opened != "https://github.com/foxgang/FoxPlay" {
+	if opened != "https://github.com/foxnangang/FoxPlay" {
 		t.Fatalf("opened %q", opened)
 	}
 }

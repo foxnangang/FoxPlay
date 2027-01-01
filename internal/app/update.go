@@ -350,7 +350,7 @@ func (a *app) resumeLaunch(args []string) {
 
 const (
 	sponsorURL    = "https://afdian.com/a/margbug01"
-	githubRepoURL = "https://github.com/foxgang/FoxPlay"
+	githubRepoURL = "https://github.com/foxnangang/FoxPlay"
 )
 
 // iconAfdian is the Afdian mascot in its brand purple; draw it with ui.Image

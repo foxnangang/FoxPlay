@@ -30,7 +30,7 @@ upload_only=
 sync_from_github=0
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
-public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
+public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

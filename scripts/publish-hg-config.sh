@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
-public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
+public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
 key_file=${MYGO_UPDATER_KEY_FILE:-$HOME/Library/Application Support/mygo/update-keys/MyDouyin/mygo-update.key}
 
 use_default=0

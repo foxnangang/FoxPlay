@@ -5,7 +5,7 @@ repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 build_root="$repo/build.noindex"
 bucket=${R2_BUCKET:-foxplay-releases}
 prefix=${R2_PREFIX:-foxplay}
-public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
+public_url=${R2_PUBLIC_URL:-https://foxnangang.github.io/FoxPlay/}
 gh_repo=${GH_REPO:-margbug01/MyDouyin}
 
 release_dir=""
