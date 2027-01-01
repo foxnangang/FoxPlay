@@ -970,6 +970,9 @@ func (a *app) biliOpenLink(raw string) bool {
 
 // openInBrowser opens raw, a page the app does not show, in the browser.
 func (a *app) openInBrowser(raw string) {
+	if a.openExternalURL == nil && openBrowserWithNativeProfile(raw) {
+		return
+	}
 	open := a.openExternalURL
 	if open == nil {
 		open = mygo.Shell.OpenExternal

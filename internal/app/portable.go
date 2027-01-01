@@ -357,6 +357,7 @@ func ProtectLogins() {
 }
 
 func initRuntimePaths() {
+	captureNativeUserEnv()
 	defer initTaskMgrResourcePath()
 	if st := initPortablePaths(); st.active {
 		devProfileState.Store(nil)
