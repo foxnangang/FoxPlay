@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-2563eb?style=flat-square)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.27%20%2B%20MyGo-00add8?style=flat-square)](https://go.dev)
 
-[下载 Releases](https://github.com/foxnangang/FoxPlay/releases/latest) · [更新日志](CHANGELOG.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [许可证](LICENSE) · [署名与第三方声明](NOTICE)
+[官网](https://foxplay.foxnan.com) · [下载 Releases](https://github.com/foxnangang/FoxPlay/releases/latest) · [更新日志](CHANGELOG.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [许可证](LICENSE) · [署名与第三方声明](NOTICE)
 
 </div>
 

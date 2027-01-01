@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/foxnangang/FoxPlay?style=flat-square)](https://github.com/foxnangang/FoxPlay/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2563eb?style=flat-square)](LICENSE)
 
-[Releases](https://github.com/foxnangang/FoxPlay/releases/latest) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Notices](NOTICE)
+[Website](https://foxplay.foxnan.com) · [Releases](https://github.com/foxnangang/FoxPlay/releases/latest) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Notices](NOTICE)
 
 </div>
 
