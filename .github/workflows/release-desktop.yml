@@ -83,6 +83,13 @@ jobs:
               for n in names:
                   shutil.copyfile(src / n, pub / n)
 
+          # Signed update manifests, update archives and deltas: deploy these to
+          # https://foxplay.foxnan.com/ after the release (see README runbook).
+          for src in (wa, la, lb):
+              for n in sorted(os.listdir(src)):
+                  if n.endswith(".delta") or (n.startswith("update-") and n.endswith(".json")) or n == f"foxplay-{ver}-windows-amd64.tar.gz":
+                      shutil.copyfile(src / n, pub / n)
+
           lines = []
           for p in sorted(pub.iterdir()):
               h = hashlib.sha256(p.read_bytes()).hexdigest()

@@ -1,5 +1,9 @@
 # 更新说明
 
+## 1.2.2
+
+- **修复：检查更新报 404**（`GET https://foxplay.foxnan.com/update-windows-amd64.json: 404 Not Found`）：更新器客户端不再套 `netproxy` 的发布镜像改写（它会把该主机的文件改去 GitHub Releases/代理镜像，而更新清单并不在那里），改为直连自托管更新源 `https://foxplay.foxnan.com/`。
+- 1.2.1 的签名更新清单（`update-*.json`）、更新归档与 `1.1.0→1.2.1` 增量包已部署到站点根；桌面发版工作流今后会把这些文件一并上传到 Release 资产（发版后需同步到站点根，见 README）。
 ## 1.2.1
 
 - **修复：便携模式打开外部链接**（Star、GitHub 主页、作品链接）不再用空白的浏览器配置打开：便携模式不再改写进程的 `APPDATA`/`LOCALAPPDATA`，改为通过 `MYGO_WEBVIEW_BASE`/`MYGO_CACHE_DIR`（foxnangang/mygo fork）与 `internal/appdirs` 把 WebView2 与缓存留在 `data\` 内，系统默认浏览器因此继承到真实的用户配置（已登录、有收藏）。

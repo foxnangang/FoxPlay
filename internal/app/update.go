@@ -78,7 +78,11 @@ func (a *app) watchUpdates() {
 	if !mygo.Updater.Enabled() || strings.Contains(appVersion(), "-dev") {
 		return
 	}
-	mygo.Updater.SetHTTPClient(&http.Client{Transport: netproxy.WithReleaseMirror(mygonetproxy.Transport().Clone())})
+	// The update feed and archives are self-hosted on https://foxplay.foxnan.com/.
+	// Keep the updater off netproxy's release mirror: it rewrites every file of
+	// that host to GitHub Releases or proxy mirrors, where the update-*.json
+	// manifests are not published, so checks would fail with 404.
+	mygo.Updater.SetHTTPClient(&http.Client{Transport: mygonetproxy.Transport().Clone()})
 	a.upd.check = func(ctx context.Context) (*release, error) {
 		u, err := mygo.Updater.Check(ctx)
 		if err != nil || u == nil {
