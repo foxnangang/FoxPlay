@@ -1,5 +1,9 @@
 # 更新说明
 
+## 1.2.1
+
+- **修复：便携模式打开外部链接**（Star、GitHub 主页、作品链接）不再用空白的浏览器配置打开：便携模式不再改写进程的 `APPDATA`/`LOCALAPPDATA`，改为通过 `MYGO_WEBVIEW_BASE`/`MYGO_CACHE_DIR`（foxnangang/mygo fork）与 `internal/appdirs` 把 WebView2 与缓存留在 `data\` 内，系统默认浏览器因此继承到真实的用户配置（已登录、有收藏）。
+- **关于页「赞助开发」区块**：标题同行放 FoxMusic / AI快讯 / FoxKit · 创作者工具箱 胶囊链接，说明中的「安卿辰」链接到 https://foxnan.com ，右侧保留 GitHub Star 按钮。
 ## 1.2.0
 
 - **匿名使用统计**：内置 `internal/stats` 客户端（随机安装 ID、批量压缩上报、失败静默重试），向自建统计服务 `https://stats.foxplay.foxnan.com` 上报匿名事件（启动、会话、模式切换、播放、搜索〔不记关键词〕、下载、插件安装）；不含账号、观看/搜索内容、IP 原文与设备标识，原始事件保留 180 天。
