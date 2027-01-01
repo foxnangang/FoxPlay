@@ -1,0 +1,128 @@
+name: FoxPlay Android TV APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api22:
+        description: "Also build legacy API 22 (Android 5.1) APKs"
+        type: boolean
+        default: false
+      publish:
+        description: "Upload APKs to the GitHub Release of the current version (v<version>)"
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "mobile-v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    name: Build signed Android TV / phone APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform, build-tools and NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0" "ndk;30.0.16248370"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/ndk"
+
+      - name: Resolve version
+        id: ver
+        run: |
+          ver=$(tr -d '[:space:]' < mobile-version.txt)
+          ver=${ver#v}
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "Building FoxPlay Android $ver"
+
+      - name: Configure release signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          cd tv/android
+          echo "$KEYSTORE_B64" | base64 -d > foxplay-release.jks
+          cat > keystore.properties <<EOF
+          storeFile=foxplay-release.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Build core, audio decoders and signed APKs
+        run: |
+          set -euo pipefail
+          chmod +x scripts/build-android-tv*.sh tv/android/gradlew
+          mkdir -p dist/_android
+          ./scripts/build-android-tv.sh release --release-dir "$PWD/dist/_android"
+
+      - name: Build legacy API 22 APKs
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.api22 }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/_android_api22
+          ./scripts/build-android-tv.sh --api22 release --release-dir "$PWD/dist/_android_api22"
+
+      - name: Verify APK signatures
+        run: |
+          set -euo pipefail
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/37.0.0/apksigner | head -1)"
+          for apk in dist/_android/android-tv/*.apk dist/_android_api22/android-tv/*.apk; do
+            [[ -f "$apk" ]] || continue
+            "$apksigner" verify --verbose "$apk" | head -n 4
+            ls -lh "$apk"
+          done
+
+      - name: Publish to GitHub Release
+        if: ${{ inputs.publish == true || startsWith(github.ref, 'refs/tags/mobile-v') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver="${{ steps.ver.outputs.ver }}"
+          tag="v$ver"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "FoxPlay $tag" --generate-notes
+          fi
+          gh release upload "$tag" dist/_android/android-tv/*.apk --clobber
+          if ls dist/_android_api22/android-tv/*.apk >/dev/null 2>&1; then
+            gh release upload "$tag" dist/_android_api22/android-tv/*.apk --clobber
+          fi
+          gh release view "$tag" --json assets --jq '[.assets[].name]'
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: foxplay-android-${{ steps.ver.outputs.ver }}
+          path: |
+            dist/_android/android-tv/*.apk
+            dist/_android_api22/android-tv/*.apk
+          if-no-files-found: error
