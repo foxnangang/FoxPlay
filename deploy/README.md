@@ -29,13 +29,13 @@
 1. 将仓库根目录的 `docker-compose.yml` 保存到 NAS 目录（例如 `/volume1/docker/mydouyin/`）。默认镜像地址为：
 
 ```yaml
-image: ghcr.io/margbug01/mydouyin-companion:latest
+image: ghcr.io/foxnangang/foxplay-companion:latest
 ```
 
 > 中国大陆网络加速：如果直连 `ghcr.io` 拉取缓慢或超时，只需将 `docker-compose.yml` 中的 `image:` 替换为南京大学 GHCR 加速镜像即可（无需修改其他配置）：
 >
 > ```yaml
-> image: ghcr.nju.edu.cn/margbug01/mydouyin-companion:latest
+> image: ghcr.nju.edu.cn/foxnangang/foxplay-companion:latest
 > ```
 
 2. 创建持久化数据目录并赋权给容器非特权用户（UID/GID `10001`）：
@@ -82,7 +82,7 @@ docker run -d \
 	-e TZ=Asia/Shanghai \
 	-e MYDOUYIN_SERVER_NAME="MyDouyin NAS" \
 	-v mydouyin-data:/data \
-	ghcr.io/margbug01/mydouyin-companion:latest
+	ghcr.io/foxnangang/foxplay-companion:latest
 ```
 
 若挂载宿主机指定路径（例如 `/volume1/docker/mydouyin/data`），请先确认目录对 `10001:10001` 可写，或在 `docker run` 中追加 `--user $(id -u):$(id -g)`。

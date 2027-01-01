@@ -19,7 +19,7 @@ func requireWebConfig(t *testing.T, name, text string, fragments ...string) {
 func TestDockerReleaseBadges(t *testing.T) {
 	for _, name := range []string{"README.md", "README.en.md"} {
 		readme := readRepoFile(t, "../"+name)
-		requireWebConfig(t, name, readme, "github/v/release/margbug01/MyDouyin",
+		requireWebConfig(t, name, readme, "github/v/release/foxnangang/FoxPlay",
 			"mobile-latest.json&query=%24.version", "companion-latest.json&query=%24.version",
 			"update-linux-amd64.json&query=%24.version")
 	}
@@ -64,11 +64,11 @@ func TestWebDockerfile(t *testing.T) {
 }
 
 func TestWebComposeAndPublishing(t *testing.T) {
-	const image = "ghcr.io/margbug01/mydouyin-web"
+	const image = "ghcr.io/foxnangang/foxplay-web"
 	compose := readRepoFile(t, "../docker-compose.web.yml")
-	requireWebConfig(t, "compose alternatives", compose, "ghcr.nju.edu.cn/margbug01/mydouyin-web", "dockerfile: Dockerfile.web")
+	requireWebConfig(t, "compose alternatives", compose, "ghcr.nju.edu.cn/foxnangang/foxplay-web", "dockerfile: Dockerfile.web")
 	active := regexp.MustCompile(`(?m)^\s*#.*$`).ReplaceAllString(compose, "")
-	requireWebConfig(t, "compose", active, "mydouyin-web:", "image: "+image+":latest", `"8080:8080/tcp"`,
+	requireWebConfig(t, "compose", active, "foxplay-web:", "image: "+image+":latest", `"8080:8080/tcp"`,
 		"${MYDOUYIN_WEB_PASSWORD:-}", "${MYDOUYIN_PROXY:-}", `MYDOUYIN_WEB_TRANSCODE_H264: "${MYDOUYIN_WEB_TRANSCODE_H264:-auto}"`,
 		"web-data:/data", "\n  web-data:")
 	if strings.Contains(active, "mydouyin-companion") || strings.Contains(active, "build:") {

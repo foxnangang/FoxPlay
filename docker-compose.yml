@@ -1,16 +1,16 @@
 services:
-  mydouyin-companion:
+  foxplay-companion:
     # Pre-built multi-arch image (linux/amd64 & linux/arm64), kept in sync on releases:
-    image: ghcr.io/margbug01/mydouyin-companion:latest
+    image: ghcr.io/foxnangang/foxplay-companion:latest
     # Mainland China GHCR mirror (comment out the image above and uncomment this line):
-    # image: ghcr.nju.edu.cn/margbug01/mydouyin-companion:latest
+    # image: ghcr.nju.edu.cn/foxnangang/foxplay-companion:latest
     # Optional local source build (with Mainland China Go & APT mirrors):
     # build:
     #   context: .
     #   args:
     #     GOPROXY: https://goproxy.cn,direct
     #     APT_MIRROR: mirrors.tuna.tsinghua.edu.cn
-    container_name: mydouyin-companion
+    container_name: foxplay-companion
     restart: unless-stopped
     # Linux NAS zero-config LAN mDNS + UDP broadcast discovery option:
     # Uncomment `network_mode: host` below and comment out the `ports:` block
@@ -27,7 +27,7 @@ services:
       - "43221:43221/tcp"
     environment:
       TZ: Asia/Shanghai
-      MYDOUYIN_SERVER_NAME: "MyDouyin NAS"
+      MYDOUYIN_SERVER_NAME: "FoxPlay NAS"
       # Set a strong fixed admin token, or leave empty to auto-generate into /data/admin-token
       MYDOUYIN_ADMIN_TOKEN: ""
     volumes:

@@ -295,7 +295,7 @@ func TestDockerComposeAndGuideInvariants(t *testing.T) {
 	active := strings.Join(activeLines, "\n")
 
 	for _, needle := range []string{
-		"image: ghcr.io/margbug01/mydouyin-companion:latest",
+		"image: ghcr.io/foxnangang/foxplay-companion:latest",
 		"43220:43220/tcp",
 		"43219:43219/udp",
 		"43221:43221/tcp",
@@ -309,7 +309,7 @@ func TestDockerComposeAndGuideInvariants(t *testing.T) {
 		}
 	}
 	for _, commentHint := range []string{
-		"ghcr.nju.edu.cn/margbug01/mydouyin-companion:latest",
+		"ghcr.nju.edu.cn/foxnangang/foxplay-companion:latest",
 		"GOPROXY: https://goproxy.cn,direct",
 		"APT_MIRROR:",
 		"127.0.0.1:43221:43221",
@@ -325,8 +325,8 @@ func TestDockerComposeAndGuideInvariants(t *testing.T) {
 		"docker compose pull",
 		"docker compose up -d",
 		"docker run",
-		"ghcr.io/margbug01/mydouyin-companion:latest",
-		"ghcr.nju.edu.cn/margbug01/mydouyin-companion:latest",
+		"ghcr.io/foxnangang/foxplay-companion:latest",
+		"ghcr.nju.edu.cn/foxnangang/foxplay-companion:latest",
 		"https://mydouyin.pages.dev/mydouyin/install-companion.sh",
 		"openjdk-21-jre-headless",
 		"GOPROXY=https://goproxy.cn,direct",
@@ -353,8 +353,8 @@ func TestCompanionDockerWorkflowInvariants(t *testing.T) {
 		`"v*"`,
 		"cmd/mydouyin-companion/**",
 		"linux/amd64,linux/arm64",
-		"ghcr.io/margbug01/mydouyin-companion",
-		"org.opencontainers.image.source=https://github.com/margbug01/MyDouyin",
+		"ghcr.io/foxnangang/foxplay-companion",
+		"org.opencontainers.image.source=https://github.com/foxnangang/FoxPlay",
 		"docker/setup-qemu-action@",
 		"docker/setup-buildx-action@",
 		"docker/build-push-action@",
