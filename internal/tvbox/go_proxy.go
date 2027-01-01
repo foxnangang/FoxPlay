@@ -17,7 +17,7 @@ import (
 //
 // All the JAR asks of it is GET /api/ping answering "ok". playerContent then
 // hands out http://127.0.0.1:5266?url=<link>&thread=<n>&header=<JSON>, which
-// goProxyLink takes apart: MyDouyin's own media proxy reads the netdisk link.
+// goProxyLink takes apart: FoxPlay's own media proxy reads the netdisk link.
 var goProxyAddr = "127.0.0.1:5266"
 
 // startGoProxy answers the JARs' ping until the returned stop. It does

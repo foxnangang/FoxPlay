@@ -78,8 +78,8 @@ func portableAnchorDir(exePath string) string {
 		exePath = resolved
 	}
 	dir := filepath.Clean(filepath.Dir(exePath))
-	// On macOS, an app bundle runs from <parent>/MyDouyin.app/Contents/MacOS/MyDouyin.
-	// Place portable.flag & data beside MyDouyin.app rather than inside the signed bundle.
+	// On macOS, an app bundle runs from <parent>/FoxPlay.app/Contents/MacOS/FoxPlay.
+	// Place portable.flag & data beside FoxPlay.app rather than inside the signed bundle.
 	norm := strings.ReplaceAll(dir, `\`, "/")
 	if strings.HasSuffix(norm, ".app/Contents/MacOS") {
 		appBundle := filepath.Dir(filepath.Dir(dir))
@@ -184,7 +184,7 @@ func initPortablePaths() portablePaths {
 func redirectedWebViewDir(cacheRoot string) string {
 	name := strings.TrimSpace(mygo.App.Name())
 	if name == "" {
-		name = "MyDouyin"
+		name = "FoxPlay"
 	}
 	name = strings.Map(func(r rune) rune {
 		if r < ' ' || strings.ContainsRune(`<>:"/\|?*`, r) {
@@ -758,8 +758,8 @@ func detectSourceWebViewDir(st portablePaths, userDataDir string) string {
 	if name := strings.TrimSpace(mygo.App.Name()); name != "" {
 		appNames = append(appNames, name)
 	}
-	if len(appNames) == 0 || !strings.EqualFold(appNames[0], "MyDouyin") {
-		appNames = append(appNames, "MyDouyin")
+	if len(appNames) == 0 || !strings.EqualFold(appNames[0], "FoxPlay") {
+		appNames = append(appNames, "FoxPlay")
 	}
 	localAppData := envAny("LOCALAPPDATA", "LocalAppData")
 	appData := envAny("APPDATA", "AppData")
@@ -854,7 +854,7 @@ func runPendingPortableMigration(st portablePaths, dstUserData string) {
 func setPortableModeFlag(enable bool) (string, error) {
 	st := currentPortablePaths()
 	if st.anchorDir == "" || isReadOnlyInstallDir(st.anchorDir) || !portableDirWritable(st.anchorDir) {
-		return "程序位于只读目录，请先将 MyDouyin 移至可写文件夹后再开启便携模式", os.ErrPermission
+		return "程序位于只读目录，请先将 FoxPlay 移至可写文件夹后再开启便携模式", os.ErrPermission
 	}
 	markerPath := filepath.Join(st.dataDir, portableMigrateFileName)
 	if enable {
@@ -880,15 +880,15 @@ func setPortableModeFlag(enable bool) (string, error) {
 			return "无法写入便携模式标记：" + err.Error(), err
 		}
 		if copied > 0 || !m.empty() {
-			return "已开启便携数据模式并迁移现有数据，重启 MyDouyin 后生效", nil
+			return "已开启便携数据模式并迁移现有数据，重启 FoxPlay 后生效", nil
 		}
-		return "已开启便携数据模式，重启 MyDouyin 后生效", nil
+		return "已开启便携数据模式，重启 FoxPlay 后生效", nil
 	}
 	if err := os.Remove(st.flagPath); err != nil && !os.IsNotExist(err) {
 		return "无法关闭便携模式：" + err.Error(), err
 	}
 	_ = os.Remove(markerPath)
-	return "已关闭便携数据模式，重启 MyDouyin 后恢复默认数据目录", nil
+	return "已关闭便携数据模式，重启 FoxPlay 后恢复默认数据目录", nil
 }
 
 func compactDisplayPath(dir string) string {

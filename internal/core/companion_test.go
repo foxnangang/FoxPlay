@@ -439,7 +439,7 @@ func TestCompanionMultiHistoryOfflineSnapshotSwitchAndRemove(t *testing.T) {
 	}
 	defer srvA.Close()
 
-	srvB := companion.NewServer(companion.ServerConfig{Port: companionPort(t), StateDir: t.TempDir(), Name: "MyDouyin NAS"}, companion.Handlers{
+	srvB := companion.NewServer(companion.ServerConfig{Port: companionPort(t), StateDir: t.TempDir(), Name: "FoxPlay NAS"}, companion.Handlers{
 		Export: func(context.Context, []string) (companion.Export, error) {
 			return companion.Export{Files: []companion.File{
 				{Path: "Douyin/settings.json", Data: []byte(`{"proxyUrl":"http://127.0.0.1:7892","tiktokRegion":"JP"}`)},
@@ -893,7 +893,7 @@ func TestCompanionSyncJoinsAccounts(t *testing.T) {
 }
 
 // companionPort is a free port for one test's companion server. On the default
-// one, servers of tests run in turn or at once, and the MyDouyin running on
+// one, servers of tests run in turn or at once, and the FoxPlay running on
 // this machine, answer for each other. None is handed out below 32768.
 func companionPort(t *testing.T) int {
 	t.Helper()

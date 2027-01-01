@@ -490,7 +490,7 @@ func contractFixtures() map[string]any {
 		"pluginMarketResponse": map[string]any{
 			"plugins": []MarketPlugin{
 				{
-					ID: "dongpian", Label: "懂片帝", Description: "聚合影视与 AI 找片", Author: "MyDouyin Official",
+					ID: "dongpian", Label: "懂片帝", Description: "聚合影视与 AI 找片", Author: "FoxPlay Official",
 					Version: "0.2.0", InstalledVersion: "0.1.0", State: MarketUpdateAvailable, Group: "vod_drama",
 					AccentColor: "#6366F1", Capabilities: []string{"search", "ai_search"}, Tags: []string{"官方精选"},
 					Official: true, IconURL: "/api/v1/modes/dongpian/icon",
@@ -749,7 +749,7 @@ func contractFixtures() map[string]any {
 				},
 				{
 					PeerID:        "peer-2",
-					PeerName:      "MyDouyin NAS",
+					PeerName:      "FoxPlay NAS",
 					Host:          "192.168.1.20",
 					Port:          43220,
 					Version:       "1",
@@ -768,13 +768,13 @@ func contractFixtures() map[string]any {
 		"activateCompanionResult": activateCompanionResult{
 			OK:              true,
 			PeerID:          "peer-2",
-			PeerName:        "MyDouyin NAS",
+			PeerName:        "FoxPlay NAS",
 			Online:          false,
 			AppliedSnapshot: true,
 			LastSyncAt:      "2026-12-02T10:00:00Z",
 		},
 		"webdavView": WebDAVView{
-			URL:           "https://dav.jianguoyun.com/dav/MyDouyin/",
+			URL:           "https://dav.jianguoyun.com/dav/FoxPlay/",
 			Dir:           "home",
 			User:          "me@example.com",
 			PasswordSet:   true,
@@ -786,14 +786,14 @@ func contractFixtures() map[string]any {
 			SyncError:     "WebDAV 用户名或密码不对",
 		},
 		"webdavPatch": WebDAVPatch{
-			URL:        new("https://dav.jianguoyun.com/dav/MyDouyin/"),
+			URL:        new("https://dav.jianguoyun.com/dav/FoxPlay/"),
 			Passphrase: new("correct horse"),
 			AutoSync:   new(true),
 		},
 		"webdavSync":   map[string]any{"resumed": true},
 		"webdavResult": WebDAVResult{Logins: 3, TVBoxSubscriptions: 2},
 		"diagnosticsSnapshot": DiagnosticsSnapshot{
-			Report:    "MyDouyin 0.3.12-tv (312)\n设备  Dangbei B3\nAndroid 9  SDK=28",
+			Report:    "FoxPlay 0.3.12-tv (312)\n设备  Dangbei B3\nAndroid 9  SDK=28",
 			Version:   "0.3.12",
 			Platform:  "Android TV",
 			OSDetail:  "Dangbei B3，Android 9",

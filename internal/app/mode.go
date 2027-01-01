@@ -27,7 +27,7 @@ import (
 // appMode selects which top-level product surface is active in the window.
 type appMode uint16
 
-// modeTikTok shows TikTok on MyDouyin's short-video surface: the same pages
+// modeTikTok shows TikTok on FoxPlay's short-video surface: the same pages
 // and player, with TikTok's state swapped in (swapVideoState).
 // modePlugin is the base index for dynamic plugins registered in plugin.Registry
 // ("dongpian" is interned at modePlugin, with external plugins assigned modePlugin+1…).
@@ -200,7 +200,7 @@ func modeTitle(m appMode) string {
 	case modeXimalaya:
 		return "MyXimalaya"
 	}
-	return "MyDouyin"
+	return "FoxPlay"
 }
 
 func (a *app) modeTitle(m appMode) string {
@@ -267,7 +267,7 @@ func (a *app) hgConfig() hg.Config {
 
 // ensureHG lazily creates the MyHongguo service and its stores on first entry
 // into MyHongguo mode, or for a timed check of reservations still to come
-// (hgReleaseTick). Staying in MyDouyin mode without them never calls this.
+// (hgReleaseTick). Staying in FoxPlay mode without them never calls this.
 func (a *app) ensureHG() *hgApp {
 	if a.hg != nil {
 		return a.hg
@@ -2164,7 +2164,7 @@ func (a *app) brandActions(c *ui.Context, compact bool) {
 			a.dockSplitWindow()
 		}
 	}
-	if action("quit", iconLogout, "退出 MyDouyin", "关闭窗口并退出程序", "") {
+	if action("quit", iconLogout, "退出 FoxPlay", "关闭窗口并退出程序", "") {
 		if compact {
 			a.quitConfirmOpen = true
 		} else {
@@ -2177,8 +2177,8 @@ func (a *app) quitConfirmDialog(c *ui.Context) {
 	width, _ := c.Size()
 	ui.DialogBase(c.Key("quit-confirm"), &a.quitConfirmOpen, func(back, panel ui.Element) {
 		back.Background(ui.RGBA(0, 0, 0, 0.5))
-		panel.Width(min(360, width-32)).Radius(16).Padding(20).Gap(12).Background(pal.popover).Label(tl("确定退出 MyDouyin？"))
-		ui.Text(c, tl("确定退出 MyDouyin？")).FontSize(17).FontWeight(boldWeight(700)).TextColor(pal.strong)
+		panel.Width(min(360, width-32)).Radius(16).Padding(20).Gap(12).Background(pal.popover).Label(tl("确定退出 FoxPlay？"))
+		ui.Text(c, tl("确定退出 FoxPlay？")).FontSize(17).FontWeight(boldWeight(700)).TextColor(pal.strong)
 		ui.Row(c).Gap(8).Justify(ui.End).Children(func() {
 			if ui.Button(c.Key("cancel"), tl("取消")).Clicked() {
 				a.quitConfirmOpen = false

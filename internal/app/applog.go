@@ -364,7 +364,7 @@ func (a *app) copyDiagnostics() {
 }
 
 const (
-	feedbackIssueBaseURL   = "https://github.com/margbug01/MyDouyin/issues/new"
+	feedbackIssueBaseURL   = "https://github.com/foxgang/FoxPlay/issues/new"
 	feedbackDiagMaxEncoded = 3200
 	feedbackDiagTrimNotice = "\n…（日志较长已精简，完整诊断信息已复制到剪贴板，可直接粘贴替换）…\n"
 )
@@ -396,7 +396,7 @@ func feedbackModeLabel(m appMode) string {
 	}
 	switch m {
 	case modeDouyin:
-		return "抖音（MyDouyin）"
+		return "抖音（FoxPlay）"
 	case modeHongguo:
 		return "红果短剧（MyHongguo）"
 	case modeTikTok:

@@ -28,9 +28,9 @@ upload=1
 out=
 upload_only=
 sync_from_github=0
-bucket=${R2_BUCKET:-almago-releases}
-prefix=${R2_PREFIX:-mydouyin}
-public_url=${R2_PUBLIC_URL:-https://mydouyin.pages.dev/mydouyin}
+bucket=${R2_BUCKET:-foxplay-releases}
+prefix=${R2_PREFIX:-foxplay}
+public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

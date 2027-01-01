@@ -83,7 +83,7 @@ func (h *winINetSession) apply(c loopbackProxyConfig) error {
 				return err
 			}
 		}
-		agent, _ := windows.UTF16PtrFromString("MyDouyin")
+		agent, _ := windows.UTF16PtrFromString("FoxPlay")
 		session, _, err := internetOpen.Call(uintptr(unsafe.Pointer(agent)), openPreconfig, 0, 0, 0)
 		if session == 0 {
 			return fmt.Errorf("InternetOpenW: %w", err)

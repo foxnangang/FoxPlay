@@ -1,4 +1,4 @@
-// MyDouyin 插件接口（apiVersion 2）的类型定义。
+// FoxPlay 插件接口（apiVersion 2）的类型定义。
 // 由 internal/plugin/sdkgen.go 从主程序代码生成，请勿手改。更新命令：
 //   go test ./internal/plugin -run TestPluginSDKArtifactsInSync -update-sdk
 

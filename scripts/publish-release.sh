@@ -3,9 +3,9 @@ set -euo pipefail
 
 repo=${MYDOUYIN_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
 build_root="$repo/build.noindex"
-bucket=${R2_BUCKET:-almago-releases}
-prefix=${R2_PREFIX:-mydouyin}
-public_url=${R2_PUBLIC_URL:-https://mydouyin.pages.dev/mydouyin}
+bucket=${R2_BUCKET:-foxplay-releases}
+prefix=${R2_PREFIX:-foxplay}
+public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
 gh_repo=${GH_REPO:-margbug01/MyDouyin}
 
 release_dir=""
@@ -25,7 +25,7 @@ usage() {
 Usage: scripts/publish-release.sh [options] [release-dir]
 
 Dual-publishes a MyDouyin release built by scripts/build-release.sh:
-  1. Uploads artifacts to Cloudflare R2 (almago-releases/mydouyin) via wrangler
+  1. Uploads artifacts to Cloudflare R2 (foxplay-releases/mydouyin) via wrangler
      (immutable installers/archives/deltas first, then no-cache manifests/scripts).
   2. Creates or updates the corresponding GitHub Release v<version> so older
      clients and GitHub visitors stay seamlessly bridged.

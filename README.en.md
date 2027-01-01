@@ -1,7 +1,7 @@
 <div align="center">
 
 <p>
-  <img src="docs/douyin-icon.png" width="56" height="56" alt="MyDouyin icon">
+  <img src="docs/douyin-icon.png" width="56" height="56" alt="FoxPlay icon">
   &nbsp;
   <img src="docs/hongguo-icon.png" width="56" height="56" alt="MyHongguo icon">
   &nbsp;
@@ -22,31 +22,34 @@
   <img src="docs/ximalaya-icon.png" width="56" height="56" alt="MyXimalaya icon">
 </p>
 
-# MyDouyin
+# FoxPlay
+
+> **FoxPlay is a rebranded fork of the open-source project [MyDouyin](https://github.com/margbug01/MyDouyin) by margbug01**, licensed under Apache-2.0 and not an official release of the original project.
+> The original project's website, update feed, plugin market and release channels still belong to its author; see `NOTICE` for details.
 
 **Open-source native 10-in-1 video, multi-live, novel, and audiobook client (macOS / Windows / Linux / Android / Android TV / iOS / Docker Companion)**
 
 [简体中文](README.md) · **English**
 
-[![Desktop Latest](https://img.shields.io/github/v/release/margbug01/MyDouyin?style=flat-square&label=desktop&color=fe2c55)](https://github.com/margbug01/MyDouyin/releases/latest) [![Mobile APK / IPA](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmydouyin.pages.dev%2Fmydouyin%2Fmobile-latest.json&query=%24.version&label=Android%20%2F%20iOS&style=flat-square&color=3ddc84)](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest) [![iOS Unsigned IPA](https://img.shields.io/badge/iOS%2017%2B-unsigned%20IPA-111111?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest) [![macOS 13+ Apple Silicon | Intel](https://img.shields.io/badge/macOS%2013%2B-Apple%20Silicon%20%7C%20Intel-111111?style=flat-square&logo=apple&logoColor=white)](https://github.com/margbug01/MyDouyin/releases/latest) [![Windows 10/11 x64 | ARM64](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64%20%7C%20ARM64-0078d4?style=flat-square)](https://github.com/margbug01/MyDouyin/releases/latest) ![Go + MyGo](https://img.shields.io/badge/Go-MyGo%20Native-00add8?style=flat-square&logo=go&logoColor=white) [![Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-2563eb?style=flat-square)](LICENSE)
+[![Desktop Latest](https://img.shields.io/github/v/release/foxgang/FoxPlay?style=flat-square&label=desktop&color=fe2c55)](https://github.com/foxgang/FoxPlay/releases/latest) [![Mobile APK / IPA](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmydouyin.pages.dev%2Fmydouyin%2Fmobile-latest.json&query=%24.version&label=Android%20%2F%20iOS&style=flat-square&color=3ddc84)](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest) [![iOS Unsigned IPA](https://img.shields.io/badge/iOS%2017%2B-unsigned%20IPA-111111?style=flat-square&logo=apple&logoColor=white)](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest) [![macOS 13+ Apple Silicon | Intel](https://img.shields.io/badge/macOS%2013%2B-Apple%20Silicon%20%7C%20Intel-111111?style=flat-square&logo=apple&logoColor=white)](https://github.com/foxgang/FoxPlay/releases/latest) [![Windows 10/11 x64 | ARM64](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64%20%7C%20ARM64-0078d4?style=flat-square)](https://github.com/foxgang/FoxPlay/releases/latest) ![Go + MyGo](https://img.shields.io/badge/Go-MyGo%20Native-00add8?style=flat-square&logo=go&logoColor=white) [![Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-2563eb?style=flat-square)](LICENSE)
 
 [![Docker Companion Latest](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmydouyin.pages.dev%2Fmydouyin%2Fcompanion-latest.json&query=%24.version&label=Docker%20Companion&style=flat-square&color=2496ed)](docker-compose.yml) [![Docker Web Latest](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmydouyin.pages.dev%2Fmydouyin%2Fupdate-linux-amd64.json&query=%24.version&label=Docker%20Web&style=flat-square&color=2496ed)](docker-compose.web.yml)
 
 [![Listed on Awesome MyGo](https://awesomemygo.dev/badge.svg)](https://awesomemygo.dev/apps/mydouyin)
 
-**[Download Desktop](https://github.com/margbug01/MyDouyin/releases/latest)** · **[Download Android APK / iOS IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · **[Website Mirror](https://mydouyin.pages.dev/#install)** · **[Sponsor on Afdian](https://afdian.com/a/margbug01)**<br>
+**[Download Desktop](https://github.com/foxgang/FoxPlay/releases/latest)** · **[Download Android APK / iOS IPA](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest)** · **[Website Mirror](https://mydouyin.pages.dev/#install)** · **[Sponsor on Afdian](https://afdian.com/a/margbug01)**<br>
 [Platforms](#platform-and-endpoint-compatibility) · [Modes & Guides](#supported-modes-and-guide-directory) · [Install](#quick-download-and-installation) · [Global Features](#global-features-and-shortcuts) · [Performance](#measured-performance-highlights) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 <br>
 
-<img src="docs/screenshots/hero.webp" width="860" alt="MyDouyin Orbit home screen showing Porcelain Light and Pure Black Dark themes with floating navigation rail">
+<img src="docs/screenshots/hero.webp" width="860" alt="FoxPlay Orbit home screen showing Porcelain Light and Pure Black Dark themes with floating navigation rail">
 
 </div>
 
-MyDouyin is built with Go and [MyGo](https://github.com/egoist/mygo), unifying **Douyin, Hongguo Short Dramas, TikTok, bilibili, YouTube, Renren Video, MyTV (TVBox), Fanqie Novel, 4-Platform Multi-Live, and Ximalaya** plus an on-demand **Plugin Market** inside one native binary. It requires no Electron, no Android emulator, no FFmpeg, and no Node / Deno / yt-dlp. Videos decode through native OS hardware pipelines, and domestic direct connections stay strictly isolated from the overseas proxy.
+FoxPlay is built with Go and [MyGo](https://github.com/egoist/mygo), unifying **Douyin, Hongguo Short Dramas, TikTok, bilibili, YouTube, Renren Video, MyTV (TVBox), Fanqie Novel, 4-Platform Multi-Live, and Ximalaya** plus an on-demand **Plugin Market** inside one native binary. It requires no Electron, no Android emulator, no FFmpeg, and no Node / Deno / yt-dlp. Videos decode through native OS hardware pipelines, and domestic direct connections stay strictly isolated from the overseas proxy.
 
 > [!IMPORTANT]
-> MyDouyin is an independent open-source project unaffiliated with Douyin, Hongguo, Fanqie Novel, TikTok, ByteDance, bilibili, YouTube / Google, Renren Video, Huya, Douyu, or Ximalaya. All data stays local with zero telemetry. Use only with your own accounts and follow each platform's terms of service.
+> FoxPlay is an independent open-source project unaffiliated with Douyin, Hongguo, Fanqie Novel, TikTok, ByteDance, bilibili, YouTube / Google, Renren Video, Huya, Douyu, or Ximalaya. All data stays local with zero telemetry. Use only with your own accounts and follow each platform's terms of service.
 >
 > MyTV ships with no built-in content or recommended sources. MyFanqie reads free chapters directly and never bypasses paid authentication. Custom book sources, subscriptions, and third-party plugins are user-supplied; verify that you have the right to use them.
 
@@ -60,8 +63,8 @@ MyDouyin is built with Go and [MyGo](https://github.com/egoist/mygo), unifying *
 | **macOS Desktop** | macOS 13 Ventura or later (`Apple Silicon` / `Intel`) | Native AVFoundation zero-disk-cache decode (~65 MB at 1080p) with signed in-app delta updates | [Global & FAQ](guides/en/global-and-shortcuts.md) |
 | **Linux Desktop** | `x86_64` packages or build from source (experimental) | MyGo (OpenGL) + GStreamer (VA-API / NVDEC) + WebKitGTK 4.1 | [Linux Source Build](guides/en/global-and-shortcuts.md#5-linux-source-build-experimental) |
 | **Android Phone & Tablet** | Android 6.0+ (`arm64-v8a` / `armeabi-v7a` / `universal`) | Immersive transparent status-bar fullscreen, swipe channel switching, touch typography, and sleep timer | [Android Guide](guides/en/android-tv-and-companion.md) |
-| **Android TV** | Standard Android 6.0+ and legacy **Android 5.1 (API 22+)** | D-pad remote UI, 4-tab settings with mode visibility manager, air-mouse seek bar, sleep timer, and self-updater | [Download APK](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest) · [Android TV Guide](guides/en/android-tv-and-companion.md) |
-| **iOS / iPadOS (Sideload)** | iOS / iPadOS 15.0+ (`arm64` unsigned `.ipa`) | Native UIKit + AVFoundation hardware decode, shared Go core, sideload via TrollStore / SideStore / AltStore / Sideloadly | [Download IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest) |
+| **Android TV** | Standard Android 6.0+ and legacy **Android 5.1 (API 22+)** | D-pad remote UI, 4-tab settings with mode visibility manager, air-mouse seek bar, sleep timer, and self-updater | [Download APK](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest) · [Android TV Guide](guides/en/android-tv-and-companion.md) |
+| **iOS / iPadOS (Sideload)** | iOS / iPadOS 15.0+ (`arm64` unsigned `.ipa`) | Native UIKit + AVFoundation hardware decode, shared Go core, sideload via TrollStore / SideStore / AltStore / Sideloadly | [Download IPA](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest) |
 | **Headless Linux / Docker Companion** | `linux/amd64` / `linux/arm64` (`mydouyin-companion`) | Zero-GUI static Go daemon + JRE 21 (TVBox T3 spiders) + authenticated dark WebUI (`43221`) | [Companion Guide](guides/en/android-tv-and-companion.md#4-desktop-companion-and-headless-linux--docker-companion-server) · [NAS Deploy](deploy/README.md) |
 
 ---
@@ -72,7 +75,7 @@ Desktop organizes the ten built-in modes into six content groups (`Cmd+1`–`Cmd
 
 | Group shortcut | Mode | Summary | Detailed guide |
 | --- | --- | --- | --- |
-| `Cmd+1` / `Ctrl+1` | **Douyin (`MyDouyin`)** | Orbit home, 1080p hardware decode, 7-level video zoom/crop, clickable chapter menu & previews, expandable descriptions, customizable rail, double-tap Space like, live & image comments | [Douyin & TikTok](guides/en/douyin-tiktok.md) |
+| `Cmd+1` / `Ctrl+1` | **Douyin (`FoxPlay`)** | Orbit home, 1080p hardware decode, 7-level video zoom/crop, clickable chapter menu & previews, expandable descriptions, customizable rail, double-tap Space like, live & image comments | [Douyin & TikTok](guides/en/douyin-tiktok.md) |
 | `Cmd+1` / `Ctrl+1` | **TikTok (`MyTikTok`)** | For You, Following & Live, WebVTT multilingual subtitle translation, caption translation, Windows DPAPI encrypted sessions, and isolated overseas proxy | [Douyin & TikTok](guides/en/douyin-tiktok.md#mytiktok-mode) |
 | `Cmd+2` / `Ctrl+2` | **Hongguo (`MyHongguo`)** | Login-free short & animated dramas, Dual-Wing Orbit, streaming CENC decryption, auto next season, Fanqie novel & adaptation cross-links, New Releases filter | [Hongguo Short Dramas](guides/en/hongguo.md) |
 | `Cmd+3` / `Ctrl+3` | **bilibili (`MyBili`)** | App/Web dual feed, multi-account VIP stream borrowing, multi-CDN DASH acceleration, pure-Go batch downloads, favorites batch manage, segmented danmaku, and 3-tab login | [bilibili](guides/en/bilibili.md) |
@@ -91,16 +94,16 @@ Desktop organizes the ten built-in modes into six content groups (`Cmd+1`–`Cmd
 
 > [!TIP]
 > **Separate release tracks**: Desktop and mobile builds ship independently, published on GitHub Releases (`https://mydouyin.pages.dev/mydouyin/` redirects there), the [download website](https://mydouyin.pages.dev/#install), and GitHub Releases (`SHA256SUMS` included):
-> - **Desktop (macOS / Windows / Linux) & Linux Companion**: **[GitHub Desktop Latest (`releases/latest`)](https://github.com/margbug01/MyDouyin/releases/latest)**
-> - **Mobile (Android Phone / Tablet / TV `.apk` & iOS `.ipa`)**: **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**
+> - **Desktop (macOS / Windows / Linux) & Linux Companion**: **[GitHub Desktop Latest (`releases/latest`)](https://github.com/foxgang/FoxPlay/releases/latest)**
+> - **Mobile (Android Phone / Tablet / TV `.apk` & iOS `.ipa`)**: **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest)**
 > - **The app keeps failing to update** (desktop 0.3.32, mobile 0.4.11 or earlier, where GitHub cannot be reached): pick a mirror on the [download website](https://mydouyin.pages.dev/#install) and install over the old version once; settings and logins stay. Later versions switch mirrors by themselves, and Settings has an update source to choose.
 
 ### 1. Desktop (macOS / Windows / Linux)
 
-- **macOS (13 Ventura or later)**: Download `mydouyin-<version>-arm64.dmg` (Apple Silicon) or `amd64.dmg` (Intel) and drag **MyDouyin.app** into `/Applications`. For unnotarized builds, allow in **System Settings > Privacy & Security** or run:
+- **macOS (13 Ventura or later)**: Download `mydouyin-<version>-arm64.dmg` (Apple Silicon) or `amd64.dmg` (Intel) and drag **FoxPlay.app** into `/Applications`. For unnotarized builds, allow in **System Settings > Privacy & Security** or run:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/MyDouyin.app
+xattr -dr com.apple.quarantine /Applications/FoxPlay.app
 ```
 
 - **Windows 10 / 11 (auto-detects x64 / ARM64)**: Download `mydouyin-setup-<version>-amd64.exe` / `arm64.exe`, or run the one-line PowerShell installer:
@@ -121,7 +124,7 @@ curl -fsSL https://mydouyin.pages.dev/mydouyin/install.sh | sh
 
 ### 2. Android Phone / Tablet / TV and iOS (Mobile Release Track)
 
-**Direct downloads**: **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · **[Website Mirrors](https://mydouyin.pages.dev/#install)**
+**Direct downloads**: **[GitHub Mobile Latest (`mobile-latest`)](https://github.com/foxgang/FoxPlay/releases/tag/mobile-latest)** · **[Website Mirrors](https://mydouyin.pages.dev/#install)**
 
 - **Android Standard (Android 6.0+)**: Install `mydouyin-tv-<version>-universal.apk` if unsure, or the smaller `arm64-v8a` (64-bit) / `armeabi-v7a` (32-bit) build matching your OS ABI.
 - **Legacy Android 5.1 (API 22) TVs**: Install `mydouyin-tv-api22-<version>-<abi>.apk` (separate package `dev.margbug.mydouyin.tv.legacy`).
@@ -183,17 +186,17 @@ go test -short . ./internal/...
 ## Code signing policy (Windows)
 
 - **Attribution**: Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-- **Signed artifacts**: Official Windows desktop executables (`MyDouyin.exe`) and NSIS installers (`mydouyin-setup-<version>-amd64.exe`, `mydouyin-setup-<version>-arm64.exe`).
+- **Signed artifacts**: Official Windows desktop executables (`FoxPlay.exe`) and NSIS installers (`mydouyin-setup-<version>-amd64.exe`, `mydouyin-setup-<version>-arm64.exe`).
 - **Build and approval process**: All signed Windows binaries are built exclusively from public source code on GitHub-hosted runners via [`.github/workflows/windows-sign.yml`](.github/workflows/windows-sign.yml); production signing (`release-signing`) requires maintainer review and approval.
 - **Team roles**: Committer, reviewer, and approver roles are held by repository maintainer `@margbug01`.
-- **Privacy policy**: MyDouyin collects zero telemetry and does not transmit user data to third-party servers. All credentials, watch history, and settings stay local unless the user explicitly configures WebDAV or LAN companion sync.
+- **Privacy policy**: FoxPlay collects zero telemetry and does not transmit user data to third-party servers. All credentials, watch history, and settings stay local unless the user explicitly configures WebDAV or LAN companion sync.
 
 ---
 
 ## Roadmap, contributing, and license
 
 - **Roadmap**: Long-term platform plans live in [ROADMAP.md](ROADMAP.md).
-- **Issues & PRs**: Use the [issue form](https://github.com/margbug01/MyDouyin/issues/new/choose) (one issue per problem) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR. AI agents working on this repo must install [pstack](https://github.com/backnotprop/pstack) and load `poteto-mode`.
+- **Issues & PRs**: Use the [issue form](https://github.com/foxgang/FoxPlay/issues/new/choose) (one issue per problem) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR. AI agents working on this repo must install [pstack](https://github.com/backnotprop/pstack) and load `poteto-mode`.
 - **Acknowledgements**: Built with [MyGo](https://github.com/egoist/mygo), [openhongguo](https://github.com/beilunyang/openhongguo) (and [J3n5en/openhongguo](https://github.com/J3n5en/openhongguo)), [purego](https://github.com/ebitengine/purego), [gen2brain/h265](https://github.com/gen2brain/h265), [FongMi/TV](https://github.com/FongMi/TV), [alist-tvbox](https://github.com/power721/alist-tvbox), [xiugou-tv](https://github.com/qfw66/xiugou-tv), and [moejs](https://github.com/MoeForge/moejs).
 - **Community**: [LINUX DO](https://linux.do).
 - **License**: Licensed under [Apache License 2.0](LICENSE).

@@ -46,7 +46,7 @@ const (
 	// folderChannelPrefix and a folder card's id make the channel that lists it.
 	folderChannelPrefix = "folder:"
 
-	tvboxNeedCompanion = "该片源需要电脑端伴侣的安卓源引擎：在电脑上打开 MyDouyin 的客厅伴侣服务并与电视配对后再试"
+	tvboxNeedCompanion = "该片源需要电脑端伴侣的安卓源引擎：在电脑上打开 FoxPlay 的客厅伴侣服务并与电视配对后再试"
 	// tvboxCompanionOffline is tvboxNeedCompanion once a desktop is paired:
 	// pairing again would not help while it is switched off (#812).
 	tvboxCompanionOffline = "该片源需要电脑端伴侣的安卓源引擎，但已配对的电脑现在不在线：开机并打开客厅伴侣服务后再试"
@@ -355,7 +355,7 @@ func localT3Err(why *tvbox.AndroidSpiderError) *Error {
 	}
 	switch why.Stage {
 	case "ui":
-		msg = "这个片源需要弹窗，但本机没能显示出来。请回到 MyDouyin 前台重试，还不行就改用桌面客厅伴侣或切换其他源"
+		msg = "这个片源需要弹窗，但本机没能显示出来。请回到 FoxPlay 前台重试，还不行就改用桌面客厅伴侣或切换其他源"
 	case "scan", "dismissed":
 		return &Error{Status: http.StatusBadGateway, Code: "upstream", Action: ActionRetry,
 			Message: "片源要先扫码登录网盘。重试时请用对应的网盘 App 扫描屏幕上弹出的二维码；没有弹出时，可改用桌面客厅伴侣或切换其他源"}
@@ -545,7 +545,7 @@ func tvboxErr(err error) error {
 	case unscanned(err):
 		return &Error{Status: http.StatusBadGateway, Code: "upstream", Action: ActionRetry,
 			Message: "片源要先扫码登录网盘或完成网页验证。重试时留意屏幕上弹出的二维码，在 30 秒内用对应的网盘 App 扫码；" +
-				"没有弹出二维码时，请在电脑端 MyDouyin 打开 MyTV 完成后再回来重试"}
+				"没有弹出二维码时，请在电脑端 FoxPlay 打开 MyTV 完成后再回来重试"}
 	case errors.Is(err, context.DeadlineExceeded), errors.Is(err, context.Canceled):
 		return err
 	case errors.Is(err, tvbox.ErrUnsupportedType3):

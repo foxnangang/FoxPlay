@@ -5,5 +5,5 @@ package tiktok
 import "douyin/internal/securestore"
 
 func defaultCookieProtector() CookieProtector {
-	return securestore.DPAPI("MyDouyin.TikTok.Cookies.v1")
+	return securestore.DPAPI("FoxPlay.TikTok.Cookies.v1")
 }

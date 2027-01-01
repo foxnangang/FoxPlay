@@ -1363,7 +1363,7 @@ func spiderError(site Site, method string, rep spiderReply, engine t3Engine, pkg
 		case engine == t3Desktop:
 			msg += "。请到「设置 → MyTV」点击「更新引擎」升级安卓源引擎后重试"
 		default:
-			msg += "。已配对伴侣（NAS / 电脑）的安卓源引擎缺少这个源要用的安卓接口：请在伴侣端把 MyDouyin 和安卓源引擎升级到最新后重试"
+			msg += "。已配对伴侣（NAS / 电脑）的安卓源引擎缺少这个源要用的安卓接口：请在伴侣端把 FoxPlay 和安卓源引擎升级到最新后重试"
 		}
 	}
 	if strings.Contains(msg, nativeUnsupported) {

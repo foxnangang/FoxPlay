@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-// releaseHost and releasePath name MyDouyin's release files. The host itself
+// releaseHost and releasePath name FoxPlay's release files. The host itself
 // only redirects them to GitHub Releases (docs/_redirects), so GET requests for
 // them skip it and go to whichever of these answers (#87, #446, #1317, #1200):
 //

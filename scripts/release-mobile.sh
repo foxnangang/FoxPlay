@@ -26,9 +26,9 @@ set -euo pipefail
 
 repo=${MYDOUYIN_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-bucket=${R2_BUCKET:-almago-releases}
-prefix=${R2_PREFIX:-mydouyin}
-public_url=${R2_PUBLIC_URL:-https://mydouyin.pages.dev/mydouyin}
+bucket=${R2_BUCKET:-foxplay-releases}
+prefix=${R2_PREFIX:-foxplay}
+public_url=${R2_PUBLIC_URL:-https://updates.foxplay.example/foxplay}
 gh_repo=${GH_REPO:-margbug01/MyDouyin}
 r2_jobs=${R2_JOBS:-8}
 

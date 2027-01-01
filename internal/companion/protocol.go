@@ -1,4 +1,4 @@
-// Package companion is the LAN link between the desktop MyDouyin (the
+// Package companion is the LAN link between the desktop FoxPlay (the
 // companion server, "客厅伴侣服务") and the Android TV core (its client):
 // discovery, pairing by a 6-digit code, config and session export, watch
 // history sync, offloaded YouTube signing and Douyin/TikTok page scripts,

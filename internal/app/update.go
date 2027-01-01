@@ -19,7 +19,7 @@ import (
 	"douyin/internal/netproxy"
 )
 
-// MyDouyin updates itself with MyGo's signed updates: mygo build signs each
+// FoxPlay updates itself with MyGo's signed updates: mygo build signs each
 // release's archive and manifest with the key whose public half mygo.json
 // holds, and they go up with the GitHub release. The app reads the latest
 // release's manifest at launch and every few hours, unless the settings
@@ -350,7 +350,7 @@ func (a *app) resumeLaunch(args []string) {
 
 const (
 	sponsorURL    = "https://afdian.com/a/margbug01"
-	githubRepoURL = "https://github.com/margbug01/MyDouyin"
+	githubRepoURL = "https://github.com/foxgang/FoxPlay"
 )
 
 // iconAfdian is the Afdian mascot in its brand purple; draw it with ui.Image

@@ -266,7 +266,7 @@ func (v *Layer) PlaceInFit(window uintptr, picture, clip ui.Rect, fit ui.Fit, ra
 // Douyin's captcha sees clicks without one move and fails as [5014][502]
 // (#363, #300).
 var videoHostClass = sync.OnceValues(func() (objc.Class, error) {
-	return objc.RegisterClass("MyDouyinVideoHostView", objc.GetClass("NSView"), nil, nil, []objc.MethodDef{{
+	return objc.RegisterClass("FoxPlayVideoHostView", objc.GetClass("NSView"), nil, nil, []objc.MethodDef{{
 		Cmd: sel("hitTest:"),
 		Fn:  func(objc.ID, objc.SEL, layerPoint) objc.ID { return 0 },
 	}})

@@ -17,7 +17,7 @@ import (
 
 // plugin_feed.go is the desktop split-pane reader for a plugin whose manifest
 // says "layout": "feed" (MyZhihu):
-//   - Left dock: unified MyDouyin sidebar dock hosting channels (关注 / 推荐 /
+//   - Left dock: unified FoxPlay sidebar dock hosting channels (关注 / 推荐 /
 //     热榜 / 专栏 / 圈子 / 视频 / 主页) and history, matching all other modes.
 //   - Top bar: brand switcher (or narrow back), centered pill search box
 //     (with 大家都在搜 in the search dropdown), and the scale pill

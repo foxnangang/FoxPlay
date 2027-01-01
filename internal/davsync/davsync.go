@@ -1,4 +1,4 @@
-// Package davsync keeps MyDouyin's backups in a WebDAV folder, as 坚果云,
+// Package davsync keeps FoxPlay's backups in a WebDAV folder, as 坚果云,
 // Nextcloud, Alist or a NAS serve it: the client the desktop and the phone
 // and TV share, and the sealed accounts file they trade (#779).
 package davsync
@@ -77,7 +77,7 @@ func (d Client) folder() (*url.URL, []string, error) {
 	// no file: a PUT there is 404 ObjectNotFound (#214). A Dir names the
 	// folder itself.
 	if len(segs) == 0 && strings.EqualFold(u.Hostname(), "dav.jianguoyun.com") && u.EscapedPath() == "/dav/" {
-		u.Path, u.RawPath = "/dav/MyDouyin/", ""
+		u.Path, u.RawPath = "/dav/FoxPlay/", ""
 	}
 	return u, segs, nil
 }
@@ -228,7 +228,7 @@ func (d Client) Put(ctx context.Context, u *url.URL, data []byte) error {
 	case http.StatusOK, http.StatusCreated, http.StatusNoContent:
 		return nil
 	case http.StatusNotFound: // the folder is there: it is one that takes no file
-		return errors.New("WebDAV 这个文件夹放不进文件，请填它下面的子文件夹，如 …/MyDouyin/")
+		return errors.New("WebDAV 这个文件夹放不进文件，请填它下面的子文件夹，如 …/FoxPlay/")
 	}
 	return statusError("上传", resp.StatusCode)
 }

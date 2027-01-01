@@ -795,7 +795,7 @@ func isHexDigit(b byte) bool {
 }
 
 // parseDanmakuASS parses SubStation Alpha v4+ (.ass) Dialogue lines back into
-// sorted danmakuXMLEntry items so MyDouyin's offline player works even when
+// sorted danmakuXMLEntry items so FoxPlay's offline player works even when
 // only .ass danmaku sidecars are saved (#473, #479).
 func parseDanmakuASS(raw []byte) []danmakuXMLEntry {
 	text := strings.TrimPrefix(string(raw), "\uFEFF")

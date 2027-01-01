@@ -52,7 +52,7 @@ func setUILang(lang string) {
 }
 
 // syncMygoLocale keeps MyGo's own controls, context menus, menu roles, and
-// native dialog buttons on the same language as MyDouyin (#501). SetLanguages
+// native dialog buttons on the same language as FoxPlay (#501). SetLanguages
 // enforces the chosen language on any OS locale without writing a separate
 // locale file under PathUserData or mutating macOS user defaults in tests.
 func syncMygoLocale(tag string) {

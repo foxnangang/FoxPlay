@@ -1,4 +1,4 @@
-// Package companiond runs the headless pure-Go MyDouyin Companion Server and
+// Package companiond runs the headless pure-Go FoxPlay Companion Server and
 // its separate LAN Admin REST API + WebUI listener for Linux/NAS deployments.
 package companiond
 
@@ -177,7 +177,7 @@ func New(cfg Config) (*Server, error) {
 		if host, err := os.Hostname(); err == nil && strings.TrimSpace(host) != "" {
 			defName = strings.TrimSpace(host)
 		} else {
-			defName = "MyDouyin Companion"
+			defName = "FoxPlay Companion"
 		}
 	}
 

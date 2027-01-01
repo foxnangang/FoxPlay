@@ -509,7 +509,7 @@ func (c *Client) searchRaw(ctx context.Context, query, cursor string, filter Sea
 	return c.searchSDK(ctx, query, opts, 11)
 }
 
-// searchSDK runs the SDK search and applies MyDouyin's card enrichment
+// searchSDK runs the SDK search and applies FoxPlay's card enrichment
 // (出品方, content types, 合集 cards). tabType is the numeric tab_type asked
 // for: non-11 tabs also drop account/post entries the SDK surfaces as items.
 func (c *Client) searchSDK(ctx context.Context, query string, opts sdk.SearchOptions, tabType int) (Page[Series], []byte, error) {

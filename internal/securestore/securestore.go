@@ -31,7 +31,7 @@ import (
 
 // magic starts a sealed file: what it is, and the version of the format. No
 // JSON starts so, which tells it from a file written before sealing.
-const magic = "MyDouyin-sealed/1\n"
+const magic = "FoxPlay-sealed/1\n"
 
 // KeySize is the size of a key for NewKey, AES-256's.
 const KeySize = 32

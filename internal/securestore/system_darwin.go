@@ -142,7 +142,7 @@ func (k *keychainAPI) read(keychain uintptr, service, account string) ([]byte, i
 // the release is signed ad hoc, so each update would ask again (#585). This is
 // the bound DPAPI has on Windows.
 func (k *keychainAPI) add(keychain uintptr, service, account string, key []byte) error {
-	name := k.cfString(0, "MyDouyin", utf8Encoding)
+	name := k.cfString(0, "FoxPlay", utf8Encoding)
 	defer k.cfRelease(name)
 	var access uintptr
 	if s := k.accessCreate(name, 0, &access); s != 0 {
@@ -159,7 +159,7 @@ func (k *keychainAPI) add(keychain uintptr, service, account string, key []byte)
 			return keychainError("set ACL", s)
 		}
 	}
-	label := "MyDouyin"
+	label := "FoxPlay"
 	attr := []keychainAttr{
 		{attrService, uint32(len(service)), unsafe.StringData(service)},
 		{attrAccount, uint32(len(account)), unsafe.StringData(account)},

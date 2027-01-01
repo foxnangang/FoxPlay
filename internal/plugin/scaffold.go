@@ -282,7 +282,7 @@ const scaffoldHeadTS = `/// <reference path="./mydouyin-plugin.d.ts" />
 // 现在返回的是演示数据，挂载后就能看到效果。接入真实站点时，把 WORKS 和播放地址换成请求结果：
 //   const res = await fetch("https://example.com/api/list?page=1", { signal: AbortSignal.timeout(8000) });
 // 请求的域名要写进 manifest.json 的 network.allowedHosts。
-// 全部接口见 mydouyin-plugin.d.ts，它来自 MyDouyin 仓库的 sdk/mydouyin-plugin.d.ts。
+// 全部接口见 mydouyin-plugin.d.ts，它来自 FoxPlay 仓库的 sdk/mydouyin-plugin.d.ts。
 import type {
   __TYPES__,
 } from "./mydouyin-plugin";
@@ -318,7 +318,7 @@ function pageOf(works: Work[], page: number): { cards: CatalogCard[]; has_more: 
 
 function hostNote(): string {
   const env = host.env();
-  return "MyDouyin " + (env.hostVersion || "开发版") + " · " + env.platform;
+  return "FoxPlay " + (env.hostVersion || "开发版") + " · " + env.platform;
 }
 
 export async function homeFeed(cursor: string): Promise<HomeFeed> {

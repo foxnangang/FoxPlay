@@ -40,7 +40,7 @@ func TestFailedUpdateOffersTheDownloadPageAndAMirror(t *testing.T) {
 	a.upd.found = &release{Version: "9.9.9"}
 	tt.Frame()
 	click(t, tt, "复制镜像链接")
-	if !strings.HasPrefix(copied, "https://wget.la/https://github.com/margbug01/MyDouyin/releases/latest/download/mydouyin") || !strings.Contains(copied, "9.9.9") {
+	if !strings.HasPrefix(copied, "https://wget.la/https://github.com/foxgang/FoxPlay/releases/latest/download/mydouyin") || !strings.Contains(copied, "9.9.9") {
 		t.Errorf("copied %q", copied)
 	}
 

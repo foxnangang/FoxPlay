@@ -34,7 +34,7 @@ const (
 	companionModeClient = "client"
 )
 
-// 客厅伴侣服务: the desktop either serves paired MyDouyin TVs on the LAN
+// 客厅伴侣服务: the desktop either serves paired FoxPlay TVs on the LAN
 // ("server"), connects as a client to an external companion such as a NAS
 // headless companion or another desktop ("client"), or stays off ("off").
 type companionSvc struct {

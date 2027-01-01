@@ -12,7 +12,7 @@ import (
 func (a *app) splitWindowTitle() string {
 	side := a.split.side
 	if !a.split.on || side == modeNone {
-		return "MyDouyin 副屏窗口"
+		return "FoxPlay 副屏窗口"
 	}
 	return a.modeTitle(side) + " 副屏窗口"
 }
@@ -209,7 +209,7 @@ func (a *app) fallbackMainMode(leaving appMode) appMode {
 // mode m (or chooses a sensible mode when m == modeNone). When m is currently
 // active in the main window (e.g. popping MyLive or MyBili out to Monitor 2),
 // m moves into the secondary window with its playback preserved while the main
-// window switches back to the previous mode (or MyDouyin) at 100% full width.
+// window switches back to the previous mode (or FoxPlay) at 100% full width.
 func (a *app) openSplitWindow(m appMode) {
 	a.brandMenuOpen = false
 	a.split.badgeMenu = false

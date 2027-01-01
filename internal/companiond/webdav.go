@@ -445,9 +445,9 @@ func (d davClient) folder() (*url.URL, []string, error) {
 			u.RawPath += "/"
 		}
 	}
-	// Jianguoyun root /dav/ accepts directories only; default to /dav/MyDouyin/ matching PC desktop.
+	// Jianguoyun root /dav/ accepts directories only; default to /dav/FoxPlay/ matching PC desktop.
 	if len(segs) == 0 && strings.EqualFold(u.Hostname(), "dav.jianguoyun.com") && u.EscapedPath() == "/dav/" {
-		u.Path, u.RawPath = "/dav/MyDouyin/", ""
+		u.Path, u.RawPath = "/dav/FoxPlay/", ""
 	}
 	return u, segs, nil
 }
@@ -588,7 +588,7 @@ func (d davClient) put(ctx context.Context, u *url.URL, data []byte) error {
 	case http.StatusOK, http.StatusCreated, http.StatusNoContent:
 		return nil
 	case http.StatusNotFound:
-		return errors.New("该 WebDAV 文件夹无法写入文件，请填写子文件夹地址（如 …/MyDouyin/）")
+		return errors.New("该 WebDAV 文件夹无法写入文件，请填写子文件夹地址（如 …/FoxPlay/）")
 	}
 	return davStatusError("上传", resp.StatusCode)
 }

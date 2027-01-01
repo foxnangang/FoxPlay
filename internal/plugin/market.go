@@ -26,7 +26,7 @@ import (
 )
 
 const (
-	// DefaultMarketURL is the official MyDouyin Plugin Market index.
+	// DefaultMarketURL is the official FoxPlay Plugin Market index.
 	DefaultMarketURL = "https://raw.githubusercontent.com/margbug01/mydouyin-plugins/main/index.json"
 
 	maxMarketIndexBytes = 2 << 20 // 2 MiB
@@ -263,7 +263,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "懂片帝",
 			LabelEn:       "Dongpian",
 			Version:       dpVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "聚合电影、剧集、动漫、综艺、竖屏短剧与追剧周表，支持自然语言 AI 剧情找片与多线路弹幕播放",
 			DescriptionEn: "Movies, series, anime, variety, vertical short dramas, release schedule, streaming AI plot finder, and multi-line danmaku",
 			Group:         GroupVODDrama,
@@ -281,7 +281,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "看剧AI",
 			LabelEn:       "Kanju AI",
 			Version:       kj.Version,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "看剧AI 的电影、剧集、动漫、综艺与短剧：每周追剧表、片库筛选与搜索、多线路播放、弹幕和链接直开，免登录，入口打不开时自动换线路域名",
 			DescriptionEn: "Movies, series, anime, variety and short dramas from Kanju AI: weekly release schedules, library filters and search, multi-line playback, danmaku and direct links, with no sign-in and automatic fallback to another domain",
 			Group:         GroupVODDrama,
@@ -299,7 +299,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "网络电台",
 			LabelEn:       "Radio",
 			Version:       radioVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "聚合全球网络电台与直播广播（Radio Browser），支持华语电台、音乐流派、新闻资讯与全球广播按地区筛选收听",
 			DescriptionEn: "Global live internet radio directory powered by Radio Browser with Chinese, music, news, and country channels",
 			Group:         GroupReadListen,
@@ -317,7 +317,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "电视直播",
 			LabelEn:       "Live TV",
 			Version:       cctvVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "央视官方直播、全国卫视（央视频官方源）与荔枝网广东地方台/广播，含 EPG 节目单、正在播出提示、多清晰度线路与实时节目搜索",
 			DescriptionEn: "Official CCTV channels, national satellite TV via Yangshipin, and GDTV/Lizhi Guangdong TV and radio with EPG and multi-quality lines",
 			Group:         GroupLiveHub,
@@ -335,7 +335,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "小红书",
 			LabelEn:       "Xiaohongshu",
 			Version:       xhsVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "小红书图文与视频笔记：推荐/频道信息流、综合与视频搜索、图文图集浏览、视频多码率播放，支持扫码登录与 Cookie 导入",
 			DescriptionEn: "Xiaohongshu (RED) image-and-video notes: recommended feed and category channels, search with sort and type filters, gallery reader, multi-bitrate playback, QR login and cookie import",
 			Group:         GroupVideoCommunity,
@@ -353,7 +353,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "微信读书",
 			LabelEn:       "WeRead",
 			Version:       wxrVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "微信读书：微信扫码登录，书架与阅读进度和网页/App 同步，榜单分类与搜索，EPUB/TXT 正文与插图，付费章试读，书评",
 			DescriptionEn: "WeChat Read: WeChat QR sign-in, shelf and reading progress synced with the web and app, rankings, categories and search, EPUB/TXT chapters with pictures, paid-chapter previews, book reviews",
 			Group:         GroupReadListen,
@@ -371,7 +371,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "知乎",
 			LabelEn:       "Zhihu",
 			Version:       zhVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "知乎问答、热榜、专栏长文、想法图集与知乎视频：免登录看全站热榜，支持多回答目录阅读、高清插图、视频播放、评论互动与扫码/Cookie 登录",
 			DescriptionEn: "Zhihu Q&A, Hot List, Zhuanlan articles, Pin photo galleries, and ZVideos: guest hot list, multi-answer chapter reader with HD images, MP4 playback, comments, interactions, and QR/Cookie sign-in",
 			Group:         GroupReadListen,
@@ -389,7 +389,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "推特",
 			LabelEn:       "X (Twitter)",
 			Version:       twVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "X (Twitter) 推文与视频时间线：免登录浏览热门趋势与话题，支持内置网页登录与 Cookie 导入，含为你推荐/正在关注/书签/个人资料、蓝V认证、Grok 自动翻译、转推与引用、文章卡片及评论互动",
 			DescriptionEn: "X (Twitter) posts and video timeline: guest trending and topics, built-in WebView and Cookie sign-in, For You, Following, Bookmarks, Profile, verified badges, Grok auto-translation, retweets, articles, and replies",
 			Group:         GroupVideoCommunity,
@@ -407,7 +407,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "Instagram",
 			LabelEn:       "Instagram",
 			Version:       insVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "Instagram 图文、多图轮播与 Reels 短视频：推荐与分类瀑布流、博主主页、关键词与话题搜索、无损原图浏览、多码率视频播放、评论互动与网页/Cookie 登录",
 			DescriptionEn: "Instagram photos, carousels, and Reels: masonry waterfall feeds, discovery channels, creator profiles, search, full-resolution gallery viewer, multi-bitrate video playback, comments, interactions, and Web/Cookie sign-in",
 			Group:         GroupVideoCommunity,
@@ -425,7 +425,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "漫画",
 			LabelEn:       "Comics",
 			Version:       comicVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "聚合漫画阅读器：支持订阅 Venera 漫源仓库与第三方 .js 漫画源，跨源搜索、统一追更书架、条漫瀑布流与日漫页漫阅读，支持图片反混淆解密",
 			DescriptionEn: "Multi-source comic reader supporting Venera JS comic source repos, cross-source search, unified bookshelf, vertical webtoon and RTL/LTR paged reading, and image descrambling",
 			Group:         GroupReadListen,
@@ -443,7 +443,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "Emby",
 			LabelEn:       "Emby",
 			Version:       embyVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "纯原生 Emby 媒体库客户端：支持账号密码与 API 密钥直连、继续观看/接下来播放与动态媒体库频道、多版本 4K 原片直连与转码回退、外挂多语言特效字幕、多音轨切换、弹弹play 弹幕匹配、TMDB 元数据补全与播放进度双向同步",
 			DescriptionEn: "Native Emby client with password & API key auth, Continue Watching, Next Up, dynamic library channels, multi-version 4K DirectPlay & HLS transcode fallback, external multi-format subtitles, multi-audio tracks, Dandanplay danmaku, TMDB enrichment, and playback progress sync",
 			Group:         GroupVODDrama,
@@ -461,7 +461,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "Jellyfin",
 			LabelEn:       "Jellyfin",
 			Version:       jfVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "纯原生 Jellyfin 媒体库客户端：支持账号密码与 API 密钥及 Quick Connect 直连（兼容 10.8 至 10.11+）、继续观看/接下来播放与动态媒体库频道、多版本 4K 原片直连与 HLS 转码回退、外挂多语言字幕、多音轨切换、弹弹play 弹幕匹配、TMDB 元数据补全与播放进度双向同步",
 			DescriptionEn: "Native Jellyfin client (10.8–10.11+) with password, API key & Quick Connect auth, Continue Watching, Next Up, dynamic library channels, multi-version 4K DirectPlay & HLS transcode fallback, external multi-format subtitles, multi-audio tracks, Dandanplay danmaku, TMDB enrichment, and playback progress sync",
 			Group:         GroupVODDrama,
@@ -479,7 +479,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "网盘影视",
 			LabelEn:       "WebDAV",
 			Version:       davVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "直接播放 Alist / OpenList 与任意 WebDAV 里的影视：多服务器、文件夹浏览与海报墙、按文件名自动整理剧集和电影、原片直连与 302 直链、同目录外挂字幕、继续观看、可选 TMDB 海报简介与弹弹play 弹幕，服务器不转码，低性能主机也流畅",
 			DescriptionEn: "Play films and series straight from Alist, OpenList or any WebDAV server: multiple servers, folder browsing and a poster wall organized from file names, DirectPlay with 302 links, sidecar subtitles, Continue Watching, optional TMDB metadata and Dandanplay danmaku, with no server-side transcoding",
 			Group:         GroupVODDrama,
@@ -497,7 +497,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "Reddit",
 			LabelEn:       "Reddit",
 			Version:       rdVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "Reddit 社区信息流与讨论：首页推荐、全站热门、分类与自选 Subreddit、多图图集、v.redd.it 音视频播放、跨站转发、外链卡片、多级嵌套评论排序与投票收藏互动，支持 Cookie 导入与可选 OAuth Token",
 			DescriptionEn: "Reddit feeds and discussions: Home, Popular, Explore and pinned Subreddits, full image galleries, v.redd.it HLS/MP4 videos, crossposts, link cards, nested comment trees with sorting, voting/saving/commenting, Cookie import and optional OAuth Bearer token",
 			Group:         GroupVideoCommunity,
@@ -515,7 +515,7 @@ func SeedMarketItems() []MarketItem {
 			Label:         "AcFun",
 			LabelEn:       "AcFun",
 			Version:       acfunVer,
-			Author:        "MyDouyin Official",
+			Author:        "FoxPlay Official",
 			Description:   "AcFun 视频、分区、排行榜与直播，支持多清晰度 HLS/FLV 播放、弹幕、评论、搜索和 ac/直播链接直达",
 			DescriptionEn: "AcFun videos, categories, rankings and live rooms with multi-quality HLS/FLV playback, danmaku, comments, search and direct video/live links",
 			Group:         GroupVideoCommunity,
@@ -978,7 +978,7 @@ func fetchURLBytes(ctx context.Context, client *http.Client, targetURL string, m
 	if err != nil {
 		return nil, "", err
 	}
-	req.Header.Set("User-Agent", "MyDouyin-PluginMarket/1.0")
+	req.Header.Set("User-Agent", "FoxPlay-PluginMarket/1.0")
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, "", err

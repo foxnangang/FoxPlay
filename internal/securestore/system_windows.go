@@ -8,7 +8,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-func system() Sealer { return DPAPI("MyDouyin.Logins.v1") }
+func system() Sealer { return DPAPI("FoxPlay.Logins.v1") }
 
 // DPAPI seals for the signed-in Windows user. The entropy, the app's own,
 // keeps a tool that unprotects every blob it finds from opening these.

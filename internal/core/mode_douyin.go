@@ -122,7 +122,7 @@ const (
 	dyFilteredPages          = 3    // pages in a row a feed's filters may empty before it answers with none
 )
 
-// dyMode is MyDouyin: dy's client, its writes through the broker's page
+// dyMode is FoxPlay: dy's client, its writes through the broker's page
 // (companion, else the TV's WebView, else ErrNeedCompanion).
 type dyMode struct {
 	base
@@ -273,7 +273,7 @@ func dyErr(err error) error {
 	case errors.Is(err, dy.ErrNeedLogin):
 		return ErrNeedLogin("抖音说没登录：请重新登录，或用电脑端「客厅伴侣」同步登录")
 	case errors.Is(err, dy.ErrVerify):
-		return ErrNeedCompanion("抖音要求先完成验证：请在配对的电脑上打开 MyDouyin 刷一下抖音，过了验证再试")
+		return ErrNeedCompanion("抖音要求先完成验证：请在配对的电脑上打开 FoxPlay 刷一下抖音，过了验证再试")
 	}
 	return err
 }
@@ -1560,7 +1560,7 @@ func (m *dyMode) Emotes(_ context.Context) ([]EmotePackage, error) {
 // desktop or the official app left them nowhere to pass it.
 func (m *dyMode) readErr(err error) error {
 	if ve, ok := errors.AsType[*dy.VerifyError](err); ok && m.e != nil && m.e.dyPageHere() {
-		msg := "抖音要求先完成验证：在本机打开抖音页面完成验证后会自动重试，也可以在配对的电脑上打开 MyDouyin 刷一下抖音再试"
+		msg := "抖音要求先完成验证：在本机打开抖音页面完成验证后会自动重试，也可以在配对的电脑上打开 FoxPlay 刷一下抖音再试"
 		if ve.Unsigned {
 			msg = "这个抖音登录没有本机签名（多半是从其他设备同步来的），抖音不返回内容：在本机重新登录后会自动重试"
 		}

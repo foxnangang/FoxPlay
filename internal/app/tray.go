@@ -741,7 +741,7 @@ type indicatorTray struct {
 }
 
 func defaultNewTray() (trayHandle, error) {
-	opts := mygo.TrayOptions{Icon: trayPNG, ToolTip: "MyDouyin"}
+	opts := mygo.TrayOptions{Icon: trayPNG, ToolTip: "FoxPlay"}
 	if runtime.GOOS == "darwin" {
 		// Stable autosave name lets macOS preserve the icon's position and
 		// visibility across launches and Tray.Destroy (#1214).
@@ -843,7 +843,7 @@ func (a *app) setAlwaysShowTray(on bool) {
 	a.alwaysShowTray = on
 	a.syncTray()
 	if on && a.tray != nil && !a.trayReachable() {
-		a.toast = "菜单栏未显示托盘图标，请在系统设置 → 菜单栏允许 MyDouyin 或清理刘海区图标"
+		a.toast = "菜单栏未显示托盘图标，请在系统设置 → 菜单栏允许 FoxPlay 或清理刘海区图标"
 	}
 }
 
@@ -1172,8 +1172,8 @@ func (s trayMenuState) items(a *app) []*mygo.MenuItem {
 	if s.muted {
 		muteLabel = "取消静音"
 	}
-	openLabel := tl("打开 MyDouyin")
-	if s.tipBase != "" && s.tipBase != "MyDouyin" {
+	openLabel := tl("打开 FoxPlay")
+	if s.tipBase != "" && s.tipBase != "FoxPlay" {
 		openLabel = tl("打开") + " " + s.tipBase
 	}
 	items = append(items,

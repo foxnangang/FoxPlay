@@ -2728,7 +2728,7 @@ func (a *app) openPipWindow() pipWindow { return a.newWindow(a.pipWindowOptions(
 
 func (a *app) pipWindowOptions() mygo.WindowOptions {
 	opts := mygo.WindowOptions{
-		Title:     rawStr(a.osWindowTitle(tl("MyDouyin 小窗"))),
+		Title:     rawStr(a.osWindowTitle(tl("FoxPlay 小窗"))),
 		Width:     480,
 		Height:    270,
 		MinWidth:  240,
@@ -7597,7 +7597,7 @@ func Run() error {
 		}
 	})
 	mygo.App.WhenReady(func() {
-		// mygo.App.Run points SetCrashOutput at PathLogs/crash.log (MyDouyin/logs);
+		// mygo.App.Run points SetCrashOutput at PathLogs/crash.log (FoxPlay/logs);
 		// restore Douyin/logs/crash.log so crashes and diagnostics stay together.
 		setCrashLog(logDir())
 		syncLinuxWindowButtons()

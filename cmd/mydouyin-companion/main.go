@@ -1,4 +1,4 @@
-// Command mydouyin-companion runs the headless pure-Go MyDouyin Companion
+// Command mydouyin-companion runs the headless pure-Go FoxPlay Companion
 // Server for Linux, Docker, and NAS deployments (#416).
 package main
 

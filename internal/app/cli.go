@@ -22,7 +22,7 @@ import (
 	"douyin/internal/plugin"
 )
 
-// cliKind discriminates what a parsed command line asks MyDouyin to do.
+// cliKind discriminates what a parsed command line asks FoxPlay to do.
 type cliKind uint8
 
 const (
@@ -107,16 +107,16 @@ func (q *cliInbox) attach(a *app) {
 	}
 }
 
-// VersionString returns the terminal-friendly MyDouyin version line.
+// VersionString returns the terminal-friendly FoxPlay version line.
 func VersionString() string {
 	v := strings.TrimSpace(mygo.App.Version())
 	if v == "" {
-		return fmt.Sprintf("MyDouyin dev (%s/%s)", runtime.GOOS, runtime.GOARCH)
+		return fmt.Sprintf("FoxPlay dev (%s/%s)", runtime.GOOS, runtime.GOARCH)
 	}
 	if !strings.HasPrefix(v, "v") && !strings.HasPrefix(v, "V") {
 		v = "v" + v
 	}
-	return fmt.Sprintf("MyDouyin %s (%s/%s)", v, runtime.GOOS, runtime.GOARCH)
+	return fmt.Sprintf("FoxPlay %s (%s/%s)", v, runtime.GOOS, runtime.GOARCH)
 }
 
 // CLIUsage returns the concise CLI help text printed by -h/--help/help.
@@ -125,64 +125,64 @@ func CLIUsage() string {
 	for _, t := range plugin.ScaffoldTemplates() {
 		fmt.Fprintf(&templates, "\n                                       %-12s %s", t.Name, t.Title)
 	}
-	return strings.TrimSpace(`MyDouyin 命令行用法
+	return strings.TrimSpace(`FoxPlay 命令行用法
 
 用法:
-  mydouyin [命令] [选项] [关键词...]
+  foxplay [命令] [选项] [关键词...]
 
 模式与搜索（冷启动或唤起运行中的实例）:
-  mydouyin hg [关键词...]            切到红果短剧；带关键词时自动搜索并直接开播（默认续播/第 1 集）
+  foxplay hg [关键词...]            切到红果短剧；带关键词时自动搜索并直接开播（默认续播/第 1 集）
     -s, --search                     仅打开红果搜索结果页，不自动开播
     -e, --ep <N>                     指定播放第 N 集（1 起算）
-  mydouyin dy [关键词...]            切到抖音并搜索（支持别名 douyin、/dy）
-  mydouyin tt [关键词...]            切到 TikTok 并搜索（支持别名 tiktok、/tt）
-  mydouyin bili [关键词|BV号|链接]    切到 B 站搜索或直开视频/链接（支持别名 bilibili、/bili）
-  mydouyin yt [关键词|链接|视频ID]    切到 YouTube 搜索或直开视频（支持别名 youtube、/yt）
-  mydouyin rr [关键词...]            切到人人视频并搜索（支持别名 renren、/rr）
-  mydouyin tv [关键词...]            切到 MyTV 并搜索（支持别名 mytv、tvbox、/tv）
-  mydouyin fq [关键词...]            切到番茄小说并搜索（支持别名 fanqie、/fq）
-  mydouyin live [关键词|直播间链接]   切到直播搜索或直开直播间（支持别名 mylive、/live）
-  mydouyin xm [关键词...]            切到喜马拉雅并搜索（支持别名 ximalaya、xmly、/xm）
-  mydouyin dp [关键词...]            切到懂片帝并搜索（支持别名 dongpian、mydongpian、/dp）
-  mydouyin --mode <模式|插件ID> [词]  按模式或插件 ID / 别名打开并搜索
-  mydouyin --new-window [模式] [词]   在独立副屏窗口打开指定模式（别名 --secondary，支持双屏同看）
-  mydouyin search <关键词...>        打开引力场跨平台全局搜索（别名 hub）
+  foxplay dy [关键词...]            切到抖音并搜索（支持别名 douyin、/dy）
+  foxplay tt [关键词...]            切到 TikTok 并搜索（支持别名 tiktok、/tt）
+  foxplay bili [关键词|BV号|链接]    切到 B 站搜索或直开视频/链接（支持别名 bilibili、/bili）
+  foxplay yt [关键词|链接|视频ID]    切到 YouTube 搜索或直开视频（支持别名 youtube、/yt）
+  foxplay rr [关键词...]            切到人人视频并搜索（支持别名 renren、/rr）
+  foxplay tv [关键词...]            切到 MyTV 并搜索（支持别名 mytv、tvbox、/tv）
+  foxplay fq [关键词...]            切到番茄小说并搜索（支持别名 fanqie、/fq）
+  foxplay live [关键词|直播间链接]   切到直播搜索或直开直播间（支持别名 mylive、/live）
+  foxplay xm [关键词...]            切到喜马拉雅并搜索（支持别名 ximalaya、xmly、/xm）
+  foxplay dp [关键词...]            切到懂片帝并搜索（支持别名 dongpian、mydongpian、/dp）
+  foxplay --mode <模式|插件ID> [词]  按模式或插件 ID / 别名打开并搜索
+  foxplay --new-window [模式] [词]   在独立副屏窗口打开指定模式（别名 --secondary，支持双屏同看）
+  foxplay search <关键词...>        打开引力场跨平台全局搜索（别名 hub）
 
 插件市场与管理:
-  mydouyin plugin market             查看插件市场可用插件列表与安装状态
-  mydouyin plugin list               列出当前已安装的插件
-  mydouyin plugin install <ID|URL|目录> 从插件市场、远程直链/GitHub 或本地路径一键拉取安装
-  mydouyin plugin remove <插件ID>     卸载已安装的插件
-  mydouyin plugin verify [ID|目录|.zip|.mdp]
+  foxplay plugin market             查看插件市场可用插件列表与安装状态
+  foxplay plugin list               列出当前已安装的插件
+  foxplay plugin install <ID|URL|目录> 从插件市场、远程直链/GitHub 或本地路径一键拉取安装
+  foxplay plugin remove <插件ID>     卸载已安装的插件
+  foxplay plugin verify [ID|目录|.zip|.mdp]
                                      体检插件：清单字段、能力与脚本、图标、各端差异（可选 --probe 联网检查首页卡片）
-  mydouyin plugin init <插件ID>       生成可以直接运行的插件工程
+  foxplay plugin init <插件ID>       生成可以直接运行的插件工程
     --template <模板>                默认 `+plugin.DefaultScaffoldTemplate+`，可用的模板：`+templates.String()+`
     --dir <目录>                     输出目录，默认 ./<插件ID>；目录里已有文件时不写入
-  mydouyin --plugin-dev <目录>        挂载本地开发插件并监听文件改动热重载（可重复，或设 MYDOUYIN_PLUGIN_DEV）
+  foxplay --plugin-dev <目录>        挂载本地开发插件并监听文件改动热重载（可重复，或设 MYDOUYIN_PLUGIN_DEV）
 
 后台播放控制（不抢窗口焦点）:
-  mydouyin toggle                    播放 / 暂停切换
-  mydouyin pause                     暂停当前播放
-  mydouyin next                      下一条视频 / 下一集
-  mydouyin prev                      上一条视频 / 上一集
-  mydouyin mute                      静音 / 取消静音
+  foxplay toggle                    播放 / 暂停切换
+  foxplay pause                     暂停当前播放
+  foxplay next                      下一条视频 / 下一集
+  foxplay prev                      上一条视频 / 上一集
+  foxplay mute                      静音 / 取消静音
 
 其他:
-  mydouyin -h, --help, help          显示此帮助信息
-  mydouyin -v, --version, version    显示版本号
+  foxplay -h, --help, help          显示此帮助信息
+  foxplay -v, --version, version    显示版本号
 
 常用示例:
-  mydouyin hg 龙王赘婿
-  mydouyin hg --ep 5 龙王赘婿
-  mydouyin hg -s 龙王赘婿
-  mydouyin bili BV1xx411c7mD
-  mydouyin --new-window live
-  mydouyin search 凡人修仙传
-  mydouyin pause
+  foxplay hg 龙王赘婿
+  foxplay hg --ep 5 龙王赘婿
+  foxplay hg -s 龙王赘婿
+  foxplay bili BV1xx411c7mD
+  foxplay --new-window live
+  foxplay search 凡人修仙传
+  foxplay pause
 
 macOS 终端快捷方式（任选其一）:
-  ln -sf /Applications/MyDouyin.app/Contents/MacOS/MyDouyin /usr/local/bin/mydouyin
-  alias mydouyin='/Applications/MyDouyin.app/Contents/MacOS/MyDouyin'`) + "\n"
+  ln -sf /Applications/FoxPlay.app/Contents/MacOS/FoxPlay /usr/local/bin/foxplay
+  alias foxplay='/Applications/FoxPlay.app/Contents/MacOS/FoxPlay'`) + "\n"
 }
 
 // Plugins of the window and of the terminal commands alike learn the app's
@@ -228,8 +228,8 @@ func RunCLIWithRegistry(args []string, reg *plugin.Registry, stdout, stderr io.W
 	}
 	cmd, err := ParseCLIWithRegistry(args, reg)
 	if err != nil {
-		fmt.Fprintf(stderr, "mydouyin: %v\n", err)
-		fmt.Fprintln(stderr, "运行 \"mydouyin --help\" 查看可用命令")
+		fmt.Fprintf(stderr, "foxplay: %v\n", err)
+		fmt.Fprintln(stderr, "运行 \"foxplay --help\" 查看可用命令")
 		return 2, true
 	}
 	if len(cmd.PluginDevDirs) > 0 && reg != nil {
@@ -303,7 +303,7 @@ func runCLIPluginMarket(reg *plugin.Registry, stdout io.Writer) int {
 
 func runCLIPluginInstall(reg *plugin.Registry, target string, stdout, stderr io.Writer) int {
 	if reg == nil {
-		fmt.Fprintln(stderr, "mydouyin plugin install: 插件注册表未初始化")
+		fmt.Fprintln(stderr, "foxplay plugin install: 插件注册表未初始化")
 		return 1
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -329,22 +329,22 @@ func runCLIPluginInstall(reg *plugin.Registry, target string, stdout, stderr io.
 			}
 		}
 		if matched == nil {
-			fmt.Fprintf(stderr, "mydouyin plugin install: 未在插件市场或本地路径找到 %q\n", trimmed)
+			fmt.Fprintf(stderr, "foxplay plugin install: 未在插件市场或本地路径找到 %q\n", trimmed)
 			return 1
 		}
 		if err := matched.CheckHost(); err != nil {
-			fmt.Fprintf(stderr, "mydouyin plugin install: %v\n", err)
+			fmt.Fprintf(stderr, "foxplay plugin install: %v\n", err)
 			return 1
 		}
 		bundle, err = plugin.PullMarketItem(ctx, hc, *matched)
 	}
 	if err != nil {
-		fmt.Fprintf(stderr, "mydouyin plugin install: 拉取插件 %q 失败: %v\n", target, err)
+		fmt.Fprintf(stderr, "foxplay plugin install: 拉取插件 %q 失败: %v\n", target, err)
 		return 1
 	}
 	m, err := reg.Install(bundle)
 	if err != nil {
-		fmt.Fprintf(stderr, "mydouyin plugin install: 安装失败: %v\n", err)
+		fmt.Fprintf(stderr, "foxplay plugin install: 安装失败: %v\n", err)
 		return 1
 	}
 	internPluginManifest(m)
@@ -354,16 +354,16 @@ func runCLIPluginInstall(reg *plugin.Registry, target string, stdout, stderr io.
 
 func runCLIPluginRemove(reg *plugin.Registry, target string, stdout, stderr io.Writer) int {
 	if reg == nil {
-		fmt.Fprintln(stderr, "mydouyin plugin remove: 插件注册表未初始化")
+		fmt.Fprintln(stderr, "foxplay plugin remove: 插件注册表未初始化")
 		return 1
 	}
 	id := strings.TrimSpace(target)
 	if _, ok := reg.Manifest(id); !ok {
-		fmt.Fprintf(stderr, "mydouyin plugin remove: 未找到已安装插件 %q\n", id)
+		fmt.Fprintf(stderr, "foxplay plugin remove: 未找到已安装插件 %q\n", id)
 		return 1
 	}
 	if err := reg.Uninstall(id); err != nil {
-		fmt.Fprintf(stderr, "mydouyin plugin remove: %v\n", err)
+		fmt.Fprintf(stderr, "foxplay plugin remove: %v\n", err)
 		return 1
 	}
 	fmt.Fprintf(stdout, "REMOVED %s\n", id)
@@ -373,12 +373,12 @@ func runCLIPluginRemove(reg *plugin.Registry, target string, stdout, stderr io.W
 func runCLIPluginInit(cmd CLICommand, stdout, stderr io.Writer) int {
 	dir := cmp.Or(cmd.PluginOutDir, cmd.PluginTarget)
 	if err := plugin.Scaffold(cmd.PluginTarget, cmd.PluginPreset, dir); err != nil {
-		fmt.Fprintf(stderr, "mydouyin plugin init: %v\n", err)
+		fmt.Fprintf(stderr, "foxplay plugin init: %v\n", err)
 		return 1
 	}
 	fmt.Fprintf(stdout, "CREATED %s\t%s\t%s\n", cmd.PluginTarget, cmd.PluginPreset, dir)
-	fmt.Fprintf(stdout, "检查插件：mydouyin plugin verify %q\n", dir)
-	fmt.Fprintf(stdout, "边改边看：mydouyin --plugin-dev %q\n", dir)
+	fmt.Fprintf(stdout, "检查插件：foxplay plugin verify %q\n", dir)
+	fmt.Fprintf(stdout, "边改边看：foxplay --plugin-dev %q\n", dir)
 	return 0
 }
 
@@ -397,7 +397,7 @@ func runCLIPluginVerify(reg *plugin.Registry, target string, probe bool, stdout,
 	trimmed := strings.TrimSpace(target)
 	if trimmed == "" {
 		if reg == nil {
-			fmt.Fprintln(stderr, "mydouyin plugin verify: 插件注册表未初始化")
+			fmt.Fprintln(stderr, "foxplay plugin verify: 插件注册表未初始化")
 			return 1
 		}
 		for _, m := range reg.Manifests() {
@@ -411,7 +411,7 @@ func runCLIPluginVerify(reg *plugin.Registry, target string, probe bool, stdout,
 	} else if info, err := os.Stat(trimmed); err == nil && info.IsDir() {
 		inst, lerr := plugin.LoadDir(trimmed, plugin.RuntimeConfig{})
 		if lerr != nil {
-			fmt.Fprintf(stderr, "mydouyin plugin verify: 加载插件目录 %q 失败: %v\n", trimmed, lerr)
+			fmt.Fprintf(stderr, "foxplay plugin verify: 加载插件目录 %q 失败: %v\n", trimmed, lerr)
 			return 1
 		}
 		instances = append(instances, inst)
@@ -423,31 +423,31 @@ func runCLIPluginVerify(reg *plugin.Registry, target string, probe bool, stdout,
 			inst, lerr = plugin.LoadBundle(bundle, plugin.RuntimeConfig{})
 		}
 		if lerr != nil {
-			fmt.Fprintf(stderr, "mydouyin plugin verify: 加载插件包 %q 失败: %v\n", trimmed, lerr)
+			fmt.Fprintf(stderr, "foxplay plugin verify: 加载插件包 %q 失败: %v\n", trimmed, lerr)
 			return 1
 		}
 		instances = append(instances, inst)
 		closers = append(closers, inst)
 	} else {
 		if reg == nil {
-			fmt.Fprintf(stderr, "mydouyin plugin verify: 未找到插件 %q\n", trimmed)
+			fmt.Fprintf(stderr, "foxplay plugin verify: 未找到插件 %q\n", trimmed)
 			return 1
 		}
 		m, ok := reg.FindByAlias(trimmed)
 		if !ok {
-			fmt.Fprintf(stderr, "mydouyin plugin verify: 未找到插件、目录或安装包 %q\n", trimmed)
+			fmt.Fprintf(stderr, "foxplay plugin verify: 未找到插件、目录或安装包 %q\n", trimmed)
 			return 1
 		}
 		inst, oerr := reg.Open(m.ID)
 		if oerr != nil {
-			fmt.Fprintf(stderr, "mydouyin plugin verify: 启动插件 %q 失败: %v\n", m.ID, oerr)
+			fmt.Fprintf(stderr, "foxplay plugin verify: 启动插件 %q 失败: %v\n", m.ID, oerr)
 			return 1
 		}
 		instances = append(instances, inst)
 	}
 
 	if len(instances) == 0 {
-		fmt.Fprintln(stderr, "mydouyin plugin verify: 没有可校验的插件")
+		fmt.Fprintln(stderr, "foxplay plugin verify: 没有可校验的插件")
 		return 1
 	}
 

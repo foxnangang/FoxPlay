@@ -39,7 +39,7 @@ func dropFrameUnder(w *mygo.Window) {
 		return
 	}
 	// Marked on the surface itself, the mark goes with the window.
-	mark, _ := windows.UTF16PtrFromString("MyDouyin.FrameUnderDropped")
+	mark, _ := windows.UTF16PtrFromString("FoxPlay.FrameUnderDropped")
 	if done, _, _ := underGetProp.Call(surface, uintptr(unsafe.Pointer(mark))); done != 0 {
 		return
 	}

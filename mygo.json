@@ -1,6 +1,6 @@
 {
-  "name": "MyDouyin",
-  "identifier": "dev.margbug.mydouyin",
+  "name": "FoxPlay",
+  "identifier": "com.foxgang.foxplay",
   "version": "0.3.47",
   "out": "build.noindex",
   "macos": {
@@ -12,11 +12,11 @@
   ],
   "updates": {
     "publicKey": "B7L0fiMl3NgA3GUVbRP8BQpLcQ2dQRgQYgwPjEd2164=",
-    "url": "https://mydouyin.pages.dev/mydouyin",
+    "url": "https://updates.foxplay.example/foxplay",
     "s3": {
-      "bucket": "almago-releases",
-      "prefix": "mydouyin",
-      "endpoint": "https://f89ce9ab40a8617053dbcbb255991ea3.r2.cloudflarestorage.com"
+      "bucket": "foxplay-releases",
+      "prefix": "foxplay",
+      "endpoint": "https://r2.foxplay.example"
     },
     "deltas": 1
   }

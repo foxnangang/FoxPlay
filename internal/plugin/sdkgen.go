@@ -530,7 +530,7 @@ func sdkTypes() ([]byte, error) {
 	hooks := w.buf.String()
 	w.buf.Reset()
 
-	fmt.Fprintf(&w.buf, `// MyDouyin 插件接口（apiVersion %d）的类型定义。
+	fmt.Fprintf(&w.buf, `// FoxPlay 插件接口（apiVersion %d）的类型定义。
 // 由 internal/plugin/sdkgen.go 从主程序代码生成，请勿手改。更新命令：
 //   %s
 
@@ -682,7 +682,7 @@ func sdkManifestSchema() ([]byte, error) {
 	root["$schema"] = "https://json-schema.org/draft/2020-12/schema"
 	root["$id"] = manifestSchemaURL
 	root["$comment"] = "由 internal/plugin/sdkgen.go 生成，请勿手改。更新命令：" + sdkUpdateCommand
-	root["title"] = "MyDouyin 插件 manifest.json"
+	root["title"] = "FoxPlay 插件 manifest.json"
 	root["$defs"] = w.defs
 	return sdkJSON(root)
 }

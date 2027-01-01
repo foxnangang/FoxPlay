@@ -216,7 +216,7 @@ type settings struct {
 	StageClockDate        bool          `json:"stageClockDate,omitempty"`        // 显示日期 (#1177)
 	StageClockHideYear    bool          `json:"stageClockHideYear,omitempty"`    // 隐藏年份 (#1177)
 	StageClockTZ          string        `json:"stageClockTZ,omitempty"`          // 地区 / 时区, "" defaults to Asia/Shanghai (#1177)
-	Companion             bool          `json:"companion,omitempty"`             // 客厅伴侣服务: serve paired MyDouyin TVs on the LAN
+	Companion             bool          `json:"companion,omitempty"`             // 客厅伴侣服务: serve paired FoxPlay TVs on the LAN
 	CompanionMode         string        `json:"companionMode,omitempty"`         // "off", "server", or "client" (#416)
 	UIScale               float32       `json:"uiScale,omitempty"`               // 界面大小, one of uiScales or a wheel's 5% step; 0 for 100%
 	WindowBounds          *windowBounds `json:"windowBounds,omitempty"`          // last normal main-window frame (#1114)
@@ -2282,7 +2282,7 @@ func (a *app) settingsDialog(c *ui.Context) {
 						vb.Background(pal.hover)
 					}
 					vb.Children(func() {
-						ui.Text(c, "MyDouyin").FontSize(12).TextColor(pal.muted).Grow(1)
+						ui.Text(c, "FoxPlay").FontSize(12).TextColor(pal.muted).Grow(1)
 						if a.upd.found != nil || a.upd.ready {
 							ui.Box(c).Size(6, 6).Radius(3).Background(pal.accent)
 						}
@@ -2331,7 +2331,7 @@ func (a *app) settingsDialog(c *ui.Context) {
 							}
 						}
 						starBtn := ui.ButtonBase(c.Key("settings-github-star")).Row().Height(30).PaddingX(11).Gap(5).Radius(15).
-							AlignItems(ui.Center).FocusRing(false).Label(tl("去点 Star")).Tooltip(tl("喜欢 MyDouyin 的话，去 GitHub 点个 Star 支持一下吧"))
+							AlignItems(ui.Center).FocusRing(false).Label(tl("去点 Star")).Tooltip(tl("喜欢 FoxPlay 的话，去 GitHub 点个 Star 支持一下吧"))
 						starBg := starColor.Alpha(onOff(starBtn.Hovered() || starBtn.FocusVisible(), float32(0.24), 0.14))
 						starBtn.Background(starBg).Border(1, starColor.Alpha(0.42))
 						starBtn.Children(func() {
@@ -2830,7 +2830,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 	c := s.c
 	switch m {
 	case modeDouyin:
-		a.settingsModeCard(s, modeDouyin, "抖音（MyDouyin）", isCurrent, collapsible, func() {
+		a.settingsModeCard(s, modeDouyin, "抖音（FoxPlay）", isCurrent, collapsible, func() {
 			a.douyinAccountRow(c, s.row)
 			s.disclosure("pick-tabs", "精选分类管理", "选择精选页顶部显示的分类，至少保留一个", "", false, &a.settingsPickTabsOpen, func() {
 				for _, tab := range dy.Tabs {
@@ -3125,7 +3125,7 @@ func (a *app) settingsModeSection(s *settingsUI, m appMode, isCurrent, collapsib
 						a.settingsSave.biliFocusMainOnReturn = v == "关"
 					})
 				})
-				s.row("切换窗口时暂停", "切到 MyDouyin 的其他窗口时暂停播放，切回来后手动继续", func() {
+				s.row("切换窗口时暂停", "切到 FoxPlay 的其他窗口时暂停播放，切回来后手动继续", func() {
 					ui.Switch(c.Key("biliPauseOnSwitch"), &a.settingsSave.biliPauseOnSwitch).Label(tl("切换窗口时暂停开关"))
 				})
 			}
@@ -3717,7 +3717,7 @@ func (a *app) settingsWatchBody(s *settingsUI) {
 		s.row("启用鼠标手势", "按住右键拖动后松开：← 返回上一层，→ 前进 / 下一个，↑ 回到顶部 / 上一个，↓ 刷新；浏览器标签页里返回、前进、刷新作用于当前标签页。拖动不足 36 像素仍是普通右键单击，拖回起点或按 Esc 取消", func() {
 			ui.Switch(c.Key("mouseGestures"), &a.mouseGestures).Label(tl("鼠标手势开关"))
 		})
-		s.row("鼠标侧键作为浏览器前进 / 后退", "开启后鼠标后退键和前进键操作当前页面历史，经典单窗口与多标签页都支持；关闭后侧键交给系统或其它快捷键，不再由 MyDouyin 拦截", func() {
+		s.row("鼠标侧键作为浏览器前进 / 后退", "开启后鼠标后退键和前进键操作当前页面历史，经典单窗口与多标签页都支持；关闭后侧键交给系统或其它快捷键，不再由 FoxPlay 拦截", func() {
 			on := a.sideNavigationEnabled()
 			if ui.Switch(c.Key("mouseSideNavigation"), &on).Label(tl("鼠标侧键导航开关")).Changed() {
 				a.mouseSideNavigationConfigured = true
@@ -4083,7 +4083,7 @@ func (a *app) settingsLookBody(s *settingsUI) {
 		if runtime.GOOS == "windows" {
 			s.row("兼容渲染模式（禁用 GPU 界面渲染）", "遇到画面泛白、过曝、花屏或与游戏监控叠加层冲突时开启，重启后生效", func() {
 				if ui.Switch(c.Key("softwareRender"), &a.softwareRender).Label(tl("兼容渲染模式开关")).Changed() {
-					a.toast = tl(onOff(a.softwareRender, "已开启兼容渲染模式，重启 MyDouyin 后生效", "已恢复 GPU 加速渲染，重启 MyDouyin 后生效"))
+					a.toast = tl(onOff(a.softwareRender, "已开启兼容渲染模式，重启 FoxPlay 后生效", "已恢复 GPU 加速渲染，重启 FoxPlay 后生效"))
 				}
 			})
 			s.row("全屏时使用最大化窗口形态", "下次进入全屏时，仍可从屏幕顶边呼出灵动岛、顶部状态栏等工具", func() {
@@ -4136,7 +4136,7 @@ func (a *app) settingsLookBody(s *settingsUI) {
 				a.redraw()
 			}
 		})
-		s.row("启动时恢复上次的标签页", "重新打开 MyDouyin 时恢复上次未关闭的标签页与分组，后台标签将休眠以节省内存", func() {
+		s.row("启动时恢复上次的标签页", "重新打开 FoxPlay 时恢复上次未关闭的标签页与分组，后台标签将休眠以节省内存", func() {
 			on := a.browser.restoreSession
 			if ui.Switch(c.Key("browserRestoreSession"), &on).Label(tl("启动时恢复上次的标签页开关")).Changed() {
 				a.browser.restoreSession = on
@@ -4853,7 +4853,7 @@ func (a *app) updateRows(c *ui.Context, row func(string, string, func())) {
 	}
 	diag := func() {
 		row("重启并接着播放", relaunchNote+"。可在「快捷键」里给它设一个键", func() {
-			if ui.Button(c.Key("relaunch-here"), tl("重启 MyDouyin")).Clicked() {
+			if ui.Button(c.Key("relaunch-here"), tl("重启 FoxPlay")).Clicked() {
 				a.relaunch()
 			}
 		})
@@ -4875,7 +4875,7 @@ func (a *app) updateRows(c *ui.Context, row func(string, string, func())) {
 				}
 			})
 		})
-		row("赞助开发", "MyDouyin 免费开源，喜欢的话可以在爱发电支持开发", func() {
+		row("赞助开发", "FoxPlay 基于 MyDouyin（margbug01）修改，欢迎前往爱发电支持原作者", func() {
 			b := ui.Button(c.Key("sponsor"), "").Label(tl("爱发电"))
 			b.Children(func() {
 				ui.Image(c, iconAfdian).Size(16, 16)

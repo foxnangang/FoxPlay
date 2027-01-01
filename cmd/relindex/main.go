@@ -39,7 +39,7 @@ func main() {
 	case "build":
 		out := fs.String("out", "", "index to write; the mirrors it lists already are kept")
 		mirrors := fs.String("mirrors", "", "comma-separated prefixes to list instead")
-		key := fs.String("key", "", "private key file (default: MYGO_UPDATER_PRIVATE_KEY, or mygo's key of MyDouyin)")
+		key := fs.String("key", "", "private key file (default: MYGO_UPDATER_PRIVATE_KEY, or mygo's key of FoxPlay)")
 		fs.Parse(os.Args[2:])
 		fail(build(*out, *mirrors, *key))
 	case "check":
@@ -177,7 +177,7 @@ func privateKey(file string) (ed25519.PrivateKey, error) {
 			if err != nil {
 				return nil, err
 			}
-			file = filepath.Join(home, "Library/Application Support/mygo/update-keys/MyDouyin/mygo-update.key")
+			file = filepath.Join(home, "Library/Application Support/mygo/update-keys/FoxPlay/mygo-update.key")
 		}
 		b, err := os.ReadFile(file)
 		if err != nil {

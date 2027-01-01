@@ -10,11 +10,11 @@ import (
 	"math"
 )
 
-// Canonical MyDouyin squircle corner ratio: rx=206 inside viewBox 896x896.
+// Canonical FoxPlay squircle corner ratio: rx=206 inside viewBox 896x896.
 const iconSquircleRadiusRatio = 206.0 / 896.0
 
 // HasOpaqueIconCorners reports whether img has non-transparent pixels in the
-// outer square corners outside the canonical MyDouyin squircle (for example,
+// outer square corners outside the canonical FoxPlay squircle (for example,
 // SVG thumbnails exported via macOS qlmanage/sips onto an opaque white canvas,
 // or third-party full-bleed square plugin icons).
 func HasOpaqueIconCorners(img image.Image) bool {
@@ -63,7 +63,7 @@ func CheckIconPNGTransparentCorners(raw []byte) error {
 }
 
 // NormalizeIconPNG ensures a plugin icon PNG has clean transparent rounded
-// corners matching MyDouyin's squircle silhouette, with no square white corners
+// corners matching FoxPlay's squircle silhouette, with no square white corners
 // or white anti-aliasing matte halo on dark surfaces. Already-compliant PNGs
 // are returned untouched without re-encoding.
 func NormalizeIconPNG(raw []byte) []byte {

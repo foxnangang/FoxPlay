@@ -477,7 +477,7 @@ func bareSiteName(t SiteType, rawURL string) string {
 	return t.Label()
 }
 
-// rawConfig mirrors the subset of a TVBox config MyDouyin understands.
+// rawConfig mirrors the subset of a TVBox config FoxPlay understands.
 type rawConfig struct {
 	URLs      []rawDepot        `json:"urls"`
 	Stores    []rawDepot        `json:"storeHouse"`

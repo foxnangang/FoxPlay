@@ -12,7 +12,7 @@ settings:
     MARKETING_VERSION: "0.4.0"
     CURRENT_PROJECT_VERSION: "1"
     PRODUCT_NAME: MyDouyin
-    INFOPLIST_KEY_CFBundleDisplayName: MyDouyin
+    INFOPLIST_KEY_CFBundleDisplayName: FoxPlay
     INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
     INFOPLIST_KEY_UILaunchScreen_Generation: YES
     INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"

@@ -60,7 +60,7 @@ func run(ctx context.Context) error {
 	}
 	securestore.Use(sealer)
 	engine, err := core.Start(data, filepath.Join(data, "cache"), core.Config{
-		DeviceName: "MyDouyin Web", AppVersion: webclient.Version, Platform: plugin.PlatformWeb, HostVersion: webclient.Version,
+		DeviceName: "FoxPlay Web", AppVersion: webclient.Version, Platform: plugin.PlatformWeb, HostVersion: webclient.Version,
 		SystemProxy: proxy, EnableRemoteWeb: false,
 	})
 	if err != nil {
@@ -77,7 +77,7 @@ func run(ctx context.Context) error {
 	}
 	failed := make(chan error, 1)
 	go func() { failed <- server.Serve(ln) }()
-	log.Printf("MyDouyin Web listening on %s", ln.Addr())
+	log.Printf("FoxPlay Web listening on %s", ln.Addr())
 	select {
 	case err := <-failed:
 		return err

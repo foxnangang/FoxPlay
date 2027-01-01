@@ -52,7 +52,7 @@ const (
 	SiteT4      SiteType = 4
 )
 
-// Supported reports whether MyDouyin's pure-Go HTTP client can query this site.
+// Supported reports whether FoxPlay's pure-Go HTTP client can query this site.
 func (t SiteType) Supported() bool {
 	return t == SiteCMSXML || t == SiteCMSJSON || t == SiteT4
 }

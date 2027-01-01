@@ -23,7 +23,7 @@ import (
 // files (siteFileURLs).
 const ReleaseIndexName = "release-index.json"
 
-// ReleasePublicKey checks everything MyDouyin signs: the desktop's updates
+// ReleasePublicKey checks everything FoxPlay signs: the desktop's updates
 // (updates.publicKey in mygo.json), the release index and Hongguo's playback
 // config.
 const ReleasePublicKey = "B7L0fiMl3NgA3GUVbRP8BQpLcQ2dQRgQYgwPjEd2164="

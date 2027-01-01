@@ -5,7 +5,7 @@
   "activateCompanionResult": {
     "ok": true,
     "peerId": "peer-2",
-    "peerName": "MyDouyin NAS",
+    "peerName": "FoxPlay NAS",
     "online": false,
     "appliedSnapshot": true,
     "lastSyncAt": "2026-12-02T10:00:00Z"
@@ -572,7 +572,7 @@
       },
       {
         "peerId": "peer-2",
-        "peerName": "MyDouyin NAS",
+        "peerName": "FoxPlay NAS",
         "host": "192.168.1.20",
         "port": 43220,
         "version": "1",
@@ -673,7 +673,7 @@
     "followed": false
   },
   "diagnosticsSnapshot": {
-    "report": "MyDouyin 0.3.12-tv (312)\n设备  Dangbei B3\nAndroid 9  SDK=28",
+    "report": "FoxPlay 0.3.12-tv (312)\n设备  Dangbei B3\nAndroid 9  SDK=28",
     "version": "0.3.12",
     "platform": "Android TV",
     "osDetail": "Dangbei B3，Android 9",
@@ -1451,7 +1451,7 @@
         "id": "dongpian",
         "label": "懂片帝",
         "description": "聚合影视与 AI 找片",
-        "author": "MyDouyin Official",
+        "author": "FoxPlay Official",
         "version": "0.2.0",
         "installedVersion": "0.1.0",
         "state": "update_available",
@@ -2020,7 +2020,7 @@
     "tmdbKey": ""
   },
   "webdavPatch": {
-    "url": "https://dav.jianguoyun.com/dav/MyDouyin/",
+    "url": "https://dav.jianguoyun.com/dav/FoxPlay/",
     "passphrase": "correct horse",
     "autoSync": true
   },
@@ -2032,7 +2032,7 @@
     "resumed": true
   },
   "webdavView": {
-    "url": "https://dav.jianguoyun.com/dav/MyDouyin/",
+    "url": "https://dav.jianguoyun.com/dav/FoxPlay/",
     "dir": "home",
     "user": "me@example.com",
     "passwordSet": true,

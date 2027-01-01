@@ -115,7 +115,7 @@ func (a *app) openDownloadsList() {
 	a.dl.open = true
 }
 
-// playDownloadedFile plays a completed downloaded video inside MyDouyin's
+// playDownloadedFile plays a completed downloaded video inside FoxPlay's
 // built-in player (#479): Bilibili's in the Bili 16:9 player, the others in
 // Douyin's, each with the bullet comments and subtitles saved beside it.
 func (a *app) playDownloadedFile(j *dyDownloadJob) {
